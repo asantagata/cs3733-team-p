@@ -47,6 +47,13 @@ const ExampleComponent = () => {
         }
     }
 
+    async function getAll(){
+        const red = await axios.get(API_ROUTES.SCORE+"/all")
+            .then((response) => {console.log(response);})
+            .catch((error) => {console.log(error);
+        });
+    }
+
     // Sends a post request to update the score
     async function submitScore() {
         try {
@@ -71,6 +78,20 @@ const ExampleComponent = () => {
         }
     }
 
+    async function getScores(){
+        const res = await axios.get(API_ROUTES.SCORE+"/test/5", {
+            params: {
+                id: 5
+            }
+        }).then(function (response) {
+            console.log(response);
+        }).catch(function (error) {
+            console.log(error);
+        });
+
+
+    }
+
     return (
         <div className="bg-gray-100 rounded-lg shadow-md p-6 w-64">
             <div className="text-2xl font-bold mb-4 text-center py-2 rounded">
@@ -93,6 +114,12 @@ const ExampleComponent = () => {
                 </ExampleButton>
                 <ExampleButton onClick={() => submitScore()} variant="primary" disabled={loading}>
                     Submit
+                </ExampleButton>
+                <ExampleButton onClick={() => getScores()} variant="primary" disabled={loading}>
+                    Test
+                </ExampleButton>
+                <ExampleButton onClick={() => getAll()} variant="primary" disabled={loading}>
+                    Get All
                 </ExampleButton>
             </div>
         </div>
