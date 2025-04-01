@@ -24,7 +24,7 @@ router.post('/', async function (req: Request, res: Response) {
 // Whenever a get request is made, return the latest score
 router.get('/', async function (req: Request, res: Response) {
     // Fetch the latest score from database
-    const score = await PrismaClient.score.findFirst({
+    let score = await PrismaClient.score.findFirst({
         orderBy: {
             time: 'desc',
         },
@@ -38,6 +38,40 @@ router.get('/', async function (req: Request, res: Response) {
     } else {
         // Otherwise, send the score
         res.send(score);
+    }
+});
+
+router.get('/test/:id', async function (req: Request, res: Response): Promise<any> {
+    const { id } = req.params;
+    console.log('HELLO');
+
+    try {
+        let score = await PrismaClient.score.findFirst({
+            where: { id: Number(id) },
+        });
+
+        if (!score) {
+            console.error(`No score found with ID ${id}`);
+            return res.sendStatus(404);
+        }
+        res.send(score);
+    } catch (error) {
+        console.error(`Error retrieving score with ID ${id}: ${error}`);
+        res.sendStatus(500); // Internal server error
+    }
+});
+
+router.get('/all', async function (req: Request, res: Response): Promise<any> {
+    console.log('HELLO');
+
+    try {
+        let score = await PrismaClient.score.findMany();
+        if (!score) {
+            return res.sendStatus(404);
+        }
+        res.send(score);
+    } catch (error) {
+        res.sendStatus(500); // Internal server error
     }
 });
 

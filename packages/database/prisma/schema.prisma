@@ -17,3 +17,12 @@ model Score {
   time  DateTime
   score Int
 }
+
+model ServiceRequest {
+  id                Int         @id @default(autoincrement())
+  time              DateTime
+  expectedTime      DateTime
+  location          String
+  isFulfilled       Boolean     @default (false)
+  equipment         String
+}
