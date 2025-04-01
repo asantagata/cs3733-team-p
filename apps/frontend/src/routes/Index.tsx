@@ -2,7 +2,7 @@ import { FC } from 'react';
 import Splash from "../images/fxb-brighamhealth-700x400.jpg";
 
 const Index: FC = () => (
-    <div id="root" className="container">
+    <div className="container">
         <div className="row">
             <div className="col text-center">
                 <h1>Welcome!</h1>
