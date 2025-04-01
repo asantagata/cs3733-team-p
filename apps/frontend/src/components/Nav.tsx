@@ -1,11 +1,15 @@
 import { FC } from 'react';
 import { Link } from 'react-router-dom';
+import Logo from '../images/brigham-and-womens-hospital-logo.png';
 
 const Nav: FC = () => {
-    const a: string = 'p-2 rounded-md hover:bg-gray-600';
+    const a: string = 'p-2 rounded-md hover:bg-gray-200';
 
     return (
-        <nav className="flex p-2 gap-2 bg-gray-500 text-white">
+        <nav className="border-b border-black flex p-2 gap-2 bg-white text-blue-800 font-bold">
+            <Link to="/" className={a}>
+                <img src={Logo} alt="logo" />
+            </Link>
             <Link to="/" className={a}>
                 Home
             </Link>
