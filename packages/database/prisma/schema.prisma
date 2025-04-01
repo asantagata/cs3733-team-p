@@ -9,20 +9,31 @@ generator client {
 datasource db {
   provider = "postgresql"
   url      = env("POSTGRES_URL")
+  //url      = "postgresql://admin:admin@localhost:5432/mydb"
 }
 
-// Example table used in the express router example
-model Score {
-  id    Int      @id @default(autoincrement())
-  time  DateTime
-  score Int
+model Employee {
+  username       String           @id
+  password       String
+  firstName      String?
+  lastName       String?
+  role           String?
+  ServiceRequest ServiceRequest[]
 }
 
 model ServiceRequest {
-  id                Int         @id @default(autoincrement())
-  time              DateTime
-  expectedTime      DateTime
-  location          String
-  isFulfilled       Boolean     @default (false)
-  equipment         String
+  id               Int               @id @default(autoincrement())
+  location         String?
+  expectedTime     DateTime?
+  isFulfilled      Boolean?
+  createdTime      DateTime          @default(now())
+  username         String?
+  employee         Employee?         @relation(fields: [username], references: [username], onDelete: Cascade)
+  MedicalEquipment MedicalEquipment?
+}
+
+model MedicalEquipment {
+  request_id Int            @id
+  equipment  String
+  request    ServiceRequest @relation(fields: [request_id], references: [id])
 }
