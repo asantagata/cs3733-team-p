@@ -5,7 +5,7 @@ import PrismaClient from '../bin/prisma-client';
 const router: Router = express.Router();
 
 router.post('/', async function (req: Request, res: Response) {
-    const scoreAttempt: Prisma.ScoreCreateInput = req.body;
+    const scoreAttempt: Prisma.ScoreCreateInput = req.body; //tablename+createinput
     // Attempt to save the score
     try {
         // Attempt to create in the database
@@ -25,6 +25,7 @@ router.post('/', async function (req: Request, res: Response) {
 router.get('/', async function (req: Request, res: Response) {
     // Fetch the latest score from database
     const score = await PrismaClient.score.findFirst({
+        //score = table name
         orderBy: {
             time: 'desc',
         },
