@@ -37,19 +37,3 @@ model MedicalEquipment {
   equipment  String
   request    ServiceRequest @relation(fields: [request_id], references: [id])
 }
-
-// Example table used in the express router example
-model Score {
-  id    Int      @id @default(autoincrement())
-  time  DateTime
-  score Int
-}
-
-model ServiceRequest {
-  id                Int         @id @default(autoincrement())
-  time              DateTime
-  expectedTime      DateTime
-  location          String
-  isFulfilled       Boolean     @default (false)
-  equipment         String
-}
