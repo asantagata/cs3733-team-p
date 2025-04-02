@@ -42,13 +42,13 @@ const LoginForm = () => {
                 onChange={(e) => setUsername(e.target.value)}
             />
             <Input
+                type="password"
                 placeholder="Password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
             />
 
-            <Button type="submit" variant="suggested" text="Submit" className="m-auto" />
-
+            <Button type="submit" variant="suggested" text="Login" className="m-auto" />
         </form>
     );
 };
