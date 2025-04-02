@@ -1,22 +1,14 @@
 import { FC } from 'react';
-import Splash from '../assets/splash.jpg';
+import Splash from "../assets/splash.jpg";
 
 const Index: FC = () => (
-    <div className="container">
-        <div className="row">
-            <div className="col text-center">
-                <h1>Welcome!</h1>
-                <p>
-                    Use the buttons above to navigate the site. The map icon brings you to the
-                    hospital map. The speech bubble brings you to the service request form. The
-                    profile icon allows you to log in.
-                </p>
-            </div>
+    <main>
+            <div className="text-center">
+                <h1 className="font-bold text-3xl m-5">Welcome!</h1>
+                <p className="text-xl">Use the buttons above to navigate the site.</p>
+                <img className="m-auto mt-10 border border-4" src = {Splash} alt="hopital"/>
         </div>
-        <div className="row">
-            <img src={Splash} alt="hopital" />
-        </div>
-    </div>
+    </main>
 );
 
 export default Index;
