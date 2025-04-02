@@ -3,25 +3,46 @@ import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
 import ExampleButton from './ExampleButton.tsx';
 
-const ServiceRequestForm = () => {
+const MedicalEquipmentRequestForm = () => {
     const [equipment, setEquipment] = useState('');
     const [location, setLocation] = useState('');
     const [expectedTime, setExpectedTime] = useState('');
-    const [isFulfilled, setFulfilled] = useState(false);
+    const [needEmployee, setNeedEmployee] = useState(false);
+    const [employeeID, setEmployeeID] = useState(-1);
+    const [employees, setEmployees] = useState([]);
 
+    useEffect(() => {
+        console.log("test");
+        getEmployees();
+    }, []);
 
-    async function submitServiceRequest(event: React.FormEvent<HTMLFormElement>) {
+    async function getEmployees() {
+        await axios.get(API_ROUTES.EMPLOYEE, {
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        }).then(response => setEmployees(response.data));
+    }
+
+    async function submitMedicalEquipmentRequest(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
         try {
-            const data = JSON.stringify({
-                equipment: equipment,
-                location: location,
-                expectedTime: expectedTime+":00Z",
-                isFulfilled: isFulfilled,
-                time: new Date().toISOString()
-            });
+            const data = JSON.stringify(
 
-            const res = await axios.post(API_ROUTES.SERVICEREQUEST, data, {
+                {
+                    serviceRequest:{
+                        location: location,
+                        expectedTime: expectedTime+":00Z",
+                        isFulfilled: false,
+                        employeeID: employeeID,
+                    },
+                    medicalEquipmentRequest: {
+                        equipment: equipment,
+                    }
+
+                });
+
+            const res = await axios.post(API_ROUTES.MEDICALEQUIPMENTREQUEST, data, {
                 headers: {
                     'Content-Type': 'application/json',
                 }
@@ -36,7 +57,7 @@ const ServiceRequestForm = () => {
     }
 
     return (
-        <form onSubmit={submitServiceRequest}>
+        <form onSubmit={submitMedicalEquipmentRequest}>
             <div className="mb-2">
                 <label>Equipment:</label>
                 <input className="border" type="text" value={equipment} onChange={(e) => setEquipment(e.target.value)} />
@@ -50,13 +71,23 @@ const ServiceRequestForm = () => {
                 <input className="border" type="datetime-local" value={expectedTime} onChange={(e) => setExpectedTime(e.target.value)} />
             </div>
             <div>
-                <label>Is Fulfilled?</label>
-                <input className="border" type="checkbox" value={String(isFulfilled)} onChange={(e) => setFulfilled(e.target.checked)} />
+                <label>Associated employee?</label>
+                <input type="checkbox" value={String(needEmployee)} onChange={(e) => setNeedEmployee(Boolean(e.target.value))}/>
             </div>
+            <div style={{display: needEmployee? "block" : "none"}} >
+                <label>Select employee:</label>
+                <select onChange={(e) => setEmployeeID(Number(e.target.value))}>
+                    {...employees.map(employee => (
+                        <option value={employee.id}>
+                            {employee.firstName} {employee.lastName}
+                        </option>
 
+                    ))}
+                </select>
+            </div>
             <button type="submit">Submit</button>
         </form>
     )
 }
 
-export default ServiceRequestForm;
+export default MedicalEquipmentRequestForm;
