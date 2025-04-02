@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import Input from "./Input.tsx";
+import Button from "./Button.tsx";
 import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
 import ExampleButton from './ExampleButton.tsx';
@@ -67,11 +69,18 @@ const MedicalEquipmentRequestForm = () => {
         <form onSubmit={submitMedicalEquipmentRequest}>
             <div className="mb-2">
                 <label>Equipment:</label>
+
+                <Input value={equipment} onChange={(e) => setEquipment(e.target.value)} />
+                {/*}
                 <input className="border" type="text" value={equipment} onChange={(e) => setEquipment(e.target.value)} />
+                {*/}
             </div>
             <div className="mb-2">
                 <label>Location:</label>
+                <Input value={location} onChange={(e) => setLocation(e.target.value)} />
+                {/*}
                 <input className="border" type="text" value={location} onChange={(e) => setLocation(e.target.value)} />
+                {*/}
             </div>
             <div>
                 <label>Expected time:</label>
@@ -96,7 +105,10 @@ const MedicalEquipmentRequestForm = () => {
                 </div>
             )}
 
+            <Button type={"submit"} text={"Submit"} variant={"regular"}/>
+            {/*}
             <button type="submit">Submit</button>
+            {*/}
         </form>
     )
 }
