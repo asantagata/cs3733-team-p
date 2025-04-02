@@ -11,7 +11,7 @@ const Directory: FC = () => {
             <div className="p-10">
                 <h1 className="font-bold text-xl">Directory</h1>
             </div>
-            <div className="grid grid-cols-3 w-2/3 m-auto">
+            <div className="grid grid-cols-3 w-3xl m-auto">
                 <h2 className="font-bold text-center">20 Patriot Place</h2>
                 <div></div>
                 <h2 className="font-bold text-center">22 Patriot Place</h2>
