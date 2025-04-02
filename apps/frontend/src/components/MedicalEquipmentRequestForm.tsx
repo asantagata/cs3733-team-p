@@ -8,12 +8,19 @@ const MedicalEquipmentRequestForm = () => {
     const [location, setLocation] = useState('');
     const [expectedTime, setExpectedTime] = useState('');
     const [needEmployee, setNeedEmployee] = useState(false);
-    const [employeeID, setEmployeeID] = useState(-1);
+    const [employeeUsername, setEmployeeUsername] = useState('');
     const [employees, setEmployees] = useState([]);
 
     useEffect(() => {
-        console.log("test");
+        const getEmployees = async () => {
+            await axios.get(API_ROUTES.EMPLOYEE, {
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            }).then((response) => {setEmployees(response.data)})
+        }
         getEmployees();
+        console.log("test");
     }, []);
 
     async function getEmployees() {
@@ -21,27 +28,27 @@ const MedicalEquipmentRequestForm = () => {
             headers: {
                 'Content-Type': 'application/json',
             }
-        }).then(response => setEmployees(response.data));
+        }).then((response) => {setEmployees(response.data)})
     }
 
     async function submitMedicalEquipmentRequest(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
+        console.log(needEmployee)
         try {
             const data = JSON.stringify(
-
                 {
-                    serviceRequest:{
-                        location: location,
-                        expectedTime: expectedTime+":00Z",
-                        isFulfilled: false,
-                        employeeID: employeeID,
-                    },
-                    medicalEquipmentRequest: {
-                        equipment: equipment,
+                    location: location,
+                    expectedTime: expectedTime+":00Z",
+                    isFulfilled: false,
+                    username: needEmployee ? employeeUsername : "",
+                    MedicalEquipment: {
+                        create: {
+                            equipment: equipment
+                        }
                     }
 
                 });
-
+            console.log(data);
             const res = await axios.post(API_ROUTES.MEDICALEQUIPMENTREQUEST, data, {
                 headers: {
                     'Content-Type': 'application/json',
@@ -72,19 +79,23 @@ const MedicalEquipmentRequestForm = () => {
             </div>
             <div>
                 <label>Associated employee?</label>
-                <input type="checkbox" value={String(needEmployee)} onChange={(e) => setNeedEmployee(Boolean(e.target.value))}/>
+                <input type="checkbox" checked={needEmployee} onChange={(e) => {setNeedEmployee(!needEmployee);}}/>
             </div>
-            <div style={{display: needEmployee? "block" : "none"}} >
-                <label>Select employee:</label>
-                <select onChange={(e) => setEmployeeID(Number(e.target.value))}>
-                    {...employees.map(employee => (
-                        <option value={employee.id}>
-                            {employee.firstName} {employee.lastName}
-                        </option>
 
-                    ))}
-                </select>
-            </div>
+            {needEmployee && (
+                <div>
+                    <label>Select employee:</label>
+                    <select onChange={(e) => setEmployeeUsername(e.target.value)}>
+                        {...employees.map(employee => (
+                            <option value={employee.username}>
+                                {employee.firstName} {employee.lastName}
+                            </option>
+
+                        ))}
+                    </select>
+                </div>
+            )}
+
             <button type="submit">Submit</button>
         </form>
     )

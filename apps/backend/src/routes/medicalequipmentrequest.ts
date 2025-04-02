@@ -5,11 +5,15 @@ import PrismaClient from '../bin/prisma-client';
 const router: Router = express.Router();
 
 router.post('/', async function (req: Request, res: Response) {
-    const { test1, test2 } = req.body;
+    const serviceRequestAttempt: Prisma.ServiceRequestCreateInput = req.body;
+
     try {
-        //await PrismaClient.serviceRequest.create({ data: medicalEquipmentRequestAttempt });
-        console.log(test1);
-        console.log(test2);
+        const serviceRequest = await PrismaClient.serviceRequest.create({
+            data: serviceRequestAttempt,
+        });
+
+        //await Prisma.Client.serviceRequest.create({})
+        console.log(serviceRequestAttempt);
     } catch (error) {
         console.error(error);
         res.sendStatus(400);
