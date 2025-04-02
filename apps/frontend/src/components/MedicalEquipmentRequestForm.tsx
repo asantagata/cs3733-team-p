@@ -3,22 +3,25 @@ import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
 import ExampleButton from './ExampleButton.tsx';
 
-const ServiceRequestForm = () => {
+interface ServiceRequestFormProps {
+    children: React.ReactNode;
+}
+
+const MedicalEquipmentRequestForm = () => {
     const [equipment, setEquipment] = useState('');
     const [location, setLocation] = useState('');
     const [expectedTime, setExpectedTime] = useState('');
-    const [isFulfilled, setFulfilled] = useState(false);
+    const [needEmployee, setNeedEmployee] = useState(false);
+    const [employeeID, setEmployeeID] = useState(null);
 
 
     async function submitServiceRequest(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
         try {
             const data = JSON.stringify({
-                equipment: equipment,
                 location: location,
                 expectedTime: expectedTime+":00Z",
-                isFulfilled: isFulfilled,
-                time: new Date().toISOString()
+                isFulfilled: false
             });
 
             const res = await axios.post(API_ROUTES.SERVICEREQUEST, data, {
@@ -50,8 +53,13 @@ const ServiceRequestForm = () => {
                 <input className="border" type="datetime-local" value={expectedTime} onChange={(e) => setExpectedTime(e.target.value)} />
             </div>
             <div>
-                <label>Is Fulfilled?</label>
-                <input className="border" type="checkbox" value={String(isFulfilled)} onChange={(e) => setFulfilled(e.target.checked)} />
+                <label>Associated employee?</label>
+                <input type="checkbox" value={String(needEmployee)} onChange={(e) => setNeedEmployee(Boolean(e.target.value))}/>
+            </div>
+            <div style={{display: needEmployee? "block" : "none"}} >
+                <label>Select employee:</label>
+                <select>
+                </select>
             </div>
 
             <button type="submit">Submit</button>
@@ -59,4 +67,4 @@ const ServiceRequestForm = () => {
     )
 }
 
-export default ServiceRequestForm;
+export default MedicalEquipmentRequestForm;
