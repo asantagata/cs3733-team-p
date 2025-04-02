@@ -8,6 +8,9 @@ import User from './routes/User.tsx';
 import NotFound from './routes/NotFound.tsx';
 import Directory from './routes/Directory.tsx';
 import Login from './routes/Login.tsx';
+import Employee from "./routes/Employee.tsx";
+import Servicereqs from "./routes/Servicereqs.tsx";
+import Assigned from "./routes/Assigned.tsx";
 
 const App: FC = () => (
     <BrowserRouter>
@@ -19,6 +22,9 @@ const App: FC = () => (
             <Route path="/requests" element={<Requests />} />
             <Route path="/user" element={<User />} />
             <Route path="/login" element={<Login />} />
+            <Route path="/employee" element={<Employee />} />
+            <Route path="/servicereqs" element={<Servicereqs />} />
+            <Route path="/assigned" element={<Assigned />} />
             <Route path="*" element={<NotFound />} />
         </Routes>
     </BrowserRouter>
