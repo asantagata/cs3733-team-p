@@ -48,7 +48,6 @@ const LoginForm = () => {
             />
 
             <Button type="submit" variant="suggested" text="Submit" className="m-auto" />
-
         </form>
     );
 };

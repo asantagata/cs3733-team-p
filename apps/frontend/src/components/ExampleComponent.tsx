@@ -47,11 +47,15 @@ const ExampleComponent = () => {
         }
     }
 
-    async function getAll(){
-        const red = await axios.get(API_ROUTES.SCORE+"/all")
-            .then((response) => {console.log(response);})
-            .catch((error) => {console.log(error);
-        });
+    async function getAll() {
+        const red = await axios
+            .get(API_ROUTES.SCORE + '/all')
+            .then((response) => {
+                console.log(response);
+            })
+            .catch((error) => {
+                console.log(error);
+            });
     }
 
     // Sends a post request to update the score
@@ -78,18 +82,19 @@ const ExampleComponent = () => {
         }
     }
 
-    async function getScores(){
-        const res = await axios.get(API_ROUTES.SCORE+"/test/5", {
-            params: {
-                id: 5
-            }
-        }).then(function (response) {
-            console.log(response);
-        }).catch(function (error) {
-            console.log(error);
-        });
-
-
+    async function getScores() {
+        const res = await axios
+            .get(API_ROUTES.SCORE + '/test/5', {
+                params: {
+                    id: 5,
+                },
+            })
+            .then(function (response) {
+                console.log(response);
+            })
+            .catch(function (error) {
+                console.log(error);
+            });
     }
 
     return (
