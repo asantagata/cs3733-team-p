@@ -6,7 +6,7 @@ const Index: FC = () => (
             <div className="text-center">
                 <h1 className="font-bold text-5xl m-5">Welcome!</h1>
                 <p className="text-2xl">Use the buttons above to navigate the site.</p>
-                <img className="m-auto mt-10 border border-4" src = {Splash} alt="hopital"/>
+                <img className="m-auto origin-top scale-200 mt-10 border-4" src = {Splash} alt="hopital"/>
         </div>
     </main>
 );
