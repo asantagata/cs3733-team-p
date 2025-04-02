@@ -1,26 +1,33 @@
 import { FC } from 'react';
 import { Link } from 'react-router-dom';
-import Logo from '../images/brigham-and-womens-hospital-logo.png';
+import Logo from '../assets/logo.svg';
+import { Home, Map, SquareActivity, CircleUser } from 'lucide-react';
 
 const Nav: FC = () => {
-    const a: string = 'p-2 rounded-md hover:bg-gray-200';
+    const a: string = 'flex p-2 gap-1 rounded-lg hover:bg-gray-200 transition-colors duration-100';
 
     return (
-        <nav className="border-b border-black flex p-2 gap-2 bg-white text-blue-800 font-bold">
-            <Link to="/" className={a}>
-                <img src={Logo} alt="logo" />
+        <nav className="flex p-2 gap-2 sticky top-0 bg-white border-b border-gray-200 font-bold">
+            <Link to="/">
+                <img src={Logo} height={40} width={40} alt="logo" />
             </Link>
-            <Link to="/" className={a}>
-                Home
-            </Link>
-            <Link to="/map" className={a}>
-                Map
-            </Link>
-            <Link to="/requests" className={a}>
-                Requests
-            </Link>
-            <Link to="/user" className={a}>
-                User
+            <div className="m-auto flex gap-2">
+                <Link to="/" className={a}>
+                    <Home />
+                    Home
+                </Link>
+                <Link to="/map" className={a}>
+                    <Map />
+                    Map
+                </Link>
+                <Link to="/requests" className={a}>
+                    <SquareActivity />
+                    Requests
+                </Link>
+            </div>
+            <Link to="/login" className={a}>
+                <CircleUser />
+                Login
             </Link>
         </nav>
     );
