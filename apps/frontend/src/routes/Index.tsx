@@ -1,5 +1,6 @@
 import { FC } from 'react';
-import Splash from '../assets/splash.jpg';
+import Splash2 from '../assets/splash2.jpg';
+
 
 const Index: FC = () => (
     <main>
@@ -16,7 +17,7 @@ const Index: FC = () => (
             <p className="text-2xl">Use the buttons above to navigate the site.</p>
             <img
                 className="m-auto origin-top mt-10 border-4"
-                src={Splash}
+                src={Splash2}
                 alt="hopital"
             />
         </div>
