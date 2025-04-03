@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
 import Input from './Input';
@@ -6,11 +7,42 @@ import Button from './Button';
 import User from "../routes/User.tsx";
 import {Route} from "react-router-dom";
 
+interface User {
+    username: string;
+    password: string;
+    firstName: string;
+}
+
 const LoginForm = () => {
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
+    const navigate = useNavigate();
 
-    async function submitLoginForm(event: React.FormEvent<HTMLFormElement>) {
+    function submitLoginForm() {
+        const validLogins: User[] = [
+            {username: 'jjburke', password: 'j', firstName: 'Jack'},
+            {username: 'ccorpuz1', password: 'c', firstName: 'Caleb'},
+            {username: 'madunn', password: 'm', firstName: 'Matt'},
+            {username: 'rmgriffin', password: 'r', firstName: 'Ryan'},
+            {username: 'pdo', password: 'm', firstName: 'Mai'},
+            {username: 'menicolas', password: 'm', firstName: 'Michael'},
+            {username: 'jrperveiler', password: 'j', firstName: 'Jack'},
+            {username: 'ajsantagata', password: 'a', firstName: 'Alex'},
+            {username: 'esshanbaum', password: 'e', firstName: 'Ethan'},
+            {username: 'ztong', password: 'c', firstName: 'Chris'}
+        ];
+        const matchingLogins: User[] = validLogins.filter((u) => u.username == username && u.password == password)
+        const loginSuccessful: boolean = matchingLogins.length > 0
+        if (loginSuccessful) {
+            localStorage.setItem('username', username);
+            localStorage.setItem('password', password);
+            localStorage.setItem('loggedIn', 'true');
+            localStorage.setItem('firstName', matchingLogins[0].firstName);
+            navigate('/');
+        }
+    }
+
+    /*async function submitLoginForm(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
         try {
             const data = JSON.stringify(
@@ -29,14 +61,16 @@ const LoginForm = () => {
             });
             // if found employee in database
             if (res.status === 200) {
+
                 console.log('Login successful');
                 // put link to the user page after logged in
                 <Route path="/user" element={<User />} />
+
             }
         } catch (error) {
-            console.error('Error when submitting service request:', error);
+            console.error('Error when submitting login:', error);
         }
-    }
+    }*/
 
     return (
         <form
