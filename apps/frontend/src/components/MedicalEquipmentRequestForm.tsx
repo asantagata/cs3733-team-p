@@ -1,76 +1,82 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import Input from './Input.tsx';
+import Button from './Button.tsx';
 import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
-import Input from './Input';
-import Button from './Button';
 
-const ServiceRequestForm = () => {
-    const [equipment, setEquipment] = useState('');
-    const [location, setLocation] = useState('');
-    const [expectedTime, setExpectedTime] = useState('');
-    const [isFulfilled, setFulfilled] = useState(false);
+interface Employee {
+    username: string;
+    password: string;
+    firstName: string;
+    lastName: string;
+}
 
-    async function submitServiceRequest(event: React.FormEvent<HTMLFormElement>) {
-        event.preventDefault();
-        try {
-            const data = JSON.stringify({
-                equipment: equipment,
-                location: location,
-                expectedTime: expectedTime + ':00Z',
-                isFulfilled: isFulfilled,
-                time: new Date().toISOString(),
-            });
+interface requestFormProps {
+    onSubmit: (event: React.FormEvent<HTMLFormElement>) => void;
+    equipment: string;
+    setEquipment: (value: string) => void;
+    location: string;
+    setLocation: (value: string) => void;
+    expectedTime: string;
+    setExpectedTime: (value: string) => void;
+    needEmployee: boolean;
+    setNeedEmployee: (value: boolean) => void;
+    setEmployeeUsername: (value: string) => void;
+    employees: Employee[];
+}
 
-            const res = await axios.post(API_ROUTES.SERVICEREQUEST, data, {
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-            });
-
-            if (res.status === 200) {
-                console.log('Created Service Request:', res.data);
-            }
-        } catch (error) {
-            console.error('Error when submitting service request:', error);
-        }
-    }
+const MedicalEquipmentRequestForm = (
+    {onSubmit, equipment, setEquipment, location, setLocation,
+        expectedTime, setExpectedTime, needEmployee, setNeedEmployee,
+        setEmployeeUsername, employees}: requestFormProps) => {
 
     return (
-        <form
-            className="flex flex-col m-auto w-120 p-8 gap-4 rounded-xl border-1 border-gray-200 shadow-md"
-            onSubmit={submitServiceRequest}
-        >
-            <h1 className="text-2xl font-bold text-center mb-4">Service Request Form</h1>
-            <Input
-                placeholder="Equipment"
-                value={equipment}
-                onChange={(e) => setEquipment(e.target.value)}
-            />
-            <Input
-                placeholder="Location"
-                value={location}
-                onChange={(e) => setLocation(e.target.value)}
-            />
-            <div className="flex flex-col gap-2">
-                <label>Expected time:</label>
-                <Input
+        <form onSubmit={onSubmit} className="flex flex-col m-auto w-120 p-8 gap-4 rounded-xl border-1 border-gray-200 shadow-md">
+            <h1 className="text-2xl font-bold text-center mb-4">Medical Service Request</h1>
+            <div className="mb-2">
+                <label>Equipment: </label>
+                <Input value={equipment} onChange={(e) => setEquipment(e.target.value)} />
+            </div>
+            <div className="mb-2">
+                <label>Location: </label>
+                <Input value={location} onChange={(e) => setLocation(e.target.value)} />
+            </div>
+            <div>
+                <label>Expected time: </label>
+                <input
+                    className="border"
                     type="datetime-local"
                     value={expectedTime}
                     onChange={(e) => setExpectedTime(e.target.value)}
                 />
             </div>
-            <div className="flex gap-2">
-                <label>Is Fulfilled?</label>
+            <div>
+                <label>Associated employee? </label>
                 <input
-                    className="border"
                     type="checkbox"
-                    value={String(isFulfilled)}
-                    onChange={(e) => setFulfilled(e.target.checked)}
+                    checked={needEmployee}
+                    onChange={(e) => {
+                        setNeedEmployee(!needEmployee);
+                    }}
                 />
             </div>
-            <Button type="submit" variant="suggested" text="Submit" className="m-auto" />
+
+            {needEmployee && (
+                <div>
+                    <label>Select employee: </label>
+                    <select onChange={(e) => setEmployeeUsername(e.target.value)}>
+                        {...employees.map((employee) => (
+                            <option value={employee.username}>
+                                {employee.firstName} {employee.lastName}
+                            </option>
+                        ))}
+                    </select>
+                </div>
+            )}
+
+            <Button type={'submit'} text={'Submit'} variant={'suggested'} />
         </form>
     );
 };
 
-export default ServiceRequestForm;
+export default MedicalEquipmentRequestForm;

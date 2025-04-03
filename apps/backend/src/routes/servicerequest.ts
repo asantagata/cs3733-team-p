@@ -16,13 +16,15 @@ router.post('/', async function (req: Request, res: Response) {
     res.sendStatus(200);
 });
 
-router.get('/:id', async function (req: Request, res: Response) {
+// get all data from service request table
+router.get('/', async function (req: Request, res: Response) {
     try {
-        const result = await PrismaClient.serviceRequest.findMany();
-        res.json(result);
+        const data = await PrismaClient.serviceRequest.findMany();
+        console.log(data);
+        res.send(data);
     } catch (error) {
         console.error(error);
-        res.sendStatus(500);
+        res.sendStatus(400);
     }
 });
 
