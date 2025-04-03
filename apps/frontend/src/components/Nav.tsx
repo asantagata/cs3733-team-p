@@ -20,15 +20,22 @@ const Nav: FC = () => {
                     <Map />
                     Map
                 </Link>
-                <Link to="/requests" className={a}>
+                {localStorage.getItem("loggedIn") == 'true'
+                ? <Link to="/requests" className={a}>
                     <SquareActivity />
                     Requests
                 </Link>
+                : <div></div>}
             </div>
-            <Link to="/login" className={a}>
+            {localStorage.getItem("loggedIn") == 'true'
+            ? <Link to="/user" className={a}>
+                <CircleUser />
+                {localStorage.getItem("firstName")}
+            </Link>
+            : <Link to="/login" className={a}>
                 <CircleUser />
                 Login
-            </Link>
+            </Link>}
         </nav>
     );
 };
