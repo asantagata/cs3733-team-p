@@ -12,23 +12,23 @@ export interface ServiceRequest {
 }
 
 const Requests: FC = () => {
-    const defaultExpectedTime = '2025-05-07T09:00'
+    const defaultExpectedTime = '2025-05-07T09:00';
     const [equipment, setEquipment] = useState('');
     const [location, setLocation] = useState('');
     const [expectedTime, setExpectedTime] = useState(defaultExpectedTime);
     const [needEmployee, setNeedEmployee] = useState(false);
     const [employeeUsername, setEmployeeUsername] = useState('');
     const [employees, setEmployees] = useState([
-        {username: 'jjburke', password: 'j', firstName: 'Jack', lastName: 'Burke'},
-        {username: 'ccorpuz1', password: 'c', firstName: 'Caleb', lastName: 'Corpuz'},
-        {username: 'madunn', password: 'm', firstName: 'Matt', lastName: 'Dunn'},
-        {username: 'rmgriffin', password: 'r', firstName: 'Ryan', lastName: 'Griffin'},
-        {username: 'pdo', password: 'm', firstName: 'Mai', lastName: 'Do'},
-        {username: 'menicolas', password: 'm', firstName: 'Michael', lastName: 'Nicolas'},
-        {username: 'jrperveiler', password: 'j', firstName: 'Jack', lastName: 'Perveiler'},
-        {username: 'ajsantagata', password: 'a', firstName: 'Alex', lastName: 'Santagata'},
-        {username: 'esshanbaum', password: 'e', firstName: 'Ethan', lastName: 'Shanbaum'},
-        {username: 'ztong', password: 'c', firstName: 'Chris', lastName: 'Tong'}
+        { username: 'jjburke', password: 'j', firstName: 'Jack', lastName: 'Burke' },
+        { username: 'ccorpuz1', password: 'c', firstName: 'Caleb', lastName: 'Corpuz' },
+        { username: 'madunn', password: 'm', firstName: 'Matt', lastName: 'Dunn' },
+        { username: 'rmgriffin', password: 'r', firstName: 'Ryan', lastName: 'Griffin' },
+        { username: 'pdo', password: 'm', firstName: 'Mai', lastName: 'Do' },
+        { username: 'menicolas', password: 'm', firstName: 'Michael', lastName: 'Nicolas' },
+        { username: 'jrperveiler', password: 'j', firstName: 'Jack', lastName: 'Perveiler' },
+        { username: 'ajsantagata', password: 'a', firstName: 'Alex', lastName: 'Santagata' },
+        { username: 'esshanbaum', password: 'e', firstName: 'Ethan', lastName: 'Shanbaum' },
+        { username: 'ztong', password: 'c', firstName: 'Chris', lastName: 'Tong' },
     ]);
     const [requests, setRequests] = useState<ServiceRequest[]>([]);
 
@@ -39,7 +39,7 @@ const Requests: FC = () => {
             location: location,
             expectedTime: expectedTime,
             needEmployee: needEmployee,
-            employeeUsername: employeeUsername
+            employeeUsername: employeeUsername,
         };
         setRequests([...requests, newRequest]);
         setEquipment('');
@@ -100,25 +100,34 @@ const Requests: FC = () => {
         }
     }*/
 
-    return (<main className="p-10">
-        {localStorage.getItem("loggedIn") == 'true'
-            ? <div><MedicalEquipmentRequestForm onSubmit={submitMedicalEquipmentRequest}
-                                           equipment={equipment}
-                                           setEquipment={setEquipment}
-                                           location={location}
-                                           setLocation={setLocation}
-                                           expectedTime={expectedTime}
-                                           setExpectedTime={setExpectedTime}
-                                           needEmployee={needEmployee}
-                                           setNeedEmployee={setNeedEmployee}
-                                           setEmployeeUsername={setEmployeeUsername}
-                                           employees={employees}
-            />{requests.length > 0 ? <MedicalEquipmentRequestTable requests={requests}
-                                            caption='Requests'/>
-                : <></>}
-            </div>
-            : <></>}
-    </main>);
-}
+    return (
+        <main className="p-10">
+            {localStorage.getItem('loggedIn') == 'true' ? (
+                <>
+                    <MedicalEquipmentRequestForm
+                        onSubmit={submitMedicalEquipmentRequest}
+                        equipment={equipment}
+                        setEquipment={setEquipment}
+                        location={location}
+                        setLocation={setLocation}
+                        expectedTime={expectedTime}
+                        setExpectedTime={setExpectedTime}
+                        needEmployee={needEmployee}
+                        setNeedEmployee={setNeedEmployee}
+                        setEmployeeUsername={setEmployeeUsername}
+                        employees={employees}
+                    />
+                    {requests.length > 0 ? (
+                        <MedicalEquipmentRequestTable requests={requests} caption="Requests" />
+                    ) : (
+                        <></>
+                    )}
+                </>
+            ) : (
+                <></>
+            )}
+        </main>
+    );
+};
 
 export default Requests;
