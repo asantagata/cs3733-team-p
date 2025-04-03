@@ -16,7 +16,15 @@ const LoginForm = () => {
     const [password, setPassword] = useState('');
     const navigate = useNavigate();
 
-    function submitLoginForm() {
+    const defaultInputClassName = 'transition-all';
+    const erroneousInputClassName = 'transition-all outline outline-red-400 bg-red-50 hover:bg-red-100 placeholder-red-300';
+    const defaultInvalidMsgClassName = 'hidden';
+    const erroneousInvalidMsgClassName = 'text-red-400 text-sm';
+    const [inputClassName, setInputClassName] = useState(defaultInputClassName);
+    const [invalidMsgClassName, setInvalidMsgClassName] = useState(defaultInvalidMsgClassName);
+
+    function submitLoginForm(event: React.FormEvent<HTMLFormElement>) {
+        event.preventDefault();
         const validLogins: User[] = [
             {username: 'jjburke', password: 'j', firstName: 'Jack'},
             {username: 'ccorpuz1', password: 'c', firstName: 'Caleb'},
@@ -37,6 +45,9 @@ const LoginForm = () => {
             localStorage.setItem('loggedIn', 'true');
             localStorage.setItem('firstName', matchingLogins[0].firstName);
             navigate('/');
+        } else {
+            setInputClassName(erroneousInputClassName);
+            setInvalidMsgClassName(erroneousInvalidMsgClassName);
         }
     }
 
@@ -71,14 +82,25 @@ const LoginForm = () => {
             <Input
                 placeholder="Username"
                 value={username}
-                onChange={(e) => setUsername(e.target.value)}
+                onChange={(e) => {
+                    setUsername(e.target.value);
+                    setInputClassName(defaultInputClassName);
+                    setInvalidMsgClassName(defaultInvalidMsgClassName);
+                }}
+                className={inputClassName}
             />
             <Input
                 type="password"
                 placeholder="Password"
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                onChange={(e) => {
+                    setPassword(e.target.value);
+                    setInputClassName(defaultInputClassName);
+                    setInvalidMsgClassName(defaultInvalidMsgClassName);
+                }}
+                className={inputClassName}
             />
+            <p className={invalidMsgClassName}>Invalid login</p>
 
             <Button type="submit" variant="suggested" text="Login" className="m-auto" />
         </form>
