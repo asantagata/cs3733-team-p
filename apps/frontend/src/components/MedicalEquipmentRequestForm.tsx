@@ -31,7 +31,8 @@ const MedicalEquipmentRequestForm = (
         setEmployeeUsername, employees}: requestFormProps) => {
 
     return (
-        <form onSubmit={onSubmit}>
+        <form onSubmit={onSubmit} className="flex flex-col m-auto w-120 p-8 gap-4 rounded-xl border-1 border-gray-200 shadow-md">
+            <h1 className="text-2xl font-bold text-center mb-4">Medical Service Request</h1>
             <div className="mb-2">
                 <label>Equipment: </label>
                 <Input value={equipment} onChange={(e) => setEquipment(e.target.value)} />
@@ -73,7 +74,7 @@ const MedicalEquipmentRequestForm = (
                 </div>
             )}
 
-            <Button type={'submit'} text={'Submit'} variant={'regular'} />
+            <Button type={'submit'} text={'Submit'} variant={'suggested'} />
         </form>
     );
 };
