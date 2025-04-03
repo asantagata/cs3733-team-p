@@ -16,7 +16,7 @@ const LoginForm = () => {
     const [password, setPassword] = useState('');
     const navigate = useNavigate();
 
-    function logIn() {
+    function submitLoginForm() {
         const validLogins: User[] = [
             {username: 'jjburke', password: 'j', firstName: 'Jack'},
             {username: 'ccorpuz1', password: 'c', firstName: 'Caleb'},
@@ -40,7 +40,7 @@ const LoginForm = () => {
         }
     }
 
-    async function submitLoginForm(event: React.FormEvent<HTMLFormElement>) {
+    /*async function submitLoginForm(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
         try {
             const data = JSON.stringify({
@@ -60,7 +60,7 @@ const LoginForm = () => {
         } catch (error) {
             console.error('Error when submitting login:', error);
         }
-    }
+    }*/
 
     return (
         <form
@@ -80,7 +80,7 @@ const LoginForm = () => {
                 onChange={(e) => setPassword(e.target.value)}
             />
 
-            <Button type="submit" variant="suggested" text="Login" className="m-auto" onClick={logIn} />
+            <Button type="submit" variant="suggested" text="Login" className="m-auto" />
         </form>
     );
 };
