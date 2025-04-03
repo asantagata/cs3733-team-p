@@ -20,22 +20,26 @@ const Nav: FC = () => {
                     <Map />
                     Map
                 </Link>
-                {localStorage.getItem("loggedIn") == 'true'
-                ? <Link to="/requests" className={a}>
-                    <SquareActivity />
-                    Requests
-                </Link>
-                : <div></div>}
+                {localStorage.getItem('loggedIn') == 'true' ? (
+                    <Link to="/requests" className={a}>
+                        <SquareActivity />
+                        Requests
+                    </Link>
+                ) : (
+                    <></>
+                )}
             </div>
-            {localStorage.getItem("loggedIn") == 'true'
-            ? <Link to="/user" className={a}>
-                <CircleUser />
-                {localStorage.getItem("firstName")}
-            </Link>
-            : <Link to="/login" className={a}>
-                <CircleUser />
-                Login
-            </Link>}
+            {localStorage.getItem('loggedIn') == 'true' ? (
+                <Link to="/user" className={a}>
+                    <CircleUser />
+                    {localStorage.getItem('firstName')}
+                </Link>
+            ) : (
+                <Link to="/login" className={a}>
+                    <CircleUser />
+                    Login
+                </Link>
+            )}
         </nav>
     );
 };
