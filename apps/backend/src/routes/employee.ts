@@ -7,6 +7,7 @@ const router: Router = express.Router();
 router.get('/', async function (req: Request, res: Response) {
     try {
         const data = await PrismaClient.employee.findMany();
+        console.log(data);
         res.send(data);
     } catch (error) {
         console.error(error);
