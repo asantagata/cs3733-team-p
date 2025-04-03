@@ -17,13 +17,13 @@ router.post('/', async function (req: Request, res: Response) {
 });
 
 router.get('/:id', async function (req: Request, res: Response) {
-    try{
+    try {
         const result = await PrismaClient.serviceRequest.findMany();
         res.json(result);
-    }catch(error){
+    } catch (error) {
         console.error(error);
         res.sendStatus(500);
     }
-})
+});
 
 export default router;
