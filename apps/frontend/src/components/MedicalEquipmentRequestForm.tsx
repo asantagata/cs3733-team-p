@@ -5,6 +5,7 @@ import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
 import ExampleButton from './ExampleButton.tsx';
 
+
 const MedicalEquipmentRequestForm = () => {
     const [equipment, setEquipment] = useState('');
     const [location, setLocation] = useState('');
@@ -25,24 +26,17 @@ const MedicalEquipmentRequestForm = () => {
         console.log("test");
     }, []);
 
-    async function getEmployees() {
-        await axios.get(API_ROUTES.EMPLOYEE, {
-            headers: {
-                'Content-Type': 'application/json',
-            }
-        }).then((response) => {setEmployees(response.data)})
-    }
-
     async function submitMedicalEquipmentRequest(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
-        console.log(needEmployee)
+        console.log(employeeUsername)
         try {
+            console.log(needEmployee);
             const data = JSON.stringify(
                 {
                     location: location,
                     expectedTime: expectedTime+":00Z",
                     isFulfilled: false,
-                    username: needEmployee ? employeeUsername : "",
+                    username: needEmployee ? employeeUsername : null,
                     MedicalEquipment: {
                         create: {
                             equipment: equipment
@@ -96,6 +90,7 @@ const MedicalEquipmentRequestForm = () => {
                     <label>Select employee:</label>
                     <select onChange={(e) => setEmployeeUsername(e.target.value)}>
                         {...employees.map(employee => (
+
                             <option value={employee.username}>
                                 {employee.firstName} {employee.lastName}
                             </option>

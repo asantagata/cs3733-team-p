@@ -18,7 +18,6 @@ router.post('/', async function (req: Request, res: Response) {
         console.error(error);
         res.sendStatus(400);
     }
-    res.sendStatus(200);
 });
 
 export default router;
