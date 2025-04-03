@@ -3,6 +3,8 @@ import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
 import Input from './Input';
 import Button from './Button';
+import User from "../routes/User.tsx";
+import {Route} from "react-router-dom";
 
 const LoginForm = () => {
     const [username, setUsername] = useState('');
@@ -11,19 +13,24 @@ const LoginForm = () => {
     async function submitLoginForm(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
         try {
-            const data = JSON.stringify({
-                username: username,
-                password: password,
-            });
+            const data = JSON.stringify(
+                {
+                    username: username,
+                    password: password,
 
-            const res = await axios.post(API_ROUTES.SERVICEREQUEST, data, {
+                });
+
+            console.log(data);
+            // send data to /employee/login
+            const res = await axios.post(API_ROUTES.LOGIN, data, {
                 headers: {
                     'Content-Type': 'application/json',
                 },
             });
-
+            // if found employee in database
             if (res.status === 200) {
-                console.log('Created Service Request:', res.data);
+                console.log('Login successful');
+                // put link to the user page after logged in
             }
         } catch (error) {
             console.error('Error when submitting service request:', error);
