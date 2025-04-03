@@ -7,6 +7,7 @@ import medicalEquipmentRequestRouter from './routes/medicalequipmentrequest.ts';
 import employeeRouter from './routes/employee';
 
 import { API_ROUTES } from 'common/src/constants';
+import servicerequest from './routes/servicerequest.ts';
 
 const app: Express = express(); // Setup the backend
 
@@ -29,6 +30,7 @@ app.use(cookieParser()); // Cookie parser
 app.use(API_ROUTES.HEALTHCHECK, healthcheckRouter);
 app.use(API_ROUTES.MEDICALEQUIPMENTREQUEST, medicalEquipmentRequestRouter);
 app.use(API_ROUTES.EMPLOYEE, employeeRouter);
+app.use(API_ROUTES.SERVICEREQUEST, servicerequest);
 
 /**
  * Catch all 404 errors, and forward them to the error handler

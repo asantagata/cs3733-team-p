@@ -31,6 +31,7 @@ const LoginForm = () => {
             if (res.status === 200) {
                 console.log('Login successful');
                 // put link to the user page after logged in
+                <Route path="/user" element={<User />} />
             }
         } catch (error) {
             console.error('Error when submitting service request:', error);

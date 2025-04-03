@@ -3,5 +3,6 @@ export const API_ROUTES = {
     SCORE: '/api/score',
     MEDICALEQUIPMENTREQUEST: '/api/medicalequipmentrequest',
     EMPLOYEE: '/api/employee',
-    LOGIN: '/api/employee/login'
+    LOGIN: '/api/employee/login',
+    SERVICEREQUEST: '/api/servicereqs',
 };
