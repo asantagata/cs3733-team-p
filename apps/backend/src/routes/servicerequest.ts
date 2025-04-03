@@ -16,4 +16,16 @@ router.post('/', async function (req: Request, res: Response) {
     res.sendStatus(200);
 });
 
+// get all data from service request table
+router.get('/', async function (req: Request, res: Response) {
+    try {
+        const data = await PrismaClient.serviceRequest.findMany();
+        console.log(data);
+        res.send(data);
+    } catch (error) {
+        console.error(error);
+        res.sendStatus(400);
+    }
+});
+
 export default router;
