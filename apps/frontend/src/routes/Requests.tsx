@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { FC, useState } from 'react';
 
 import MedicalEquipmentRequestForm from '../components/MedicalEquipmentRequestForm.tsx';
 import MedicalEquipmentRequestTable from '../components/MedicalEquipmentRequestTable.tsx';

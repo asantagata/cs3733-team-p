@@ -8,9 +8,9 @@ import User from './routes/User.tsx';
 import NotFound from './routes/NotFound.tsx';
 import Directory from './routes/Directory.tsx';
 import Login from './routes/Login.tsx';
-import Employee from "./routes/Employee.tsx";
-import Servicereqs from "./routes/Servicereqs.tsx";
-import Assigned from "./routes/Assigned.tsx";
+import Employee from './routes/Employee.tsx';
+import Servicereqs from './routes/Servicereqs.tsx';
+import Assigned from './routes/Assigned.tsx';
 
 const App: FC = () => (
     <BrowserRouter>
