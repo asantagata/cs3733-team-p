@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import PatriotPlace22 from '../assets/22PatriotPlace.svg';
 
 const Map: FC = () => (
-    <div>
+    <main>
         <h1 className="mt-5 mb-5 font-bold text-5xl text-center">Map</h1>
         <img src={PatriotPlace22} height={1000} width={1000} alt="logo" className="m-auto" />
         <p className="mt-5 text-2xl text-center p-5">
@@ -13,7 +13,7 @@ const Map: FC = () => (
             </Link>
             .
         </p>
-    </div>
+    </main>
 );
 
 export default Map;
