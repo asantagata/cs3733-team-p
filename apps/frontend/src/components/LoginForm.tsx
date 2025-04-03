@@ -102,7 +102,7 @@ const LoginForm = () => {
             />
             <p className={invalidMsgClassName}>Invalid login</p>
 
-            <Button type="submit" variant="suggested" text="Login" className="m-auto" />
+            <Button type="submit" variant="suggested" text="Login" />
         </form>
     );
 };
