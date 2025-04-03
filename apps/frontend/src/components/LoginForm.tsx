@@ -4,8 +4,8 @@ import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
 import Input from './Input';
 import Button from './Button';
-import User from "../routes/User.tsx";
-import {Route} from "react-router-dom";
+import User from '../routes/User.tsx';
+import { Route } from 'react-router-dom';
 
 interface User {
     username: string;
@@ -20,19 +20,21 @@ const LoginForm = () => {
 
     function submitLoginForm() {
         const validLogins: User[] = [
-            {username: 'jjburke', password: 'j', firstName: 'Jack'},
-            {username: 'ccorpuz1', password: 'c', firstName: 'Caleb'},
-            {username: 'madunn', password: 'm', firstName: 'Matt'},
-            {username: 'rmgriffin', password: 'r', firstName: 'Ryan'},
-            {username: 'pdo', password: 'm', firstName: 'Mai'},
-            {username: 'menicolas', password: 'm', firstName: 'Michael'},
-            {username: 'jrperveiler', password: 'j', firstName: 'Jack'},
-            {username: 'ajsantagata', password: 'a', firstName: 'Alex'},
-            {username: 'esshanbaum', password: 'e', firstName: 'Ethan'},
-            {username: 'ztong', password: 'c', firstName: 'Chris'}
+            { username: 'jjburke', password: 'j', firstName: 'Jack' },
+            { username: 'ccorpuz1', password: 'c', firstName: 'Caleb' },
+            { username: 'madunn', password: 'm', firstName: 'Matt' },
+            { username: 'rmgriffin', password: 'r', firstName: 'Ryan' },
+            { username: 'pdo', password: 'm', firstName: 'Mai' },
+            { username: 'menicolas', password: 'm', firstName: 'Michael' },
+            { username: 'jrperveiler', password: 'j', firstName: 'Jack' },
+            { username: 'ajsantagata', password: 'a', firstName: 'Alex' },
+            { username: 'esshanbaum', password: 'e', firstName: 'Ethan' },
+            { username: 'ztong', password: 'c', firstName: 'Chris' },
         ];
-        const matchingLogins: User[] = validLogins.filter((u) => u.username == username && u.password == password)
-        const loginSuccessful: boolean = matchingLogins.length > 0
+        const matchingLogins: User[] = validLogins.filter(
+            (u) => u.username == username && u.password == password
+        );
+        const loginSuccessful: boolean = matchingLogins.length > 0;
         if (loginSuccessful) {
             localStorage.setItem('username', username);
             localStorage.setItem('password', password);
