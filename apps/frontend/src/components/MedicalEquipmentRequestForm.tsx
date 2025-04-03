@@ -4,76 +4,45 @@ import Button from './Button.tsx';
 import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
 
-const MedicalEquipmentRequestForm = () => {
-    const [equipment, setEquipment] = useState('');
-    const [location, setLocation] = useState('');
-    const [expectedTime, setExpectedTime] = useState('');
-    const [needEmployee, setNeedEmployee] = useState(false);
-    const [employeeUsername, setEmployeeUsername] = useState('');
-    const [employees, setEmployees] = useState([]);
+interface Employee {
+    username: string;
+    password: string;
+    firstName: string;
+    lastName: string;
+}
 
-    useEffect(() => {
-        const getEmployees = async () => {
-            await axios
-                .get(API_ROUTES.EMPLOYEE, {
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                })
-                .then((response) => {
-                    setEmployees(response.data);
-                });
-        };
-        getEmployees();
-        console.log('test');
-    }, []);
+interface requestFormProps {
+    onSubmit: (event: React.FormEvent<HTMLFormElement>) => void;
+    equipment: string;
+    setEquipment: (value: string) => void;
+    location: string;
+    setLocation: (value: string) => void;
+    expectedTime: string;
+    setExpectedTime: (value: string) => void;
+    needEmployee: boolean;
+    setNeedEmployee: (value: boolean) => void;
+    setEmployeeUsername: (value: string) => void;
+    employees: Employee[];
+}
 
-    async function submitMedicalEquipmentRequest(event: React.FormEvent<HTMLFormElement>) {
-        event.preventDefault();
-        console.log(needEmployee)
-        try {
-            console.log(needEmployee);
-            const data = JSON.stringify(
-                {
-                    location: location,
-                    expectedTime: expectedTime+":00Z",
-                    isFulfilled: false,
-                    username: needEmployee ? employeeUsername : null,
-                    MedicalEquipment: {
-                        create: {
-                            equipment: equipment
-                        }
-                    }
-
-                });
-            console.log(data);
-            const res = await axios.post(API_ROUTES.MEDICALEQUIPMENTREQUEST, data, {
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-            });
-
-            if (res.status === 200) {
-                console.log('Created Service Request:', res.data);
-            }
-        } catch (error) {
-            console.error('Error when submitting service request:', error);
-        }
-    }
+const MedicalEquipmentRequestForm = (
+    {onSubmit, equipment, setEquipment, location, setLocation,
+        expectedTime, setExpectedTime, needEmployee, setNeedEmployee,
+        setEmployeeUsername, employees}: requestFormProps) => {
 
     return (
-        <form onSubmit={submitMedicalEquipmentRequest}>
+        <form onSubmit={onSubmit} className="flex flex-col m-auto w-120 p-8 gap-4 rounded-xl border-1 border-gray-200 shadow-md">
+            <h1 className="text-2xl font-bold text-center mb-4">Medical Service Request</h1>
             <div className="mb-2">
-                <label>Equipment:</label>
-
+                <label>Equipment: </label>
                 <Input value={equipment} onChange={(e) => setEquipment(e.target.value)} />
             </div>
             <div className="mb-2">
-                <label>Location:</label>
+                <label>Location: </label>
                 <Input value={location} onChange={(e) => setLocation(e.target.value)} />
             </div>
             <div>
-                <label>Expected time:</label>
+                <label>Expected time: </label>
                 <input
                     className="border"
                     type="datetime-local"
@@ -82,7 +51,7 @@ const MedicalEquipmentRequestForm = () => {
                 />
             </div>
             <div>
-                <label>Associated employee?</label>
+                <label>Associated employee? </label>
                 <input
                     type="checkbox"
                     checked={needEmployee}
@@ -94,7 +63,7 @@ const MedicalEquipmentRequestForm = () => {
 
             {needEmployee && (
                 <div>
-                    <label>Select employee:</label>
+                    <label>Select employee: </label>
                     <select onChange={(e) => setEmployeeUsername(e.target.value)}>
                         {...employees.map((employee) => (
                             <option value={employee.username}>
@@ -105,7 +74,7 @@ const MedicalEquipmentRequestForm = () => {
                 </div>
             )}
 
-            <Button type={'submit'} text={'Submit'} variant={'regular'} />
+            <Button type={'submit'} text={'Submit'} variant={'suggested'} />
         </form>
     );
 };
