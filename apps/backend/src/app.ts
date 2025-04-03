@@ -3,7 +3,8 @@ import express, { Express, NextFunction, Request, Response } from 'express';
 import cookieParser from 'cookie-parser';
 import logger from 'morgan';
 import healthcheckRouter from './routes/healthcheck';
-import serviceRequestRouter from './routes/servicerequest.ts';
+import medicalEquipmentRequestRouter from './routes/medicalequipmentrequest.ts';
+import employeeRouter from './routes/employee';
 
 import { API_ROUTES } from 'common/src/constants';
 
@@ -26,7 +27,8 @@ app.use(cookieParser()); // Cookie parser
 // Setup routers. ALL ROUTERS MUST use /api as a start point, or they
 // won't be reached by the default proxy and prod setup
 app.use(API_ROUTES.HEALTHCHECK, healthcheckRouter);
-app.use(API_ROUTES.SERVICEREQUEST, serviceRequestRouter);
+app.use(API_ROUTES.MEDICALEQUIPMENTREQUEST, medicalEquipmentRequestRouter);
+app.use(API_ROUTES.EMPLOYEE, employeeRouter);
 
 /**
  * Catch all 404 errors, and forward them to the error handler
