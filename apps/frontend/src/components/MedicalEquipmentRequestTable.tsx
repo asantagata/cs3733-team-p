@@ -1,14 +1,23 @@
-import { FC, useState } from 'react';
+import { FC } from 'react';
 import { ServiceRequest } from '../routes/Requests.tsx';
 
-const MedicalEquipmentRequestTable = (
-    {requests, caption}: {requests: ServiceRequest[], caption: string}
-) => {
+interface Props {
+    requests: ServiceRequest[];
+    caption: string;
+}
+
+const MedicalEquipmentRequestTable: FC<Props> = ({
+    requests,
+    caption,
+}: {
+    requests: ServiceRequest[];
+    caption: string;
+}) => {
     const td = 'p-3';
 
     return (
-        <table className='m-auto'>
-            <caption className='text-lg font-bold'>{caption}</caption>
+        <table className="m-auto">
+            <caption className="text-lg font-bold">{caption}</caption>
             <thead>
                 <tr>
                     <th className={td}>Equipment</th>
@@ -19,15 +28,16 @@ const MedicalEquipmentRequestTable = (
             </thead>
             <tbody>
                 {...requests.map((r) => (
-                    <tr className='odd:bg-gray-50'>
+                    <tr className="odd:bg-gray-50">
                         <td className={td}>{r.equipment}</td>
                         <td className={td}>{r.location}</td>
                         <td className={td}>{r.expectedTime}</td>
                         <td className={td}>{r.needEmployee ? r.employeeUsername : ''}</td>
-                    </tr>))}
+                    </tr>
+                ))}
             </tbody>
         </table>
-    )
-}
+    );
+};
 
 export default MedicalEquipmentRequestTable;
