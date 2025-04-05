@@ -1,4 +1,5 @@
 import { FC } from 'react';
+import H from '../components/H';
 
 const Directory: FC = () => {
     const directoryFloor: string = 'p-4 bg-sky-100 border border-b-0 border-sky-300';
@@ -9,7 +10,7 @@ const Directory: FC = () => {
     return (
         <main>
             <div className="p-10">
-                <h1 className="font-bold text-xl">Directory</h1>
+                <H variant={4} className="text-center" text="Directory" />
             </div>
             <div className="grid grid-cols-3 w-3xl m-auto">
                 <h2 className="font-bold text-center">20 Patriot Place</h2>
