@@ -1,15 +1,15 @@
-import { FC, MouseEventHandler } from 'react';
+import { FC, MouseEvent } from 'react';
 
 interface Props {
     type?: 'button' | 'submit' | 'reset';
     variant: 'regular' | 'flat' | 'suggested' | 'destructive';
     text: string;
     disabled?: boolean;
-    onClick?: MouseEventHandler<HTMLButtonElement>;
+    onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
     className?: string;
 }
 
-const Button: FC<Props> = ({ type, variant, text, disabled, onClick, className }: Props) => {
+const Button: FC<Props> = ({ type, variant, text, disabled, onClick, className }) => {
     const variantStyles = {
         regular: 'bg-gray-200 hover:bg-gray-300',
         flat: 'hover:bg-gray-200',

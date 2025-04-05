@@ -1,11 +1,11 @@
-import { FC, ChangeEventHandler } from 'react';
+import { FC, ChangeEvent } from 'react';
 
 interface Props {
     type?: 'text' | 'email' | 'tel' | 'password' | 'search' | 'url' | string;
     placeholder?: string;
     value: string;
     disabled?: boolean;
-    onChange: ChangeEventHandler<HTMLInputElement>;
+    onChange: (event: ChangeEvent<HTMLInputElement>) => void;
     className?: string;
 }
 
