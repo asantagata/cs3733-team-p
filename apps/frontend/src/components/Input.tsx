@@ -11,7 +11,7 @@ interface Props {
 
 const Input: FC<Props> = ({ type, placeholder, value, disabled, onChange, className }) => (
     <input
-        className={`rounded-lg p-2 placeholder-gray-400 bg-gray-200 hover:bg-gray-300 transition-colors duration-100 focus:outline-blue-500" ${className}`}
+        className={`rounded-lg p-2 placeholder-gray-400 bg-gray-100 hover:bg-gray-200 focus:bg-gray-200 border-1 border-gray-200 hover:border-gray-300 focus:outline-2 -outline-offset-1 outline-accent-500 transition-colors duration-200" ${className}`}
         type={type}
         placeholder={placeholder}
         value={value}

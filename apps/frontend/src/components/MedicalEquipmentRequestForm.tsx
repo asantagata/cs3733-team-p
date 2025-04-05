@@ -76,7 +76,7 @@ const MedicalEquipmentRequestForm = ({
                         <div className="flex flex-col gap-2">
                             <label>Select employee: </label>
                             <select
-                                className="p-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors duration-100"
+                                className="p-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors duration-200"
                                 onChange={(e) => setEmployeeUsername(e.target.value)}
                             >
                                 {...employees.map((employee) => (
@@ -87,7 +87,12 @@ const MedicalEquipmentRequestForm = ({
                             </select>
                         </div>
                     )}
-                    <Button type={'submit'} text={'Submit'} variant={'suggested'} />
+                    <Button
+                        type={'submit'}
+                        text={'Submit'}
+                        variant={'suggested'}
+                        className="mt-4"
+                    />
                 </form>
             }
         />

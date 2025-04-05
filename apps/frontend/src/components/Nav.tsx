@@ -7,7 +7,7 @@ const Nav: FC = () => {
     const a: string = 'flex p-2 gap-1 rounded-lg hover:bg-[#0002] transition-colors duration-100';
 
     return (
-        <nav className="flex text-white p-2 gap-2 sticky top-0 bg-[#019BA6] border-b border-gray-200 font-bold">
+        <nav className="flex text-white p-2 gap-2 sticky top-0 bg-accent-500 border-b border-gray-200 font-bold">
             <Link to="/">
                 <img src={Logo} height={40} width={40} alt="logo" />
             </Link>
