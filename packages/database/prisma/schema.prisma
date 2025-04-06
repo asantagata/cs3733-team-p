@@ -23,7 +23,9 @@ model Employee {
 
 model ServiceRequest {
   id               Int               @id @default(autoincrement())
-  location         String?
+  locationName     String?
+  location         HospitalLocation? @relation(fields: [locationName], references: [name], onDelete: Cascade)
+  otherLocationName String?
   expectedTime     DateTime?
   isFulfilled      Boolean?
   createdTime      DateTime          @default(now())
@@ -36,4 +38,13 @@ model MedicalEquipment {
   request_id Int            @id
   equipment  String
   request    ServiceRequest @relation(fields: [request_id], references: [id])
+}
+
+model HospitalLocation {
+  department String?
+  name       String   @id
+  floor      Int
+  building   String
+  side       String?
+  ServiceRequest ServiceRequest[]
 }
