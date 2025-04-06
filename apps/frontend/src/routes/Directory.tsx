@@ -1,12 +1,36 @@
-import { FC } from 'react';
+import { FC, useEffect, useState } from 'react';
+import axios from 'axios';
+import {API_ROUTES} from "common/src/constants.ts";
+
+interface HospitalLocation{
+    department: string | null,
+    name: string,
+    floor: number,
+    building: string
+}
 
 const Directory: FC = () => {
     const directoryFloor: string = 'p-4 bg-sky-100 border border-b-0 border-sky-300';
     const directoryBridge: string =
         'bg-blue-100 border border-blue-300 border-x-0 h-1/3 self-center';
     const directoryListItem: string = 'list-disc list-inside';
+    const [locations, setLocations] = useState<HospitalLocation[]>([]);
+
+    useEffect(() => {
+        axios.get(API_ROUTES.HOSPITALLOCATION, {
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        })
+            .then((response) => {
+                console.log(response.data);
+                setLocations(response.data);
+            })
+    }, []);
+
 
     return (
+
         <main>
             <div className="p-10">
                 <h1 className="font-bold text-xl">Directory</h1>

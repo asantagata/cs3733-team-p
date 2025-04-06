@@ -20,7 +20,6 @@ router.post('/', async function (req: Request, res: Response) {
 router.get('/', async function (req: Request, res: Response) {
     try {
         const data = await PrismaClient.serviceRequest.findMany();
-        console.log(data);
         res.send(data);
     } catch (error) {
         console.error(error);
