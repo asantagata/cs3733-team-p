@@ -39,9 +39,21 @@ async function main() {
             { request_id: 8, equipment: 'Thermometer' },
         ]
     });
+
+    await prisma.hospitalLocation.createMany({
+        data: [
+            { department: 'Surgical Specialties', name: 'Audiology', floor: 3, building: '20 Patriot Place' },
+            { department: 'Surgical Specialties', name: 'Plastic Surgery', floor: 3, building: '20 Patriot Place' },
+            { department: 'Multi Specialty Clinic', name: 'Allergy', floor: 3, building: '22 Patriot Place' },
+            { department: 'Orthopaedics', name: 'Podiatry', floor: 2, building: '20 Patriot Place' },
+            { department: 'Rehabilitation Services', name: 'Cardiac Rehab', floor: 2, building: '20 Patriot Place' },
+            { department: null, name: 'Pharmacy', floor: 1, building: '20 Patriot Place' },
+        ]
+    })
 }
-//
-// main()
-//     .then(() => console.log('✅ Seeded'))
-//     .catch((e) => console.error(e))
-//     .finally(() => prisma.$disconnect());
+
+main()
+     .then(() => console.log('✅ Seeded'))
+     .catch((e) => console.error(e))
+     .finally(() => prisma.$disconnect());
+
