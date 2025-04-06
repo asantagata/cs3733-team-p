@@ -40,7 +40,7 @@ async function main() {
         ]
     });
 }
-//
+
 // main()
 //     .then(() => console.log('✅ Seeded'))
 //     .catch((e) => console.error(e))
