@@ -6,7 +6,8 @@ interface HospitalLocation{
     department: string | null,
     name: string,
     floor: number,
-    building: string
+    building: string,
+    side: string | null
 }
 
 const Directory: FC = () => {
