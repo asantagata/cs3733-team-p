@@ -7,12 +7,12 @@ async function main() {
     console.log('Initializing database...');
     await prisma.hospitalLocation.createMany({
         data: [
-            { department: 'Surgical Specialties', name: 'Audiology', floor: 3, building: '20 Patriot Place' },
-            { department: 'Surgical Specialties', name: 'Plastic Surgery', floor: 3, building: '20 Patriot Place' },
-            { department: 'Multi Specialty Clinic', name: 'Allergy', floor: 3, building: '22 Patriot Place' },
-            { department: 'Orthopaedics', name: 'Podiatry', floor: 2, building: '20 Patriot Place' },
-            { department: 'Rehabilitation Services', name: 'Cardiac Rehab', floor: 2, building: '20 Patriot Place' },
-            { department: null, name: 'Pharmacy', floor: 1, building: '20 Patriot Place' },
+            { department: 'Surgical Specialties', name: 'Audiology', floor: 3, building: '20 Patriot Place', side: 'L'  },
+            { department: 'Surgical Specialties', name: 'Plastic Surgery', floor: 3, building: '20 Patriot Place', side: 'L' },
+            { department: 'Multi Specialty Clinic', name: 'Allergy', floor: 3, building: '22 Patriot Place'},
+            { department: 'Orthopaedics', name: 'Podiatry', floor: 2, building: '20 Patriot Place', side: 'L' },
+            { department: 'Rehabilitation Services', name: 'Cardiac Rehab', floor: 2, building: '20 Patriot Place', side: 'R' },
+            { department: null, name: 'Pharmacy', floor: 1, building: '20 Patriot Place', side: 'L' },
         ]
     })
 

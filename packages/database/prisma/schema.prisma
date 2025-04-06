@@ -45,5 +45,6 @@ model HospitalLocation {
   name       String   @id
   floor      Int
   building   String
+  side       String?
   ServiceRequest ServiceRequest[]
 }
