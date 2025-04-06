@@ -5,6 +5,17 @@ const prisma = new PrismaClient();
 
 async function main() {
     console.log('Initializing database...');
+    await prisma.hospitalLocation.createMany({
+        data: [
+            { department: 'Surgical Specialties', name: 'Audiology', floor: 3, building: '20 Patriot Place', side: 'L'  },
+            { department: 'Surgical Specialties', name: 'Plastic Surgery', floor: 3, building: '20 Patriot Place', side: 'L' },
+            { department: 'Multi Specialty Clinic', name: 'Allergy', floor: 3, building: '22 Patriot Place'},
+            { department: 'Orthopaedics', name: 'Podiatry', floor: 2, building: '20 Patriot Place', side: 'L' },
+            { department: 'Rehabilitation Services', name: 'Cardiac Rehab', floor: 2, building: '20 Patriot Place', side: 'R' },
+            { department: null, name: 'Pharmacy', floor: 1, building: '20 Patriot Place', side: 'L' },
+        ]
+    })
+
     await prisma.employee.createMany({
         data: [
             { username: 'alice', password: 'pw1', role: 'admin', firstName: 'Alice', lastName: 'Smith' },
@@ -17,16 +28,16 @@ async function main() {
 
     await prisma.serviceRequest.createMany({
         data: [
-            { location: 'ICU', expectedTime: new Date(), isFulfilled: false, username: 'alice' },
-            { location: 'Lab', expectedTime: new Date(), isFulfilled: true, username: 'bob' },
-            { location: 'Room 101', expectedTime: new Date(), isFulfilled: false },
-            { location: 'Ward B', expectedTime: new Date(), isFulfilled: true, username: 'carol' },
-            { location: 'ER', expectedTime: new Date(), isFulfilled: false },
-            { location: 'MRI', expectedTime: new Date(), isFulfilled: true, username: 'dave' },
-            { location: 'Admin', expectedTime: new Date(), isFulfilled: false },
-            { location: 'Reception', expectedTime: new Date(), isFulfilled: false, username: 'eve' },
-            { location: 'Ward A', expectedTime: new Date(), isFulfilled: true },
-            { location: 'X-Ray', expectedTime: new Date(), isFulfilled: false, username: 'bob' },
+            { locationName: 'Audiology', expectedTime: new Date(), isFulfilled: false, username: 'alice' },
+            { locationName: 'Allergy', expectedTime: new Date(), isFulfilled: true, username: 'bob' },
+            { otherLocationName: 'Janitor Closet', expectedTime: new Date(), isFulfilled: false },
+            { locationName: 'Audiology', expectedTime: new Date(), isFulfilled: true, username: 'carol' },
+            { otherLocationName: 'East Annex', expectedTime: new Date(), isFulfilled: false },
+            { locationName: 'Podiatry', expectedTime: new Date(), isFulfilled: true, username: 'dave' },
+            { locationName: 'Plastic Surgery', expectedTime: new Date(), isFulfilled: false },
+            { locationName: 'Cardiac Rehab', expectedTime: new Date(), isFulfilled: false, username: 'eve' },
+            { locationName: 'Pharmacy', expectedTime: new Date(), isFulfilled: true },
+            { locationName: 'Cardiac Rehab', expectedTime: new Date(), isFulfilled: false, username: 'bob' },
         ]
     });
 
@@ -40,16 +51,6 @@ async function main() {
         ]
     });
 
-    await prisma.hospitalLocation.createMany({
-        data: [
-            { department: 'Surgical Specialties', name: 'Audiology', floor: 3, building: '20 Patriot Place' },
-            { department: 'Surgical Specialties', name: 'Plastic Surgery', floor: 3, building: '20 Patriot Place' },
-            { department: 'Multi Specialty Clinic', name: 'Allergy', floor: 3, building: '22 Patriot Place' },
-            { department: 'Orthopaedics', name: 'Podiatry', floor: 2, building: '20 Patriot Place' },
-            { department: 'Rehabilitation Services', name: 'Cardiac Rehab', floor: 2, building: '20 Patriot Place' },
-            { department: null, name: 'Pharmacy', floor: 1, building: '20 Patriot Place' },
-        ]
-    })
 }
 
 // main()
