@@ -1,6 +1,7 @@
 import { FC, useEffect, useState } from 'react';
 import axios from 'axios';
 import {API_ROUTES} from "common/src/constants.ts";
+import H from '../components/H';
 
 interface HospitalLocation{
     department: string | null,
