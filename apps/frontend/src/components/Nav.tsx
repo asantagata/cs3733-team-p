@@ -27,7 +27,14 @@ const Nav: FC = () => {
                     </Link>
                 ) : (
                     <></>
-                )}
+                )}{localStorage.getItem('loggedIn') == 'true' ? (
+                    <Link to="/requestdata" className={a}>
+                        <SquareActivity />
+                        Pending Requests
+                    </Link>
+            ) : (
+                <></>
+            )}
             </div>
             {localStorage.getItem('loggedIn') == 'true' ? (
                 <Link to="/user" className={a}>
