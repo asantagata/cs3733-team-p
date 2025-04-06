@@ -37,3 +37,11 @@ model MedicalEquipment {
   equipment  String
   request    ServiceRequest @relation(fields: [request_id], references: [id])
 }
+
+model HospitalLocation {
+  department String?
+  name       String   @id
+  floor      Int
+  building   String
+
+}

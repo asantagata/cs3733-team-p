@@ -5,5 +5,6 @@ export const API_ROUTES = {
     EMPLOYEE: '/api/employee',
     LOGIN: '/api/employee/login',
     SERVICEREQUEST: '/api/servicereqs',
-    ASSIGNED: '/api/assigned'
+    ASSIGNED: '/api/assigned',
+    HOSPITALLOCATION: '/api/hospitallocation',
 };
