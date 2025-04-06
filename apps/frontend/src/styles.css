@@ -1,5 +1,16 @@
 @import 'tailwindcss';
 
+@font-face {
+    font-family: 'Inter';
+    src: url('assets/fonts/InterVariable.ttf');
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('assets/fonts/InterVariable-Italic.ttf');
+    font-style: italic;
+}
+
 :root {
     font-synthesis: none;
     text-rendering: optimizeLegibility;
