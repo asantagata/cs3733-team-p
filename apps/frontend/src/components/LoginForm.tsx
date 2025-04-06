@@ -20,15 +20,12 @@ const LoginForm: FC = () => {
     const [password, setPassword] = useState('');
     const navigate = useNavigate();
 
-    const defaultInputClassName = 'transition-all';
     const erroneousInputClassName =
-        'transition-all outline outline-red-400 bg-red-50 hover:bg-red-100 placeholder-red-300';
+        'placeholder-red-300 border-red-300 hover:border-red-400 outline-red-400';
     const defaultInvalidMsgClassName = 'hidden';
     const erroneousInvalidMsgClassName = 'text-red-400 text-sm';
-    const [inputClassName, setInputClassName] = useState(defaultInputClassName);
-    const [invalidMsgClassName, setInvalidMsgClassName] = useState(
-        defaultInvalidMsgClassName
-    );
+    const [inputClassName, setInputClassName] = useState('');
+    const [invalidMsgClassName, setInvalidMsgClassName] = useState(defaultInvalidMsgClassName);
 
     function submitLoginForm(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -94,21 +91,14 @@ const LoginForm: FC = () => {
         <Card
             className="m-auto w-100"
             children={
-                <form
-                    className="flex flex-col gap-4"
-                    onSubmit={submitLoginForm}
-                >
-                    <H
-                        variant={4}
-                        text="Staff Login"
-                        className="text-center mb-4"
-                    />
+                <form className="flex flex-col gap-4" onSubmit={submitLoginForm}>
+                    <H variant={4} text="Staff Login" className="text-center mb-4" />
                     <Input
                         placeholder="Username"
                         value={username}
                         onChange={(e) => {
                             setUsername(e.target.value);
-                            setInputClassName(defaultInputClassName);
+                            setInputClassName('');
                             setInvalidMsgClassName(defaultInvalidMsgClassName);
                         }}
                         className={inputClassName}
@@ -119,14 +109,14 @@ const LoginForm: FC = () => {
                         value={password}
                         onChange={(e) => {
                             setPassword(e.target.value);
-                            setInputClassName(defaultInputClassName);
+                            setInputClassName('');
                             setInvalidMsgClassName(defaultInvalidMsgClassName);
                         }}
                         className={inputClassName}
                     />
                     <p className={invalidMsgClassName}>Invalid login</p>
 
-                    <Button type="submit" variant="suggested" text="Login" />
+                    <Button type="submit" variant="suggested" text="Login" className="mt-4" />
                 </form>
             }
         />

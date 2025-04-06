@@ -3,6 +3,7 @@ import Input from './Input.tsx';
 import Button from './Button.tsx';
 import Card from './Card.tsx';
 import H from './H.tsx';
+import Checkbox from './Checkbox.tsx';
 import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
 
@@ -45,11 +46,7 @@ const MedicalEquipmentRequestForm = ({
             className="m-auto w-110"
             children={
                 <form onSubmit={onSubmit} className="flex flex-col gap-4">
-                    <H
-                        variant={4}
-                        text="Equipment Request"
-                        className="text-center mb-4"
-                    />
+                    <H variant={4} text="Equipment Request" className="text-center mb-4" />
                     <Input
                         placeholder="Equipment"
                         value={equipment}
@@ -68,24 +65,19 @@ const MedicalEquipmentRequestForm = ({
                             onChange={(e) => setExpectedTime(e.target.value)}
                         />
                     </div>
-                    <div className="flex gap-2">
-                        <label>Associated employee? </label>
-                        <input
-                            type="checkbox"
-                            checked={needEmployee}
-                            onChange={(e) => {
-                                setNeedEmployee(!needEmployee);
-                            }}
-                        />
-                    </div>
+                    <Checkbox
+                        label="Associated employee"
+                        checked={needEmployee}
+                        onChange={(checked) => {
+                            setNeedEmployee(checked);
+                        }}
+                    />
                     {needEmployee && (
                         <div className="flex flex-col gap-2">
                             <label>Select employee: </label>
                             <select
-                                className="p-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors duration-100"
-                                onChange={(e) =>
-                                    setEmployeeUsername(e.target.value)
-                                }
+                                className="p-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors duration-200"
+                                onChange={(e) => setEmployeeUsername(e.target.value)}
                             >
                                 {...employees.map((employee) => (
                                     <option value={employee.username}>
@@ -99,6 +91,7 @@ const MedicalEquipmentRequestForm = ({
                         type={'submit'}
                         text={'Submit'}
                         variant={'suggested'}
+                        className="mt-4"
                     />
                 </form>
             }
