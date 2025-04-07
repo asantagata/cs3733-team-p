@@ -15,7 +15,7 @@ import RequestForm from "../components/RequestForm.tsx";
 export interface ServiceRequest {
     sanitationissuedescription: string;
     //equipment: string;
-    location: string;
+    locationName: string;
     expectedTime: string;
     needEmployee: boolean;
     employeeUsername: string;
@@ -25,7 +25,7 @@ const Requests: FC = () => {
     const defaultExpectedTime = '2025-05-07T09:00';
     const [equipment, setEquipment] = useState('');
     const [sanitationissuedescription,setSanitationissuedescription] = useState('');
-    const [location, setLocation] = useState('');
+    const [locationName, setLocationName] = useState('');
     const [expectedTime, setExpectedTime] = useState(defaultExpectedTime);
     const [needEmployee, setNeedEmployee] = useState(false);
     const [employeeUsername, setEmployeeUsername] = useState('');
@@ -64,14 +64,12 @@ const Requests: FC = () => {
         event.preventDefault();
         const newRequest: ServiceRequest = {
             sanitationissuedescription: sanitationissuedescription,
-            location: location,
+            locationName: locationName,
             expectedTime: expectedTime,
             needEmployee: needEmployee,
             employeeUsername: employeeUsername,
         };
         setRequests([...requests, newRequest]);
-        setSanitationissuedescription('');
-        setLocation('');
         setExpectedTime(defaultExpectedTime);
         setNeedEmployee(false);
     }
@@ -163,8 +161,8 @@ const Requests: FC = () => {
                         onSubmit={submitSanitationRequest}
                         sanitationissuedescription={sanitationissuedescription}
                         setSanitationissuedescription={setSanitationissuedescription}
-                        location={location}
-                        setLocation={setLocation}
+                        locationName={locationName}
+                        setLocationName={setLocationName}
                         expectedTime={expectedTime}
                         setExpectedTime={setExpectedTime}
                         needEmployee={needEmployee}
