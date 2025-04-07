@@ -27,6 +27,7 @@ interface Node {
     That being said, changing the distances in the connections does NOT alter the path, but changing the ORDER of the connections as well as the ENDPOINTS will.
 */
 
+/*
 const nodes: Node[] = [
     {id: 0, xCoord: 0, yCoord: 0, connections: [
             {connectedNodeId: 1, distance: 2},
@@ -51,6 +52,7 @@ const nodes: Node[] = [
             {connectedNodeId: 3, distance: 1},
         ]},
 ]
+ */
 
 
 // Returns an array of ids representing the fastest path from start to finish
@@ -104,9 +106,11 @@ function BreadthFirstSearch(startNode: Node, endNode: Node, nodes:Node[]) {
 
     }
 
+    // Array of coordinates
     let coords = [];
     const visitLength = visitOrder.length;
 
+    // Converts the visited ids into visited coordinates and stores them as objects in coords
     for (let i = 0; i < visitLength; i++) {
         let newCoord = nodes[visitOrder.shift() as number];
         let x = newCoord.xCoord;
@@ -115,9 +119,6 @@ function BreadthFirstSearch(startNode: Node, endNode: Node, nodes:Node[]) {
     }
 
     return coords;
-
 }
-console.log('The path taken was:')
-console.log(BreadthFirstSearch(nodes[0], nodes[4], nodes));
 
 export default BreadthFirstSearch;
