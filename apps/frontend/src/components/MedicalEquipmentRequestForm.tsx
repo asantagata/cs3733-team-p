@@ -3,9 +3,9 @@ import Input from './Input.tsx';
 import Button from './Button.tsx';
 import Card from './Card.tsx';
 import H from './H.tsx';
-import Checkbox from './Checkbox.tsx';
 import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
+import { Link } from 'react-router-dom';
 
 interface Employee {
     username: string;
@@ -26,6 +26,7 @@ interface requestFormProps {
     setNeedEmployee: (value: boolean) => void;
     setEmployeeUsername: (value: string) => void;
     employees: Employee[];
+    cancelForm: (event: React.FormEvent<HTMLFormElement>) => void;
 }
 
 const MedicalEquipmentRequestForm = ({
@@ -40,6 +41,7 @@ const MedicalEquipmentRequestForm = ({
     setNeedEmployee,
     setEmployeeUsername,
     employees,
+    cancelForm,
 }: requestFormProps) => {
 
 
@@ -48,7 +50,11 @@ const MedicalEquipmentRequestForm = ({
             className="m-auto w-110"
             children={
                 <form onSubmit={onSubmit} className="flex flex-col gap-4">
-                    <H variant={4} text="Equipment Request" className="text-center mb-4" />
+                    <H
+                        variant={4}
+                        text="Equipment Request"
+                        className="text-center mb-4"
+                    />
                     <Input
                         placeholder="Equipment"
                         value={equipment}
@@ -67,19 +73,24 @@ const MedicalEquipmentRequestForm = ({
                             onChange={(e) => setExpectedTime(e.target.value)}
                         />
                     </div>
-                    <Checkbox
-                        label="Associated employee"
-                        checked={needEmployee}
-                        onChange={(checked) => {
-                            setNeedEmployee(checked);
-                        }}
-                    />
+                    <div className="flex gap-2">
+                        <label>Associated employee? </label>
+                        <input
+                            type="checkbox"
+                            checked={needEmployee}
+                            onChange={(e) => {
+                                setNeedEmployee(!needEmployee);
+                            }}
+                        />
+                    </div>
                     {needEmployee && (
                         <div className="flex flex-col gap-2">
                             <label>Select employee: </label>
                             <select
-                                className="p-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors duration-200"
-                                onChange={(e) => setEmployeeUsername(e.target.value)}
+                                className="p-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors duration-100"
+                                onChange={(e) =>
+                                    setEmployeeUsername(e.target.value)
+                                }
                             >
                                 {...employees.map((employee) => (
                                     <option value={employee.username}>
@@ -89,22 +100,22 @@ const MedicalEquipmentRequestForm = ({
                             </select>
                         </div>
                     )}
-                    <Button
-                        type={'submit'}
-                        text={'Submit'}
-                        variant={'suggested'}
-                        className="mt-4"
-                    />
-                    <Button
-                        type={'reset'}
-                        text={"Reset"}
-                        variant={'destructive'}
-                    />
-                    <Button
-                        type={'button'}
-                        text={"Cancel"}
-                        variant={'destructive'}
-                    />
+                    <div className="flex gap-4 grow">
+                        <Link to ="/requestdata" className={"w-full"}>
+                            <Button
+                                type={'button'}
+                                text={"Cancel"}
+                                variant={'regular'}
+                                className={"w-full"}
+                            />
+                        </Link>
+                        <Button
+                            type={'submit'}
+                            text={'Submit'}
+                            variant={'suggested'}
+                            className={"w-full"}
+                        />
+                    </div>
                 </form>
             }
         />
