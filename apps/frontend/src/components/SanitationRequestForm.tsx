@@ -8,6 +8,14 @@ import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
 import { Link } from 'react-router-dom';
 
+interface HospitalLocation {
+    department: string | null;
+    name: string;
+    floor: number;
+    building: string;
+    side: string | null;
+}
+
 interface Employee {
     username: string;
     password: string;
@@ -15,12 +23,12 @@ interface Employee {
     lastName: string;
 }
 
-interface requestFormProps {
+interface RequestFormProps {
     onSubmit: (event: React.FormEvent<HTMLFormElement>) => void;
     sanitationissuedescription: string;
     setSanitationissuedescription: (value: string) => void;
-    location: string;
-    setLocation: (value: string) => void;
+    locationName: string;
+    setLocationName: (value: string) => void;
     expectedTime: string;
     setExpectedTime: (value: string) => void;
     needEmployee: boolean;
@@ -33,15 +41,29 @@ const SanitationRequestForm = ({
                                          onSubmit,
                                          sanitationissuedescription,
                                          setSanitationissuedescription,
-                                         location,
-                                         setLocation,
+                                         locationName,
+                                         setLocationName,
                                          expectedTime,
                                          setExpectedTime,
                                          needEmployee,
                                          setNeedEmployee,
                                          setEmployeeUsername,
                                          employees,
-                                     }: requestFormProps) => {
+                                     }: RequestFormProps) => {
+
+    const [hospitalLocations, setHospitalLocations] = useState<HospitalLocation[]>([]);
+
+    useEffect(() => {
+        const getHospitalLocations = async () => {
+            await axios.get(API_ROUTES.HOSPITALLOCATION, {
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            }).then((response) => setHospitalLocations(response.data));
+        }
+        getHospitalLocations();
+    }, []);
+
     return (
         <Card
             className="m-auto w-110"
@@ -53,11 +75,19 @@ const SanitationRequestForm = ({
                         value={sanitationissuedescription}
                         onChange={(e) => setSanitationissuedescription(e.target.value)}
                     />
-                    <Input
-                        placeholder="Location"
-                        value={location}
-                        onChange={(e) => setLocation(e.target.value)}
-                    />
+                    <div className="flex flex-col gap-2">
+                        <label>Select Location: </label>
+                        <select
+                            className="p-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors duration-200"
+                            onChange={(e) => setLocationName(e.target.value)}
+                        >
+                            {...hospitalLocations.map((location) => (
+                                <option value={location.name}>
+                                    {location.name}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
                     <div className="flex flex-col gap-2">
                         <label>Expected time: </label>
                         <Input
