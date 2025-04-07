@@ -5,6 +5,7 @@ import Card from './Card.tsx';
 import H from './H.tsx';
 import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
+import { Link } from 'react-router-dom';
 
 interface Employee {
     username: string;
@@ -25,6 +26,7 @@ interface requestFormProps {
     setNeedEmployee: (value: boolean) => void;
     setEmployeeUsername: (value: string) => void;
     employees: Employee[];
+    cancelForm: (event: React.FormEvent<HTMLFormElement>) => void;
 }
 
 const MedicalEquipmentRequestForm = ({
@@ -39,6 +41,7 @@ const MedicalEquipmentRequestForm = ({
     setNeedEmployee,
     setEmployeeUsername,
     employees,
+    cancelForm,
 }: requestFormProps) => {
 
 
@@ -97,21 +100,22 @@ const MedicalEquipmentRequestForm = ({
                             </select>
                         </div>
                     )}
-                    <Button
-                        type={'submit'}
-                        text={'Submit'}
-                        variant={'suggested'}
-                    />
-                    <Button
-                        type={'reset'}
-                        text={"Reset"}
-                        variant={'destructive'}
-                    />
-                    <Button
-                        type={'button'}
-                        text={"Cancel"}
-                        variant={'destructive'}
-                    />
+                    <div className="flex gap-4 grow">
+                        <Link to ="/requestdata" className={"w-full"}>
+                            <Button
+                                type={'button'}
+                                text={"Cancel"}
+                                variant={'regular'}
+                                className={"w-full"}
+                            />
+                        </Link>
+                        <Button
+                            type={'submit'}
+                            text={'Submit'}
+                            variant={'suggested'}
+                            className={"w-full"}
+                        />
+                    </div>
                 </form>
             }
         />

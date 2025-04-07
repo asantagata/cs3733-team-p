@@ -52,9 +52,9 @@ const RequestData: FC = () => {
     }
 
     return (
-        <main className="p-10">
+        <main className="p-10 flex flex-col w-full gap-4">
             <br />
-            <Button type="button" variant={"suggested"} text={"Make New Request | +"} className="m-auto" onClick={newRequest}/>
+            <Button type="button" variant={"suggested"} text={"Make New Request"} className="m-auto" onClick={newRequest}/>
             <br />
             <MedicalEquipmentRequestTable requests={medEqReqs} caption="Medical Equipment Request Table" />
         </main>
