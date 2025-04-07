@@ -1,7 +1,7 @@
 import { FC, useState } from 'react';
 
 import MedicalEquipmentRequestForm from '../components/MedicalEquipmentRequestForm.tsx';
-import MedicalEquipmentRequestTable from '../components/MedicalEquipmentRequestTable.tsx';
+import MedicalEquipmentRequestTable from '../components/RequestTable.tsx';
 
 export interface ServiceRequest {
     equipment: string;

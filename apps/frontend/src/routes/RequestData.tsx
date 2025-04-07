@@ -1,24 +1,17 @@
 import {FC, useEffect, useState} from 'react';
 import axios from 'axios';
-import MedicalEquipmentRequestTable from "../components/MedicalEquipmentRequestTable.tsx";
+import RequestTable from "../components/RequestTable.tsx";
 import {API_ROUTES} from "common/src/constants.ts";
 import {ServiceRequest} from "./Requests.tsx";
 import Button from "../components/Button.tsx"
-import { Link } from 'react-router-dom'
 import { useNavigate } from 'react-router-dom';
 
-
-
-
 const RequestData: FC = () => {
-    const a: string = 'flex p-2 gap-1 rounded-lg hover:bg-[#0002] transition-colors duration-100';
     const navigate = useNavigate();
     async function getMedEqReqs() {
         await axios.get(API_ROUTES.SERVICEREQUEST,{
             headers: {
-                'Content-Type'
-            :
-                'application/json'
+                'Content-Type' : 'application/json'
             }
         }
     ).
@@ -33,17 +26,14 @@ const RequestData: FC = () => {
         async function getMedEqReqs() {
             await axios.get(API_ROUTES.SERVICEREQUEST, {
                     headers: {
-                        'Content-Type':
-                            'application/json'
+                        'Content-Type' : 'application/json'
                     }
-
                 }
             ).
             then((response) =>{
             setMedEqReqs(response.data)
             })
         }
-
         getMedEqReqs()
     }, []);
 
@@ -56,7 +46,7 @@ const RequestData: FC = () => {
             <br />
             <Button type="button" variant={"suggested"} text={"Make New Request"} className="m-auto" onClick={newRequest}/>
             <br />
-            <MedicalEquipmentRequestTable requests={medEqReqs} caption="Medical Equipment Request Table" />
+            <RequestTable requests={medEqReqs} caption="Pending Request Table" />
         </main>
     );
 }

@@ -6,7 +6,7 @@ interface Props {
     caption: string;
 }
 
-const MedicalEquipmentRequestTable: FC<Props> = ({
+const RequestTable: FC<Props> = ({
     requests,
     caption,
 }: {
@@ -40,4 +40,4 @@ const MedicalEquipmentRequestTable: FC<Props> = ({
     );
 };
 
-export default MedicalEquipmentRequestTable;
+export default RequestTable;
