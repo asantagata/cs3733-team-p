@@ -51,10 +51,19 @@ async function main() {
         ]
     });
 
+    await prisma.sanitation.createMany({
+        data: [
+            {request_id: 3, issueDescription: 'Uncleaned medical equipment'},
+            {request_id: 5, issueDescription: 'Overflowing faucet'},
+            {request_id: 9, issueDescription: 'Bio leak'},
+            {request_id: 10, issueDescription: 'Chemical equipment is tainted'},
+        ]
+    })
+
 }
 
-main()
-   .then(() => console.log('✅ Seeded'))
-   .catch((e) => console.error(e))
-   .finally(() => prisma.$disconnect());
+//main()
+//   .then(() => console.log('✅ Seeded'))
+//   .catch((e) => console.error(e))
+//   .finally(() => prisma.$disconnect());
 
