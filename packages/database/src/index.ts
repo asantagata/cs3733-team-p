@@ -18,26 +18,31 @@ async function main() {
 
     await prisma.employee.createMany({
         data: [
-            { username: 'alice', password: 'pw1', role: 'admin', firstName: 'Alice', lastName: 'Smith' },
-            { username: 'bob', password: 'pw2', role: 'tech', firstName: 'Bob', lastName: 'Brown' },
-            { username: 'carol', password: 'pw3', role: 'nurse', firstName: 'Carol', lastName: 'Davis' },
-            { username: 'dave', password: 'pw4', role: 'staff', firstName: 'Dave', lastName: 'Miller' },
-            { username: 'eve', password: 'pw5', role: 'support', firstName: 'Eve', lastName: 'Wilson' },
+            { username: 'jjburke', password: 'j', firstName: 'Jack', lastName: 'Burke' },
+            { username: 'ccorpuz1', password: 'c', firstName: 'Caleb', lastName: 'Corpuz' },
+            { username: 'madunn', password: 'm', firstName: 'Matt', lastName: 'Dunn' },
+            { username: 'rmgriffin', password: 'r', firstName: 'Ryan', lastName: 'Griffin' },
+            { username: 'pdo', password: 'm', firstName: 'Mai', lastName: 'Do' },
+            { username: 'menicolas', password: 'm', firstName: 'Michael', lastName: 'Nicolas' },
+            { username: 'jrperveiler', password: 'j', firstName: 'Jack', lastName: 'Perveiler' },
+            { username: 'ajsantagata', password: 'a', firstName: 'Alex', lastName: 'Santagata' },
+            { username: 'esshanbaum', password: 'e', firstName: 'Ethan', lastName: 'Shanbaum' },
+            { username: 'ztong', password: 'c', firstName: 'Chris', lastName: 'Tong' },
         ]
     });
 
     await prisma.serviceRequest.createMany({
         data: [
-            { locationName: 'Audiology', expectedTime: new Date(), isFulfilled: false, username: 'alice' },
-            { locationName: 'Allergy', expectedTime: new Date(), isFulfilled: true, username: 'bob' },
+            { locationName: 'Audiology', expectedTime: new Date(), isFulfilled: false, username: 'jjburke' },
+            { locationName: 'Allergy', expectedTime: new Date(), isFulfilled: true, username: 'esshanbaum' },
             { otherLocationName: 'Janitor Closet', expectedTime: new Date(), isFulfilled: false },
-            { locationName: 'Audiology', expectedTime: new Date(), isFulfilled: true, username: 'carol' },
+            { locationName: 'Audiology', expectedTime: new Date(), isFulfilled: true, username: 'ztong' },
             { otherLocationName: 'East Annex', expectedTime: new Date(), isFulfilled: false },
-            { locationName: 'Podiatry', expectedTime: new Date(), isFulfilled: true, username: 'dave' },
+            { locationName: 'Podiatry', expectedTime: new Date(), isFulfilled: true, username: 'jjburke' },
             { locationName: 'Plastic Surgery', expectedTime: new Date(), isFulfilled: false },
-            { locationName: 'Cardiac Rehab', expectedTime: new Date(), isFulfilled: false, username: 'eve' },
+            { locationName: 'Cardiac Rehab', expectedTime: new Date(), isFulfilled: false, username: 'madunn' },
             { locationName: 'Pharmacy', expectedTime: new Date(), isFulfilled: true },
-            { locationName: 'Cardiac Rehab', expectedTime: new Date(), isFulfilled: false, username: 'bob' },
+            { locationName: 'Cardiac Rehab', expectedTime: new Date(), isFulfilled: false, username: 'pdo' },
         ]
     });
 
