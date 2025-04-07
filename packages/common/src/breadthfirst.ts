@@ -32,7 +32,7 @@ const nodes: Node[] = [
             {connectedNodeId: 1, distance: 2},
             {connectedNodeId: 2, distance: 4}
         ]},
-    {id: 1, xCoord: 0, yCoord: 0, connections: [
+    {id: 1, xCoord: 1, yCoord: 1, connections: [
             {connectedNodeId: 0, distance: 2},
             {connectedNodeId: 2, distance: 3},
         ]},
@@ -104,7 +104,17 @@ function BreadthFirstSearch(startNode: Node, endNode: Node, nodes:Node[]) {
 
     }
 
-    return visitOrder;
+    let coords = [];
+    const visitLength = visitOrder.length;
+
+    for (let i = 0; i < visitLength; i++) {
+        let newCoord = nodes[visitOrder.shift() as number];
+        let x = newCoord.xCoord;
+        let y = newCoord.yCoord;
+        coords.push({x, y});
+    }
+
+    return coords;
 
 }
 console.log('The path taken was:')
