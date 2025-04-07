@@ -42,9 +42,9 @@ model MedicalEquipment {
 }
 
 model Sanitation {
-  reqeust_id                 Int            @id
-  SanitationIssueDescription String
-  request                    ServiceRequest @relation(fields: [reqeust_id], references: [id])
+  request_id                 Int            @id
+  issueDescription           String
+  request                    ServiceRequest @relation(fields: [request_id], references: [id])
 }
 model HospitalLocation {
   department String?

@@ -8,6 +8,14 @@ import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
 import { Link } from 'react-router-dom';
 
+interface HospitalLocation {
+    department: string | null;
+    name: string;
+    floor: number;
+    building: string;
+    side: string | null;
+}
+
 interface Employee {
     username: string;
     password: string;
@@ -15,16 +23,16 @@ interface Employee {
     lastName: string;
 }
 
-interface requestFormProps {
+interface RequestFormProps {
     onSubmit: (event: React.FormEvent<HTMLFormElement>) => void;
-    location: string;
-    setLocation: (value: string) => void;
+    setLocationName: (value: string) => void;
     expectedTime: string;
     setExpectedTime: (value: string) => void;
     needEmployee: boolean;
     setNeedEmployee: (value: boolean) => void;
     setEmployeeUsername: (value: string) => void;
     employees: Employee[];
+    hospitalLocations: HospitalLocation[];
     requestTypes: string[];
     setRequestTypes: (value: string[]) => void;
     // equipment: string;
@@ -35,21 +43,21 @@ interface requestFormProps {
 
 const RequestForm = ({
                          onSubmit,
-                         location,
-                         setLocation,
+                         setLocationName,
                          expectedTime,
                          setExpectedTime,
                          needEmployee,
                          setNeedEmployee,
                          setEmployeeUsername,
                          employees,
+                         hospitalLocations,
                          requestTypes,
                          setRequestTypes,
                          // equipment,
                          // setEquipment,
                          sanitationissuedescription,
                          setSanitationissuedescription,
-                     }: requestFormProps) => {
+                     }: RequestFormProps) => {
     const [requestType, setRequestType] = useState('');
 
     return (
@@ -72,13 +80,17 @@ const RequestForm = ({
                         </select>
                     </div>
                     <div className="flex flex-col gap-2">
-                        <label>Location:</label>
-                        <Input
-                            className="w-full"
-                            placeholder="Location"
-                            value={location}
-                            onChange={(e) => setLocation(e.target.value)}
-                        />
+                        <label>Select Location: </label>
+                        <select
+                            className="p-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors duration-200"
+                            onChange={(e) => setLocationName(e.target.value)}
+                        >
+                            {...hospitalLocations.map((location) => (
+                                <option value={location.name}>
+                                    {location.name}
+                                </option>
+                            ))}
+                        </select>
                     </div>
                     <div className="flex flex-col gap-2">
                         <label>Expected time: </label>

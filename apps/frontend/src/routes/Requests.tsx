@@ -1,7 +1,9 @@
-import { FC, useState } from 'react';
+import { FC, useState, useEffect } from 'react';
+import axios from 'axios';
 
 import RequestTable   from "../components/RequestTable.tsx";
 import RequestForm from "../components/RequestForm.tsx";
+import {API_ROUTES} from "common/src/constants.ts";
 
 /*export interface ServiceRequest {
     equipment: string;
@@ -15,17 +17,26 @@ import RequestForm from "../components/RequestForm.tsx";
 export interface ServiceRequest {
     sanitationissuedescription: string;
     //equipment: string;
-    location: string;
+    locationName: string;
     expectedTime: string;
     needEmployee: boolean;
     employeeUsername: string;
 }
 
+interface HospitalLocation {
+    department: string | null;
+    name: string;
+    floor: number;
+    building: string;
+    side: string | null;
+}
+
+
 const Requests: FC = () => {
     const defaultExpectedTime = '2025-05-07T09:00';
     const [equipment, setEquipment] = useState('');
     const [sanitationissuedescription,setSanitationissuedescription] = useState('');
-    const [location, setLocation] = useState('');
+    const [locationName, setLocationName] = useState('');
     const [expectedTime, setExpectedTime] = useState(defaultExpectedTime);
     const [needEmployee, setNeedEmployee] = useState(false);
     const [employeeUsername, setEmployeeUsername] = useState('');
@@ -42,6 +53,7 @@ const Requests: FC = () => {
         { username: 'esshanbaum', password: 'e', firstName: 'Ethan', lastName: 'Shanbaum' },
         { username: 'ztong', password: 'c', firstName: 'Chris', lastName: 'Tong' },
     ]);
+    const [hospitalLocations, setHospitalLocations] = useState<HospitalLocation[]>([]);
     const [requestType, setRequestTypes] = useState(['Please Select One:', 'Sanitation', 'Medical Equipment']);
     const [requests, setRequests] = useState<ServiceRequest[]>([]);
 /*
@@ -65,18 +77,17 @@ const Requests: FC = () => {
         event.preventDefault();
         const newRequest: ServiceRequest = {
             sanitationissuedescription: sanitationissuedescription,
-            location: location,
+            locationName: locationName,
             expectedTime: expectedTime,
             needEmployee: needEmployee,
             employeeUsername: employeeUsername,
         };
         setRequests([...requests, newRequest]);
-        setSanitationissuedescription('');
-        setLocation('');
         setExpectedTime(defaultExpectedTime);
         setNeedEmployee(false);
     }
-    /*useEffect(() => {
+    useEffect(() => {
+        /*
         const getEmployees = async () => {
             await axios.get(API_ROUTES.EMPLOYEE, {
                 headers: {
@@ -85,9 +96,19 @@ const Requests: FC = () => {
             }).then((response) => {setEmployees(response.data)})
         }
         getEmployees();
+        */
+        const getHospitalLocations = async () => {
+            await axios.get(API_ROUTES.HOSPITALLOCATION, {
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            }).then((response) => setHospitalLocations(response.data));
+        }
+        getHospitalLocations();
         console.log("test");
     }, []);
 
+    /*
     async function getEmployees() {
         await axios.get(API_ROUTES.EMPLOYEE, {
             headers: {
@@ -164,8 +185,7 @@ const Requests: FC = () => {
                         onSubmit={submitSanitationRequest}
                         sanitationissuedescription={sanitationissuedescription}
                         setSanitationissuedescription={setSanitationissuedescription}
-                        location={location}
-                        setLocation={setLocation}
+                        setLocationName={setLocationName}
                         expectedTime={expectedTime}
                         setExpectedTime={setExpectedTime}
                         needEmployee={needEmployee}
@@ -174,6 +194,7 @@ const Requests: FC = () => {
                         employees={employees}
                         requestTypes={requestType}
                         setRequestTypes={setRequestTypes}
+                        hospitalLocations={hospitalLocations}
                     />
                     {requests.length > 0 ? (
                         <RequestTable requests={requests} caption="Requests" />
