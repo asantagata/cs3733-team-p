@@ -1,10 +1,7 @@
 import { FC, useState } from 'react';
 
-import MedicalEquipmentRequestForm from '../components/MedicalEquipmentRequestForm.tsx';
-import MedicalEquipmentRequestTable from '../components/RequestTable.tsx';
-
 import RequestTable   from "../components/RequestTable.tsx";
-import SanitationRequestForm from "../components/SanitationRequestForm.tsx";
+import RequestForm from "../components/RequestForm.tsx";
 
 /*export interface ServiceRequest {
     equipment: string;
@@ -26,7 +23,7 @@ export interface ServiceRequest {
 
 const Requests: FC = () => {
     const defaultExpectedTime = '2025-05-07T09:00';
-    //const [equipment, setEquipment] = useState('');
+    const [equipment, setEquipment] = useState('');
     const [sanitationissuedescription,setSanitationissuedescription] = useState('');
     const [location, setLocation] = useState('');
     const [expectedTime, setExpectedTime] = useState(defaultExpectedTime);
@@ -44,6 +41,7 @@ const Requests: FC = () => {
         { username: 'esshanbaum', password: 'e', firstName: 'Ethan', lastName: 'Shanbaum' },
         { username: 'ztong', password: 'c', firstName: 'Chris', lastName: 'Tong' },
     ]);
+    const [requestType, setRequestTypes] = useState(['Sanitation', 'Medical Equipment']);
     const [requests, setRequests] = useState<ServiceRequest[]>([]);
 /*
     function submitMedicalEquipmentRequest(event: React.FormEvent<HTMLFormElement>): void {
@@ -161,7 +159,7 @@ const Requests: FC = () => {
         <main className="p-10">
             {localStorage.getItem('loggedIn') == 'true' ? (
                 <>
-                    <SanitationRequestForm
+                    <RequestForm
                         onSubmit={submitSanitationRequest}
                         sanitationissuedescription={sanitationissuedescription}
                         setSanitationissuedescription={setSanitationissuedescription}
@@ -173,6 +171,8 @@ const Requests: FC = () => {
                         setNeedEmployee={setNeedEmployee}
                         setEmployeeUsername={setEmployeeUsername}
                         employees={employees}
+                        requestTypes={requestType}
+                        setRequestTypes={setRequestTypes}
                     />
                     {requests.length > 0 ? (
                         <RequestTable requests={requests} caption="Requests" />
