@@ -48,6 +48,7 @@
         "typescript": "*",
         "vite": "^6.2.3",
         "vite-plugin-eslint": "^1.8.1",
+        "vite-plugin-svgr": "^4.3.0",
         "vitest": "^3.0.9"
     }
 }
