@@ -41,6 +41,8 @@ const MedicalEquipmentRequestForm = ({
     setEmployeeUsername,
     employees,
 }: requestFormProps) => {
+
+
     return (
         <Card
             className="m-auto w-110"
@@ -92,6 +94,16 @@ const MedicalEquipmentRequestForm = ({
                         text={'Submit'}
                         variant={'suggested'}
                         className="mt-4"
+                    />
+                    <Button
+                        type={'reset'}
+                        text={"Reset"}
+                        variant={'destructive'}
+                    />
+                    <Button
+                        type={'button'}
+                        text={"Cancel"}
+                        variant={'destructive'}
                     />
                 </form>
             }
