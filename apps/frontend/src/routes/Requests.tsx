@@ -30,6 +30,7 @@ const Requests: FC = () => {
     const [needEmployee, setNeedEmployee] = useState(false);
     const [employeeUsername, setEmployeeUsername] = useState('');
     const [employees, setEmployees] = useState([
+        { username: 'Please Select One:', password: 'Please Select One:', firstName: 'Please', lastName: 'Select One:' },
         { username: 'jjburke', password: 'j', firstName: 'Jack', lastName: 'Burke' },
         { username: 'ccorpuz1', password: 'c', firstName: 'Caleb', lastName: 'Corpuz' },
         { username: 'madunn', password: 'm', firstName: 'Matt', lastName: 'Dunn' },
@@ -41,7 +42,7 @@ const Requests: FC = () => {
         { username: 'esshanbaum', password: 'e', firstName: 'Ethan', lastName: 'Shanbaum' },
         { username: 'ztong', password: 'c', firstName: 'Chris', lastName: 'Tong' },
     ]);
-    const [requestType, setRequestTypes] = useState(['Sanitation', 'Medical Equipment']);
+    const [requestType, setRequestTypes] = useState(['Please Select One:', 'Sanitation', 'Medical Equipment']);
     const [requests, setRequests] = useState<ServiceRequest[]>([]);
 /*
     function submitMedicalEquipmentRequest(event: React.FormEvent<HTMLFormElement>): void {
