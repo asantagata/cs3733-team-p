@@ -6,6 +6,7 @@ import H from './H.tsx';
 import Checkbox from './Checkbox.tsx';
 import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
+import { Link } from 'react-router-dom';
 
 interface Employee {
     username: string;
@@ -41,12 +42,18 @@ const MedicalEquipmentRequestForm = ({
     setEmployeeUsername,
     employees,
 }: requestFormProps) => {
+
+
     return (
         <Card
             className="m-auto w-110"
             children={
                 <form onSubmit={onSubmit} className="flex flex-col gap-4">
-                    <H variant={4} text="Equipment Request" className="text-center mb-4" />
+                    <H
+                        variant={4}
+                        text="Equipment Request"
+                        className="text-center mb-4"
+                    />
                     <Input
                         placeholder="Equipment"
                         value={equipment}
@@ -87,12 +94,22 @@ const MedicalEquipmentRequestForm = ({
                             </select>
                         </div>
                     )}
-                    <Button
-                        type={'submit'}
-                        text={'Submit'}
-                        variant={'suggested'}
-                        className="mt-4"
-                    />
+                    <div className="flex gap-4 grow">
+                        <Link to ="/requestdata" className={"w-full"}>
+                            <Button
+                                type={'button'}
+                                text={"Cancel"}
+                                variant={'regular'}
+                                className={"w-full"}
+                            />
+                        </Link>
+                        <Button
+                            type={'submit'}
+                            text={'Submit'}
+                            variant={'suggested'}
+                            className={"w-full"}
+                        />
+                    </div>
                 </form>
             }
         />
