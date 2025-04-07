@@ -10,15 +10,6 @@ interface CSVData {
     [key: string]: string;
 }
 
-// structured type
-type Directory = {
-    department: string;
-    name: string;
-    floor: string;
-    building: string;
-    side: string | null
-};
-
 /*
 1. user click import to trigger hidden file input via fileInputRef
 2. user select file : trigger onChange which call handleFileChange
@@ -50,7 +41,7 @@ const ImportDisplay: React.FC = () => {
             reader.onload = () => {
                 const text = reader.result as string;
 
-                // Parse CSV text using papaparse
+                // Parse CSV text using papa parse
                 const parsedData: ParseResult<string[]> = parse(text, {
                     header: true,
                     transformHeader: (header) => header.trim(), // trim headers
@@ -61,7 +52,6 @@ const ImportDisplay: React.FC = () => {
                     reject(
                         new Error("Error parsing CSV: " + parsedData.errors[0].message),
                     );
-                    return;
                 }
 
                 // Convert parsed rows to JSON format array of objs

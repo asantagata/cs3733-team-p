@@ -8,17 +8,22 @@ const router: Router = express.Router();
 router.post('/', async function (req: Request, res: Response) {
     const locations = req.body;
 
+    // specify data
     try {
         const data = locations.map((loc: any) => ({
             name: loc.name,
             department: loc.department || null,
             floor: parseInt(loc.floor),
             building: loc.building,
+            side: loc.side,
         }));
 
+        // Clear the table before inserting new data
+        await prismaClient.hospitalLocation.deleteMany();
+
+        // create new data in table
         await prismaClient.hospitalLocation.createMany({
             data,
-            skipDuplicates: true, // Avoid duplicate key errors if name already exists
         });
 
         // Send success notice back to frontend

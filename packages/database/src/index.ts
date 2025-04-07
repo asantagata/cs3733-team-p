@@ -28,16 +28,16 @@ async function main() {
 
     await prisma.serviceRequest.createMany({
         data: [
-            { location: 'Audiology', expectedTime: new Date(), isFulfilled: false, username: 'alice' },
-            { location: 'Allergy', expectedTime: new Date(), isFulfilled: true, username: 'bob' },
-            { location: 'Janitor Closet', expectedTime: new Date(), isFulfilled: false },
-            { location: 'Audiology', expectedTime: new Date(), isFulfilled: true, username: 'carol' },
-            { location: 'East Annex', expectedTime: new Date(), isFulfilled: false },
-            { location: 'Podiatry', expectedTime: new Date(), isFulfilled: true, username: 'dave' },
-            { location: 'Plastic Surgery', expectedTime: new Date(), isFulfilled: false },
-            { location: 'Cardiac Rehab', expectedTime: new Date(), isFulfilled: false, username: 'eve' },
-            { location: 'Pharmacy', expectedTime: new Date(), isFulfilled: true },
-            { location: 'Cardiac Rehab', expectedTime: new Date(), isFulfilled: false, username: 'bob' },
+            { locationName: 'Audiology', expectedTime: new Date(), isFulfilled: false, username: 'alice' },
+            { locationName: 'Allergy', expectedTime: new Date(), isFulfilled: true, username: 'bob' },
+            { otherLocationName: 'Janitor Closet', expectedTime: new Date(), isFulfilled: false },
+            { locationName: 'Audiology', expectedTime: new Date(), isFulfilled: true, username: 'carol' },
+            { locationName: 'East Annex', expectedTime: new Date(), isFulfilled: false },
+            { locationName: 'Podiatry', expectedTime: new Date(), isFulfilled: true, username: 'dave' },
+            { locationName: 'Plastic Surgery', expectedTime: new Date(), isFulfilled: false },
+            { locationName: 'Cardiac Rehab', expectedTime: new Date(), isFulfilled: false, username: 'eve' },
+            { locationName: 'Pharmacy', expectedTime: new Date(), isFulfilled: true },
+            { locationName: 'Cardiac Rehab', expectedTime: new Date(), isFulfilled: false, username: 'bob' },
         ]
     });
 
