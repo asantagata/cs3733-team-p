@@ -9,7 +9,7 @@ generator client {
 datasource db {
   provider = "postgresql"
   url      = env("POSTGRES_URL")
-  //url      = "postgresql://admin:admin@localhost:5432/mydb"
+  // url      = "postgresql://admin:admin@localhost:5432/mydb"
 }
 
 model Employee {
@@ -23,15 +23,14 @@ model Employee {
 
 model ServiceRequest {
   id               Int               @id @default(autoincrement())
-  locationName     String?
-  location         HospitalLocation? @relation(fields: [locationName], references: [name], onDelete: Cascade)
-  otherLocationName String?
+  location         String?
   expectedTime     DateTime?
   isFulfilled      Boolean?
   createdTime      DateTime          @default(now())
   username         String?
   employee         Employee?         @relation(fields: [username], references: [username], onDelete: Cascade)
   MedicalEquipment MedicalEquipment?
+  Sanitation       Sanitation?
 }
 
 model MedicalEquipment {
@@ -40,11 +39,14 @@ model MedicalEquipment {
   request    ServiceRequest @relation(fields: [request_id], references: [id])
 }
 
+model Sanitation {
+  reqeust_id                 Int            @id
+  SanitationIssueDescription String
+  request                    ServiceRequest @relation(fields: [reqeust_id], references: [id])
+}
 model HospitalLocation {
   department String?
-  name       String   @id
+  name       String  @id
   floor      Int
   building   String
-  side       String?
-  ServiceRequest ServiceRequest[]
 }
