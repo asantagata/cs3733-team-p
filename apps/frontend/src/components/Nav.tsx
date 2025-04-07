@@ -21,20 +21,13 @@ const Nav: FC = () => {
                     Map
                 </Link>
                 {localStorage.getItem('loggedIn') == 'true' ? (
-                    <Link to="/requests" className={a}>
-                        <SquareActivity />
+                    <Link to="/requestdata" className={a}>
+                        <SquareMenu />
                         Requests
                     </Link>
                 ) : (
-                    <></>
-                )}{localStorage.getItem('loggedIn') == 'true' ? (
-                    <Link to="/requestdata" className={a}>
-                        <SquareMenu />
-                        Pending Requests
-                    </Link>
-            ) : (
-                <></>
-            )}
+                 <></>
+                )}
             </div>
             {localStorage.getItem('loggedIn') == 'true' ? (
                 <Link to="/user" className={a}>
