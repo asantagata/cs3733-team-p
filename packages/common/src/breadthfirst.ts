@@ -52,12 +52,15 @@ const nodes: Node[] = [
         ]},
 ]
 
-// Returns an array of ids representing the fastest path from start to finish
-function BreadthFirstSearch() {
 
+// Returns an array of ids representing the fastest path from start to finish
+function BreadthFirstSearch(startNode: Node, endNode: Node, nodes:Node[]) {
+
+    /*
     // For testing purposes, these variables define the start and end points of the search
-    const startNode: Node = nodes[2];
-    const endNode: Node = nodes[4];
+    const startNode: Node = nodes[3];
+    const endNode: Node = nodes[3];
+     */
 
     // FIFO array of visited nodes
     // Use nextNodes.shift() to pop the first element of the array
@@ -72,6 +75,11 @@ function BreadthFirstSearch() {
 
     // Current node
     let curNode: Node;
+
+    if (startNode == endNode) {
+        visitOrder.push(startNode.id);
+        return visitOrder;
+    }
 
     // Setup for infinite loop
     let loop: number = 1;
@@ -100,6 +108,6 @@ function BreadthFirstSearch() {
 
 }
 console.log('The path taken was:')
-console.log(BreadthFirstSearch());
+console.log(BreadthFirstSearch(nodes[0], nodes[4], nodes));
 
 export default BreadthFirstSearch;
