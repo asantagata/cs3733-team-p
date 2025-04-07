@@ -3,6 +3,7 @@ import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
 import H from './H.tsx';
 import Input from './Input.tsx';
+import { PanelLeftClose } from 'lucide-react';
 
 export interface HospitalLocation {
     department: string | null;
@@ -72,22 +73,29 @@ const Directory: FC<Props> = ({ onSelect }) => {
 
     interface EntryProps {
         text: string;
-        className?: string;
         onClick?: (event: MouseEvent<HTMLDivElement>) => void;
     }
 
-    const DirectoryEntry: FC<EntryProps> = ({ text, className, onClick }) => (
-        <div onClick={onClick} className={`p-2 border-b border-b-[#E5E7EB] ${className}`}>
+    const DirectoryEntry: FC<EntryProps> = ({ text, onClick }) => (
+        <div
+            onClick={onClick}
+            className={
+                'p-2 rounded-lg hover:bg-gray-100 active:bg-gray-200 transition-colors duration-100'
+            }
+        >
             {text}
         </div>
     );
 
     return (
-        <div className="bg-accent-300 flex flex-col h-[calc(100vh-56px)] p-2 w-80 text-white">
-            <H variant={5} text="Directory" />
-            <div className="pb-2">
+        <div className="flex flex-col h-[calc(100vh-57px)] min-w-1/5 border-r border-gray-200">
+            <div className="flex flex-col p-4 gap-2">
+                <div className="flex items-center justify-between">
+                    <H variant={5} text="Directory" />
+                    <PanelLeftClose />
+                </div>
                 <Input
-                    className="text-black text-sm"
+                    type="search"
                     placeholder="Search"
                     value={query}
                     onChange={(e) => {
@@ -96,13 +104,13 @@ const Directory: FC<Props> = ({ onSelect }) => {
                     }}
                 />
             </div>
-            <div className="bg-white grow text-black width-full overflow-y-auto">
+            <div className="p-4 pt-0 overflow-y-auto">
                 {displayedLocations.length > 0 ? (
                     displayedLocations.map((x) => (
                         <DirectoryEntry text={x.name} onClick={() => onSelect(x)} />
                     ))
                 ) : (
-                    <div className="italic text-gray-400 text-center p-2">No locations found</div>
+                    <div className="text-gray-400 text-center p-2">No locations found</div>
                 )}
             </div>
         </div>
