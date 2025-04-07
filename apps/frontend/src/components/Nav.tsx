@@ -1,15 +1,17 @@
 import { FC } from 'react';
 import { Link } from 'react-router-dom';
-import Logo from '../assets/logo.svg';
-import { Home, Map, SquareActivity, SquareMenu, CircleUser } from 'lucide-react';
+import Logo from '../assets/logo.svg?react';
+import Button from './Button';
+import { Home, Map, SquareMenu, CircleUser } from 'lucide-react';
 
 const Nav: FC = () => {
-    const a: string = 'flex p-2 gap-1 rounded-lg hover:bg-[#0002] transition-colors duration-100';
+    const a: string =
+        'flex p-2 gap-1 rounded-lg text-accent-500 hover:bg-accent-50 active:bg-accent-100 transition-colors duration-200';
 
     return (
-        <nav className="flex text-white p-2 gap-2 sticky top-0 bg-accent-500 border-b border-gray-200 font-bold z-10">
+        <nav className="flex p-2 gap-2 sticky top-0 z-10 bg-white border-b border-gray-200 font-bold">
             <Link to="/">
-                <img src={Logo} height={40} width={40} alt="logo" />
+                <Logo width={40} height={40} className="fill-accent-500" />
             </Link>
             <div className="m-auto flex gap-2">
                 <Link to="/" className={a}>
@@ -26,7 +28,7 @@ const Nav: FC = () => {
                         Requests
                     </Link>
                 ) : (
-                 <></>
+                    <></>
                 )}
             </div>
             {localStorage.getItem('loggedIn') == 'true' ? (
@@ -35,9 +37,8 @@ const Nav: FC = () => {
                     {localStorage.getItem('firstName')}
                 </Link>
             ) : (
-                <Link to="/login" className={a}>
-                    <CircleUser />
-                    Login
+                <Link to="/login">
+                    <Button variant="suggested" text="Login" className="cursor-pointer" />
                 </Link>
             )}
         </nav>
