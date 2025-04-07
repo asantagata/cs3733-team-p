@@ -18,7 +18,7 @@ const Index: FC = () => (
         <img className="m-auto mt-10 border-4" src={Splash2} alt="hopital" />
     </main>*/
     <main >
-        <div className="z-5 relative h-screen w-full bg-cover bg-center bg-no-repeat" style={{ backgroundImage: `url(${Splash2_Fade})` }}>
+        <div className="z-5 relative h-[calc(100vh-57px)] w-full bg-cover bg-center bg-no-repeat" style={{ backgroundImage: `url(${Splash2_Fade})` }}>
             <div className="absolute inset-x-0 bottom-[23%] flex justify-center text-center text-accent-400">
                 <H variant={1} text={'Welcome!'}></H>
             </div>
