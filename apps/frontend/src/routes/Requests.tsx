@@ -1,7 +1,9 @@
-import { FC, useState } from 'react';
+import { FC, useState, useEffect } from 'react';
+import axios from 'axios';
 
 import RequestTable   from "../components/RequestTable.tsx";
 import RequestForm from "../components/RequestForm.tsx";
+import {API_ROUTES} from "common/src/constants.ts";
 
 /*export interface ServiceRequest {
     equipment: string;
@@ -20,6 +22,15 @@ export interface ServiceRequest {
     needEmployee: boolean;
     employeeUsername: string;
 }
+
+interface HospitalLocation {
+    department: string | null;
+    name: string;
+    floor: number;
+    building: string;
+    side: string | null;
+}
+
 
 const Requests: FC = () => {
     const defaultExpectedTime = '2025-05-07T09:00';
@@ -41,6 +52,7 @@ const Requests: FC = () => {
         { username: 'esshanbaum', password: 'e', firstName: 'Ethan', lastName: 'Shanbaum' },
         { username: 'ztong', password: 'c', firstName: 'Chris', lastName: 'Tong' },
     ]);
+    const [hospitalLocations, setHospitalLocations] = useState<HospitalLocation[]>([]);
     const [requestType, setRequestTypes] = useState(['Sanitation', 'Medical Equipment']);
     const [requests, setRequests] = useState<ServiceRequest[]>([]);
 /*
@@ -73,7 +85,8 @@ const Requests: FC = () => {
         setExpectedTime(defaultExpectedTime);
         setNeedEmployee(false);
     }
-    /*useEffect(() => {
+    useEffect(() => {
+        /*
         const getEmployees = async () => {
             await axios.get(API_ROUTES.EMPLOYEE, {
                 headers: {
@@ -82,9 +95,19 @@ const Requests: FC = () => {
             }).then((response) => {setEmployees(response.data)})
         }
         getEmployees();
+        */
+        const getHospitalLocations = async () => {
+            await axios.get(API_ROUTES.HOSPITALLOCATION, {
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            }).then((response) => setHospitalLocations(response.data));
+        }
+        getHospitalLocations();
         console.log("test");
     }, []);
 
+    /*
     async function getEmployees() {
         await axios.get(API_ROUTES.EMPLOYEE, {
             headers: {
@@ -161,7 +184,6 @@ const Requests: FC = () => {
                         onSubmit={submitSanitationRequest}
                         sanitationissuedescription={sanitationissuedescription}
                         setSanitationissuedescription={setSanitationissuedescription}
-                        locationName={locationName}
                         setLocationName={setLocationName}
                         expectedTime={expectedTime}
                         setExpectedTime={setExpectedTime}
@@ -171,6 +193,7 @@ const Requests: FC = () => {
                         employees={employees}
                         requestTypes={requestType}
                         setRequestTypes={setRequestTypes}
+                        hospitalLocations={hospitalLocations}
                     />
                     {requests.length > 0 ? (
                         <RequestTable requests={requests} caption="Requests" />
