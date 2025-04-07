@@ -10,6 +10,7 @@ import { API_ROUTES } from 'common/src/constants';
 import servicerequest from './routes/servicerequest.ts';
 import hospitallocation from './routes/hospitallocation.ts';
 import assigned from './routes/assigned';
+import directorycsv from './routes/directorycsv.ts';
 const app: Express = express(); // Setup the backend
 
 // Setup generic middlewear
@@ -34,6 +35,7 @@ app.use(API_ROUTES.EMPLOYEE, employeeRouter);
 app.use(API_ROUTES.SERVICEREQUEST, servicerequest);
 app.use(API_ROUTES.ASSIGNED, assigned);
 app.use(API_ROUTES.HOSPITALLOCATION, hospitallocation);
+app.use(API_ROUTES.DIRECTORYCSV, directorycsv);
 /**
  * Catch all 404 errors, and forward them to the error handler
  */
