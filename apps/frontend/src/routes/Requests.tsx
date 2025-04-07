@@ -1,10 +1,12 @@
-import { FC, useState } from 'react';
+import { FC, useState, useEffect } from 'react';
+import axios from 'axios';
 
 import MedicalEquipmentRequestForm from '../components/MedicalEquipmentRequestForm.tsx';
 import MedicalEquipmentRequestTable from '../components/RequestTable.tsx';
 
 import RequestTable   from "../components/RequestTable.tsx";
-import SanitationRequestForm from "../components/SanitationRequestForm.tsx";
+import RequestForm from "../components/RequestForm.tsx";
+import {API_ROUTES} from "common/src/constants.ts";
 
 /*export interface ServiceRequest {
     equipment: string;
@@ -23,6 +25,15 @@ export interface ServiceRequest {
     needEmployee: boolean;
     employeeUsername: string;
 }
+
+interface HospitalLocation {
+    department: string | null;
+    name: string;
+    floor: number;
+    building: string;
+    side: string | null;
+}
+
 
 const Requests: FC = () => {
     const defaultExpectedTime = '2025-05-07T09:00';
@@ -44,6 +55,7 @@ const Requests: FC = () => {
         { username: 'esshanbaum', password: 'e', firstName: 'Ethan', lastName: 'Shanbaum' },
         { username: 'ztong', password: 'c', firstName: 'Chris', lastName: 'Tong' },
     ]);
+    const [hospitalLocations, setHospitalLocations] = useState<HospitalLocation[]>([]);
     const [requests, setRequests] = useState<ServiceRequest[]>([]);
 /*
     function submitMedicalEquipmentRequest(event: React.FormEvent<HTMLFormElement>): void {
@@ -64,6 +76,7 @@ const Requests: FC = () => {
 */
     function submitSanitationRequest(event: React.FormEvent<HTMLFormElement>){
         event.preventDefault();
+        console.log(locationName);
         const newRequest: ServiceRequest = {
             sanitationissuedescription: sanitationissuedescription,
             locationName: locationName,
@@ -75,7 +88,8 @@ const Requests: FC = () => {
         setExpectedTime(defaultExpectedTime);
         setNeedEmployee(false);
     }
-    /*useEffect(() => {
+    useEffect(() => {
+        /*
         const getEmployees = async () => {
             await axios.get(API_ROUTES.EMPLOYEE, {
                 headers: {
@@ -84,9 +98,19 @@ const Requests: FC = () => {
             }).then((response) => {setEmployees(response.data)})
         }
         getEmployees();
+        */
+        const getHospitalLocations = async () => {
+            await axios.get(API_ROUTES.HOSPITALLOCATION, {
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            }).then((response) => setHospitalLocations(response.data));
+        }
+        getHospitalLocations();
         console.log("test");
     }, []);
 
+    /*
     async function getEmployees() {
         await axios.get(API_ROUTES.EMPLOYEE, {
             headers: {
@@ -159,11 +183,10 @@ const Requests: FC = () => {
         <main className="p-10">
             {localStorage.getItem('loggedIn') == 'true' ? (
                 <>
-                    <SanitationRequestForm
+                    <RequestForm
                         onSubmit={submitSanitationRequest}
                         sanitationissuedescription={sanitationissuedescription}
                         setSanitationissuedescription={setSanitationissuedescription}
-                        locationName={locationName}
                         setLocationName={setLocationName}
                         expectedTime={expectedTime}
                         setExpectedTime={setExpectedTime}
@@ -171,6 +194,7 @@ const Requests: FC = () => {
                         setNeedEmployee={setNeedEmployee}
                         setEmployeeUsername={setEmployeeUsername}
                         employees={employees}
+                        hospitalLocations={hospitalLocations}
                     />
                     {requests.length > 0 ? (
                         <RequestTable requests={requests} caption="Requests" />

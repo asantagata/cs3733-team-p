@@ -27,7 +27,6 @@ interface RequestFormProps {
     onSubmit: (event: React.FormEvent<HTMLFormElement>) => void;
     sanitationissuedescription: string;
     setSanitationissuedescription: (value: string) => void;
-    locationName: string;
     setLocationName: (value: string) => void;
     expectedTime: string;
     setExpectedTime: (value: string) => void;
@@ -35,13 +34,13 @@ interface RequestFormProps {
     setNeedEmployee: (value: boolean) => void;
     setEmployeeUsername: (value: string) => void;
     employees: Employee[];
+    hospitalLocations: HospitalLocation[];
 }
 
-const SanitationRequestForm = ({
+const RequestForm = ({
                                          onSubmit,
                                          sanitationissuedescription,
                                          setSanitationissuedescription,
-                                         locationName,
                                          setLocationName,
                                          expectedTime,
                                          setExpectedTime,
@@ -49,20 +48,8 @@ const SanitationRequestForm = ({
                                          setNeedEmployee,
                                          setEmployeeUsername,
                                          employees,
+                                         hospitalLocations,
                                      }: RequestFormProps) => {
-
-    const [hospitalLocations, setHospitalLocations] = useState<HospitalLocation[]>([]);
-
-    useEffect(() => {
-        const getHospitalLocations = async () => {
-            await axios.get(API_ROUTES.HOSPITALLOCATION, {
-                headers: {
-                    'Content-Type': 'application/json',
-                }
-            }).then((response) => setHospitalLocations(response.data));
-        }
-        getHospitalLocations();
-    }, []);
 
     return (
         <Card
@@ -140,4 +127,4 @@ const SanitationRequestForm = ({
     );
 };
 
-export default SanitationRequestForm;
+export default RequestForm;
