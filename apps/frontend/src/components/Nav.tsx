@@ -1,7 +1,7 @@
 import { FC } from 'react';
 import { Link } from 'react-router-dom';
 import Logo from '../assets/logo.svg';
-import { Home, Map, SquareActivity, CircleUser } from 'lucide-react';
+import { Home, Map, SquareActivity, SquareMenu, CircleUser } from 'lucide-react';
 
 const Nav: FC = () => {
     const a: string = 'flex p-2 gap-1 rounded-lg hover:bg-[#0002] transition-colors duration-100';
@@ -21,12 +21,12 @@ const Nav: FC = () => {
                     Map
                 </Link>
                 {localStorage.getItem('loggedIn') == 'true' ? (
-                    <Link to="/requests" className={a}>
-                        <SquareActivity />
+                    <Link to="/requestdata" className={a}>
+                        <SquareMenu />
                         Requests
                     </Link>
                 ) : (
-                    <></>
+                 <></>
                 )}
             </div>
             {localStorage.getItem('loggedIn') == 'true' ? (
