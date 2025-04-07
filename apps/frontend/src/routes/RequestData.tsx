@@ -1,7 +1,6 @@
 import {FC, useEffect, useState} from 'react';
 import axios from 'axios';
-//import MedicalEquipmentRequestTable from "../components/MedicalEquipmentRequestTable.tsx";
-import SanitationRequestTable from "../components/SanitationRequestTable";
+import RequestTable from "../components/RequestTable.tsx";
 import {API_ROUTES} from "common/src/constants.ts";
 import {ServiceRequest} from "./Requests.tsx";
 import Button from "../components/Button.tsx"
@@ -17,9 +16,7 @@ const RequestData: FC = () => {
     async function getMedEqReqs() {
         await axios.get(API_ROUTES.SERVICEREQUEST,{
             headers: {
-                'Content-Type'
-            :
-                'application/json'
+                'Content-Type' : 'application/json'
             }
         }
     ).
@@ -34,8 +31,7 @@ const RequestData: FC = () => {
         async function getMedEqReqs() {
             await axios.get(API_ROUTES.SERVICEREQUEST, {
                     headers: {
-                        'Content-Type':
-                            'application/json'
+                        'Content-Type' : 'application/json'
                     }
 
                 }
@@ -57,7 +53,7 @@ const RequestData: FC = () => {
             <br />
             <Button type="button" variant={"suggested"} text={"Make New Request"} className="m-auto" onClick={newRequest}/>
             <br />
-            <SanitationRequestTable requests={medEqReqs} caption="Sanitation Request Table" />
+            <RequestTable requests={medEqReqs} caption="Pending Request Table" />
         </main>
     );
 }

@@ -6,7 +6,7 @@ interface Props {
     caption: string;
 }
 
-const SanitationRequestTable: FC<Props> = ({
+const RequestTable: FC<Props> = ({
                                                      requests,
                                                      caption,
                                                  }: {
@@ -20,7 +20,7 @@ const SanitationRequestTable: FC<Props> = ({
             <caption className="text-lg font-bold">{caption}</caption>
             <thead>
             <tr>
-                <th className={td}>SanitationIssueDescription</th>
+                <th className={td}>Description/Request</th>
                 <th className={td}>Location</th>
                 <th className={td}>Expected Time</th>
                 <th className={td}>Assigned Employee</th>
@@ -40,4 +40,4 @@ const SanitationRequestTable: FC<Props> = ({
     );
 };
 
-export default SanitationRequestTable;
+export default RequestTable;

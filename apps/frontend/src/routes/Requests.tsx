@@ -1,9 +1,9 @@
 import { FC, useState } from 'react';
 
-//import MedicalEquipmentRequestForm from '../components/MedicalEquipmentRequestForm.tsx';
-//import MedicalEquipmentRequestTable from '../components/MedicalEquipmentRequestTable.tsx';
+import MedicalEquipmentRequestForm from '../components/MedicalEquipmentRequestForm.tsx';
+import MedicalEquipmentRequestTable from '../components/RequestTable.tsx';
 
-import SanitationRequestTable   from "../components/SanitationRequestTable.tsx";
+import RequestTable   from "../components/RequestTable.tsx";
 import SanitationRequestForm from "../components/SanitationRequestForm.tsx";
 
 /*export interface ServiceRequest {
@@ -17,6 +17,7 @@ import SanitationRequestForm from "../components/SanitationRequestForm.tsx";
 
 export interface ServiceRequest {
     sanitationissuedescription: string;
+    //equipment: string;
     location: string;
     expectedTime: string;
     needEmployee: boolean;
@@ -174,7 +175,7 @@ const Requests: FC = () => {
                         employees={employees}
                     />
                     {requests.length > 0 ? (
-                        <SanitationRequestTable requests={requests} caption="Requests" />
+                        <RequestTable requests={requests} caption="Requests" />
                     ) : (
                         <></>
                     )}
