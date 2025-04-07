@@ -3,8 +3,21 @@ import { FC, useState } from 'react';
 import MedicalEquipmentRequestForm from '../components/MedicalEquipmentRequestForm.tsx';
 import MedicalEquipmentRequestTable from '../components/RequestTable.tsx';
 
-export interface ServiceRequest {
+import RequestTable   from "../components/RequestTable.tsx";
+import SanitationRequestForm from "../components/SanitationRequestForm.tsx";
+
+/*export interface ServiceRequest {
     equipment: string;
+    location: string;
+    expectedTime: string;
+    needEmployee: boolean;
+    employeeUsername: string;
+}
+ */
+
+export interface ServiceRequest {
+    sanitationissuedescription: string;
+    //equipment: string;
     location: string;
     expectedTime: string;
     needEmployee: boolean;
@@ -13,7 +26,8 @@ export interface ServiceRequest {
 
 const Requests: FC = () => {
     const defaultExpectedTime = '2025-05-07T09:00';
-    const [equipment, setEquipment] = useState('');
+    //const [equipment, setEquipment] = useState('');
+    const [sanitationissuedescription,setSanitationissuedescription] = useState('');
     const [location, setLocation] = useState('');
     const [expectedTime, setExpectedTime] = useState(defaultExpectedTime);
     const [needEmployee, setNeedEmployee] = useState(false);
@@ -31,7 +45,7 @@ const Requests: FC = () => {
         { username: 'ztong', password: 'c', firstName: 'Chris', lastName: 'Tong' },
     ]);
     const [requests, setRequests] = useState<ServiceRequest[]>([]);
-
+/*
     function submitMedicalEquipmentRequest(event: React.FormEvent<HTMLFormElement>): void {
         event.preventDefault();
         const newRequest: ServiceRequest = {
@@ -47,7 +61,22 @@ const Requests: FC = () => {
         setExpectedTime(defaultExpectedTime);
         setNeedEmployee(false);
     }
-
+*/
+    function submitSanitationRequest(event: React.FormEvent<HTMLFormElement>){
+        event.preventDefault();
+        const newRequest: ServiceRequest = {
+            sanitationissuedescription: sanitationissuedescription,
+            location: location,
+            expectedTime: expectedTime,
+            needEmployee: needEmployee,
+            employeeUsername: employeeUsername,
+        };
+        setRequests([...requests, newRequest]);
+        setSanitationissuedescription('');
+        setLocation('');
+        setExpectedTime(defaultExpectedTime);
+        setNeedEmployee(false);
+    }
     /*useEffect(() => {
         const getEmployees = async () => {
             await axios.get(API_ROUTES.EMPLOYEE, {
@@ -99,7 +128,7 @@ const Requests: FC = () => {
             console.error("Error when submitting service request:", error);
         }
     }*/
-
+/*
     return (
         <main className="p-10">
             {localStorage.getItem('loggedIn') == 'true' ? (
@@ -119,6 +148,34 @@ const Requests: FC = () => {
                     />
                     {requests.length > 0 ? (
                         <MedicalEquipmentRequestTable requests={requests} caption="Requests" />
+                    ) : (
+                        <></>
+                    )}
+                </>
+            ) : (
+                <></>
+            )}
+        </main>
+    );*/
+    return (
+        <main className="p-10">
+            {localStorage.getItem('loggedIn') == 'true' ? (
+                <>
+                    <SanitationRequestForm
+                        onSubmit={submitSanitationRequest}
+                        sanitationissuedescription={sanitationissuedescription}
+                        setSanitationissuedescription={setSanitationissuedescription}
+                        location={location}
+                        setLocation={setLocation}
+                        expectedTime={expectedTime}
+                        setExpectedTime={setExpectedTime}
+                        needEmployee={needEmployee}
+                        setNeedEmployee={setNeedEmployee}
+                        setEmployeeUsername={setEmployeeUsername}
+                        employees={employees}
+                    />
+                    {requests.length > 0 ? (
+                        <RequestTable requests={requests} caption="Requests" />
                     ) : (
                         <></>
                     )}

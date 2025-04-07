@@ -4,9 +4,14 @@ import RequestTable from "../components/RequestTable.tsx";
 import {API_ROUTES} from "common/src/constants.ts";
 import {ServiceRequest} from "./Requests.tsx";
 import Button from "../components/Button.tsx"
+import { Link } from 'react-router-dom'
 import { useNavigate } from 'react-router-dom';
 
+
+
+
 const RequestData: FC = () => {
+    const a: string = 'flex p-2 gap-1 rounded-lg hover:bg-[#0002] transition-colors duration-100';
     const navigate = useNavigate();
     async function getMedEqReqs() {
         await axios.get(API_ROUTES.SERVICEREQUEST,{
@@ -28,12 +33,14 @@ const RequestData: FC = () => {
                     headers: {
                         'Content-Type' : 'application/json'
                     }
+
                 }
             ).
             then((response) =>{
             setMedEqReqs(response.data)
             })
         }
+
         getMedEqReqs()
     }, []);
 

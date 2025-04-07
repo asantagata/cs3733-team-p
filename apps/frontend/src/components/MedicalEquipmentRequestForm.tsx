@@ -3,7 +3,6 @@ import Input from './Input.tsx';
 import Button from './Button.tsx';
 import Card from './Card.tsx';
 import H from './H.tsx';
-import Checkbox from './Checkbox.tsx';
 import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
 import { Link } from 'react-router-dom';
@@ -27,6 +26,7 @@ interface requestFormProps {
     setNeedEmployee: (value: boolean) => void;
     setEmployeeUsername: (value: string) => void;
     employees: Employee[];
+    cancelForm: (event: React.FormEvent<HTMLFormElement>) => void;
 }
 
 const MedicalEquipmentRequestForm = ({
@@ -41,6 +41,7 @@ const MedicalEquipmentRequestForm = ({
     setNeedEmployee,
     setEmployeeUsername,
     employees,
+    cancelForm,
 }: requestFormProps) => {
 
 
@@ -72,19 +73,24 @@ const MedicalEquipmentRequestForm = ({
                             onChange={(e) => setExpectedTime(e.target.value)}
                         />
                     </div>
-                    <Checkbox
-                        label="Associated employee"
-                        checked={needEmployee}
-                        onChange={(checked) => {
-                            setNeedEmployee(checked);
-                        }}
-                    />
+                    <div className="flex gap-2">
+                        <label>Associated employee? </label>
+                        <input
+                            type="checkbox"
+                            checked={needEmployee}
+                            onChange={(e) => {
+                                setNeedEmployee(!needEmployee);
+                            }}
+                        />
+                    </div>
                     {needEmployee && (
                         <div className="flex flex-col gap-2">
                             <label>Select employee: </label>
                             <select
-                                className="p-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors duration-200"
-                                onChange={(e) => setEmployeeUsername(e.target.value)}
+                                className="p-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors duration-100"
+                                onChange={(e) =>
+                                    setEmployeeUsername(e.target.value)
+                                }
                             >
                                 {...employees.map((employee) => (
                                     <option value={employee.username}>
