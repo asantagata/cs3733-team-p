@@ -21,7 +21,9 @@ router.post('/', async function (req: Request, res: Response) {
             skipDuplicates: true, // Avoid duplicate key errors if name already exists
         });
 
-        res.json({ message: 'Data imported successfully' });
+        // Send success notice back to frontend
+        //res.json({ message: 'Data imported successfully' });
+        res.status(200).json({ message: 'Data imported successfully!' });
     } catch (error) {
         console.error('Import Error:', error);
         res.status(500).json({ error: 'Failed to import data' });

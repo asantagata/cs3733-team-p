@@ -1,51 +1,159 @@
 import React, { useRef, useState } from 'react';
 import { Button } from "@/components/ui/button.tsx";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table.tsx";
+import {parse, ParseResult} from "papaparse";
+import {API_ROUTES} from "common/src/constants.ts";
 
+
+// define interface for a CSV row
+interface CSVData {
+    [key: string]: string;
+}
+
+// structured type
 type Directory = {
-    department: string | undefined;
-    name: string | undefined;
-    floor: string | undefined;
-    building: string | undefined;
+    department: string;
+    name: string;
+    floor: string;
+    building: string;
     side: string | null
 };
 
-const ImportDisplay: React.FC = () => {
-    const fileInputRef = useRef<HTMLInputElement>(null);
-    const [data, setData] = useState<Directory[]>([]);
+/*
+1. user click import to trigger hidden file input via fileInputRef
+2. user select file : trigger onChange which call handleFileChange
+3. handleFileChange pass the file to ParseCSVtoJSON()
+4. ParseCSVtoJSON() get text, parse text to JSON array, return array to handleFileChange
+5. handleFileChange extract headers, data store in data and render table.
+*/
 
+const ImportDisplay: React.FC = () => {
+    const fileInputRef = useRef<HTMLInputElement>(null); //create a refer to the hidden input file
+    const [data, setData] = useState<CSVData[]>([]); // state store parsed CSV rows
+    const [headers, setHeaders] = useState<string[]>([]); //state store header
+
+    // variables for notify sending status: success or error
+    const [backendMessage, setBackendMessage] = useState<string | null>(null);
+    const [isError, setIsError] = useState<boolean>(false);
+
+    // ask user for input file when button is clicked
     const handleImportClick = () => {
         fileInputRef.current?.click();
     };
 
-    const parseCSVtoJSON = async (file: File) => {
-        const text = await file.text();
-        const lines = text.trim().split("\n");
-        const headers = lines[0].split(",").map((h) => h.trim());
+    // Async function to parse uploaded CSV file to JSON using PapaParse
+    const ParseCSVtoJSON = async (file: File): Promise<CSVData[]> => {
+        return new Promise<CSVData[]>((resolve, reject) => {
+            const reader = new FileReader();
 
-        const data: Directory[] = lines.slice(1).map((line) => {
-            const values = line.split(",").map((v) => v.trim());
-            const obj: Partial<Directory> = {};
-            return {
-                department: obj.department,
-                name: obj.name,
-                floor: obj.floor,
-                building: obj.building,
-                side: obj.side || null,
+            // if successful read the uploaded file, load
+            reader.onload = () => {
+                const text = reader.result as string;
+
+                // Parse CSV text using papaparse
+                const parsedData: ParseResult<string[]> = parse(text, {
+                    header: true,
+                    transformHeader: (header) => header.trim(), // trim headers
+                });
+
+                // reject if parse error
+                if (parsedData.errors.length > 0) {
+                    reject(
+                        new Error("Error parsing CSV: " + parsedData.errors[0].message),
+                    );
+                    return;
+                }
+
+                // Convert parsed rows to JSON format array of objs
+                const jsonData: CSVData[] = parsedData.data.map((row) => {
+                    const rowData: CSVData = {};
+                    for (const key in row) {
+                        if (Object.prototype.hasOwnProperty.call(row, key)) {
+                            rowData[key] = row[key] as string;
+                        }
+                    }
+                    return rowData;
+                });
+
+                resolve(jsonData);
             };
+            // file read error
+            reader.onerror = (error) => reject(error);
+            // read CSV as text
+            reader.readAsText(file);
         });
-
-        setData(data);
-
-        console.log(data);
     };
 
+    // take in uploaded file and convert to JSON to use
     const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
         if (file) {
-            parseCSVtoJSON(file);
+            ParseCSVtoJSON(file).then((data) => {
+                const parsedJsonData = [];
+
+                for (let i = 0; i < data.length; i++) {
+                    parsedJsonData.push({
+                        department: data[i].department,
+                        name: data[i].name,
+                        floor: data[i].floor,
+                        building: data[i].building,
+                        side: data[i].side,
+                    });
+                }
+                // extract headers from first row
+                if (data.length > 0) {
+                    const extractedHeaders = Object.keys(data[0]);
+                    setHeaders(extractedHeaders);
+                }
+
+                console.log(parsedJsonData); // show parsed in console
+                setData(parsedJsonData); // update state to trigger re-display of table
+            })
+
         }
     };
+
+    // Send parsed data to backend API to update the database
+    const sendDataToBackend = async (dataToSend: CSVData[]) => {
+        try {
+            const response = await fetch(API_ROUTES.DIRECTORYCSV, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(dataToSend),
+            });
+
+            // wait for backend to update sending data status: success or error
+            const result = await response.json();
+
+            if (!response.ok) { // if error
+                //throw new Error(result.error || 'Failed to upload data');
+                setIsError(true);
+                setBackendMessage(result.error || 'Failed to upload data');
+                return;
+            } else { // if not error
+                setIsError(false);
+                setBackendMessage(result.message); // show success message
+            }
+
+            // Auto-clear message after 5 seconds
+            setTimeout(() => {
+                setBackendMessage(null);
+            }, 5000);
+
+        }   catch (error) {
+            setIsError(true);
+            setBackendMessage('Failed to send data to backend.');
+            console.error('Error sending data to backend:', error);
+
+            // Auto-clear error after 5 seconds
+            setTimeout(() => {
+                setBackendMessage(null);
+            }, 5000);
+        }
+    };
+
 
     return (
         <div className="p-6">
@@ -63,27 +171,41 @@ const ImportDisplay: React.FC = () => {
             </div>
 
             {data.length > 0 && (
+                <Button onClick={() => sendDataToBackend(data)}>
+                    Submit Data
+                </Button>
+            )}
+
+            {backendMessage && (
+                <p className={ `text-sm mt-2 ${ isError ? 'text-red-600' : 'text-green-600'}` }>
+                    {backendMessage}
+                </p>
+
+            )}
+
+            {data.length > 0 && (
                 <Table>
                     <TableHeader>
                         <TableRow>
-                            <TableHead>Name</TableHead>
-                            <TableHead>Department</TableHead>
-                            <TableHead>Floor</TableHead>
-                            <TableHead>Building</TableHead>
+                            {headers.map((header) => (
+                                <TableHead key={header}>
+                                    {header.charAt(0).toUpperCase() + header.slice(1)}
+                                </TableHead>
+                            ))}
                         </TableRow>
                     </TableHeader>
                     <TableBody>
                         {data.map((row, idx) => (
                             <TableRow key={idx}>
-                                <TableCell>{row.name}</TableCell>
-                                <TableCell>{row.department || "N/A"}</TableCell>
-                                <TableCell>{row.floor}</TableCell>
-                                <TableCell>{row.building}</TableCell>
+                                {headers.map((header) => (
+                                    <TableCell key={header}>{row[header] ?? "N/A"}</TableCell>
+                                ))}
                             </TableRow>
                         ))}
                     </TableBody>
                 </Table>
             )}
+
         </div>
     );
 };
