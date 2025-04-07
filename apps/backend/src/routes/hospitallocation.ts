@@ -8,7 +8,7 @@ router.get('/', async function (req: Request, res: Response) {
     try {
         const data = await PrismaClient.hospitalLocation.findMany();
         res.send(data);
-       res.status(200);
+        res.status(200);
     } catch (error) {
         console.log(error);
         res.status(500);
