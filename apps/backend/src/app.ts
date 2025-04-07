@@ -8,6 +8,7 @@ import employeeRouter from './routes/employee';
 
 import { API_ROUTES } from 'common/src/constants';
 import servicerequest from './routes/servicerequest.ts';
+import hospitallocation from './routes/hospitallocation.ts';
 import assigned from './routes/assigned';
 const app: Express = express(); // Setup the backend
 
@@ -32,6 +33,7 @@ app.use(API_ROUTES.MEDICALEQUIPMENTREQUEST, medicalEquipmentRequestRouter);
 app.use(API_ROUTES.EMPLOYEE, employeeRouter);
 app.use(API_ROUTES.SERVICEREQUEST, servicerequest);
 app.use(API_ROUTES.ASSIGNED, assigned);
+app.use(API_ROUTES.HOSPITALLOCATION, hospitallocation);
 /**
  * Catch all 404 errors, and forward them to the error handler
  */

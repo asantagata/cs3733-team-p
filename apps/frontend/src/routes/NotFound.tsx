@@ -1,15 +1,16 @@
 import { FC } from 'react';
+import H from '../components/H';
+import { Link } from 'react-router-dom';
+import Button from '../components/Button';
 
 const NotFound: FC = () => (
-    <main>
-        <div className="text-center m-10 font-bold text-6xl">
-            <h1>404 Error: Page Not Found</h1>
-        </div>
-        <hr />
-        <div className="text-center m-4 text-lg">
-            The page you were looking for was not found. Please use the navigation menu above to
-            return to the home page.
-        </div>
+    <main className="flex flex-col h-[calc(100vh-114px)] p-10 gap-5 items-center justify-center text-center">
+        <H variant={1} text="404" />
+        <H variant={4} text="Page Not Found" />
+        <p>The page you were looking for was not found.</p>
+        <Link to="/">
+            <Button variant="suggested" text="Home" className="cursor-pointer" />
+        </Link>
     </main>
 );
 

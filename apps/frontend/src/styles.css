@@ -1,5 +1,16 @@
 @import 'tailwindcss';
 
+@font-face {
+    font-family: 'Inter';
+    src: url('assets/fonts/InterVariable.ttf');
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('assets/fonts/InterVariable-Italic.ttf');
+    font-style: italic;
+}
+
 :root {
     font-synthesis: none;
     text-rendering: optimizeLegibility;
@@ -9,5 +20,17 @@
 }
 
 @theme {
-    --font-sans: "Inter", sans-serif;
+    --font-sans: 'Inter', sans-serif;
+
+    --color-accent-50: #e5f5f6;
+    --color-accent-100: #ccebed;
+    --color-accent-200: #99d7db;
+    --color-accent-300: #66c3c9;
+    --color-accent-400: #33afb7;
+    --color-accent-500: #009ca6;
+    --color-accent-600: #007c84;
+    --color-accent-700: #005d63;
+    --color-accent-800: #003e42;
+    --color-accent-900: #001f21;
+    --color-accent-950: #000f10;
 }
