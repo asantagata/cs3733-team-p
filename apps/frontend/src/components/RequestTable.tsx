@@ -32,10 +32,10 @@ const RequestTable: FC<Props> = ({
                 <tbody>
                     {...requests.map((r) => (
                         <tr className="odd:bg-gray-50">
-                            <td className={td}>{r.sanitationissuedescription}</td>
-                            <td className={td}>{r.locationName}</td>
+                            <td className={td}>{r.issueDescription? r.issueDescription : ''}</td>
+                            <td className={td}>{r.locationName ? r.locationName : r.otherLocationName}</td>
                             <td className={td}>{r.expectedTime}</td>
-                            <td className={td}>{r.needEmployee ? r.employeeUsername : ''}</td>
+                            <td className={td}>{r.username}</td>
                         </tr>
                     ))}
                 </tbody>

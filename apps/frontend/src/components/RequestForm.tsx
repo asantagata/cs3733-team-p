@@ -37,8 +37,8 @@ interface RequestFormProps {
     setRequestTypes: (value: string[]) => void;
     // equipment: string;
     // setEquipment: (value: string) => void;
-    sanitationissuedescription: string;
-    setSanitationissuedescription: (value: string) => void;
+    issueDescription: string;
+    setIssueDescription: (value: string) => void;
 }
 
 const RequestForm = ({
@@ -55,8 +55,8 @@ const RequestForm = ({
     setRequestTypes,
     // equipment,
     // setEquipment,
-    sanitationissuedescription,
-    setSanitationissuedescription,
+    issueDescription,
+    setIssueDescription,
 }: RequestFormProps) => {
     const [requestType, setRequestType] = useState('');
 
@@ -122,8 +122,8 @@ const RequestForm = ({
                             <label>Sanitation Issue Description:</label>
                             <Input
                                 placeholder="Issue Description"
-                                value={sanitationissuedescription}
-                                onChange={(e) => setSanitationissuedescription(e.target.value)}
+                                value={issueDescription}
+                                onChange={(e) => setIssueDescription(e.target.value)}
                             />
                         </div>
                     ) : (

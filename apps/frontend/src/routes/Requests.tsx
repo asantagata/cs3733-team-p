@@ -15,12 +15,13 @@ import { API_ROUTES } from 'common/src/constants.ts';
  */
 
 export interface ServiceRequest {
-    sanitationissuedescription: string;
+    issueDescription: string;
     //equipment: string;
-    locationName: string;
+    locationName: string | null;
+    otherLocationName: string | null;
     expectedTime: string;
     needEmployee: boolean;
-    employeeUsername: string;
+    username: string;
 }
 
 interface HospitalLocation {
@@ -42,11 +43,11 @@ interface Employee {
 const Requests: FC = () => {
     const defaultExpectedTime = '2025-05-07T09:00';
     const [equipment, setEquipment] = useState('');
-    const [sanitationissuedescription, setSanitationissuedescription] = useState('');
+    const [issueDescription, setIssueDescription] = useState('');
     const [locationName, setLocationName] = useState('');
     const [expectedTime, setExpectedTime] = useState(defaultExpectedTime);
     const [needEmployee, setNeedEmployee] = useState(false);
-    const [employeeUsername, setEmployeeUsername] = useState('');
+    const [username, setUsername] = useState('');
     const [employees, setEmployees] = useState<Employee[]>([]);
     const [hospitalLocations, setHospitalLocations] = useState<HospitalLocation[]>([]);
     const [requestType, setRequestTypes] = useState([
@@ -75,11 +76,12 @@ const Requests: FC = () => {
     function submitSanitationRequest(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
         const newRequest: ServiceRequest = {
-            sanitationissuedescription: sanitationissuedescription,
+            issueDescription: issueDescription,
             locationName: locationName,
             expectedTime: expectedTime,
+            otherLocationName: '',
             needEmployee: needEmployee,
-            employeeUsername: employeeUsername,
+            username: username,
         };
         setRequests([...requests, newRequest]);
         setExpectedTime(defaultExpectedTime);
@@ -174,14 +176,14 @@ const Requests: FC = () => {
         <main className="p-10">
             <RequestForm
                 onSubmit={submitSanitationRequest}
-                sanitationissuedescription={sanitationissuedescription}
-                setSanitationissuedescription={setSanitationissuedescription}
+                issueDescription={issueDescription}
+                setIssueDescription={setIssueDescription}
                 setLocationName={setLocationName}
                 expectedTime={expectedTime}
                 setExpectedTime={setExpectedTime}
                 needEmployee={needEmployee}
                 setNeedEmployee={setNeedEmployee}
-                setEmployeeUsername={setEmployeeUsername}
+                setEmployeeUsername={setUsername}
                 employees={employees}
                 requestTypes={requestType}
                 setRequestTypes={setRequestTypes}
