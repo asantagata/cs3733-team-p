@@ -6,7 +6,7 @@
     "types": "./src/index.ts",
     "browser": "./src/index.ts",
     "scripts": {
-        "lint": "dotenv -e ${PROJECT_CWD}/.env -- yarn shared:prettier && dotenv -e ${PROJECT_CWD}/.env -- prisma validate && dotenv -e ${PROJECT_CWD}/.env -- yarn shared:eslint && dotenv -e ${PROJECT_CWD}/.env -- yarn shared:tslint",
+        "lint": "dotenv -e ${PROJECT_CWD}/.env -- yarn shared:prettier && dotenv -ye ${PROJECT_CWD}/.env -- prisma validate && dotenv -e ${PROJECT_CWD}/.env -- yarn shared:eslint && dotenv -e ${PROJECT_CWD}/.env -- yarn shared:tslint",
         "lint:fix": "dotenv -e ${PROJECT_CWD}/.env -- yarn shared:prettier:fix && dotenv -e ${PROJECT_CWD}/.env -- prisma format && dotenv -e ${PROJECT_CWD}/.env -- yarn shared:eslint:fix && dotenv -e ${PROJECT_CWD}/.env -- yarn shared:tslint",
         "generate": "pnpify prisma generate --schema=${INIT_CWD}/prisma/schema.prisma",
         "migrate:dev": "dotenv -e ${PROJECT_CWD}/.env -- prisma migrate dev --skip-generate",
