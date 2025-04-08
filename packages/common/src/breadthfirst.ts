@@ -27,8 +27,8 @@ interface Node {
     That being said, changing the distances in the connections does NOT alter the path, but changing the ORDER of the connections as well as the ENDPOINTS will.
 */
 
-/*
-const nodes: Node[] = [
+
+export const nodes: Node[] = [
     {id: 0, xCoord: 0, yCoord: 0, connections: [
             {connectedNodeId: 1, distance: 2},
             {connectedNodeId: 2, distance: 4}
@@ -52,7 +52,7 @@ const nodes: Node[] = [
             {connectedNodeId: 3, distance: 1},
         ]},
 ]
- */
+
 
 
 // Returns an array of ids representing the fastest path from start to finish
