@@ -21,7 +21,7 @@ const Index: FC = () => {
                 <H
                     className="text-accent-400"
                     variant={1}
-                    text={`Welcome${isAuthenticated ? ' ' + user?.firstName : ''}!`}
+                    text={`Welcome${isAuthenticated ? ', ' + user?.firstName : ''}!`}
                 ></H>
                 <H className="text-white mt-8" variant={4} text={'Mass General Brigham'}></H>
                 {isAuthenticated ? (

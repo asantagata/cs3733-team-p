@@ -25,7 +25,7 @@ const LoginForm: FC = () => {
         const loginSuccessful = login(username, password);
 
         if (loginSuccessful) {
-            navigate('/');
+            navigate('/map');
         } else {
             setInputClassName(erroneousInputClassName);
             setInvalidMsgClassName(erroneousInvalidMsgClassName);
