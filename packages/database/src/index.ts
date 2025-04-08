@@ -5,16 +5,16 @@ const prisma = new PrismaClient();
 
 async function main() {
     console.log('Initializing database...');
-    await prisma.hospitalLocation.createMany({
-        data: [
-            { department: 'Surgical Specialties', name: 'Audiology', floor: 3, building: '20 Patriot Place', side: 'L'  },
-            { department: 'Surgical Specialties', name: 'Plastic Surgery', floor: 3, building: '20 Patriot Place', side: 'L' },
-            { department: 'Multi Specialty Clinic', name: 'Allergy', floor: 3, building: '22 Patriot Place'},
-            { department: 'Orthopaedics', name: 'Podiatry', floor: 2, building: '20 Patriot Place', side: 'L' },
-            { department: 'Rehabilitation Services', name: 'Cardiac Rehab', floor: 2, building: '20 Patriot Place', side: 'R' },
-            { department: null, name: 'Pharmacy', floor: 1, building: '20 Patriot Place', side: 'L' },
-        ]
-    })
+    // await prisma.hospitalLocation.createMany({
+    //     data: [
+    //         { department: 'Surgical Specialties', name: 'Audiology', floor: 3, building: '20 Patriot Place', side: 'L'  },
+    //         { department: 'Surgical Specialties', name: 'Plastic Surgery', floor: 3, building: '20 Patriot Place', side: 'L' },
+    //         { department: 'Multi Specialty Clinic', name: 'Allergy', floor: 3, building: '22 Patriot Place'},
+    //         { department: 'Orthopaedics', name: 'Podiatry', floor: 2, building: '20 Patriot Place', side: 'L' },
+    //         { department: 'Rehabilitation Services', name: 'Cardiac Rehab', floor: 2, building: '20 Patriot Place', side: 'R' },
+    //         { department: null, name: 'Pharmacy', floor: 1, building: '20 Patriot Place', side: 'L' },
+    //     ]
+    // })
 
     await prisma.employee.createMany({
         data: [
@@ -32,7 +32,7 @@ async function main() {
             { locationName: 'Allergy', expectedTime: new Date(), isFulfilled: true, username: 'bob' },
             { otherLocationName: 'Janitor Closet', expectedTime: new Date(), isFulfilled: false },
             { locationName: 'Audiology', expectedTime: new Date(), isFulfilled: true, username: 'carol' },
-            { otherLocationName: 'East Annex', expectedTime: new Date(), isFulfilled: false },
+            { locationName: 'East Annex', expectedTime: new Date(), isFulfilled: false },
             { locationName: 'Podiatry', expectedTime: new Date(), isFulfilled: true, username: 'dave' },
             { locationName: 'Plastic Surgery', expectedTime: new Date(), isFulfilled: false },
             { locationName: 'Cardiac Rehab', expectedTime: new Date(), isFulfilled: false, username: 'eve' },

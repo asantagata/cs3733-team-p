@@ -8,4 +8,5 @@ export const API_ROUTES = {
     SERVICEREQUEST: '/api/servicereqs',
     ASSIGNED: '/api/assigned',
     HOSPITALLOCATION: '/api/hospitallocation',
+    DIRECTORYCSV: '/api/directorycsv',
 };
