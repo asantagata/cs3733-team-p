@@ -1,5 +1,7 @@
 import { FC, useState, useEffect } from 'react';
-import { APIProvider, Map as GoogleMap, Marker } from '@vis.gl/react-google-maps';
+import { APIProvider, Map as GoogleMap } from '@vis.gl/react-google-maps';
+import { RoutesApi } from '../routes-api';
+import Route from '../components/Route';
 import Directory, { HospitalLocation } from '../components/Directory';
 import PatriotPlace22 from '../assets/22PatriotPlace.svg';
 
@@ -8,12 +10,12 @@ const Map: FC = () => {
         console.log(h);
     }
 
-    const hospital = {
+    const hospitalLocation = {
         lat: 42.09280488166205,
         lng: -71.26650065521626,
     };
 
-    const [userLocation, setUserLocation] = useState(hospital);
+    const [userLocation, setUserLocation] = useState(hospitalLocation);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
@@ -35,25 +37,34 @@ const Map: FC = () => {
         }
     }, []);
 
+    const API_KEY: string = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
+    const api_client = new RoutesApi(API_KEY);
+
     return (
         <main className="flex">
             <Directory onSelect={selectLocation} />
-            <APIProvider apiKey={import.meta.env.VITE_GOOGLE_MAPS_API_KEY}>
+            <APIProvider apiKey={API_KEY}>
                 {loading ? (
-                    <div className="w-4/5 h-[calc(100vh-57px)] flex justify-center items-center">
-                        <p>Loading map...</p>
-                    </div>
+                    <p className="w-4/5 h-[calc(100vh-57px)] flex justify-center items-center">
+                        Loading map...
+                    </p>
                 ) : (
                     <GoogleMap
                         className="w-4/5 h-[calc(100vh-57px)]"
                         mapId={import.meta.env.VITE_GOOGLE_MAPS_ID}
                         gestureHandling={'greedy'}
-                        // disableDefaultUI={true}
                         defaultZoom={19}
                         defaultCenter={userLocation}
                     >
-                        <Marker position={userLocation} />
-                        <Marker position={hospital} />
+                        <Route
+                            apiClient={api_client}
+                            origin={userLocation}
+                            destination={hospitalLocation}
+                            routeOptions={{
+                                computeAlternativeRoutes: false,
+                                units: 'IMPERIAL',
+                            }}
+                        />
                     </GoogleMap>
                 )}
             </APIProvider>
