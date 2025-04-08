@@ -1,7 +1,9 @@
 import { FC } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../components/AuthContext.tsx';
 import Button from '../components/Button.tsx';
+import H from '../components/H.tsx';
+import Card from '../components/Card.tsx';
 
 const User: FC = () => {
     const navigate = useNavigate();
@@ -15,7 +17,20 @@ const User: FC = () => {
     return (
         <main>
             <div className="p-10 text-center">
-                <p className="pb-10">Hi, {user?.firstName}.</p>
+                <H variant={3} text={`Hi, ${user?.firstName}.`} className='mb-4' />
+                <Card className='mb-4' children={
+                    <div>
+                        <H variant={5} text={`Use admin powers`} className='mb-4' />
+                        <Link to="/directory/view" className=''>
+                            <Button
+                                type="submit"
+                                variant="suggested"
+                                text="View CSV"
+                                className="m-auto"
+                            />
+                        </Link>
+                    </div>
+                } />
                 <Button
                     type="submit"
                     variant="suggested"

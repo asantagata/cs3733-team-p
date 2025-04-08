@@ -1,15 +1,7 @@
 import React, { useRef, useState } from 'react';
-import { Button } from '@/components/ui/button.tsx';
-import {
-    Table,
-    TableBody,
-    TableCell,
-    TableHead,
-    TableHeader,
-    TableRow,
-} from '@/components/ui/table.tsx';
-//import { parse, ParseResult } from 'papaparse';
-//import { unparse } from 'papaparse';
+import Button from '../components/Button.tsx';
+import Table from '../components/Table.tsx';
+import Card from '../components/Card.tsx';
 import { API_ROUTES } from 'common/src/constants.ts';
 
 // define interface for a CSV row
@@ -191,8 +183,8 @@ const ImportDisplay: React.FC = () => {
                 <div className="p-6">
                     <h1 className="text-2xl font-bold mb-4">Import and Export CSV</h1>
 
-                    <div className="mb-4">
-                        <Button onClick={handleImportClick}>Import CSV</Button>
+                    <div className="mb-4 flex flex-row gap-2">
+                        <Button onClick={handleImportClick} text='Import CSV' variant='regular' type='button' />
                         <input
                             type="file"
                             accept=".csv"
@@ -201,14 +193,12 @@ const ImportDisplay: React.FC = () => {
                             className="hidden"
                         />
 
-                        <Button onClick={handleExport} className="ml-2">
-                            Export CSV
-                        </Button>
-                    </div>
+                        <Button onClick={handleExport} text='Export CSV' variant='regular' type='button' />
 
-                    {data.length > 0 && (
-                        <Button onClick={() => sendDataToBackend(data)}>Submit Data</Button>
-                    )}
+                        {data.length > 0 && (
+                            <Button onClick={() => sendDataToBackend(data)} text='Submit data' variant='suggested' type='button' />
+                        )}
+                    </div>
 
                     {backendMessage && (
                         <p
@@ -218,32 +208,11 @@ const ImportDisplay: React.FC = () => {
                         </p>
                     )}
 
-                    <div className="z-0">
-                        {data.length > 0 && (
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        {headers.map((header) => (
-                                            <TableHead key={header}>
-                                                {header.charAt(0).toUpperCase() + header.slice(1)}
-                                            </TableHead>
-                                        ))}
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {data.map((row, idx) => (
-                                        <TableRow key={idx}>
-                                            {headers.map((header) => (
-                                                <TableCell key={header}>
-                                                    {row[header] ?? 'N/A'}
-                                                </TableCell>
-                                            ))}
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        )}
-                    </div>
+                    {data.length > 0 && (
+                        <Card className='m-auto w-fit z-0 overflow-x-auto'
+                              children={<Table headers={headers.map((x) => x.replace(/^\w| \w/g, (match) => match.toUpperCase()))}
+                                               elements={data.map((row) => (headers.map((header) => row[header])))} />} />
+                    )}
                 </div>
             ) : (
                 <></>
