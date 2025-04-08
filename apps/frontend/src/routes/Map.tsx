@@ -1,6 +1,7 @@
 import { FC, useState, useEffect } from 'react';
 import { APIProvider, Map as GoogleMap, Marker } from '@vis.gl/react-google-maps';
 import Directory, { HospitalLocation } from '../components/Directory';
+import PatriotPlace20 from '../assets/20PatriotPlace.svg';
 import PatriotPlace22 from '../assets/22PatriotPlace.svg';
 
 const Map: FC = () => {
