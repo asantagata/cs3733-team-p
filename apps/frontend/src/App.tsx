@@ -10,6 +10,7 @@ import Login from './routes/Login.tsx';
 import Employee from './routes/Employee.tsx';
 import Servicereqs from './routes/Servicereqs.tsx';
 import Assigned from './routes/Assigned.tsx';
+import RequestData from "./routes/RequestData.tsx";
 import DirectoryCSV from './routes/DirectoryCSV.tsx';
 import DirectoryView from '@/routes/DirectoryView.tsx';
 
@@ -25,6 +26,7 @@ const App: FC = () => (
             <Route path="/employee" element={<Employee />} />
             <Route path="/servicereqs" element={<Servicereqs />} />
             <Route path="/assigned" element={<Assigned />} />
+            <Route path="/requestdata" element={<RequestData />} />
             <Route path="*" element={<NotFound />} />
             <Route path="/directory/csv" element={<DirectoryCSV />} />
             <Route path="/directory/view" element={<DirectoryView />} />
