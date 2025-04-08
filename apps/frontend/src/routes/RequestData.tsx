@@ -13,19 +13,7 @@ import { useNavigate } from 'react-router-dom';
 const RequestData: FC = () => {
     const a: string = 'flex p-2 gap-1 rounded-lg hover:bg-[#0002] transition-colors duration-100';
     const navigate = useNavigate();
-    async function getMedEqReqs() {
-        await axios.get(API_ROUTES.SERVICEREQUEST,{
-            headers: {
-                'Content-Type' : 'application/json'
-            }
-        }
-    ).
-        then((response) => {
-            setMedEqReqs(response.data)
-        })
-    }
-
-    const [medEqReqs, setMedEqReqs] = useState<ServiceRequest[]>([]);
+    const [serviceRequests, setServiceRequests] = useState<ServiceRequest[]>([]);
 
     useEffect(() => {
         async function getMedEqReqs() {
@@ -37,10 +25,10 @@ const RequestData: FC = () => {
                 }
             ).
             then((response) =>{
-            setMedEqReqs(response.data)
+                console.log(response.data)
+                setServiceRequests(response.data)
             })
         }
-
         getMedEqReqs()
     }, []);
 
@@ -53,7 +41,7 @@ const RequestData: FC = () => {
             <br />
             <Button type="button" variant={"suggested"} text={"Make New Request"} className="m-auto" onClick={newRequest}/>
             <br />
-            <RequestTable requests={medEqReqs} caption="Pending Request Table" />
+            <RequestTable requests={serviceRequests} caption="Pending Request Table" />
         </main>
     );
 }

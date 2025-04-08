@@ -15,12 +15,13 @@ import { API_ROUTES } from 'common/src/constants.ts';
  */
 
 export interface ServiceRequest {
-    sanitationissuedescription: string;
+    issueDescription: string;
     //equipment: string;
-    locationName: string;
+    locationName: string | null;
+    otherLocationName: string | null;
     expectedTime: string;
     needEmployee: boolean;
-    employeeUsername: string;
+    username: string;
 }
 
 interface HospitalLocation {
@@ -31,32 +32,23 @@ interface HospitalLocation {
     side: string | null;
 }
 
+interface Employee {
+    username: string;
+    password: string;
+    firstName: string;
+    lastName: string;
+}
+
+
 const Requests: FC = () => {
     const defaultExpectedTime = '2025-05-07T09:00';
     const [equipment, setEquipment] = useState('');
-    const [sanitationissuedescription, setSanitationissuedescription] = useState('');
+    const [issueDescription, setIssueDescription] = useState('');
     const [locationName, setLocationName] = useState('');
     const [expectedTime, setExpectedTime] = useState(defaultExpectedTime);
     const [needEmployee, setNeedEmployee] = useState(false);
-    const [employeeUsername, setEmployeeUsername] = useState('');
-    const [employees, setEmployees] = useState([
-        {
-            username: 'Please Select One:',
-            password: 'Please Select One:',
-            firstName: 'Please',
-            lastName: 'Select One:',
-        },
-        { username: 'jjburke', password: 'j', firstName: 'Jack', lastName: 'Burke' },
-        { username: 'ccorpuz1', password: 'c', firstName: 'Caleb', lastName: 'Corpuz' },
-        { username: 'madunn', password: 'm', firstName: 'Matt', lastName: 'Dunn' },
-        { username: 'rmgriffin', password: 'r', firstName: 'Ryan', lastName: 'Griffin' },
-        { username: 'pdo', password: 'm', firstName: 'Mai', lastName: 'Do' },
-        { username: 'menicolas', password: 'm', firstName: 'Michael', lastName: 'Nicolas' },
-        { username: 'jrperveiler', password: 'j', firstName: 'Jack', lastName: 'Perveiler' },
-        { username: 'ajsantagata', password: 'a', firstName: 'Alex', lastName: 'Santagata' },
-        { username: 'esshanbaum', password: 'e', firstName: 'Ethan', lastName: 'Shanbaum' },
-        { username: 'ztong', password: 'c', firstName: 'Chris', lastName: 'Tong' },
-    ]);
+    const [username, setUsername] = useState('');
+    const [employees, setEmployees] = useState<Employee[]>([]);
     const [hospitalLocations, setHospitalLocations] = useState<HospitalLocation[]>([]);
     const [requestType, setRequestTypes] = useState([
         'Please Select One:',
@@ -84,18 +76,18 @@ const Requests: FC = () => {
     function submitSanitationRequest(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
         const newRequest: ServiceRequest = {
-            sanitationissuedescription: sanitationissuedescription,
+            issueDescription: issueDescription,
             locationName: locationName,
             expectedTime: expectedTime,
+            otherLocationName: '',
             needEmployee: needEmployee,
-            employeeUsername: employeeUsername,
+            username: username,
         };
         setRequests([...requests, newRequest]);
         setExpectedTime(defaultExpectedTime);
         setNeedEmployee(false);
     }
     useEffect(() => {
-        /*
         const getEmployees = async () => {
             await axios.get(API_ROUTES.EMPLOYEE, {
                 headers: {
@@ -104,7 +96,7 @@ const Requests: FC = () => {
             }).then((response) => {setEmployees(response.data)})
         }
         getEmployees();
-        */
+
         const getHospitalLocations = async () => {
             await axios
                 .get(API_ROUTES.HOSPITALLOCATION, {
@@ -119,13 +111,6 @@ const Requests: FC = () => {
     }, []);
 
     /*
-    async function getEmployees() {
-        await axios.get(API_ROUTES.EMPLOYEE, {
-            headers: {
-                'Content-Type': 'application/json',
-            }
-        }).then((response) => {setEmployees(response.data)})
-    }
 
     async function submitMedicalEquipmentRequest(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -191,14 +176,14 @@ const Requests: FC = () => {
         <main className="p-10">
             <RequestForm
                 onSubmit={submitSanitationRequest}
-                sanitationissuedescription={sanitationissuedescription}
-                setSanitationissuedescription={setSanitationissuedescription}
+                issueDescription={issueDescription}
+                setIssueDescription={setIssueDescription}
                 setLocationName={setLocationName}
                 expectedTime={expectedTime}
                 setExpectedTime={setExpectedTime}
                 needEmployee={needEmployee}
                 setNeedEmployee={setNeedEmployee}
-                setEmployeeUsername={setEmployeeUsername}
+                setEmployeeUsername={setUsername}
                 employees={employees}
                 requestTypes={requestType}
                 setRequestTypes={setRequestTypes}
