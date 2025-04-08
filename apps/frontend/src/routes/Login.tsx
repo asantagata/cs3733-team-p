@@ -3,7 +3,7 @@ import LoginForm from '../components/LoginForm.tsx';
 
 const Login: FC = () => (
     <main className="p-10">
-        {localStorage.getItem('loggedIn') == 'true' ? <></> : <LoginForm />}
+        <LoginForm />
     </main>
 );
 
