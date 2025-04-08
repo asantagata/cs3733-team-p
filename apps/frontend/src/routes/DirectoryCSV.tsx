@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import Button from '../components/Button.tsx';
 import Table from '../components/Table.tsx';
 import Card from '../components/Card.tsx';
+import { useAuth } from '../components/AuthContext.tsx';
 import { API_ROUTES } from 'common/src/constants.ts';
 
 // define interface for a CSV row
@@ -18,6 +19,8 @@ interface CSVData {
 */
 
 const ImportDisplay: React.FC = () => {
+    const { isAuthenticated } = useAuth();
+
     const fileInputRef = useRef<HTMLInputElement>(null); //create a refer to the hidden input file
     const [data, setData] = useState<CSVData[]>([]); // state store parsed CSV rows
     const [headers, setHeaders] = useState<string[]>([]); //state store header
@@ -179,12 +182,17 @@ const ImportDisplay: React.FC = () => {
 
     return (
         <main className="p-10">
-            {localStorage.getItem('loggedIn') == 'true' ? (
+            {isAuthenticated ? (
                 <div className="p-6">
                     <h1 className="text-2xl font-bold mb-4">Import and Export CSV</h1>
 
                     <div className="mb-4 flex flex-row gap-2">
-                        <Button onClick={handleImportClick} text='Import CSV' variant='regular' type='button' />
+                        <Button
+                            onClick={handleImportClick}
+                            text="Import CSV"
+                            variant="regular"
+                            type="button"
+                        />
                         <input
                             type="file"
                             accept=".csv"
@@ -193,10 +201,20 @@ const ImportDisplay: React.FC = () => {
                             className="hidden"
                         />
 
-                        <Button onClick={handleExport} text='Export CSV' variant='regular' type='button' />
+                        <Button
+                            onClick={handleExport}
+                            text="Export CSV"
+                            variant="regular"
+                            type="button"
+                        />
 
                         {data.length > 0 && (
-                            <Button onClick={() => sendDataToBackend(data)} text='Submit data' variant='suggested' type='button' />
+                            <Button
+                                onClick={() => sendDataToBackend(data)}
+                                text="Submit data"
+                                variant="suggested"
+                                type="button"
+                            />
                         )}
                     </div>
 
@@ -209,9 +227,14 @@ const ImportDisplay: React.FC = () => {
                     )}
 
                     {data.length > 0 && (
-                        <Card className='m-auto w-fit z-0 overflow-x-auto'
-                              children={<Table headers={headers.map((x) => x.replace(/^\w| \w/g, (match) => match.toUpperCase()))}
-                                               elements={data.map((row) => (headers.map((header) => row[header])))} />} />
+                        <Card className="m-auto w-fit z-0 overflow-x-auto">
+                            <Table
+                                headers={headers.map((x) =>
+                                    x.replace(/^\w| \w/g, (match) => match.toUpperCase())
+                                )}
+                                elements={data.map((row) => headers.map((header) => row[header]))}
+                            />
+                        </Card>
                     )}
                 </div>
             ) : (

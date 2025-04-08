@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import Button from '@/components/Button.tsx';
+import Button from '../components/Button.tsx';
 import { API_ROUTES } from 'common/src/constants';
 import { useNavigate } from 'react-router-dom';
-import Card from "@/components/Card.tsx";
-import Table from "../components/Table.tsx";
+import Card from '../components/Card.tsx';
+import Table from '../components/Table.tsx';
+import { useAuth } from '../components/AuthContext.tsx';
 
 // define type for hospital directory row
 interface DirectoryEntry {
@@ -17,7 +18,8 @@ interface DirectoryEntry {
 const DirectoryView: React.FC = () => {
     const [data, setData] = useState<DirectoryEntry[]>([]);
     const navigate = useNavigate();
-    const headers = ['name', 'department', 'floor', 'building', 'side']
+    const headers = ['name', 'department', 'floor', 'building', 'side'];
+    const { isAuthenticated } = useAuth();
 
     // Fetch the current hospital directory data on component mount
     useEffect(() => {
@@ -37,19 +39,31 @@ const DirectoryView: React.FC = () => {
 
     return (
         <main className="p-10">
-            {localStorage.getItem('loggedIn') == 'true' ? (
+            {isAuthenticated ? (
                 <div className="p-6">
                     <div className="mb-6 flex justify-between items-center">
                         <h1 className="text-2xl font-bold">Current Directory Data</h1>
-                        <Button variant='suggested' text='Import or Export Directory as CSV' onClick={() => navigate('/directory/csv')} />
+                        <Button
+                            variant="suggested"
+                            text="Import or Export Directory as CSV"
+                            onClick={() => navigate('/directory/csv')}
+                        />
                     </div>
 
-                    <Card className='m-auto w-fit z-0 overflow-x-auto'
-                          children={<Table headers={headers.map((x) => x.replace(/^\w| \w/g, (match) => match.toUpperCase()))}
-                                           elements={data.map((row) => [row.name, row.department ?? "", row.floor.toString(), row.building, row.side ?? ""])} />} />
-
-
-
+                    <Card className="m-auto w-fit z-0 overflow-x-auto">
+                        <Table
+                            headers={headers.map((x) =>
+                                x.replace(/^\w| \w/g, (match) => match.toUpperCase())
+                            )}
+                            elements={data.map((row) => [
+                                row.name,
+                                row.department ?? '',
+                                row.floor.toString(),
+                                row.building,
+                                row.side ?? '',
+                            ])}
+                        />
+                    </Card>
                 </div>
             ) : (
                 <></>
