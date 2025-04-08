@@ -12,6 +12,8 @@ import Employee from './routes/Employee.tsx';
 import Servicereqs from './routes/Servicereqs.tsx';
 import Assigned from './routes/Assigned.tsx';
 import RequestData from './routes/RequestData.tsx';
+import DirectoryCSV from '@/routes/DirectoryCSV.tsx';
+import DirectoryView from '@/routes/DirectoryView.tsx';
 
 const ProtectedRoute: FC = () => {
     const { isAuthenticated } = useAuth();
@@ -34,6 +36,8 @@ const App: FC = () => (
                     <Route path="/servicereqs" element={<Servicereqs />} />
                     <Route path="/assigned" element={<Assigned />} />
                     <Route path="/requestdata" element={<RequestData />} />
+                    <Route path="/directory/csv" element={<DirectoryCSV />} />
+                    <Route path="/directory/view" element={<DirectoryView />} />
                 </Route>
 
                 <Route path="*" element={<NotFound />} />

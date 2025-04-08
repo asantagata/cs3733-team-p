@@ -32,6 +32,10 @@ const Nav: FC = () => {
                     <SquareMenu />
                     <span>Requests</span>
                 </Link>
+                <Link to="/directory/view" className={centerA}>
+                    <SquareMenu />
+                    <span>CSV</span>
+                </Link>
             </div>
             <Link to="/user" className={`${a} sm:justify-self-end`}>
                 <CircleUser />
