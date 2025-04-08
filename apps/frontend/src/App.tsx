@@ -11,6 +11,7 @@ import Employee from './routes/Employee.tsx';
 import Servicereqs from './routes/Servicereqs.tsx';
 import Assigned from './routes/Assigned.tsx';
 import DirectoryCSV from './routes/DirectoryCSV.tsx';
+import DirectoryView from '@/routes/DirectoryView.tsx';
 
 const App: FC = () => (
     <BrowserRouter>
@@ -26,7 +27,7 @@ const App: FC = () => (
             <Route path="/assigned" element={<Assigned />} />
             <Route path="*" element={<NotFound />} />
             <Route path="/directory/csv" element={<DirectoryCSV />} />
-
+            <Route path="/directory/view" element={<DirectoryView />} />
         </Routes>
     </BrowserRouter>
 );
