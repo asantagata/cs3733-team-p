@@ -5,21 +5,25 @@ import Button from '../components/Button.tsx';
 import { Link } from 'react-router-dom';
 import Logo from '../assets/logo.svg?react';
 
-const Index: FC = () => (
-    <main className="text-center">
+const Index: FC = () => {
+    const userLoggedIn: boolean = localStorage.getItem('loggedIn') == 'true';
+    const firstName: string | null = localStorage.getItem('firstName');
+
+    return (<main className="text-center">
         <div
             className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-            style={{ backgroundImage: `url(${Splash})` }}
+            style={{backgroundImage: `url(${Splash})`}}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/100 via-black/50 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/100 via-black/50 to-transparent"/>
         <div className="absolute inset-0 flex flex-col items-center justify-end pb-[9%]">
-            <Logo width={150} height={150} className="fill-accent-400" />
+            <Logo width={150} height={150} className="fill-accent-400"/>
             <H
                 className="text-accent-400"
                 variant={1}
-                text={`Welcome${localStorage.getItem('loggedIn') == 'true' ? `, ${localStorage.getItem('firstName')}` : ''}!`}
+                text={`Welcome${userLoggedIn ? `, ${firstName}` : ''}!`}
             ></H>
             <H className="text-white mt-8" variant={4} text={'Mass General Brigham'}></H>
+            { userLoggedIn ? <></> :
             <Link className="mt-10" to="/login">
                 <Button
                     type="button"
@@ -27,9 +31,9 @@ const Index: FC = () => (
                     rounded={true}
                     text="Log In to My Account"
                 />
-            </Link>
+            </Link>}
         </div>
-    </main>
-);
+    </main>);
+}
 
 export default Index;
