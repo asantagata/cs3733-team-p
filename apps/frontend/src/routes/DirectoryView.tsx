@@ -1,15 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { Button } from '@/components/ui/button';
-import {
-    Table,
-    TableBody,
-    TableCell,
-    TableHead,
-    TableHeader,
-    TableRow,
-} from '@/components/ui/table';
+import Button from '@/components/Button.tsx';
 import { API_ROUTES } from 'common/src/constants';
 import { useNavigate } from 'react-router-dom';
+import Card from "@/components/Card.tsx";
+import Table from "../components/Table.tsx";
 
 // define type for hospital directory row
 interface DirectoryEntry {
@@ -23,6 +17,7 @@ interface DirectoryEntry {
 const DirectoryView: React.FC = () => {
     const [data, setData] = useState<DirectoryEntry[]>([]);
     const navigate = useNavigate();
+    const headers = ['name', 'department', 'floor', 'building', 'side']
 
     // Fetch the current hospital directory data on component mount
     useEffect(() => {
@@ -46,33 +41,15 @@ const DirectoryView: React.FC = () => {
                 <div className="p-6">
                     <div className="mb-6 flex justify-between items-center">
                         <h1 className="text-2xl font-bold">Current Directory Data</h1>
-                        <Button onClick={() => navigate('/directory/csv')}>
-                            Import or Export Directory as CSV
-                        </Button>
+                        <Button variant='suggested' text='Import or Export Directory as CSV' onClick={() => navigate('/directory/csv')} />
                     </div>
 
-                    <Table className="w-full">
-                        <TableHeader>
-                            <TableRow>
-                                <TableHead>Department</TableHead>
-                                <TableHead>Name</TableHead>
-                                <TableHead>Floor</TableHead>
-                                <TableHead>Building</TableHead>
-                                <TableHead>Side</TableHead>
-                            </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                            {data.map((entry, idx) => (
-                                <TableRow key={idx}>
-                                    <TableCell>{entry.department ?? 'N/A'}</TableCell>
-                                    <TableCell>{entry.name}</TableCell>
-                                    <TableCell>{entry.floor}</TableCell>
-                                    <TableCell>{entry.building}</TableCell>
-                                    <TableCell>{entry.side ?? 'N/A'}</TableCell>
-                                </TableRow>
-                            ))}
-                        </TableBody>
-                    </Table>
+                    <Card className='m-auto w-fit z-0 overflow-x-auto'
+                          children={<Table headers={headers.map((x) => x.replace(/^\w| \w/g, (match) => match.toUpperCase()))}
+                                           elements={data.map((row) => [row.name, row.department ?? "", row.floor.toString(), row.building, row.side ?? ""])} />} />
+
+
+
                 </div>
             ) : (
                 <></>
