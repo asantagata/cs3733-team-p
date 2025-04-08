@@ -1,9 +1,9 @@
 import { FC, useState, useEffect } from 'react';
 import axios from 'axios';
 
-import RequestTable   from "../components/RequestTable.tsx";
-import RequestForm from "../components/RequestForm.tsx";
-import {API_ROUTES} from "common/src/constants.ts";
+import RequestTable from '../components/RequestTable.tsx';
+import RequestForm from '../components/RequestForm.tsx';
+import { API_ROUTES } from 'common/src/constants.ts';
 
 /*export interface ServiceRequest {
     equipment: string;
@@ -31,17 +31,21 @@ interface HospitalLocation {
     side: string | null;
 }
 
-
 const Requests: FC = () => {
     const defaultExpectedTime = '2025-05-07T09:00';
     const [equipment, setEquipment] = useState('');
-    const [sanitationissuedescription,setSanitationissuedescription] = useState('');
+    const [sanitationissuedescription, setSanitationissuedescription] = useState('');
     const [locationName, setLocationName] = useState('');
     const [expectedTime, setExpectedTime] = useState(defaultExpectedTime);
     const [needEmployee, setNeedEmployee] = useState(false);
     const [employeeUsername, setEmployeeUsername] = useState('');
     const [employees, setEmployees] = useState([
-        { username: 'Please Select One:', password: 'Please Select One:', firstName: 'Please', lastName: 'Select One:' },
+        {
+            username: 'Please Select One:',
+            password: 'Please Select One:',
+            firstName: 'Please',
+            lastName: 'Select One:',
+        },
         { username: 'jjburke', password: 'j', firstName: 'Jack', lastName: 'Burke' },
         { username: 'ccorpuz1', password: 'c', firstName: 'Caleb', lastName: 'Corpuz' },
         { username: 'madunn', password: 'm', firstName: 'Matt', lastName: 'Dunn' },
@@ -54,9 +58,13 @@ const Requests: FC = () => {
         { username: 'ztong', password: 'c', firstName: 'Chris', lastName: 'Tong' },
     ]);
     const [hospitalLocations, setHospitalLocations] = useState<HospitalLocation[]>([]);
-    const [requestType, setRequestTypes] = useState(['Please Select One:', 'Sanitation', 'Medical Equipment']);
+    const [requestType, setRequestTypes] = useState([
+        'Please Select One:',
+        'Sanitation',
+        'Medical Equipment',
+    ]);
     const [requests, setRequests] = useState<ServiceRequest[]>([]);
-/*
+    /*
     function submitMedicalEquipmentRequest(event: React.FormEvent<HTMLFormElement>): void {
         event.preventDefault();
         const newRequest: ServiceRequest = {
@@ -73,7 +81,7 @@ const Requests: FC = () => {
         setNeedEmployee(false);
     }
 */
-    function submitSanitationRequest(event: React.FormEvent<HTMLFormElement>){
+    function submitSanitationRequest(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
         const newRequest: ServiceRequest = {
             sanitationissuedescription: sanitationissuedescription,
@@ -98,14 +106,16 @@ const Requests: FC = () => {
         getEmployees();
         */
         const getHospitalLocations = async () => {
-            await axios.get(API_ROUTES.HOSPITALLOCATION, {
-                headers: {
-                    'Content-Type': 'application/json',
-                }
-            }).then((response) => setHospitalLocations(response.data));
-        }
+            await axios
+                .get(API_ROUTES.HOSPITALLOCATION, {
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                })
+                .then((response) => setHospitalLocations(response.data));
+        };
         getHospitalLocations();
-        console.log("test");
+        console.log('test');
     }, []);
 
     /*
@@ -148,7 +158,7 @@ const Requests: FC = () => {
             console.error("Error when submitting service request:", error);
         }
     }*/
-/*
+    /*
     return (
         <main className="p-10">
             {localStorage.getItem('loggedIn') == 'true' ? (
@@ -179,32 +189,22 @@ const Requests: FC = () => {
     );*/
     return (
         <main className="p-10">
-            {localStorage.getItem('loggedIn') == 'true' ? (
-                <>
-                    <RequestForm
-                        onSubmit={submitSanitationRequest}
-                        sanitationissuedescription={sanitationissuedescription}
-                        setSanitationissuedescription={setSanitationissuedescription}
-                        setLocationName={setLocationName}
-                        expectedTime={expectedTime}
-                        setExpectedTime={setExpectedTime}
-                        needEmployee={needEmployee}
-                        setNeedEmployee={setNeedEmployee}
-                        setEmployeeUsername={setEmployeeUsername}
-                        employees={employees}
-                        requestTypes={requestType}
-                        setRequestTypes={setRequestTypes}
-                        hospitalLocations={hospitalLocations}
-                    />
-                    {requests.length > 0 ? (
-                        <RequestTable requests={requests} caption="Requests" />
-                    ) : (
-                        <></>
-                    )}
-                </>
-            ) : (
-                <></>
-            )}
+            <RequestForm
+                onSubmit={submitSanitationRequest}
+                sanitationissuedescription={sanitationissuedescription}
+                setSanitationissuedescription={setSanitationissuedescription}
+                setLocationName={setLocationName}
+                expectedTime={expectedTime}
+                setExpectedTime={setExpectedTime}
+                needEmployee={needEmployee}
+                setNeedEmployee={setNeedEmployee}
+                setEmployeeUsername={setEmployeeUsername}
+                employees={employees}
+                requestTypes={requestType}
+                setRequestTypes={setRequestTypes}
+                hospitalLocations={hospitalLocations}
+            />
+            {requests.length > 0 ? <RequestTable requests={requests} caption="Requests" /> : <></>}
         </main>
     );
 };

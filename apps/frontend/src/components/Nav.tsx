@@ -1,13 +1,13 @@
 import { FC } from 'react';
 import { Link } from 'react-router-dom';
+import { useAuth } from './AuthContext';
 import Logo from '../assets/logo.svg?react';
 import { Home, Map, SquareMenu, CircleUser } from 'lucide-react';
 
 const Nav: FC = () => {
-    const userLoggedIn: boolean = localStorage.getItem('loggedIn') == 'true';
-    if (!userLoggedIn) return null;
+    const { isAuthenticated, user } = useAuth();
+    if (!isAuthenticated) return null;
 
-    const firstName: string | null = localStorage.getItem('firstName');
     const a: string =
         'flex flex-col p-1 gap-0 rounded-lg items-center text-xs text-accent-500 hover:bg-accent-50 active:bg-accent-100 transition-colors duration-200 sm:flex-row sm:p-2 sm:gap-1 sm:text-base';
     const centerA: string = a + ' grow basis-1/3 sm:grow-0';
@@ -35,7 +35,7 @@ const Nav: FC = () => {
             </div>
             <Link to="/user" className={`${a} sm:justify-self-end`}>
                 <CircleUser />
-                <span>{firstName}</span>
+                <span>{user?.firstName}</span>
             </Link>
         </nav>
     );
