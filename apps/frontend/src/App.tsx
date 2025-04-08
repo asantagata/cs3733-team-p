@@ -12,8 +12,8 @@ import Employee from './routes/Employee.tsx';
 import Servicereqs from './routes/Servicereqs.tsx';
 import Assigned from './routes/Assigned.tsx';
 import RequestData from './routes/RequestData.tsx';
-import DirectoryCSV from '@/routes/DirectoryCSV.tsx';
-import DirectoryView from '@/routes/DirectoryView.tsx';
+import DirectoryCSV from './routes/DirectoryCSV.tsx';
+import DirectoryView from './routes/DirectoryView.tsx';
 
 const ProtectedRoute: FC = () => {
     const { isAuthenticated } = useAuth();
