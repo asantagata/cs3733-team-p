@@ -2,7 +2,7 @@ import { FC } from 'react';
 import { Link } from 'react-router-dom';
 import Logo from '../assets/logo.svg';
 import Button from './Button';
-import { Home, Map, SquareActivity, CircleUser, Sheet } from 'lucide-react';
+import { Home, Map, SquareActivity, CircleUser, Sheet, SquareMenu } from 'lucide-react';
 
 const Nav: FC = () => {
     const aPrime: string =
