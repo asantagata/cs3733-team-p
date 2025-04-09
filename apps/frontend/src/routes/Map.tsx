@@ -3,10 +3,7 @@ import { APIProvider, Map as GoogleMap } from '@vis.gl/react-google-maps';
 import { RoutesApi } from '../routes-api';
 import Route from '../components/Route';
 import Directory, { HospitalLocation } from '../components/Directory';
-import PatriotPlace20 from '../assets/20PatriotPlace.svg';
-import PatriotPlace22 from '../assets/22PatriotPlace.svg';
-import {element} from "prop-types";
-import Button from "../components/Button.tsx";
+import Button from '../components/Button.tsx';
 
 const Map: FC = () => {
     function selectLocation(h: HospitalLocation) {
@@ -14,8 +11,8 @@ const Map: FC = () => {
     }
 
     const hospitalLocation = {
-        lat: 42.09280488166205,
-        lng: -71.26650065521626,
+        lat: 42.0922265,
+        lng: -71.2665491,
     };
 
     const [tabState, setTabState] = useState(false);
@@ -47,34 +44,42 @@ const Map: FC = () => {
     return (
         <main className="flex">
             <Directory onSelect={selectLocation} />
-            <Button type="button" variant="regular" text="Switch Map" className="fixed right-0 my-2.5 mx-15 z-20" onClick={() => setTabState(!tabState)} />
-            {tabState ? <APIProvider apiKey={API_KEY}>
-            {loading ? (
-                <p className="w-4/5 h-[calc(100vh-57px)] flex justify-center items-center">
-                    Loading map...
-                </p>
+            <Button
+                type="button"
+                variant="regular"
+                text="Switch Map"
+                className="fixed right-0 my-2.5 mx-15 z-20"
+                onClick={() => setTabState(!tabState)}
+            />
+            {tabState ? (
+                <APIProvider apiKey={API_KEY}>
+                    {loading ? (
+                        <p className="w-4/5 h-[calc(100vh-57px)] flex justify-center items-center">
+                            Loading map...
+                        </p>
+                    ) : (
+                        <GoogleMap
+                            className="w-4/5 h-[calc(100vh-57px)]"
+                            mapId={import.meta.env.VITE_GOOGLE_MAPS_ID}
+                            gestureHandling={'greedy'}
+                            defaultZoom={19}
+                            defaultCenter={userLocation}
+                        >
+                            <Route
+                                apiClient={api_client}
+                                origin={userLocation}
+                                destination={hospitalLocation}
+                                routeOptions={{
+                                    computeAlternativeRoutes: false,
+                                    units: 'IMPERIAL',
+                                }}
+                            />
+                        </GoogleMap>
+                    )}
+                </APIProvider>
             ) : (
-                <GoogleMap
-                    className="w-4/5 h-[calc(100vh-57px)]"
-                    mapId={import.meta.env.VITE_GOOGLE_MAPS_ID}
-                    gestureHandling={'greedy'}
-                    defaultZoom={19}
-                    defaultCenter={userLocation}
-                >
-                    <Route
-                        apiClient={api_client}
-                        origin={userLocation}
-                        destination={hospitalLocation}
-                        routeOptions={{
-                            computeAlternativeRoutes: false,
-                            units: 'IMPERIAL',
-                        }}
-                        />
-                </GoogleMap>
-                )}
-            </APIProvider>
-            :
-            <div></div>}
+                <div></div>
+            )}
         </main>
     );
 };
