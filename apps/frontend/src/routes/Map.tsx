@@ -4,10 +4,20 @@ import { RoutesApi } from '../routes-api';
 import Route from '../components/Route';
 import Directory, { HospitalLocation } from '../components/Directory';
 import Button from '../components/Button.tsx';
+import Canvas from '../components/Canvas';
 
 const Map: FC = () => {
+    const [routeName, setRouteName] = useState('');
+
     function selectLocation(h: HospitalLocation) {
-        console.log(h);
+        const is22: boolean = (h.building == '22 Patriot Place');
+        const isLeft: boolean = (h.side == null || h.side.toUpperCase().charAt(0) == 'L');
+
+        const route: string = (is22 ? '22' : (isLeft ? '20L' : '20R'));
+
+        setRouteName(route);
+
+
     }
 
     const hospitalLocation = {
@@ -78,7 +88,9 @@ const Map: FC = () => {
                     )}
                 </APIProvider>
             ) : (
-                <div></div>
+                <div className='mx-auto my-0'>
+                    <Canvas routeName={routeName} key={routeName} />
+                </div>
             )}
         </main>
     );
