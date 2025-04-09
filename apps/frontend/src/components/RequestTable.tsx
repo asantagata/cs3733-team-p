@@ -23,7 +23,7 @@ const RequestTable: FC<Props> = ({
             <table className="m-auto">
                 <thead>
                     <tr>
-                        <th className={td}>Type</th>
+                        {/*<th className={td}>Type</th>*/}
                         <th className={td}>Location</th>
                         <th className={td}>Expected Time</th>
                         <th className={td}>Assigned Employee</th>
