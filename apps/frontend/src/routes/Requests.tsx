@@ -73,7 +73,7 @@ const Requests: FC = () => {
         setNeedEmployee(false);
     }
 */
-    function submitSanitationRequest(event: React.FormEvent<HTMLFormElement>) {
+    async function submitSanitationRequest(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
         const newRequest: ServiceRequest = {
             issueDescription: issueDescription,
@@ -84,8 +84,36 @@ const Requests: FC = () => {
             username: username,
         };
         setRequests([...requests, newRequest]);
-        setExpectedTime(defaultExpectedTime);
-        setNeedEmployee(false);
+        //setExpectedTime(defaultExpectedTime);
+        //setNeedEmployee(false);
+        event.preventDefault();
+
+        try {
+            const data = JSON.stringify(
+                {
+                    locationName: locationName,
+                    expectedTime: expectedTime+':00Z',
+                    isFulfilled: false,
+                    username: needEmployee ? username : '',
+                    Sanitation: {
+                        create: {
+                            issueDescription: issueDescription
+                        }
+                    }
+                });
+            console.log(data);
+            const res = await axios.post(API_ROUTES.SANITATION, data, {
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            });
+
+            if (res.status === 200) {
+                console.log("Created Service Request:", res.data);
+            }
+        } catch (error) {
+            console.error("Error when submitting service request:", error);
+        }
     }
     useEffect(() => {
         const getEmployees = async () => {
