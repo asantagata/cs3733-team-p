@@ -22,15 +22,22 @@
 @theme {
     --font-sans: 'Inter', sans-serif;
 
-    --color-accent-50: #e5f5f6;
-    --color-accent-100: #ccebed;
-    --color-accent-200: #99d7db;
-    --color-accent-300: #66c3c9;
-    --color-accent-400: #33afb7;
-    --color-accent-500: #009ca6;
-    --color-accent-600: #007c84;
-    --color-accent-700: #005d63;
-    --color-accent-800: #003e42;
-    --color-accent-900: #001f21;
-    --color-accent-950: #000f10;
+    --color-accent-50: #e5f0f6;
+    --color-accent-100: #cce1ed;
+    --color-accent-200: #99c4db;
+    --color-accent-300: #66a6c9;
+    --color-accent-400: #3389b7;
+    --color-accent-500: #006ca6;
+    --color-accent-600: #005684;
+    --color-accent-700: #004063;
+    --color-accent-800: #002b42;
+    --color-accent-900: #001521;
+    --color-accent-950: #000a10;
+
+    --color-logo: #33afb7;
+    --color-nav-logo: #a1f9ff;
+}
+
+body {
+    background: var(--color-accent-50);
 }

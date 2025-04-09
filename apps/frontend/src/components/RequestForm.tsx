@@ -7,6 +7,7 @@ import Checkbox from './Checkbox.tsx';
 import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
 import { Link } from 'react-router-dom';
+import Notification from './Notification.tsx';
 
 interface HospitalLocation {
     department: string | null;
@@ -59,10 +60,19 @@ const RequestForm = ({
     setIssueDescription,
 }: RequestFormProps) => {
     const [requestType, setRequestType] = useState('');
+    const [showingNotif, setShowingNotif] = useState(false);
 
     return (
         <Card className="m-auto w-110">
-            <form onSubmit={onSubmit} className="flex flex-col gap-4">
+            <form onSubmit={
+                (event: React.FormEvent<HTMLFormElement>) => {
+                    onSubmit(event);
+                    setShowingNotif(true);
+                    window.setTimeout(() => {
+                        setShowingNotif(false);
+                    }, 1500);
+                }
+            } className="flex flex-col gap-4">
                 <H variant={4} text="Service Request Form" className="text-center mb-4" />
                 <div className="flex flex-col gap-2">
                     <label>Service Type: </label>
@@ -157,6 +167,7 @@ const RequestForm = ({
                     />
                 </div>
             </form>
+            {showingNotif ? <Notification message='Request submitted!' variant='success' /> : <></>}
         </Card>
     );
 };

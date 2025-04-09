@@ -17,13 +17,13 @@ const Index: FC = () => {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/100 via-black/50 to-transparent" />
             <div className="absolute inset-0 flex flex-col items-center justify-end pb-[9%]">
-                <Logo width={150} height={150} className="fill-accent-400" />
+                <Logo width={150} height={150} className="fill-accent-50" />
                 <H
-                    className="text-accent-400"
+                    className="text-accent-50"
                     variant={1}
                     text={`Welcome${isAuthenticated ? ', ' + user?.firstName : ''}!`}
                 ></H>
-                <H className="text-white mt-8" variant={4} text={'Mass General Brigham'}></H>
+                <H className="text-accent-50 mt-8" variant={4} text={'Mass General Brigham'}></H>
                 {isAuthenticated ? (
                     <></>
                 ) : (

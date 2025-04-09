@@ -54,9 +54,9 @@ const Map: FC = () => {
             <Directory onSelect={selectLocation} />
             <Button
                 type="button"
-                variant="regular"
+                variant="suggested"
                 text="Switch Map"
-                className="fixed right-0 my-2.5 mx-15 z-20"
+                className={`fixed right-0 my-2.5 ${tabState ? 'mx-15' : 'mx-2.5'} z-20`}
                 onClick={() => setTabState(!tabState)}
             />
             {tabState ? (

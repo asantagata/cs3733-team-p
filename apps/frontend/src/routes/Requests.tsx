@@ -217,7 +217,6 @@ const Requests: FC = () => {
                 setRequestTypes={setRequestTypes}
                 hospitalLocations={hospitalLocations}
             />
-            {requests.length > 0 ? <RequestTable requests={requests} caption="Requests" /> : <></>}
         </main>
     );
 };
