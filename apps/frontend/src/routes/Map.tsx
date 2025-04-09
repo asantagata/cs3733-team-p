@@ -83,4 +83,5 @@ const Map: FC = () => {
         </main>
     );
 };
+
 export default Map;
