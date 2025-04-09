@@ -4,6 +4,7 @@ import { RoutesApi } from '../routes-api';
 import Route from '../components/Route';
 import Directory, { HospitalLocation } from '../components/Directory';
 import Button from '../components/Button.tsx';
+import Canvas from '../components/Canvas';
 
 const Map: FC = () => {
     function selectLocation(h: HospitalLocation) {
@@ -78,7 +79,9 @@ const Map: FC = () => {
                     )}
                 </APIProvider>
             ) : (
-                <div></div>
+                <div>
+                    <Canvas />
+                </div>
             )}
         </main>
     );
