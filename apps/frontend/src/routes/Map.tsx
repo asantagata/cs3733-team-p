@@ -16,8 +16,6 @@ const Map: FC = () => {
         const route: string = (is22 ? '22' : (isLeft ? '20L' : '20R'));
 
         setRouteName(route);
-
-
     }
 
     const hospitalLocation = {
