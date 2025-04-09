@@ -19,19 +19,24 @@ const Canvas: React.FC<{routeName: string, key: string}> = ({routeName, key} : {
 
     const coords20L: Point[] = [
         {x: 300, y: 550}, // origin (outside ping)
-        // ...
+        {x: 300, y: 500},
         {x: 387, y: 400} // right ping
     ]
 
     const coords20R: Point[] = [
         {x: 300, y: 550}, // origin (outside ping)
-        // ...
+        {x: 639, y: 350},
+        {x: 637, y: 260},
+        {x: 600, y: 300},
+        {x: 613, y: 315},
+        {x: 623, y: 341},
+        {x: 392, y: 420},
         {x: 387, y: 400} // right ping
     ]
 
     function drawPath( myRoute: Point[], ctx: CanvasRenderingContext2D) {
         if (myRoute.length > 0) {
-            ctx.lineWidth = 5;
+            ctx.lineWidth = 3;
             ctx.strokeStyle = '#009ca6';
             ctx.moveTo(myRoute[0].x, myRoute[0].y)
             for (let i = 1; i < myRoute.length; i++) {
@@ -65,7 +70,7 @@ const Canvas: React.FC<{routeName: string, key: string}> = ({routeName, key} : {
             }
         }
     }, []);
-    return <canvas ref={canvasRef} height={1280 / 2} width={1280 / 2}></canvas>;
+    return <canvas ref={canvasRef} height={640} width={640} className='w-[calc(100vh-57px)] h-[calc(100vh-57px)]'></canvas>;
 };
 
 export default Canvas;
