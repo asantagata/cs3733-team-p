@@ -42,7 +42,6 @@ const Canvas: React.FC<{routeName: string, key: string}> = ({routeName, key} : {
             for (let i = 1; i < myRoute.length; i++) {
                 ctx.lineTo(myRoute[i].x, myRoute[i].y);
                 ctx.stroke();
-
                 ctx.moveTo(myRoute[i].x, myRoute[i].y);
             }
             ctx.strokeStyle = '#66c3c9';
