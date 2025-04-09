@@ -44,6 +44,15 @@ const Canvas: React.FC<{routeName: string, key: string}> = ({routeName, key} : {
                 ctx.stroke();
                 ctx.moveTo(myRoute[i].x, myRoute[i].y);
             }
+            ctx.strokeStyle = '#66c3c9';
+            ctx.fillStyle = '#66c3c9';
+            for (let i = 0; i < myRoute.length; i++) {
+
+                ctx.beginPath();
+                ctx.arc(myRoute[i].x, myRoute[i].y, 3, 0, 2 * Math.PI);
+                ctx.fill();
+                ctx.stroke();
+            }
         }
     }
 
