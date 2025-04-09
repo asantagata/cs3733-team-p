@@ -15,7 +15,7 @@ const Map: FC = () => {
         lng: -71.2665491,
     };
 
-    const [tabState, setTabState] = useState(false);
+    const [tabState, setTabState] = useState(true);
     const [userLocation, setUserLocation] = useState(hospitalLocation);
     const [loading, setLoading] = useState(true);
 
