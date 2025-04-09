@@ -23,19 +23,21 @@ const RequestTable: FC<Props> = ({
             <table className="m-auto">
                 <thead>
                     <tr>
-                        <th className={td}>Description/Request</th>
+                        <th className={td}>Type</th>
                         <th className={td}>Location</th>
                         <th className={td}>Expected Time</th>
                         <th className={td}>Assigned Employee</th>
+                        <th className={td}>Description/Request</th>
                     </tr>
                 </thead>
                 <tbody>
                     {...requests.map((r) => (
                         <tr className="odd:bg-gray-50">
-                            <td className={td}>{r.issueDescription? r.issueDescription : ''}</td>
+                            {/*<td className={td}>{r.requestType}</td>*/}
                             <td className={td}>{r.locationName ? r.locationName : r.otherLocationName}</td>
                             <td className={td}>{r.expectedTime}</td>
                             <td className={td}>{r.username}</td>
+                            <td className={td}>{r.issueDescription? r.issueDescription : ''}</td>
                         </tr>
                     ))}
                 </tbody>
