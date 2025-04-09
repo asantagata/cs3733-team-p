@@ -86,8 +86,10 @@ const Map: FC = () => {
                     )}
                 </APIProvider>
             ) : (
-                <div className='mx-auto my-0 '>
-                    <Canvas routeName={routeName} key={routeName} />
+                <div className='bg-[#C3F1D5] w-full'>
+                    <div className='mx-auto my-0 w-fit'>
+                        <Canvas routeName={routeName} key={routeName} />
+                    </div>
                 </div>
             )}
         </main>
