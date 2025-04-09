@@ -22,6 +22,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     });
 
     const validLogins: User[] = [
+        { username: 'admin', password: 'admin', firstName: 'Admin' },
         { username: 'jjburke', password: 'j', firstName: 'Jack' },
         { username: 'ccorpuz1', password: 'c', firstName: 'Caleb' },
         { username: 'madunn', password: 'm', firstName: 'Matt' },
