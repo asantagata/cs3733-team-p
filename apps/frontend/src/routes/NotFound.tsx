@@ -1,4 +1,5 @@
 import { FC } from 'react';
+import Canvas from '../components/Canvas.tsx';
 import H from '../components/H';
 import { Link } from 'react-router-dom';
 import Button from '../components/Button';
