@@ -25,7 +25,7 @@ const Canvas: React.FC<{routeName: string, key: string}> = ({routeName, key} : {
 
     const coords20R: Point[] = [
         {x: 300, y: 550}, // origin (outside ping)
-        {x: 639, y: 350},
+        {x: 642, y: 350},
         {x: 637, y: 260},
         {x: 600, y: 300},
         {x: 613, y: 315},
@@ -64,7 +64,7 @@ const Canvas: React.FC<{routeName: string, key: string}> = ({routeName, key} : {
                 const image = new Image();
                 image.src = Map;
                 image.onload = () => {
-                    ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+                    ctx.drawImage(image, 0, 0, 640, 640);
                 }
 
                 if (routeName == '22') {
@@ -79,7 +79,7 @@ const Canvas: React.FC<{routeName: string, key: string}> = ({routeName, key} : {
             }
         }
     }, []);
-    return <canvas ref={canvasRef} height={640} width={640} className='w-[calc(100vh-57px)] h-[calc(100vh-57px)]'></canvas>;
+    return <canvas ref={canvasRef} height={640} width={650} className='w-[calc(100vh-57px)] h-[calc(100vh-57px)]'></canvas>;
 };
 
 export default Canvas;
