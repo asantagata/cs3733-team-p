@@ -88,7 +88,7 @@ const Directory: FC<Props> = ({ onSelect }) => {
     );
 
     return (
-        <div className="flex flex-col h-[calc(100vh-57px)] min-w-1/5 border-r border-gray-200">
+        <div className="bg-white flex flex-col h-[calc(100vh-57px)] min-w-1/5 border-r border-gray-200">
             <div className="flex flex-col p-4 gap-2">
                 <div className="flex items-center justify-between">
                     <H variant={5} text="Directory" />

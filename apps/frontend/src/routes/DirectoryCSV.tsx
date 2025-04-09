@@ -190,8 +190,9 @@ const ImportDisplay: React.FC = () => {
                         <Button
                             onClick={handleImportClick}
                             text="Import CSV"
-                            variant="regular"
+                            variant="flat"
                             type="button"
+                            className='bg-gray-50'
                         />
                         <input
                             type="file"
@@ -204,8 +205,9 @@ const ImportDisplay: React.FC = () => {
                         <Button
                             onClick={handleExport}
                             text="Export CSV"
-                            variant="regular"
+                            variant="flat"
                             type="button"
+                            className='bg-gray-50'
                         />
 
                         {data.length > 0 && (
