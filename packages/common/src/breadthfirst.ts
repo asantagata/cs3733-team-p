@@ -1,124 +1,93 @@
 import { API_ROUTES } from 'common/src/constants.ts';
 
-// TESTING
-// To test, select the 'current file' run option and run it normally (not yarn dev)
-// You can change the start and end nodes manually at the start of the function
-
-
-
-
-// Class for a connection
-interface Connection {
-    connectedNodeId: number;
-    distance: number;
-}
-
 // Class for a Node object
-interface Node {
+export interface Node {
     id: number;
     xCoord: number;
     yCoord: number;
-    connections: Connection[];
 }
 
-/*
-    Hardcoded array of nodes to start with
-    It should be noted that breadth first search is NOT optimized to find the FASTEST path, only the FIRST path it finds
-    That being said, changing the distances in the connections does NOT alter the path, but changing the ORDER of the connections as well as the ENDPOINTS will.
-*/
+export interface Edge {
+    node1: Node;
+    node2: Node;
+    length: number;
+}
 
 
-export const nodes: Node[] = [
-    {id: 0, xCoord: 0, yCoord: 0, connections: [
-            {connectedNodeId: 1, distance: 2},
-            {connectedNodeId: 2, distance: 4}
-        ]},
-    {id: 1, xCoord: 1, yCoord: 1, connections: [
-            {connectedNodeId: 0, distance: 2},
-            {connectedNodeId: 2, distance: 3},
-        ]},
-    {id: 2, xCoord: 0, yCoord: 0, connections: [
-            {connectedNodeId: 0, distance: 4},
-            {connectedNodeId: 1, distance: 3},
-            {connectedNodeId: 3, distance: 2},
-            {connectedNodeId: 4, distance: 4}
-        ]},
-    {id: 3, xCoord: 0, yCoord: 0, connections: [
-            {connectedNodeId: 2, distance: 2},
-            {connectedNodeId: 4, distance: 1},
-        ]},
-    {id: 4, xCoord: 0, yCoord: 0, connections: [
-            {connectedNodeId: 2, distance: 4},
-            {connectedNodeId: 3, distance: 1},
-        ]},
+
+ export const nodes: Node[] = [
+    {id: 0, xCoord: 299, yCoord: 555},
+    {id: 1, xCoord: 305, yCoord: 382},
+    {id: 2, xCoord: 248, yCoord: 387},
+    {id: 3, xCoord: 300, yCoord: 500},
+    {id: 4, xCoord: 387, yCoord: 400},
+    {id: 5, xCoord: 642, yCoord: 350},
+    {id: 6, xCoord: 637, yCoord: 260},
+    {id: 7, xCoord: 600, yCoord: 300},
+    // Test
+    {id: 8, xCoord: 800, yCoord: 300}
 ]
 
-
+export const edges: Edge[] = [
+    {node1: nodes[0], node2: nodes[1], length: 2},
+    {node1: nodes[0], node2: nodes[3], length: 4},
+    {node1: nodes[0], node2: nodes[5], length: 4},
+    {node1: nodes[1], node2: nodes[2], length: 4},
+    {node1: nodes[3], node2: nodes[4], length: 4},
+    {node1: nodes[5], node2: nodes[6], length: 4},
+    {node1: nodes[6], node2: nodes[7], length: 4}
+]
 
 // Returns an array of ids representing the fastest path from start to finish
-function BreadthFirstSearch(startNode: Node, endNode: Node, nodes:Node[]) {
+function BreadthFirstSearchStart(startId: number, endId: number, nodes: Node[], edges: Edge[]) {
 
-    /*
-    // For testing purposes, these variables define the start and end points of the search
-    const startNode: Node = nodes[3];
-    const endNode: Node = nodes[3];
-     */
-
-    // FIFO array of visited nodes
-    // Use nextNodes.shift() to pop the first element of the array
-    // Use push to add a new element to the end of the array
-    let nextNodes: Node[] = [];
-
-    // Array storing the order in which the nodes were visited
-    let visitOrder: number[] = [];
-
-    // Starting node add to queue
-    nextNodes.push(startNode);
-
-    // Current node
-    let curNode: Node;
-
-    if (startNode == endNode) {
-        visitOrder.push(startNode.id);
-        return visitOrder;
+    interface Connection {
+        connected: Node[];
     }
 
-    // Setup for infinite loop
-    let loop: number = 1;
-    outerLoop: while (loop == 1) {
+    function BFS(curId: number, endId: number, adjList: Connection[], visited: number[], path: number[]): number[] {
+        const empty: number[] = [];
 
-        // Pop next item in queue and visit it
-        curNode = (nextNodes.shift() as Node);
-        visitOrder.push(curNode.id);
+        if (curId === endId) {
+            visited.push(curId);
+            return [...path, curId];
+        }
 
-        for (let i = 0; i < curNode.connections.length; i++) {
-            for (let j = 0; j < visitOrder.length; j++) {
-                if (curNode.connections[i].connectedNodeId == endNode.id) {
-                    visitOrder.push(curNode.connections[i].connectedNodeId);
-                    break outerLoop;
-                }
-                if (visitOrder[j] != curNode.connections[i].connectedNodeId) {
-                    nextNodes.push(nodes[curNode.connections[i].connectedNodeId]);
+        if (!visited.includes(curId)) {
+            visited.push(curId);
+            for (let i = 0; i < adjList[curId].connected.length; i++) {
+                let newPath = BFS(adjList[curId].connected[i].id, endId, adjList, visited, [...path, curId])
+                if (newPath.length != 0) {
+                    return newPath;
                 }
             }
         }
-
-
+        return empty;
     }
 
-    // Array of coordinates
-    let coords = [];
-    const visitLength = visitOrder.length;
 
-    // Converts the visited ids into visited coordinates and stores them as objects in coords
-    for (let i = 0; i < visitLength; i++) {
-        let newCoord = nodes[visitOrder.shift() as number];
-        let x = newCoord.xCoord;
-        let y = newCoord.yCoord;
-        coords.push({x, y});
+    if (startId === endId) {
+        return [nodes[startId]];
     }
 
-    return coords;
+    let adjList: Connection[] = new Array<Connection>(nodes.length)
+    for (let i = 0; i < nodes.length; i++) {
+        adjList[i] = {connected: []}
+    }
+
+
+
+    for (let i = 0; i < edges.length; i++) {
+        let node1 = edges[i].node1;
+        let node2 = edges[i].node2;
+        adjList[node1.id].connected.push(node2);
+        adjList[node2.id].connected.push(node1);
+    }
+
+    let visited: number[] = [];
+    let path: number[] = [];
+
+    return BFS(startId, endId, adjList, visited, path).map((i) => nodes[i]);
 }
 
-export default BreadthFirstSearch;
+export default BreadthFirstSearchStart;
