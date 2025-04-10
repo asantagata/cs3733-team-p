@@ -36,7 +36,61 @@ export const edges: Edge[] = [
     {node1: nodes[6], node2: nodes[7], length: 4}
 ]
 
-// Returns an array of ids representing the fastest path from start to finish
+function BreadthFirstSearch(startNode: Node, endNode: Node, nodes: Node[], edges: Edge[]) {
+
+    interface Connection {
+        connected: Node[];
+    }
+
+    if (startNode === endNode) {
+        return [startNode];
+    }
+
+    let adjList: Connection[] = new Array<Connection>(nodes.length)
+    for (let i = 0; i < nodes.length; i++) {
+        adjList[i] = {connected: []}
+    }
+
+    for (let i = 0; i < edges.length; i++) {
+        let node1 = edges[i].node1;
+        let node2 = edges[i].node2;
+        adjList[node1.id].connected.push(node2);
+        adjList[node2.id].connected.push(node1);
+    }
+
+    let visited: Node[] = [startNode];
+    let queue: Node[] = [startNode];
+    let curNode: Node;
+    let prevNodes: Node[] = new Array<Node>(nodes.length);
+    prevNodes[0] = startNode;
+    while (queue.length > 0) {
+        curNode = queue.shift() as Node;
+
+        for (let i = 0; i < adjList[curNode.id].connected.length; i++) {
+            if (!visited.includes(adjList[curNode.id].connected[i])) {
+                queue.push(adjList[curNode.id].connected[i]);
+                visited.push(adjList[curNode.id].connected[i]);
+                prevNodes[adjList[curNode.id].connected[i].id] = curNode
+            }
+        }
+    }
+
+    curNode = endNode;
+    let path: Node[] = [];
+    for (let i = 0; i < visited.length; i++) {
+        path.unshift(curNode);
+        if (curNode === startNode) {
+            break;
+        }
+        curNode = prevNodes[curNode.id];
+    }
+
+    return path;
+
+}
+console.log(BreadthFirstSearch(nodes[0], nodes[7], nodes, edges));
+
+/*
 function BreadthFirstSearchStart(startId: number, endId: number, nodes: Node[], edges: Edge[]) {
 
     interface Connection {
@@ -86,6 +140,8 @@ function BreadthFirstSearchStart(startId: number, endId: number, nodes: Node[], 
     let path: number[] = [];
 
     return BFS(startId, endId, adjList, visited, path).map((i) => nodes[i]);
-}
 
-export default BreadthFirstSearchStart;
+
+}
+*/
+export default BreadthFirstSearch;
