@@ -24,8 +24,6 @@ export interface Edge {
     {id: 5, xCoord: 642, yCoord: 350},
     {id: 6, xCoord: 637, yCoord: 260},
     {id: 7, xCoord: 600, yCoord: 300},
-    // Test
-    {id: 8, xCoord: 800, yCoord: 300}
 ]
 
 export const edges: Edge[] = [

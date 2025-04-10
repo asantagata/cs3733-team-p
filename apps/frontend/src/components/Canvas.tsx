@@ -1,53 +1,37 @@
 import React, { useRef, useState, useEffect } from 'react';
 import Map from '../assets/FloorPlan.svg'
+import { Node, nodes, Edge, edges } from '../../../../packages/common/src/breadthfirst.ts';
+import BreadthFirstSearchStart from '../../../../packages/common/src/breadthfirst.ts';
 
 const Canvas: React.FC<{routeName: string, key: string}> = ({routeName, key} : {routeName: string, key: string}) => {
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
     const canvasCtxRef = React.useRef<CanvasRenderingContext2D | null>(null);
-    const [myRoute, setMyRoute] = useState<Point[]>([])
     const resolution = 2;
 
-    interface Point {
-        x: number;
-        y: number;
+    const parkingLot: Node = nodes[0];
+    const kiosk22: Node = nodes[2];
+    const kiosk20L: Node = nodes[4];
+    const kiosk20R: Node = nodes[7];
+
+    function BFSLocal(start: Node, end: Node): Node[] {
+        return BreadthFirstSearchStart(start.id, end.id, nodes, edges);
     }
 
-    const originNode: Point = {x: 299, y: 555}
-
-    const coords22: Point[] = [
-        originNode, // origin (outside ping)
-        {x: 305, y: 382}, // point on path to left ping
-        {x: 248, y: 387} // 22 ping
-    ]
-
-    const coords20L: Point[] = [
-        originNode, // origin (outside ping)
-        {x: 300, y: 500},
-        {x: 387, y: 400} // 20L ping
-    ]
-
-    const coords20R: Point[] = [
-        originNode, // origin (outside ping)
-        {x: 642, y: 350},
-        {x: 637, y: 260},
-        {x: 600, y: 300} // 20R ping
-    ]
-
-    function drawPath( myRoute: Point[], ctx: CanvasRenderingContext2D) {
+    function drawPath( myRoute: Node[], ctx: CanvasRenderingContext2D) {
         if (myRoute.length > 0) {
             ctx.lineWidth = 3 * resolution;
             ctx.strokeStyle = '#009ca6';
-            ctx.moveTo(myRoute[0].x * resolution, myRoute[0].y * resolution);
+            ctx.moveTo(myRoute[0].xCoord * resolution, myRoute[0].yCoord * resolution);
             for (let i = 1; i < myRoute.length; i++) {
-                ctx.lineTo(myRoute[i].x * resolution, myRoute[i].y * resolution);
+                ctx.lineTo(myRoute[i].xCoord * resolution, myRoute[i].yCoord * resolution);
                 ctx.stroke();
-                ctx.moveTo(myRoute[i].x * resolution, myRoute[i].y * resolution);
+                ctx.moveTo(myRoute[i].xCoord * resolution, myRoute[i].yCoord * resolution);
             }
             ctx.strokeStyle = '#66c3c9';
             ctx.fillStyle = '#66c3c9';
             for (let i = 0; i < myRoute.length; i++) {
                 ctx.beginPath();
-                ctx.arc(myRoute[i].x * resolution, myRoute[i].y * resolution, 5 * resolution, 0, 2 * Math.PI);
+                ctx.arc(myRoute[i].xCoord * resolution, myRoute[i].yCoord * resolution, 5 * resolution, 0, 2 * Math.PI);
                 ctx.fill();
                 ctx.stroke();
             }
@@ -65,11 +49,11 @@ const Canvas: React.FC<{routeName: string, key: string}> = ({routeName, key} : {
                     ctx.drawImage(image, 0, 0, 640 * resolution, 640 * resolution);
 
                     if (routeName == '22') {
-                        drawPath(coords22, ctx);
+                        drawPath(BFSLocal(parkingLot, kiosk22), ctx);
                     } else if (routeName == '20L') {
-                        drawPath(coords20L, ctx);
+                        drawPath(BFSLocal(parkingLot, kiosk20L), ctx);
                     } else if (routeName == '20R') {
-                        drawPath(coords20R, ctx);
+                        drawPath(BFSLocal(parkingLot, kiosk20R), ctx);
                     } else {
                         drawPath([], ctx);
                     }
