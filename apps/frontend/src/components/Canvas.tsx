@@ -1,7 +1,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import Map from '../assets/FloorPlan.svg'
 import { Node, nodes, Edge, edges } from '../../../../packages/common/src/breadthfirst.ts';
-import BreadthFirstSearchStart from '../../../../packages/common/src/breadthfirst.ts';
+import BreadthFirstSearch from '../../../../packages/common/src/breadthfirst.ts';
 
 const Canvas: React.FC<{routeName: string, key: string}> = ({routeName, key} : {routeName: string, key: string}) => {
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -14,7 +14,7 @@ const Canvas: React.FC<{routeName: string, key: string}> = ({routeName, key} : {
     const kiosk20R: Node = nodes[7];
 
     function BFSLocal(start: Node, end: Node): Node[] {
-        return BreadthFirstSearchStart(start.id, end.id, nodes, edges);
+        return BreadthFirstSearch(start, end, nodes, edges);
     }
 
     function drawPath( myRoute: Node[], ctx: CanvasRenderingContext2D) {
