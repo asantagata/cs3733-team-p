@@ -1,0 +1,45 @@
+import { FC, MouseEvent, JSX } from 'react';
+
+interface MapButtonProps {
+    text1?: string;
+    text2?: string;
+    onClick1?: (event: MouseEvent<HTMLButtonElement>) => void;
+    onClick2?: (event: MouseEvent<HTMLButtonElement>) => void;
+    className1?: string;
+    className2?: string;
+    background?: string;
+}
+
+const MapButton: FC<MapButtonProps> = ({
+                                           text1,
+                                           text2,
+                                           onClick1,
+                                           onClick2,
+                                           className1,
+                                           className2,
+                                           background,
+                                       }) => {
+    const style = 'font-bold transition-colors duration-200 px-4 py-2 text-white bg-accent-500 hover:bg-accent-400';
+
+    return (
+        <>
+            <div className={`${background}`}></div>
+            <button
+                className={`rounded-l-lg ${style} ${className1}`}
+                type="button"
+                onClick={onClick1}
+            >
+                {text1 && <span>{text1}</span>}
+            </button>
+            <button
+                className={`rounded-r-lg ${style} ${className2}`}
+                type="button"
+                onClick={onClick2}
+            >
+                {text2 && <span>{text2}</span>}
+            </button>
+        </>
+    );
+};
+
+export default MapButton;
