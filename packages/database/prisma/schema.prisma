@@ -18,39 +18,58 @@ model Employee {
   firstName      String?
   lastName       String?
   role           String?
-  ServiceRequest ServiceRequest[]
+    assignedServiceRequests  ServiceRequest[]
 }
 
 model ServiceRequest {
   id               Int               @id @default(autoincrement())
   locationName     String?
-  location         HospitalLocation? @relation(fields: [locationName], references: [name], onDelete: Cascade)
-  otherLocationName String?
+  priority         String
   expectedTime     DateTime?
-  isFulfilled      Boolean?
+  status           String
+  description      String?
   createdTime      DateTime          @default(now())
-  username         String?
-  employee         Employee?         @relation(fields: [username], references: [username], onDelete: Cascade)
-  MedicalEquipment MedicalEquipment?
-  Sanitation       Sanitation?
+  createdUsername  String
+  assignedUsername String?
+  assignedTo       Employee?    @relation(fields: [assignedUsername], references: [username], onDelete: Cascade)
+
+  EquipmentRequest   EquipmentRequest?
+  SanitationRequest  SanitationRequest?
+  SecurityRequest    SecurityRequest?
+  InterpreterRequest InterpreterRequest?
 }
 
-model MedicalEquipment {
+model EquipmentRequest {
   request_id Int            @id
   equipment  String
+  reservationDuration Int
   request    ServiceRequest @relation(fields: [request_id], references: [id])
 }
 
-model Sanitation {
+model SanitationRequest {
   request_id                 Int            @id
-  issueDescription           String
+  hazardType String
+  hazardLevel String
   request                    ServiceRequest @relation(fields: [request_id], references: [id])
 }
+model SecurityRequest {
+    request_id Int @id
+    threatLevel String
+    threatType String
+    request ServiceRequest @relation(fields: [request_id], references: [id])
+}
+
+model InterpreterRequest {
+    request_id Int @id
+    languageFrom String
+    request ServiceRequest @relation(fields: [request_id], references: [id])
+}
+
+
 model HospitalLocation {
   department String?
   name       String  @id
   floor      Int
   building   String
   side       String?
-  ServiceRequest ServiceRequest[]
 }
