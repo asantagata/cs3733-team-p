@@ -13,6 +13,7 @@ import Assigned from './routes/Assigned.tsx';
 import RequestData from './routes/RequestData.tsx';
 import DirectoryCSV from './routes/DirectoryCSV.tsx';
 import DirectoryView from './routes/DirectoryView.tsx';
+import Editor from './routes/Editor.tsx';
 
 const ProtectedRoute: FC = () => {
     const { isAuthenticated } = useAuth();
@@ -36,6 +37,7 @@ const App: FC = () => (
                     <Route path="/requestdata" element={<RequestData />} />
                     <Route path="/directory/csv" element={<DirectoryCSV />} />
                     <Route path="/directory/view" element={<DirectoryView />} />
+                    <Route path="/editor" element={<Editor />} />
                 </Route>
 
                 <Route path="*" element={<NotFound />} />

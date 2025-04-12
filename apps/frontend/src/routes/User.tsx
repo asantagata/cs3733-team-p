@@ -26,8 +26,15 @@ const User: FC = () => {
                                 type="submit"
                                 variant="suggested"
                                 text="View CSV"
-                                className="m-auto"
+                                className="mr-1 mt-1"
                             />
+                        </Link>
+                        <Link to='/editor'>
+                            <Button
+                                type='submit'
+                                variant='suggested'
+                                text='Edit nodes'
+                                className='ml-1 mt-1' />
                         </Link>
                     </div>
                 } />
