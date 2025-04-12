@@ -8,7 +8,7 @@ router.get('/', async (req: Request, res: Response) => {
     try {
         const serviceRequests = await PrismaClient.serviceRequest.findMany({
             where: {
-                username: {
+                assignedUsername: {
                     not: null,
                 },
             },
