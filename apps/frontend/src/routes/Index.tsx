@@ -1,13 +1,15 @@
-import { FC } from 'react';
+import { FC, useState } from 'react';
 import Splash from '../assets/splash2.jpg';
 import H from '../components/H';
 import Button from '../components/Button.tsx';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../components/AuthContext.tsx';
+import LoginForm from '../components/LoginForm.tsx';
 import Logo from '../assets/logo.svg?react';
 
 const Index: FC = () => {
     const { isAuthenticated, user } = useAuth();
+    const [showingForm, setShowingForm] = useState(false);
 
     return (
         <main className="text-center">
@@ -27,16 +29,20 @@ const Index: FC = () => {
                 {isAuthenticated ? (
                     <></>
                 ) : (
-                    <Link className="mt-10" to="/login">
-                        <Button
-                            type="button"
-                            variant="suggested"
-                            rounded={true}
-                            text="Log In to My Account"
-                        />
-                    </Link>
+                    <Button
+                        type="button"
+                        variant="suggested"
+                        rounded={true}
+                        text="Log In to My Account"
+                        onClick={() => setShowingForm(true)}
+                    />
                 )}
             </div>
+            {showingForm && <div className='bg-[#0007] fixed w-full h-full flex items-center center justify-center'>
+                <LoginForm onCancel={() => {
+                    setShowingForm(false);
+                }} />
+            </div>}
         </main>
     );
 };
