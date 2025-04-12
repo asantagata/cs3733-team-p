@@ -2,7 +2,6 @@ import React, { useRef, useState } from 'react';
 import Button from '../components/Button.tsx';
 import Table from '../components/Table.tsx';
 import Card from '../components/Card.tsx';
-import { useAuth } from '../components/AuthContext.tsx';
 import { API_ROUTES } from 'common/src/constants.ts';
 
 // define interface for a CSV row
@@ -19,8 +18,6 @@ interface CSVData {
 */
 
 const ImportDisplay: React.FC = () => {
-    const { isAuthenticated } = useAuth();
-
     const fileInputRef = useRef<HTMLInputElement>(null); //create a refer to the hidden input file
     const [data, setData] = useState<CSVData[]>([]); // state store parsed CSV rows
     const [headers, setHeaders] = useState<string[]>([]); //state store header
@@ -182,66 +179,60 @@ const ImportDisplay: React.FC = () => {
 
     return (
         <main className="p-10">
-            {isAuthenticated ? (
-                <div className="p-6">
-                    <h1 className="text-2xl font-bold mb-4">Import and Export CSV</h1>
+            <div className="p-6">
+                <h1 className="text-2xl font-bold mb-4">Import and Export CSV</h1>
 
-                    <div className="mb-4 flex flex-row gap-2">
-                        <Button
-                            onClick={handleImportClick}
-                            text="Import CSV"
-                            variant="flat"
-                            type="button"
-                            className='bg-gray-50'
-                        />
-                        <input
-                            type="file"
-                            accept=".csv"
-                            ref={fileInputRef}
-                            onChange={handleFileChange}
-                            className="hidden"
-                        />
+                <div className="mb-4 flex flex-row gap-2">
+                    <Button
+                        onClick={handleImportClick}
+                        text="Import CSV"
+                        variant="flat"
+                        type="button"
+                        className="bg-gray-50"
+                    />
+                    <input
+                        type="file"
+                        accept=".csv"
+                        ref={fileInputRef}
+                        onChange={handleFileChange}
+                        className="hidden"
+                    />
 
-                        <Button
-                            onClick={handleExport}
-                            text="Export CSV"
-                            variant="flat"
-                            type="button"
-                            className='bg-gray-50'
-                        />
-
-                        {data.length > 0 && (
-                            <Button
-                                onClick={() => sendDataToBackend(data)}
-                                text="Submit data"
-                                variant="suggested"
-                                type="button"
-                            />
-                        )}
-                    </div>
-
-                    {backendMessage && (
-                        <p
-                            className={`text-sm mt-2 ${isError ? 'text-red-600' : 'text-green-600'}`}
-                        >
-                            {backendMessage}
-                        </p>
-                    )}
+                    <Button
+                        onClick={handleExport}
+                        text="Export CSV"
+                        variant="flat"
+                        type="button"
+                        className="bg-gray-50"
+                    />
 
                     {data.length > 0 && (
-                        <Card className="m-auto w-fit z-0 overflow-x-auto">
-                            <Table
-                                headers={headers.map((x) =>
-                                    x.replace(/^\w| \w/g, (match) => match.toUpperCase())
-                                )}
-                                elements={data.map((row) => headers.map((header) => row[header]))}
-                            />
-                        </Card>
+                        <Button
+                            onClick={() => sendDataToBackend(data)}
+                            text="Submit data"
+                            variant="suggested"
+                            type="button"
+                        />
                     )}
                 </div>
-            ) : (
-                <></>
-            )}
+
+                {backendMessage && (
+                    <p className={`text-sm mt-2 ${isError ? 'text-red-600' : 'text-green-600'}`}>
+                        {backendMessage}
+                    </p>
+                )}
+
+                {data.length > 0 && (
+                    <Card className="m-auto w-fit z-0 overflow-x-auto">
+                        <Table
+                            headers={headers.map((x) =>
+                                x.replace(/^\w| \w/g, (match) => match.toUpperCase())
+                            )}
+                            elements={data.map((row) => headers.map((header) => row[header]))}
+                        />
+                    </Card>
+                )}
+            </div>
         </main>
     );
 };
