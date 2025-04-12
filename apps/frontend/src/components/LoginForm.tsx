@@ -6,7 +6,7 @@ import Input from './Input';
 import Button from './Button';
 import H from './H.tsx';
 
-const LoginForm: FC<{onCancel: () => void}> = ({onCancel}: {onCancel: () => void}) => {
+const LoginForm: FC<{ onCancel: () => void }> = ({ onCancel }: { onCancel: () => void }) => {
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const navigate = useNavigate();
@@ -58,9 +58,9 @@ const LoginForm: FC<{onCancel: () => void}> = ({onCancel}: {onCancel: () => void
                     className={inputClassName}
                 />
                 <p className={invalidMsgClassName}>Invalid login</p>
-                <div className='grid grid-cols-2 w-100% gap-4'>
-                    <Button variant='regular' text='Cancel' className='mt-2' onClick={onCancel} />
-                    <Button type="submit" variant="suggested" text="Login" className="mt-2" />
+                <div className="grid grid-cols-2 gap-4 mt-2">
+                    <Button type="button" variant="regular" text="Cancel" onClick={onCancel} />
+                    <Button type="submit" variant="suggested" text="Login" />
                 </div>
             </form>
         </Card>

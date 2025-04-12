@@ -2,7 +2,6 @@ import { FC, useState } from 'react';
 import Splash from '../assets/splash2.jpg';
 import H from '../components/H';
 import Button from '../components/Button.tsx';
-import { Link } from 'react-router-dom';
 import { useAuth } from '../components/AuthContext.tsx';
 import LoginForm from '../components/LoginForm.tsx';
 import Logo from '../assets/logo.svg?react';
@@ -25,11 +24,10 @@ const Index: FC = () => {
                     variant={1}
                     text={`Welcome${isAuthenticated ? ', ' + user?.firstName : ''}!`}
                 ></H>
-                <H className="text-accent-50 mt-8" variant={4} text={'Mass General Brigham'}></H>
-                {isAuthenticated ? (
-                    <></>
-                ) : (
+                <H className="text-accent-50 mt-6" variant={4} text={'Mass General Brigham'}></H>
+                {!isAuthenticated && (
                     <Button
+                        className="mt-8"
                         type="button"
                         variant="suggested"
                         rounded={true}
@@ -38,11 +36,15 @@ const Index: FC = () => {
                     />
                 )}
             </div>
-            {showingForm && <div className='bg-[#0007] fixed w-full h-full flex items-center center justify-center'>
-                <LoginForm onCancel={() => {
-                    setShowingForm(false);
-                }} />
-            </div>}
+            {showingForm && (
+                <div className="bg-black/40 fixed top-0 z-10 w-full h-full flex items-center justify-center">
+                    <LoginForm
+                        onCancel={() => {
+                            setShowingForm(false);
+                        }}
+                    />
+                </div>
+            )}
         </main>
     );
 };
