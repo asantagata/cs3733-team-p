@@ -6,7 +6,6 @@ import { Home, Map, SquareMenu, CircleUser } from 'lucide-react';
 
 const Nav: FC = () => {
     const { isAuthenticated, user } = useAuth();
-    if (!isAuthenticated) return null;
 
     const a: string =
         'flex flex-col p-1 gap-0 rounded-lg items-center text-xs bg-accent-500 hover:bg-accent-600 active:bg-accent-700 transition-colors duration-200 sm:flex-row sm:p-2 sm:gap-1 sm:text-base';
@@ -14,7 +13,7 @@ const Nav: FC = () => {
 
     return (
         <nav
-            className={`grid grid-cols-[3fr_1fr] p-1 gap-1 sticky top-0 z-10 font-bold text-white bg-accent-500 sm:grid-cols-[1fr_3fr_1fr] sm:p-2 sm:gap-2`}
+            className={`grid ${isAuthenticated ? 'grid-cols-[3fr_1fr]' : 'grid-cols-1'} p-1 gap-1 sticky top-0 z-10 font-bold text-white bg-accent-500 sm:grid-cols-[1fr_3fr_1fr] sm:p-2 sm:gap-2`}
         >
             <Link to="/" className="hidden justify-self-start sm:block">
                 <Logo width={40} height={40} className="fill-nav-logo" />
@@ -28,15 +27,19 @@ const Nav: FC = () => {
                     <Map />
                     <span>Map</span>
                 </Link>
-                <Link to="/requestdata" className={centerA}>
-                    <SquareMenu />
-                    <span>Requests</span>
-                </Link>
+                {isAuthenticated && (
+                    <Link to="/requestdata" className={centerA}>
+                        <SquareMenu />
+                        <span>Requests</span>
+                    </Link>
+                )}
             </div>
-            <Link to="/user" className={`${a} sm:justify-self-end`}>
-                <CircleUser />
-                <span>{user?.firstName}</span>
-            </Link>
+            {isAuthenticated && (
+                <Link to="/user" className={`${a} sm:justify-self-end`}>
+                    <CircleUser />
+                    <span>{user?.firstName}</span>
+                </Link>
+            )}
         </nav>
     );
 };
