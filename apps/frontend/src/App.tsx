@@ -25,9 +25,9 @@ const App: FC = () => (
             <Nav />
             <Routes>
                 <Route path="/" element={<Index />} />
+                <Route path="/map" element={<Map />} />
 
                 <Route element={<ProtectedRoute />}>
-                    <Route path="/map" element={<Map />} />
                     <Route path="/requests" element={<Requests />} />
                     <Route path="/user" element={<User />} />
                     <Route path="/employee" element={<Employee />} />
