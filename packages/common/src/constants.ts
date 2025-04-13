@@ -1,7 +1,9 @@
 export const API_ROUTES = {
     HEALTHCHECK: '/api/healthcheck',
     MEDICALEQUIPMENTREQUEST: '/api/medicalequipmentrequest',
-    SANITATION: '/api/sanitationrequest',
+    SANITATIONREQUEST: '/api/santationrequest',
+    SECURITYREQUEST: '/api/securityrequest',
+    INTERPRETERREQUEST: '/api/interpreterrequest',
     EMPLOYEE: '/api/employee',
     LOGIN: '/api/employee/login',
     SERVICEREQUEST: '/api/servicereqs',
