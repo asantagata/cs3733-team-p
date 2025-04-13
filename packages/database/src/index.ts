@@ -43,7 +43,7 @@ async function main() {
     await prisma.serviceRequest.createMany({
         data: [
             {
-                id: 1,
+                //id: 1,
                 locationName: 'Audiology',
                 priority: 'Low',
                 expectedTime: new Date(),
@@ -54,7 +54,7 @@ async function main() {
                 assignedUsername: 'jjburke'
             },
             {
-                id: 2,
+                //id: 2,
                 locationName: 'Allergy',
                 priority: 'Medium',
                 expectedTime: new Date(),
@@ -65,7 +65,7 @@ async function main() {
                 assignedUsername: 'menicolas'
             },
             {
-                id: 3,
+                //id: 3,
                 locationName: 'Janitor Closet',
                 priority: 'Low',
                 expectedTime: new Date(),
@@ -76,7 +76,7 @@ async function main() {
                 assignedUsername: null
             },
             {
-                id: 4,
+                //id: 4,
                 locationName: 'Audiology',
                 priority: 'Emergency',
                 expectedTime: new Date(),
@@ -87,7 +87,7 @@ async function main() {
                 assignedUsername: 'jjburke'
             },
             {
-                id: 5,
+                //id: 5,
                 locationName: 'East Annex',
                 priority: 'Emergency',
                 expectedTime: new Date(),
@@ -98,7 +98,7 @@ async function main() {
                 assignedUsername: null
             },
             {
-                id: 6,
+                //id: 6,
                 locationName: 'Podiatry',
                 priority: 'High',
                 expectedTime: new Date(),
@@ -109,7 +109,7 @@ async function main() {
                 assignedUsername: 'jrperveiler'
             },
             {
-                id: 7,
+                //id: 7,
                 locationName: 'Plastic Surgery',
                 priority: 'High',
                 expectedTime: new Date(),
@@ -120,7 +120,7 @@ async function main() {
                 assignedUsername: null
             },
             {
-                id: 8,
+                //id: 8,
                 locationName: 'Cardiac Rehab',
                 priority: 'Low',
                 expectedTime: new Date(),
@@ -131,7 +131,7 @@ async function main() {
                 assignedUsername: 'ztong'
             },
             {
-                id: 9,
+                //id: 9,
                 locationName: 'Pharmacy',
                 priority: 'Medium',
                 expectedTime: new Date(),
@@ -142,7 +142,7 @@ async function main() {
                 assignedUsername: null
             },
             {
-                id: 10,
+                //id: 10,
                 locationName: 'Cardiac Rehab',
                 priority: 'Medium',
                 expectedTime: new Date(),

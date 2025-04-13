@@ -13,58 +13,39 @@ export interface ServiceRequest {
     description: string;
     createdUsername: string;
     assignedUsername: string;
-    EquipmentRequest?: {
-        create: {
-            equipment: string;
-            reservationDuration: number;
-        }
-    }
-    SanitationRequest?: {
-        create: {
-            hazardLevel: string;
-            hazardType: string;
-        }
-    }
-    SecurityRequest?: {
-        create: {
-            threatType: string;
-            threatLevel: string;
-        }
-    }
-    InterpreterRequest?: {
-        create: {
-            languageFrom: string;
-        }
-    }
-
+    additionalParams: EquipmentRequestInt | SanitationRequestInt | SecurityRequestInt | InterpreterRequestInt;
 }
 
-/*
-interface HospitalLocation {
-    department: string | null;
-    name: string;
-    floor: number;
-    building: string;
-    side: string | null;
+export interface EquipmentRequestInt {
+    create: {
+        equipment: string;
+        reservationDuration: number;
+    }
 }
 
-interface Employee {
-    username: string;
-    password: string;
-    firstName: string;
-    lastName: string;
+export interface SanitationRequestInt {
+    create: {
+        hazardLevel: string;
+        hazardType: string;
+    }
 }
-*/
+
+export interface SecurityRequestInt {
+    create: {
+        threatLevel: string;
+        threatType: string;
+    }
+}
+
+export interface InterpreterRequestInt {
+    create: {
+        languageFrom: string;
+    }
+}
 
 const Requests: FC = () => {
     const defaultExpectedTime = '2025-05-07T09:00';
-    const [equipment, setEquipment] = useState('');
-    const [issueDescription, setIssueDescription] = useState('');
-    const [locationName, setLocationName] = useState('');
-    const [expectedTime, setExpectedTime] = useState(defaultExpectedTime);
-    const [needEmployee, setNeedEmployee] = useState(false);
-    const [username, setUsername] = useState('');
-    const [requests, setRequests] = useState<ServiceRequest[]>([]);
+    const [requestType, setRequestType] = useState('');
 
     const [request, setRequest] = useState<ServiceRequest>(
         {
@@ -75,6 +56,11 @@ const Requests: FC = () => {
             description: '',
             createdUsername: '',
             assignedUsername: '',
+            additionalParams: {
+                    create: {
+                        languageFrom: '',
+                    }
+            }
         }
     );
 
@@ -82,6 +68,36 @@ const Requests: FC = () => {
     async function submitRequest(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
         console.log(request);
+        const additionalParams = request.additionalParams;
+        try {
+            const data = JSON.stringify(
+                {
+                    ...request,
+                    additionalParams: undefined,
+                    expectedTime: request.expectedTime+':00Z',
+                    assignedUsername: request.assignedUsername != ''? request.assignedUsername : null,
+                    EquipmentRequest: requestType !== 'Medical Equipment'? undefined : additionalParams,
+                    SanitationRequest: requestType !== 'Sanitation'? undefined : additionalParams,
+                    SecurityRequest: requestType !== 'Security'? undefined : additionalParams,
+                    InterpreterRequest: requestType !== 'Interpreter'? undefined : additionalParams,
+
+
+                }
+            )
+            console.log(data);
+            const res = await axios.post(API_ROUTES.SERVICEREQUEST, data, {
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            });
+
+            if (res.status === 200) {
+                console.log("Created Service Request:", res.data);
+            }
+        } catch (error) {
+            console.error("Error when submitting service request:", error);
+        }
+        /*
         try {
             const data = JSON.stringify(
                 {
@@ -103,7 +119,7 @@ const Requests: FC = () => {
         } catch (error) {
             console.error("Error when submitting service request:", error);
         }
-
+        */
         /*
         event.preventDefault();
         const newRequest: ServiceRequest = {
@@ -157,6 +173,8 @@ const Requests: FC = () => {
             <RequestForm
                 request={request}
                 setRequest={setRequest}
+                requestType={requestType}
+                setRequestType={setRequestType}
                 onSubmit={submitRequest}
             />
         </main>

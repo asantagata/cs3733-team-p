@@ -40,27 +40,27 @@ model ServiceRequest {
 }
 
 model EquipmentRequest {
-  request_id Int            @id
+  request_id Int            @id @default(autoincrement())
   equipment  String
   reservationDuration Int
   request    ServiceRequest @relation(fields: [request_id], references: [id])
 }
 
 model SanitationRequest {
-  request_id                 Int            @id
+  request_id                 Int            @id @default(autoincrement())
   hazardType String
   hazardLevel String
   request                    ServiceRequest @relation(fields: [request_id], references: [id])
 }
 model SecurityRequest {
-    request_id Int @id
+    request_id Int @id @default(autoincrement())
     threatLevel String
     threatType String
     request ServiceRequest @relation(fields: [request_id], references: [id])
 }
 
 model InterpreterRequest {
-    request_id Int @id
+    request_id Int @id @default(autoincrement())
     languageFrom String
     request ServiceRequest @relation(fields: [request_id], references: [id])
 }

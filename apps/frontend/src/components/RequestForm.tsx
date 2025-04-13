@@ -8,7 +8,7 @@ import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
 import { Link } from 'react-router-dom';
 import Notification from './Notification.tsx';
-import {ServiceRequest} from "../routes/Requests.tsx";
+import {ServiceRequest, InterpreterRequestInt, SecurityRequestInt, SanitationRequestInt, EquipmentRequestInt} from "../routes/Requests.tsx";
 
 interface HospitalLocation {
     department: string | null;
@@ -28,16 +28,19 @@ interface Employee {
 interface RequestFormProps {
     request: ServiceRequest;
     setRequest: (request: ServiceRequest) => void;
+    requestType: string;
+    setRequestType: (type: string) => void;
     onSubmit: (request: React.FormEvent<HTMLFormElement>) => void;
 }
 
 const RequestForm = ({
     request,
     setRequest,
-    onSubmit
+    requestType,
+    setRequestType,
+    onSubmit,
 }: RequestFormProps) => {
 
-    const [requestType, setRequestType] = useState('');
     const requestTypes = ['Interpreter',
         'Sanitation',
         'Medical Equipment',
@@ -46,6 +49,31 @@ const RequestForm = ({
     const [employees, setEmployees] = useState<Employee[]>([]);
     const [hospitalLocations, setHospitalLocations] = useState<HospitalLocation[]>([]);
     const [needEmployee, setNeedEmployee] = useState(false);
+    const [security, setSecurity] = useState<SecurityRequestInt>({
+            create: {
+                threatLevel: '',
+                threatType: '',
+            }
+    });
+
+    const [equipment, setEquipment] = useState<EquipmentRequestInt>({
+            create: {
+                equipment: '',
+                reservationDuration: 0,
+            }
+    });
+
+    const [sanitation, setSanitation] = useState<SanitationRequestInt>({
+            create: {
+                hazardLevel: '',
+                hazardType: '',
+            }
+    });
+    const [interpreter, setInterpreter] = useState<InterpreterRequestInt>({
+            create: {
+                languageFrom: '',
+            }
+    });
 
     const handleChangedSharedField = (event: React.ChangeEvent<HTMLInputElement>
         | React.ChangeEvent<HTMLSelectElement>
@@ -57,68 +85,99 @@ const RequestForm = ({
         })
     };
 
+    const swapAdditionalParams = (reqType: string) => {
+        if (reqType === 'Interpreter') {
+            setRequest({
+                ...request,
+                additionalParams: interpreter
+            })
+        }
+        if (reqType === 'Sanitation') {
+            setRequest({
+                ...request,
+                additionalParams: sanitation
+            })
+        }
+        if (reqType === 'Medical Equipment') {
+            setRequest({
+                ...request,
+                additionalParams: equipment
+            })
+        }
+        if (reqType === 'Security') {
+            setRequest({
+                ...request,
+                additionalParams: security
+            })
+        }
+
+    }
+
     const handleChangedSpecificField = (event: React.ChangeEvent<HTMLInputElement>
         | React.ChangeEvent<HTMLSelectElement>
         | React.ChangeEvent<HTMLTextAreaElement>) => {
         const { name, value } = event.target;
-        setRequest({
-            ...request,
-            EquipmentRequest: requestType !== 'Medical Equipment' ? undefined : {
-                create: {
-                    ...request.EquipmentRequest.create,
-                    [name]: name === 'reservationDuration' ? parseInt(value) : value
-                }
-            },
-            SanitationRequest: requestType !== 'Sanitation' ? undefined : {
-                create: {
-                    ...request.SanitationRequest.create,
-                    [name]: value
-                }
-            },
-            SecurityRequest: requestType !== 'Security' ? undefined : {
-                create: {
-                    ...request.SecurityRequest.create,
-                    [name]: value
-                }
-            },
-            InterpreterRequest: requestType !== 'Interpreter' ? undefined : {
-                create: {
-                    ...request.InterpreterRequest.create,
-                    [name]: name === 'reservationDuration' ? parseInt(value) : value
-                }
-            }
-        })
+        if (requestType === 'Interpreter') {
+            setInterpreter({
+                    create: {
+                        ...interpreter.create,
+                        [name]: value
+                    }
+            });
+        }
+        if (requestType === 'Sanitation') {
+            setSanitation({
+                    create: {
+                        ...sanitation.create,
+                        [name]: value
+                    }
+            });
+        }
+        if (requestType === 'Medical Equipment') {
+            setEquipment({
+                    create: {
+                        ...equipment.create,
+                        [name]: name === 'reservationDuration' ? parseInt(value) : value
+                    }
+            });
+        }
+        if (requestType === 'Security') {
+            setSecurity({
+                    create: {
+                        ...security.create,
+                        [name]: value
+                    }
+            });
+        }
     };
 
     const handleChangedType = (event: React.ChangeEvent<HTMLSelectElement> )=> {
         const type = event.target.value;
         setRequestType(type);
-        setRequest({
-            ...request,
-            EquipmentRequest: type !== 'Medical Equipment' ? undefined : {
-                create: {
-                    equipment: '',
-                    reservationDuration: 0
-                }
-            },
-            SanitationRequest: type !== 'Sanitation' ? undefined : {
-                create: {
-                    hazardLevel: '',
-                    hazardType: ''
-                }
-            },
-            SecurityRequest: type !== 'Security' ? undefined : {
-                create: {
-                    threatLevel: '',
-                    threatType: ''
-                }
-            },
-            InterpreterRequest: type !== 'Interpreter' ? undefined : {
-                create: {
-                    languageFrom: ''
-                }
-            }
-        })
+        if (type === 'Interpreter') {
+            setRequest({
+                ...request,
+                additionalParams: interpreter
+            })
+        }
+        if (type === 'Sanitation') {
+            setRequest({
+                ...request,
+                additionalParams: sanitation
+            })
+        }
+        if (type === 'Medical Equipment') {
+            setRequest({
+                ...request,
+                additionalParams: equipment
+            })
+        }
+        if (type === 'Security') {
+            setRequest({
+                ...request,
+                additionalParams: security
+            })
+        }
     }
 
     useEffect(() => {
@@ -257,7 +316,7 @@ const RequestForm = ({
                             <Input
                                 placeholder="Equipment"
                                 name={"equipment"}
-                                value={request.equipment}
+                                value={equipment.create.equipment}
                                 onChange={handleChangedSpecificField}
                             />
                         </div>
@@ -266,7 +325,7 @@ const RequestForm = ({
                             <Input
                                 placeholder="mins"
                                 name={"reservationDuration"}
-                                value={request.reservationDuration}
+                                value={equipment.create.reservationDuration.toString()}
                                 onChange={handleChangedSpecificField}
                             />
                         </div>
@@ -280,7 +339,7 @@ const RequestForm = ({
                             <label>Hazard Level:</label>
                             <Input
                                 name={"hazardLevel"}
-                                value={request.hazardLevel}
+                                value={sanitation.create.hazardLevel}
                                 onChange={handleChangedSpecificField}
                             />
                         </div>
@@ -288,7 +347,7 @@ const RequestForm = ({
                             <label>Hazard Type:</label>
                             <Input
                                 name={"hazardType"}
-                                value={request.hazardType}
+                                value={sanitation.create.hazardType}
                                 onChange={handleChangedSpecificField}
                             />
                         </div>
@@ -302,7 +361,7 @@ const RequestForm = ({
                             <label>Threat Level:</label>
                             <Input
                                 name={"threatLevel"}
-                                value={request.threatLevel}
+                                value={security.create.threatLevel}
                                 onChange={handleChangedSpecificField}
                             />
                         </div>
@@ -310,7 +369,7 @@ const RequestForm = ({
                             <label>Threat Type:</label>
                             <Input
                                 name={"threatType"}
-                                value={request.threatType}
+                                value={security.create.threatType}
                                 onChange={handleChangedSpecificField}
                             />
                         </div>
@@ -324,7 +383,7 @@ const RequestForm = ({
                             <label>Language From:</label>
                             <Input
                                 name={"languageFrom"}
-                                value={request.languageFrom}
+                                value={interpreter.create.languageFrom}
                                 onChange={handleChangedSpecificField}
                             />
                         </div>
@@ -341,6 +400,7 @@ const RequestForm = ({
                         />
                     </Link>
                     <Button
+                        onClick={() => swapAdditionalParams(requestType)}
                         type={'submit'}
                         text={'Submit'}
                         variant={'suggested'}
