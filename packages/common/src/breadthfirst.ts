@@ -16,7 +16,7 @@ export interface Edge {
 
 
  export const nodes: Node[] = [
-    {id: 0, xCoord: 299, yCoord: 555},
+    {id: 0, xCoord: 297, yCoord: 549},
     {id: 1, xCoord: 305, yCoord: 382},
     {id: 2, xCoord: 248, yCoord: 387},
     {id: 3, xCoord: 300, yCoord: 500},

@@ -84,7 +84,7 @@ const Canvas: React.FC<{routeName: string, key?: string}> =
             }
         }
     }, []);
-    return <canvas ref={canvasRef} height={650 * resolution} width={650 * resolution} className='w-[calc(100vh-57px)] h-[calc(100vh-57px)]'></canvas>;
+    return <canvas ref={canvasRef} height={640 * resolution} width={650 * resolution} className='w-[calc(100vh-57px)] h-[calc(100vh-57px)]'></canvas>;
 };
 
 export default Canvas;
