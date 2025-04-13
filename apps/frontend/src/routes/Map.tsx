@@ -1,8 +1,8 @@
 import { FC, useState, useEffect } from 'react';
 import Directory, { HospitalLocation } from '../components/Directory';
 import GoogleMap from '../components/GoogleMap.tsx';
+import MapButton from '../components/MapButton.tsx';
 import Canvas from '../components/Canvas';
-import Button from '../components/Button.tsx';
 
 const Map: FC = () => {
     const [routeName, setRouteName] = useState('');
@@ -39,14 +39,15 @@ const Map: FC = () => {
     return (
         <main className="flex">
             <Directory onSelect={selectLocation} />
-            <Button
-                type="button"
-                variant="suggested"
-                text="Switch Map"
-                className={`absolute z-10 right-0 m-2`}
-                onClick={() => setTabState(!tabState)}
+            <MapButton
+                text1="Map"
+                text2="Hospital Map"
+                className1={`${tabState ? 'mx-2.5' : 'mx-2.5 font-medium'}`}
+                className2={`${tabState ? 'mx-2.5 font-medium' : 'mx-2.5'}`}
+                onClick1={() => setTabState(true)}
+                onClick2={() => setTabState(false)}
             />
-            {tabState ? (
+                {tabState ? (
                 <GoogleMap
                     userLocation={userLocation}
                     destinationLocation={hospitalLocation}
