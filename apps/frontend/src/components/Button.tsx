@@ -28,9 +28,18 @@ const Button: FC<Props> = ({
         destructive: 'text-red-500 bg-red-100 hover:bg-red-200 active:bg-red-300',
     };
 
+    const contentStyles = (() => {
+        if (icon && text)
+            return `flex gap-2 items-center justify-center ${rounded ? 'pl-4 pr-5 py-3' : 'pl-2 pr-3 py-2'}`;
+
+        if (icon && !text) return 'flex items-center justify-center p-2';
+
+        return rounded ? 'px-5 py-3' : 'px-3 py-2';
+    })();
+
     return (
         <button
-            className={`font-bold transition-colors duration-200 ${rounded ? 'rounded-full px-6 py-3' : 'rounded-lg px-4 py-2'} ${variantStyles[variant]} ${className}`}
+            className={`transition-colors duration-200 ${text && 'font-bold'} ${rounded ? 'rounded-full' : 'rounded-lg'} ${contentStyles} ${variantStyles[variant]} ${className}`}
             type={type}
             disabled={disabled}
             onClick={onClick}
