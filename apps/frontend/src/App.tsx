@@ -7,13 +7,13 @@ import Map from './routes/Map.tsx';
 import Requests from './routes/Requests.tsx';
 import User from './routes/User.tsx';
 import NotFound from './routes/NotFound.tsx';
-import Login from './routes/Login.tsx';
 import Employee from './routes/Employee.tsx';
 import Servicereqs from './routes/Servicereqs.tsx';
 import Assigned from './routes/Assigned.tsx';
 import RequestData from './routes/RequestData.tsx';
 import DirectoryCSV from './routes/DirectoryCSV.tsx';
 import DirectoryView from './routes/DirectoryView.tsx';
+import Editor from './routes/Editor.tsx';
 
 const ProtectedRoute: FC = () => {
     const { isAuthenticated } = useAuth();
@@ -26,10 +26,9 @@ const App: FC = () => (
             <Nav />
             <Routes>
                 <Route path="/" element={<Index />} />
-                <Route path="/login" element={<Login />} />
+                <Route path="/map" element={<Map />} />
 
                 <Route element={<ProtectedRoute />}>
-                    <Route path="/map" element={<Map />} />
                     <Route path="/requests" element={<Requests />} />
                     <Route path="/user" element={<User />} />
                     <Route path="/employee" element={<Employee />} />
@@ -38,6 +37,7 @@ const App: FC = () => (
                     <Route path="/requestdata" element={<RequestData />} />
                     <Route path="/directory/csv" element={<DirectoryCSV />} />
                     <Route path="/directory/view" element={<DirectoryView />} />
+                    <Route path="/editor" element={<Editor />} />
                 </Route>
 
                 <Route path="*" element={<NotFound />} />

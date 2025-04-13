@@ -5,6 +5,15 @@ const prisma = new PrismaClient();
 
 async function main() {
     console.log('Initializing database...');
+
+    await prisma.equipmentRequest.deleteMany({});
+    await prisma.securityRequest.deleteMany({});
+    await prisma.sanitationRequest.deleteMany({});
+    await prisma.interpreterRequest.deleteMany({});
+    await prisma.employee.deleteMany({});
+    await prisma.serviceRequest.deleteMany({});
+    await prisma.hospitalLocation.deleteMany({});
+
     await prisma.hospitalLocation.createMany({
          data: [
              { department: 'Surgical Specialties', name: 'Audiology', floor: 3, building: '20 Patriot Place', side: 'L'  },
@@ -14,7 +23,7 @@ async function main() {
              { department: 'Rehabilitation Services', name: 'Cardiac Rehab', floor: 2, building: '20 Patriot Place', side: 'R' },
              { department: null, name: 'Pharmacy', floor: 1, building: '20 Patriot Place', side: 'L' },
          ]
-     })
+     });
 
     await prisma.employee.createMany({
         data: [
@@ -33,42 +42,215 @@ async function main() {
 
     await prisma.serviceRequest.createMany({
         data: [
-            { locationName: 'Audiology', expectedTime: new Date(), isFulfilled: false, username: 'jjburke' },
-            { locationName: 'Allergy', expectedTime: new Date(), isFulfilled: true, username: 'menicolas' },
-            { otherLocationName: 'Janitor Closet', expectedTime: new Date(), isFulfilled: false },
-            { locationName: 'Audiology', expectedTime: new Date(), isFulfilled: true, username: 'jjburke' },
-            { otherLocationName: 'East Annex', expectedTime: new Date(), isFulfilled: false },
-            { locationName: 'Podiatry', expectedTime: new Date(), isFulfilled: true, username: 'jrperveiler' },
-            { locationName: 'Plastic Surgery', expectedTime: new Date(), isFulfilled: false },
-            { locationName: 'Cardiac Rehab', expectedTime: new Date(), isFulfilled: false, username: 'ztong' },
-            { locationName: 'Pharmacy', expectedTime: new Date(), isFulfilled: true },
-            { locationName: 'Cardiac Rehab', expectedTime: new Date(), isFulfilled: false, username: 'pdo' },
+            {
+                //id: 1,
+                locationName: 'Audiology',
+                priority: 'Low',
+                expectedTime: new Date(),
+                status: 'Assigned',
+                description: 'Routine equipment delivery for Audiology department.',
+                createdTime: new Date(),
+                createdUsername: 'Wilson',
+                assignedUsername: 'jjburke'
+            },
+            {
+                //id: 2,
+                locationName: 'Allergy',
+                priority: 'Medium',
+                expectedTime: new Date(),
+                status: 'Assigned',
+                description: 'Supplies delivery for Allergy department.',
+                createdTime: new Date(),
+                createdUsername: 'Wilson',
+                assignedUsername: 'menicolas'
+            },
+            {
+                //id: 3,
+                locationName: 'Janitor Closet',
+                priority: 'Low',
+                expectedTime: new Date(),
+                status: 'Unassigned',
+                description: 'Janitorial tools restocking needed.',
+                createdTime: new Date(),
+                createdUsername: 'Wilson',
+                assignedUsername: null
+            },
+            {
+                //id: 4,
+                locationName: 'Audiology',
+                priority: 'Emergency',
+                expectedTime: new Date(),
+                status: 'Done',
+                description: 'Previous request for Audiology completed.',
+                createdTime: new Date(),
+                createdUsername: 'Wilson',
+                assignedUsername: 'jjburke'
+            },
+            {
+                //id: 5,
+                locationName: 'East Annex',
+                priority: 'Emergency',
+                expectedTime: new Date(),
+                status: 'Unassigned',
+                description: 'East Annex area needs inspection setup.',
+                createdTime: new Date(),
+                createdUsername: 'Wilson',
+                assignedUsername: null
+            },
+            {
+                //id: 6,
+                locationName: 'Podiatry',
+                priority: 'High',
+                expectedTime: new Date(),
+                status: 'Working',
+                description: 'Podiatry equipment in transit.',
+                createdTime: new Date(),
+                createdUsername: 'Wilson',
+                assignedUsername: 'jrperveiler'
+            },
+            {
+                //id: 7,
+                locationName: 'Plastic Surgery',
+                priority: 'High',
+                expectedTime: new Date(),
+                status: 'Unassigned',
+                description: 'Plastic surgery area requires tool setup.',
+                createdTime: new Date(),
+                createdUsername: 'Wilson',
+                assignedUsername: null
+            },
+            {
+                //id: 8,
+                locationName: 'Cardiac Rehab',
+                priority: 'Low',
+                expectedTime: new Date(),
+                status: 'Working',
+                description: 'Ongoing setup in Cardiac Rehab.',
+                createdTime: new Date(),
+                createdUsername: 'Wilson',
+                assignedUsername: 'ztong'
+            },
+            {
+                //id: 9,
+                locationName: 'Pharmacy',
+                priority: 'Medium',
+                expectedTime: new Date(),
+                status: 'Unassigned',
+                description: 'Urgent restock of Pharmacy materials required.',
+                createdTime: new Date(),
+                createdUsername: 'Wilson',
+                assignedUsername: null
+            },
+            {
+                //id: 10,
+                locationName: 'Cardiac Rehab',
+                priority: 'Medium',
+                expectedTime: new Date(),
+                status: 'Done',
+                description: 'Cardiac Rehab task completed and logged.',
+                createdTime: new Date(),
+                createdUsername: 'Wilson',
+                assignedUsername: 'pdo'
+            }
         ]
     });
 
-    await prisma.medicalEquipment.createMany({
+
+    await prisma.equipmentRequest.createMany({
         data: [
-            { request_id: 1, equipment: 'Ventilator' },
-            { request_id: 2, equipment: 'Microscope' },
-            { request_id: 4, equipment: 'ECG Machine' },
-            { request_id: 6, equipment: 'MRI Scanner' },
-            { request_id: 8, equipment: 'Thermometer' },
+            { request_id: 1, equipment: 'Ventilator', reservationDuration: 2 },
+            { request_id: 2, equipment: 'Microscope', reservationDuration: 4 },
+            { request_id: 4, equipment: 'ECG Machine', reservationDuration: 7},
+            { request_id: 6, equipment: 'MRI Scanner', reservationDuration: 1},
+            { request_id: 8, equipment: 'Thermometer', reservationDuration: 8},
         ]
     });
 
-    await prisma.sanitation.createMany({
+    await prisma.sanitationRequest.createMany({
         data: [
-            {request_id: 3, issueDescription: 'Uncleaned medical equipment'},
-            {request_id: 5, issueDescription: 'Overflowing faucet'},
-            {request_id: 9, issueDescription: 'Bio leak'},
-            {request_id: 10, issueDescription: 'Chemical equipment is tainted'},
+            {
+                request_id: 3,
+                hazardType: 'Chemical Spill',
+                hazardLevel: 'High'
+            },
+            {
+                request_id: 5,
+                hazardType: 'Biohazard Waste',
+                hazardLevel: 'Medium'
+            },
+            {
+                request_id: 9,
+                hazardType: 'General Debris',
+                hazardLevel: 'Low'
+            },
+            {
+                request_id: 10,
+                hazardType: 'Sharps Disposal',
+                hazardLevel: 'Medium'
+            }
         ]
-    })
+    });
+
+    await prisma.securityRequest.createMany({
+        data: [
+            {
+                request_id: 6,
+                threatLevel: 'High',
+                threatType: 'Unauthorized Access'
+            },
+            {
+                request_id: 2,
+                threatLevel: 'Medium',
+                threatType: 'Suspicious Package'
+            },
+            {
+                request_id: 4,
+                threatLevel: 'Low',
+                threatType: 'Loitering'
+            },
+            {
+                request_id: 7,
+                threatLevel: 'High',
+                threatType: 'Theft'
+            },
+            {
+                request_id: 8,
+                threatLevel: 'Medium',
+                threatType: 'Disturbance'
+            }
+        ]
+    });
+
+    await prisma.interpreterRequest.createMany({
+        data: [
+            {
+                request_id: 3,
+                languageFrom: 'Spanish',
+            },
+            {
+                request_id: 5,
+                languageFrom: 'Mandarin',
+            },
+            {
+                request_id: 6,
+                languageFrom: 'Arabic',
+            },
+            {
+                request_id: 7,
+                languageFrom: 'Russian',
+            },
+            {
+                request_id: 8,
+                languageFrom: 'Vietnamese',
+            }
+        ]
+    });
+
 
 }
 
-//main()
-//   .then(() => console.log('✅ Seeded'))
-//   .catch((e) => console.error(e))
-//   .finally(() => prisma.$disconnect());
+main()
+  .then(() => console.log('✅ Seeded'))
+  .catch((e) => console.error(e))
+  .finally(() => prisma.$disconnect());
 
