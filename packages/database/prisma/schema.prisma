@@ -18,12 +18,12 @@ model Employee {
   firstName      String?
   lastName       String?
   role           String?
-    assignedServiceRequests  ServiceRequest[]
+  assignedServiceRequests  ServiceRequest[]
 }
 
 model ServiceRequest {
   id               Int               @id @default(autoincrement())
-  locationName     String?
+  locationName     String
   priority         String
   expectedTime     DateTime?
   status           String

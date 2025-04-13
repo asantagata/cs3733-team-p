@@ -5,25 +5,41 @@ import RequestTable from '../components/RequestTable.tsx';
 import RequestForm from '../components/RequestForm.tsx';
 import { API_ROUTES } from 'common/src/constants.ts';
 
-/*export interface ServiceRequest {
-    equipment: string;
-    location: string;
-    expectedTime: string;
-    needEmployee: boolean;
-    employeeUsername: string;
-}
- */
-
 export interface ServiceRequest {
-    issueDescription: string;
-    //equipment: string;
-    locationName: string | null;
-    otherLocationName: string | null;
+    locationName: string;
+    priority: string;
     expectedTime: string;
-    needEmployee: boolean;
-    username: string;
+    status: string;
+    description: string;
+    createdUsername: string;
+    assignedUsername: string;
+    EquipmentRequest?: {
+        create: {
+            equipment: string;
+            reservationDuration: number;
+        }
+    }
+    SanitationRequest?: {
+        create: {
+            hazardLevel: string;
+            hazardType: string;
+        }
+    }
+    SecurityRequest?: {
+        create: {
+            threatType: string;
+            threatLevel: string;
+        }
+    }
+    InterpreterRequest?: {
+        create: {
+            languageFrom: string;
+        }
+    }
+
 }
 
+/*
 interface HospitalLocation {
     department: string | null;
     name: string;
@@ -38,7 +54,7 @@ interface Employee {
     firstName: string;
     lastName: string;
 }
-
+*/
 
 const Requests: FC = () => {
     const defaultExpectedTime = '2025-05-07T09:00';
@@ -48,32 +64,47 @@ const Requests: FC = () => {
     const [expectedTime, setExpectedTime] = useState(defaultExpectedTime);
     const [needEmployee, setNeedEmployee] = useState(false);
     const [username, setUsername] = useState('');
-    const [employees, setEmployees] = useState<Employee[]>([]);
-    const [hospitalLocations, setHospitalLocations] = useState<HospitalLocation[]>([]);
-    const [requestType, setRequestTypes] = useState([
-        'Please Select One:',
-        'Sanitation',
-        'Medical Equipment',
-    ]);
     const [requests, setRequests] = useState<ServiceRequest[]>([]);
-    /*
-    function submitMedicalEquipmentRequest(event: React.FormEvent<HTMLFormElement>): void {
+
+    const [request, setRequest] = useState<ServiceRequest>(
+        {
+            locationName: '',
+            priority: '',
+            expectedTime: '',
+            status: '',
+            description: '',
+            createdUsername: '',
+            assignedUsername: '',
+        }
+    );
+
+
+    async function submitRequest(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
-        const newRequest: ServiceRequest = {
-            equipment: equipment,
-            location: location,
-            expectedTime: expectedTime,
-            needEmployee: needEmployee,
-            employeeUsername: employeeUsername,
-        };
-        setRequests([...requests, newRequest]);
-        setEquipment('');
-        setLocation('');
-        setExpectedTime(defaultExpectedTime);
-        setNeedEmployee(false);
-    }
-*/
-    async function submitSanitationRequest(event: React.FormEvent<HTMLFormElement>) {
+        console.log(request);
+        try {
+            const data = JSON.stringify(
+                {
+                    ...request,
+                    expectedTime: request.expectedTime+':00Z',
+                    assignedUsername: request.assignedUsername != ''? request.assignedUsername : null,
+                }
+            )
+            console.log(data);
+            const res = await axios.post(API_ROUTES.SERVICEREQUEST, data, {
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            });
+
+            if (res.status === 200) {
+                console.log("Created Service Request:", res.data);
+            }
+        } catch (error) {
+            console.error("Error when submitting service request:", error);
+        }
+
+        /*
         event.preventDefault();
         const newRequest: ServiceRequest = {
             issueDescription: issueDescription,
@@ -114,108 +145,19 @@ const Requests: FC = () => {
         } catch (error) {
             console.error("Error when submitting service request:", error);
         }
+
+         */
     }
-    useEffect(() => {
-        const getEmployees = async () => {
-            await axios.get(API_ROUTES.EMPLOYEE, {
-                headers: {
-                    'Content-Type': 'application/json',
-                }
-            }).then((response) => {setEmployees(response.data)})
-        }
-        getEmployees();
 
-        const getHospitalLocations = async () => {
-            await axios
-                .get(API_ROUTES.HOSPITALLOCATION, {
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                })
-                .then((response) => setHospitalLocations(response.data));
-        };
-        getHospitalLocations();
-        console.log('test');
-    }, []);
 
-    /*
 
-    async function submitMedicalEquipmentRequest(event: React.FormEvent<HTMLFormElement>) {
-        event.preventDefault();
-        console.log(needEmployee)
-        try {
-            const data = JSON.stringify(
-                {
-                    location: location,
-                    expectedTime: expectedTime+":00Z",
-                    isFulfilled: false,
-                    username: needEmployee ? employeeUsername : "",
-                    MedicalEquipment: {
-                        create: {
-                            equipment: equipment
-                        }
-                    }
 
-                });
-            console.log(data);
-            const res = await axios.post(API_ROUTES.MEDICALEQUIPMENTREQUEST, data, {
-                headers: {
-                    'Content-Type': 'application/json',
-                }
-            });
-
-            if (res.status === 200) {
-                console.log("Created Service Request:", res.data);
-            }
-        } catch (error) {
-            console.error("Error when submitting service request:", error);
-        }
-    }*/
-    /*
-    return (
-        <main className="p-10">
-            {localStorage.getItem('loggedIn') == 'true' ? (
-                <>
-                    <MedicalEquipmentRequestForm
-                        onSubmit={submitMedicalEquipmentRequest}
-                        equipment={equipment}
-                        setEquipment={setEquipment}
-                        location={location}
-                        setLocation={setLocation}
-                        expectedTime={expectedTime}
-                        setExpectedTime={setExpectedTime}
-                        needEmployee={needEmployee}
-                        setNeedEmployee={setNeedEmployee}
-                        setEmployeeUsername={setEmployeeUsername}
-                        employees={employees}
-                    />
-                    {requests.length > 0 ? (
-                        <MedicalEquipmentRequestTable requests={requests} caption="Requests" />
-                    ) : (
-                        <></>
-                    )}
-                </>
-            ) : (
-                <></>
-            )}
-        </main>
-    );*/
     return (
         <main className="p-10">
             <RequestForm
-                onSubmit={submitSanitationRequest}
-                issueDescription={issueDescription}
-                setIssueDescription={setIssueDescription}
-                setLocationName={setLocationName}
-                expectedTime={expectedTime}
-                setExpectedTime={setExpectedTime}
-                needEmployee={needEmployee}
-                setNeedEmployee={setNeedEmployee}
-                setEmployeeUsername={setUsername}
-                employees={employees}
-                requestTypes={requestType}
-                setRequestTypes={setRequestTypes}
-                hospitalLocations={hospitalLocations}
+                request={request}
+                setRequest={setRequest}
+                onSubmit={submitRequest}
             />
         </main>
     );
