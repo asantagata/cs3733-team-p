@@ -13,15 +13,45 @@ async function main() {
     await prisma.employee.deleteMany({});
     await prisma.serviceRequest.deleteMany({});
     await prisma.hospitalLocation.deleteMany({});
+    await prisma.node.deleteMany({});
+    await prisma.edge.deleteMany({});
+
+    await prisma.node.createMany({
+        data: [
+            {node_id: 0, xCoord: 297, yCoord: 549, floor: "20PP-1"},
+            {node_id: 1, xCoord: 305, yCoord: 382, floor: "20PP-1"},
+            {node_id: 2, xCoord: 248, yCoord: 387, floor: "20PP-1"},
+            {node_id: 3, xCoord: 300, yCoord: 500, floor: "20PP-1"},
+            {node_id: 4, xCoord: 387, yCoord: 400, floor: "20PP-1"},
+            {node_id: 5, xCoord: 642, yCoord: 350, floor: "20PP-1"},
+            {node_id: 6, xCoord: 637, yCoord: 260, floor: "20PP-1"},
+            {node_id: 7, xCoord: 600, yCoord: 300, floor: "20PP-1"}
+        ]
+    });
+
+    await prisma.edge.createMany({
+        data: [
+            {node1Id: 0, node2Id: 1, distance: 2, edge_id: 0},
+            {node1Id: 0, node2Id: 3, distance: 4, edge_id: 1},
+            {node1Id: 0, node2Id: 5, distance: 4, edge_id: 2},
+            {node1Id: 1, node2Id: 2, distance: 4, edge_id: 3},
+            {node1Id: 3, node2Id: 4, distance: 4, edge_id: 4},
+            {node1Id: 5, node2Id: 6, distance: 4, edge_id: 5},
+            {node1Id: 6, node2Id: 7, distance: 4, edge_id: 6}
+        ]
+    });
 
     await prisma.hospitalLocation.createMany({
          data: [
-             { department: 'Surgical Specialties', name: 'Audiology', floor: 3, building: '20 Patriot Place', side: 'L'  },
-             { department: 'Surgical Specialties', name: 'Plastic Surgery', floor: 3, building: '20 Patriot Place', side: 'L' },
-             { department: 'Multi Specialty Clinic', name: 'Allergy', floor: 3, building: '22 Patriot Place'},
-             { department: 'Orthopaedics', name: 'Podiatry', floor: 2, building: '20 Patriot Place', side: 'L' },
-             { department: 'Rehabilitation Services', name: 'Cardiac Rehab', floor: 2, building: '20 Patriot Place', side: 'R' },
-             { department: null, name: 'Pharmacy', floor: 1, building: '20 Patriot Place', side: 'L' },
+
+             // These locations do not have the correct nodes! They have different nodes to make errors go away
+
+             { department: 'Surgical Specialties', name: 'Audiology', floor: 3, building: '20 Patriot Place', side: 'L', node_id: 0  },
+             { department: 'Surgical Specialties', name: 'Plastic Surgery', floor: 3, building: '20 Patriot Place', side: 'L', node_id: 1 },
+             { department: 'Multi Specialty Clinic', name: 'Allergy', floor: 3, building: '22 Patriot Place', node_id: 2},
+             { department: 'Orthopaedics', name: 'Podiatry', floor: 2, building: '20 Patriot Place', side: 'L', node_id: 3 },
+             { department: 'Rehabilitation Services', name: 'Cardiac Rehab', floor: 2, building: '20 Patriot Place', side: 'R', node_id: 4 },
+             { department: null, name: 'Pharmacy', floor: 1, building: '20 Patriot Place', side: 'L', node_id: 5 },
          ]
      });
 

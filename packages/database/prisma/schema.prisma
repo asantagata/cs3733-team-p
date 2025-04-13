@@ -71,19 +71,22 @@ model HospitalLocation {
     floor      Int
     building   String
     side       String?
+    node       Node    @relation("location", fields: [node_id], references: [node_id])
+    node_id    Int     @unique
 }
 
 model Node {
-    node_id Int    @id
-    xCoord  Float
-    yCoord  Float
-    floor   String
-    edge1   Edge?  @relation("node1")
-    edge2   Edge?  @relation("node2")
+    node_id  Int               @id @default(autoincrement())
+    xCoord   Float
+    yCoord   Float
+    floor    String
+    location HospitalLocation? @relation("location")
+    edge1    Edge?             @relation("node1")
+    edge2    Edge?             @relation("node2")
 }
 
 model Edge {
-    edge_id  Int  @id
+    edge_id  Int  @id @default(autoincrement())
     distance Int
     node1    Node @relation("node1", fields: [node1Id], references: [node_id])
     node1Id  Int  @unique
