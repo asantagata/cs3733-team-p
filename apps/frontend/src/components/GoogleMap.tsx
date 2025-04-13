@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { FC, ReactNode } from 'react';
 import { APIProvider, Map } from '@vis.gl/react-google-maps';
 import Route from './Route';
 import RoutesApi, { ComputeRoutesOptions } from '../routes-api';
@@ -7,9 +7,10 @@ interface Props {
     userLocation: google.maps.LatLngLiteral;
     destinationLocation: google.maps.LatLngLiteral;
     travelMode: ComputeRoutesOptions['travelMode'];
+    children?: ReactNode;
 }
 
-const GoogleMap: FC<Props> = ({ userLocation, destinationLocation, travelMode }) => {
+const GoogleMap: FC<Props> = ({ userLocation, destinationLocation, travelMode, children }) => {
     const API_KEY: string = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
     const api_client = new RoutesApi(API_KEY);
 
@@ -31,6 +32,7 @@ const GoogleMap: FC<Props> = ({ userLocation, destinationLocation, travelMode })
                         travelMode: travelMode,
                     }}
                 />
+                {children}
             </Map>
         </APIProvider>
     );
