@@ -39,12 +39,11 @@ const Map: FC = () => {
     return (
         <main className="flex">
             <Directory onSelect={selectLocation} />
-
             <MapButton
                 text1="Map"
                 text2="Floor Plan"
-                className1={`${tabState ? 'mx-15 lg:mx-[33%]' : 'mx-2.5 lg:mx-[33%] font-medium'}`}
-                className2={`${tabState ? 'mx-15 lg:mx-[33%] font-medium' : 'mx-2.5 lg:mx-[33%]'}`}
+                className1={`${tabState ? 'mx-2.5' : 'mx-2.5 font-medium'}`}
+                className2={`${tabState ? 'mx-2.5 font-medium' : 'mx-2.5'}`}
                 onClick1={() => setTabState(true)}
                 onClick2={() => setTabState(false)}
             />
