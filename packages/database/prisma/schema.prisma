@@ -1,75 +1,95 @@
 // This is your Prisma schema file, learn more about it in the docs: https://pris.ly/d/prisma-schema
 
 generator client {
-  provider   = "prisma-client-js"
-  output     = "../.prisma/client"
-  engineType = "binary"
+    provider   = "prisma-client-js"
+    output     = "../.prisma/client"
+    engineType = "binary"
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("POSTGRES_URL")
-  // url      = "postgresql://admin:admin@localhost:5432/mydb"
+    provider = "postgresql"
+    url      = env("POSTGRES_URL")
+    // url      = "postgresql://admin:admin@localhost:5432/mydb"
 }
 
 model Employee {
-  username       String           @id
-  password       String
-  firstName      String?
-  lastName       String?
-  role           String?
-  assignedServiceRequests  ServiceRequest[]
+    username                String           @id
+    password                String
+    firstName               String?
+    lastName                String?
+    role                    String?
+    assignedServiceRequests ServiceRequest[]
 }
 
 model ServiceRequest {
-  id               Int               @id @default(autoincrement())
-  locationName     String
-  priority         String
-  expectedTime     DateTime?
-  status           String
-  description      String?
-  createdTime      DateTime          @default(now())
-  createdUsername  String
-  assignedUsername String?
-  assignedTo       Employee?    @relation(fields: [assignedUsername], references: [username], onDelete: Cascade)
+    id               Int       @id @default(autoincrement())
+    locationName     String
+    priority         String
+    expectedTime     DateTime?
+    status           String
+    description      String?
+    createdTime      DateTime  @default(now())
+    createdUsername  String
+    assignedUsername String?
+    assignedTo       Employee? @relation(fields: [assignedUsername], references: [username], onDelete: Cascade)
 
-  EquipmentRequest   EquipmentRequest?
-  SanitationRequest  SanitationRequest?
-  SecurityRequest    SecurityRequest?
-  InterpreterRequest InterpreterRequest?
+    EquipmentRequest   EquipmentRequest?
+    SanitationRequest  SanitationRequest?
+    SecurityRequest    SecurityRequest?
+    InterpreterRequest InterpreterRequest?
 }
 
 model EquipmentRequest {
-  request_id Int            @id @default(autoincrement())
-  equipment  String
-  reservationDuration Int
-  request    ServiceRequest @relation(fields: [request_id], references: [id])
+    request_id          Int            @id @default(autoincrement())
+    equipment           String
+    reservationDuration Int
+    request             ServiceRequest @relation(fields: [request_id], references: [id])
 }
 
 model SanitationRequest {
-  request_id                 Int            @id @default(autoincrement())
-  hazardType String
-  hazardLevel String
-  request                    ServiceRequest @relation(fields: [request_id], references: [id])
+    request_id  Int            @id @default(autoincrement())
+    hazardType  String
+    hazardLevel String
+    request     ServiceRequest @relation(fields: [request_id], references: [id])
 }
 model SecurityRequest {
-    request_id Int @id @default(autoincrement())
+    request_id  Int            @id @default(autoincrement())
     threatLevel String
-    threatType String
-    request ServiceRequest @relation(fields: [request_id], references: [id])
+    threatType  String
+    request     ServiceRequest @relation(fields: [request_id], references: [id])
 }
 
 model InterpreterRequest {
-    request_id Int @id @default(autoincrement())
+    request_id   Int            @id @default(autoincrement())
     languageFrom String
-    request ServiceRequest @relation(fields: [request_id], references: [id])
+    request      ServiceRequest @relation(fields: [request_id], references: [id])
 }
 
-
 model HospitalLocation {
-  department String?
-  name       String  @id
-  floor      Int
-  building   String
-  side       String?
+    department String?
+    name       String  @id
+    floor      Int
+    building   String
+    side       String?
+    node       Node    @relation("location", fields: [node_id], references: [node_id])
+    node_id    Int     @unique
+}
+
+model Node {
+    node_id  Int               @id @default(autoincrement())
+    xCoord   Float
+    yCoord   Float
+    floor    String
+    location HospitalLocation? @relation("location")
+    edge1    Edge?             @relation("node1")
+    edge2    Edge?             @relation("node2")
+}
+
+model Edge {
+    edge_id  Int  @id @default(autoincrement())
+    distance Int
+    node1    Node @relation("node1", fields: [node1Id], references: [node_id])
+    node1Id  Int  @unique
+    node2    Node @relation("node2", fields: [node2Id], references: [node_id])
+    node2Id  Int  @unique
 }

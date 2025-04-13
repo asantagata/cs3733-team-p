@@ -10,4 +10,5 @@ export const API_ROUTES = {
     ASSIGNED: '/api/assigned',
     HOSPITALLOCATION: '/api/hospitallocation',
     DIRECTORYCSV: '/api/directorycsv',
+    BREADTHFIRST: '/api/breadthfirst'
 };
