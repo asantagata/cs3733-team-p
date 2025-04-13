@@ -35,7 +35,10 @@ const RequestTable: FC<Props> = ({
                         <tr className="odd:bg-gray-50">
                             {/*<td className={td}>{r.requestType}</td>*/}
                             <td className={td}>{r.locationName ? r.locationName : r.otherLocationName}</td>
-                            <td className={td}>{r.expectedTime}</td>
+                            <td className={td}>{r.expectedTime
+                                .replace(/(\d+)-0?(\d+)-0?(\d+)T0?(\d+):(\d+):[.\d]+Z/g,
+                                    (match, year, month, date, hour, minute) =>
+                                        `${month}/${date}/${year} ${Number(hour) > 12 ? Number(hour) - 12 : hour}:${minute} ${Number(hour) > 12 ? 'PM' : 'AM'}`)}</td>
                             <td className={td}>{r.username}</td>
                             <td className={td}>{r.issueDescription? r.issueDescription : ''}</td>
                         </tr>
