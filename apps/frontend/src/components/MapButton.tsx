@@ -22,7 +22,7 @@ const MapButton: FC<MapButtonProps> = ({
     return (
         <>
             <button
-                className={`right-28 border-r-0 rounded-l-lg ${style} ${className1}`}
+                className={`right-34 border-r-0 rounded-l-lg ${style} ${className1}`}
                 type="button"
                 onClick={onClick1}
             >

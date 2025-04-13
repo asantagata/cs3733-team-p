@@ -41,7 +41,7 @@ const Map: FC = () => {
             <Directory onSelect={selectLocation} />
             <MapButton
                 text1="Map"
-                text2="Floor Plan"
+                text2="Hospital Map"
                 className1={`${tabState ? 'mx-2.5' : 'mx-2.5 font-medium'}`}
                 className2={`${tabState ? 'mx-2.5 font-medium' : 'mx-2.5'}`}
                 onClick1={() => setTabState(true)}
