@@ -43,11 +43,10 @@ const Map: FC = () => {
             <MapButton
                 text1="Map"
                 text2="Floor Plan"
-                className1={`fixed right-26 my-2.5 ${tabState ? 'mx-15' : 'mx-2.5 font-medium'} z-20`}
-                className2={`fixed right-0 my-2.5 ${tabState ? 'mx-15 font-medium' : 'mx-2.5'} z-20`}
+                className1={`${tabState ? 'mx-15 lg:mx-[33%]' : 'mx-2.5 lg:mx-[33%] font-medium'}`}
+                className2={`${tabState ? 'mx-15 lg:mx-[33%] font-medium' : 'mx-2.5 lg:mx-[33%]'}`}
                 onClick1={() => setTabState(true)}
                 onClick2={() => setTabState(false)}
-                background={`fixed w-44.5 h-10 bg-accent-500 p-6 rounded-lg shadow-lg fixed right-0 my-1.5 z-10 ${tabState ? 'mx-14' : 'mx-1.5'}`}
             />
                 {tabState ? (
                 <GoogleMap
