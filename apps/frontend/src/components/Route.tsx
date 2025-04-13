@@ -1,25 +1,24 @@
 import { FC, useEffect, useState } from 'react';
 import { AdvancedMarker, AdvancedMarkerAnchorPoint, useMap } from '@vis.gl/react-google-maps';
+import RoutesApi, { ComputeRoutesOptions } from '../routes-api';
+import Polyline from './Polyline';
 
-import { Polyline } from './Polyline';
-import { RoutesApi } from '../routes-api';
-
-const appearance = {
-    walkingPolylineColor: '#000000',
-    defaultPolylineColor: '#009ca6',
-    stepMarkerFillColor: '#000000',
-    stepMarkerBorderColor: '#000000',
-};
-
-export type RouteProps = {
+interface Props {
     apiClient: RoutesApi;
-    origin: { lat: number; lng: number };
-    destination: { lat: number; lng: number };
-    routeOptions?: any;
-};
+    origin: google.maps.LatLngLiteral;
+    destination: google.maps.LatLngLiteral;
+    routeOptions?: ComputeRoutesOptions;
+}
 
-const Route: FC<RouteProps> = ({ apiClient, origin, destination, routeOptions }) => {
-    const [route, setRoute] = useState<any>(null);
+const Route: FC<Props> = ({ apiClient, origin, destination, routeOptions }) => {
+    const appearance = {
+        walkingPolylineColor: '#006ca6',
+        defaultPolylineColor: '#006ca6',
+        stepMarkerFillColor: '#ffffff',
+        stepMarkerBorderColor: '#ffffff',
+    };
+
+    const [route, setRoute] = useState(null);
 
     const map = useMap();
     useEffect(() => {

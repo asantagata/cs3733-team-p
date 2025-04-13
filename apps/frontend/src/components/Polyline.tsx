@@ -1,22 +1,18 @@
 import { FC, useState, useEffect } from 'react';
 import { useMap, useMapsLibrary } from '@vis.gl/react-google-maps';
 
-type PolylineCustomProps = {
+interface Props extends google.maps.PolylineOptions {
     encodedPath?: string;
-};
+}
 
-export type PolylineProps = google.maps.PolylineOptions & PolylineCustomProps;
-
-export const Polyline: FC<PolylineProps> = (props) => {
-    const { encodedPath, ...polylineOptions } = props;
-
+const Polyline: FC<Props> = ({ encodedPath, ...polylineOptions }) => {
     const map = useMap();
     const geometryLibrary = useMapsLibrary('geometry');
     const mapsLibrary = useMapsLibrary('maps');
 
     const [polyline, setPolyline] = useState<google.maps.Polyline | null>(null);
 
-    // create poyline once available
+    // create polyline once available
     useEffect(() => {
         if (!mapsLibrary) return;
 
@@ -41,7 +37,6 @@ export const Polyline: FC<PolylineProps> = (props) => {
     useEffect(() => {
         if (!map || !polyline) return;
 
-        console.log('adding polyline to map');
         polyline.setMap(map);
 
         return () => polyline.setMap(null);
@@ -49,3 +44,5 @@ export const Polyline: FC<PolylineProps> = (props) => {
 
     return <></>;
 };
+
+export default Polyline;

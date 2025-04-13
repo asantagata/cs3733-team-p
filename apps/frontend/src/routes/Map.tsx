@@ -1,53 +1,40 @@
 import { FC, useState, useEffect } from 'react';
-import { APIProvider, Map as GoogleMap } from '@vis.gl/react-google-maps';
-import { RoutesApi } from '../routes-api';
-import Route from '../components/Route';
 import Directory, { HospitalLocation } from '../components/Directory';
-import Button from '../components/Button.tsx';
+import GoogleMap from '../components/GoogleMap.tsx';
 import Canvas from '../components/Canvas';
+import Button from '../components/Button.tsx';
 
 const Map: FC = () => {
     const [routeName, setRouteName] = useState('');
 
     function selectLocation(h: HospitalLocation) {
-        const is22: boolean = (h.building == '22 Patriot Place');
-        const isLeft: boolean = (h.side == null || h.side.toUpperCase().charAt(0) == 'L');
+        const is22: boolean = h.building == '22 Patriot Place';
+        const isLeft: boolean = h.side == null || h.side.toUpperCase().charAt(0) == 'L';
 
-        const route: string = (is22 ? '22' : (isLeft ? '20L' : '20R'));
+        const route: string = is22 ? '22' : isLeft ? '20L' : '20R';
 
         setRouteName(route);
     }
 
-    const hospitalLocation = {
+    const [tabState, setTabState] = useState(true);
+
+    const [hospitalLocation, setHospitalLocation] = useState<google.maps.LatLngLiteral>({
         lat: 42.0922265,
         lng: -71.2665491,
-    };
+    });
 
-    const [tabState, setTabState] = useState(true);
-    const [userLocation, setUserLocation] = useState(hospitalLocation);
-    const [loading, setLoading] = useState(true);
+    const [userLocation, setUserLocation] = useState<google.maps.LatLngLiteral>(hospitalLocation);
 
     useEffect(() => {
         if (navigator.geolocation) {
-            navigator.geolocation.getCurrentPosition(
-                (position) => {
-                    setUserLocation({
-                        lat: position.coords.latitude,
-                        lng: position.coords.longitude,
-                    });
-                    setLoading(false);
-                },
-                (error) => {
-                    setLoading(false);
-                }
-            );
-        } else {
-            setLoading(false);
+            navigator.geolocation.getCurrentPosition((position) => {
+                setUserLocation({
+                    lat: position.coords.latitude,
+                    lng: position.coords.longitude,
+                });
+            });
         }
     }, []);
-
-    const API_KEY: string = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
-    const api_client = new RoutesApi(API_KEY);
 
     return (
         <main className="flex">
@@ -56,38 +43,18 @@ const Map: FC = () => {
                 type="button"
                 variant="suggested"
                 text="Switch Map"
-                className={`fixed right-0 my-2.5 ${tabState ? 'mx-15' : 'mx-2.5'} z-20`}
+                className={`absolute z-10 right-0 m-2`}
                 onClick={() => setTabState(!tabState)}
             />
             {tabState ? (
-                <APIProvider apiKey={API_KEY}>
-                    {loading ? (
-                        <p className="w-4/5 h-[calc(100vh-57px)] flex justify-center items-center">
-                            Loading map...
-                        </p>
-                    ) : (
-                        <GoogleMap
-                            className="w-4/5 h-[calc(100vh-57px)]"
-                            mapId={import.meta.env.VITE_GOOGLE_MAPS_ID}
-                            gestureHandling={'greedy'}
-                            defaultZoom={19}
-                            defaultCenter={userLocation}
-                        >
-                            <Route
-                                apiClient={api_client}
-                                origin={userLocation}
-                                destination={hospitalLocation}
-                                routeOptions={{
-                                    computeAlternativeRoutes: false,
-                                    units: 'IMPERIAL',
-                                }}
-                            />
-                        </GoogleMap>
-                    )}
-                </APIProvider>
+                <GoogleMap
+                    userLocation={userLocation}
+                    destinationLocation={hospitalLocation}
+                    travelMode="DRIVE"
+                />
             ) : (
-                <div className='bg-[#C3F1D5] w-full'>
-                    <div className='mx-auto my-0 w-fit'>
+                <div className="bg-[#C3F1D5] w-full">
+                    <div className="mx-auto my-0 w-fit">
                         <Canvas routeName={routeName} key={routeName} />
                     </div>
                 </div>
