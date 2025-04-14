@@ -6,7 +6,7 @@ import Canvas from '../components/Canvas';
 import Button from '../components/Button.tsx';
 import Input from '../components/Input.tsx';
 import Select from '../components/Select.tsx';
-import { LocateFixed, Circle, EllipsisVertical, MapPin } from 'lucide-react';
+import { LocateFixed, Circle, EllipsisVertical, MapPin, SendHorizonal } from 'lucide-react';
 import { ComputeRoutesOptions } from '../routes-api.ts';
 
 const Map: FC = () => {
@@ -52,18 +52,14 @@ const Map: FC = () => {
         }
     };
 
-    const handleAddressChange = (address: string) => {
-        setUserAddress(address);
-
-        if (address.trim()) {
+    const handleAddressSubmit = () => {
+        if (userAddress.trim()) {
             const geocoder = new google.maps.Geocoder();
-            geocoder.geocode({ address }, (results, status) => {
-                if (status === 'OK' && results && results[0] && results[0].geometry.location) {
-                    const location = results[0].geometry.location;
-                    setUserLocation({
-                        lat: location.lat(),
-                        lng: location.lng(),
-                    });
+            geocoder.geocode({ address: userAddress }, (results, status) => {
+                if (status === 'OK' && results && results[0]) {
+                    const newLocation = results[0].geometry.location.toJSON();
+                    setUserAddress(results[0].formatted_address);
+                    setUserLocation(newLocation);
                 }
             });
         }
@@ -98,11 +94,21 @@ const Map: FC = () => {
                                 <MapPin width={22} height={22} />
                             </div>
                             <div className="flex flex-col gap-2">
-                                <div className="flex gap-2 items-center">
+                                <div className="flex items-center">
                                     <Input
+                                        className="rounded-r-none -outline-offset-2"
                                         placeholder="Enter your address"
                                         value={userAddress}
-                                        onChange={(e) => handleAddressChange(e.target.value)}
+                                        onChange={(e) => setUserAddress(e.target.value)}
+                                        onKeyDown={(e) => {
+                                            if (e.key === 'Enter') handleAddressSubmit();
+                                        }}
+                                    />
+                                    <Button
+                                        className="rounded-l-none mr-2"
+                                        variant="suggested"
+                                        icon={<SendHorizonal />}
+                                        onClick={handleAddressSubmit}
                                     />
                                     <Button
                                         variant="flat"
