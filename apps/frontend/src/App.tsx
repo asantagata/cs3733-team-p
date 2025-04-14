@@ -29,7 +29,6 @@ const App: FC = () => (
                 <Route path="/map" element={<Map />} />
 
                 <Route element={<ProtectedRoute />}>
-                    <Route path="/requests" element={<Requests />} />
                     <Route path="/user" element={<User />} />
                     <Route path="/employee" element={<Employee />} />
                     <Route path="/servicereqs" element={<Servicereqs />} />
