@@ -11,7 +11,7 @@ const Canvas: React.FC<{destinationNodeID: number}> =
     const resolution = 2;
     const [displayedRoute, setDisplayedRoute] = useState([]);
 
-    const parkingLotNodeID: number = 0 ;
+    const parkingLotNodeID: number = 1;
 
     function drawPath( myRoute: Node[], ctx: CanvasRenderingContext2D) {
         if (myRoute.length > 0) {
@@ -78,26 +78,27 @@ const Canvas: React.FC<{destinationNodeID: number}> =
                 }
             }).then((response) => {
                 setDisplayedRoute(response.data);
-            }).then(() => {
-                const canvas = canvasRef.current;
-                if (canvas) {
-                    const ctx = canvas.getContext('2d');
-                    if (ctx) {
-                        ctx.clearRect(0, 0, canvas.width, canvas.height);
-                        const image = new Image();
-                        image.src = Map;
-                        image.onload = () => {
-                            ctx.drawImage(image, 0, 0, 640 * resolution, 640 * resolution);
-                            console.log(`DISPLAYED ROUTE IS: `)
-                            console.log(displayedRoute);
-                            drawPath(displayedRoute, ctx);
-                        }
-                    }
-                }
             })
         };
         getPath();
     }, [destinationNodeID]);
+
+    useEffect(() => {
+        const canvas = canvasRef.current;
+        if (canvas) {
+            const ctx = canvas.getContext('2d');
+            if (ctx) {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                const image = new Image();
+                image.src = Map;
+                image.onload = () => {
+                    ctx.drawImage(image, 0, 0, 640 * resolution, 640 * resolution);
+                    drawPath(displayedRoute, ctx);
+                }
+            }
+        }
+    }, [displayedRoute]);
+
     return <canvas ref={canvasRef} height={640 * resolution} width={650 * resolution} className='w-[calc(100vh-57px)] h-[calc(100vh-57px)]'></canvas>;
 };
 
