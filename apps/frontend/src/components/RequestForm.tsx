@@ -8,8 +8,7 @@ import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
 import { Link } from 'react-router-dom';
 import Notification from './Notification.tsx';
-import {ServiceRequest, InterpreterRequestInt, SecurityRequestInt, SanitationRequestInt, EquipmentRequestInt} from "../routes/Requests.tsx";
-
+import {ServiceRequest, InterpreterRequestInt, SecurityRequestInt, SanitationRequestInt, EquipmentRequestInt} from "frontend/Requests.ts";
 
 interface HospitalLocation {
     department: string | null;
@@ -207,7 +206,7 @@ const RequestForm: FC<RequestFormProps> = ({
     }, []);
 
     return (
-        <Card className="m-auto w-110">
+        <Card className="m-auto w-110 overflow-auto">
             <form onSubmit={
                 (event: React.FormEvent<HTMLFormElement>) => {
                     onSubmit(event);
@@ -216,7 +215,7 @@ const RequestForm: FC<RequestFormProps> = ({
                         setShowingNotif(false);
                     }, 1500);
                 }
-            } className="flex flex-col gap-4">
+            } className="flex flex-col gap-4 overflow-y-auto">
                 <H variant={4} text="Service Request Form" className="text-center mb-4" />
                 <div className="flex flex-col gap-2">
                     <label>Service Type: </label>
@@ -296,7 +295,6 @@ const RequestForm: FC<RequestFormProps> = ({
                         )
                     }}
                 />
-
                 {needEmployee && (
                     <div className="flex flex-col gap-2">
                         <label>Select employee: </label>
@@ -335,61 +333,73 @@ const RequestForm: FC<RequestFormProps> = ({
                             />
                         </div>
                     </div>
+
                 )}
 
-                {requestType === "Sanitation"  && (
-                    <div className="flex flex-col gap-2">
-                        <label>Hazard Level:</label>
-                        <Input
-                            name={"hazardLevel"}
-                            value={sanitation.create.hazardLevel}
-                            onChange={handleChangedSpecificField}
-                        />
-
-                        <label>Hazard Type:</label>
-                        <Input
-                            name={"hazardType"}
-                            value={sanitation.create.hazardType}
-                            onChange={handleChangedSpecificField}
-                        />
+                {requestType === "Sanitation" && (
+                    <div>
+                        <div className="flex flex-col gap-2">
+                            <label>Hazard Level:</label>
+                            <Input
+                                name={"hazardLevel"}
+                                value={sanitation.create.hazardLevel}
+                                onChange={handleChangedSpecificField}
+                            />
+                        </div>
+                        <div className="flex flex-col gap-2">
+                            <label>Hazard Type:</label>
+                            <Input
+                                name={"hazardType"}
+                                value={sanitation.create.hazardType}
+                                onChange={handleChangedSpecificField}
+                            />
+                        </div>
                     </div>
+
                 )}
 
                 {requestType === "Security" && (
-                    <div className="flex flex-col gap-2">
-                        <label>Threat Level:</label>
-                        <Input
-                            name={"threatLevel"}
-                            value={security.create.threatLevel}
-                            onChange={handleChangedSpecificField}
-                        />
-                        <label>Threat Type:</label>
-                        <Input
-                            name={"threatType"}
-                            value={security.create.threatType}
-                            onChange={handleChangedSpecificField}
-                        />
+                    <div>
+                        <div className="flex flex-col gap-2">
+                            <label>Threat Level:</label>
+                            <Input
+                                name={"threatLevel"}
+                                value={security.create.threatLevel}
+                                onChange={handleChangedSpecificField}
+                            />
+                        </div>
+                        <div className="flex flex-col gap-2">
+                            <label>Threat Type:</label>
+                            <Input
+                                name={"threatType"}
+                                value={security.create.threatType}
+                                onChange={handleChangedSpecificField}
+                            />
+                        </div>
                     </div>
                 )}
 
                 {requestType === "Interpreter" && (
-                    <div className="flex flex-col gap-2">
-                        <label>Language From:</label>
-                        <Input
-                            name={"languageFrom"}
-                            value={interpreter.create.languageFrom}
-                            onChange={handleChangedSpecificField}
-                        />
+                    <div>
+                        <div className="flex flex-col gap-2">
+                            <label>Language From:</label>
+                            <Input
+                                name={"languageFrom"}
+                                value={interpreter.create.languageFrom}
+                                onChange={handleChangedSpecificField}
+                            />
+                        </div>
                     </div>
+
                 )}
 
                 <div className="flex gap-4 grow">
                     <Button
-                        onClick={onCancel}
                         type={'button'}
                         text={'Cancel'}
                         variant={'regular'}
                         className={'w-full'}
+                        onClick={onCancel}
                     />
                     <Button
                         onClick={() => swapAdditionalParams(requestType)}

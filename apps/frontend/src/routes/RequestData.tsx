@@ -11,12 +11,12 @@ import {
 import Button from "../components/Button.tsx"
 import { Link } from 'react-router-dom'
 import { useNavigate } from 'react-router-dom';
-import LoginForm from "../components/LoginForm.tsx";
-import RequestForm from "../components/RequestForm.tsx";
 import Card from '../components/Card.tsx';
 import Table from '../components/Table.tsx';
 import H from '../components/H.tsx';
-
+import LoginForm from "../components/LoginForm.tsx";
+import RequestForm from "../components/RequestForm.tsx";
+import {request, requestType} from "../../Requests.ts";
 
 interface ServiceRequestData {
     locationName: string;
@@ -54,11 +54,10 @@ interface InterpreterRequest {
 const RequestData: FC = () => {
     const a: string = 'flex p-2 gap-1 rounded-lg hover:bg-[#0002] transition-colors duration-100';
     const navigate = useNavigate();
-
-    const [equipmentRequests, setEquipmentRequests] = useState();
-    const [sanitationRequests, setSanitationRequests] = useState();
-    const [interpreterRequests, setInterpreterRequests] = useState();
-    const [securityRequests, setSecurityRequests] = useState();
+    const [equipmentRequests, setEquipmentRequests] = useState<EquipmentRequest[]>([]);
+    const [sanitationRequests, setSanitationRequests] = useState<SanitationRequest[]>([]);
+    const [interpreterRequests, setInterpreterRequests] = useState<InterpreterRequest[]>([]);
+    const [securityRequests, setSecurityRequests] = useState<SecurityRequest[]>([]);
     const [showingForm, setShowingForm] = useState(false);
     const defaultExpectedTime = '2025-05-07T09:00';
     const [requestType, setRequestType] = useState('');
@@ -88,12 +87,12 @@ const RequestData: FC = () => {
                 {
                     ...request,
                     additionalParams: undefined,
-                    expectedTime: request.expectedTime+':00Z',
-                    assignedUsername: request.assignedUsername != ''? request.assignedUsername : null,
-                    EquipmentRequest: requestType !== 'Medical Equipment'? undefined : additionalParams,
-                    SanitationRequest: requestType !== 'Sanitation'? undefined : additionalParams,
-                    SecurityRequest: requestType !== 'Security'? undefined : additionalParams,
-                    InterpreterRequest: requestType !== 'Interpreter'? undefined : additionalParams,
+                    expectedTime: request.expectedTime + ':00Z',
+                    assignedUsername: request.assignedUsername != '' ? request.assignedUsername : null,
+                    EquipmentRequest: requestType !== 'Medical Equipment' ? undefined : additionalParams,
+                    SanitationRequest: requestType !== 'Sanitation' ? undefined : additionalParams,
+                    SecurityRequest: requestType !== 'Security' ? undefined : additionalParams,
+                    InterpreterRequest: requestType !== 'Interpreter' ? undefined : additionalParams,
 
 
                 }
@@ -112,18 +111,6 @@ const RequestData: FC = () => {
             console.error("Error when submitting service request:", error);
         }
     }
-
-    useEffect(() => {
-        async function getReqs(api_route: string, setter: Dispatch<SetStateAction<undefined>>) {
-            await axios.get(api_route, {
-                    headers: {
-                        'Content-Type' : 'application/json'
-                    }
-    const [equipmentRequests, setEquipmentRequests] = useState<EquipmentRequest[]>([]);
-    const [sanitationRequests, setSanitationRequests] = useState<SanitationRequest[]>([]);
-    const [interpreterRequests, setInterpreterRequests] = useState<InterpreterRequest[]>([]);
-    const [securityRequests, setSecurityRequests] = useState<SecurityRequest[]>([]);
-
 
     async function getReqs(api_route: string, setter:
         Dispatch<SetStateAction<EquipmentRequest[]>>
@@ -210,7 +197,7 @@ const RequestData: FC = () => {
     }
 
     return (
-        <main>
+        <main className= 'p-10 flex flex-col w-full gap-4'>
             <br />
             <div className='flex justify-between items-center'>
                 <select className='p-2 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors duration-200'
@@ -220,9 +207,7 @@ const RequestData: FC = () => {
                     <option value='sanitation'>Sanitation Requests</option>
                     <option value='interpreter'>Language Interpreter Requests</option>
                 </select>
-               <div className="p-10 flex flex-col w-full gap-4">
-                <Button type="button" variant={"suggested"} text={"Make New Request"}  onClick={() => {setShowingForm(true);}}/>
-            </div>
+                <Button type="button" variant={"suggested"} text={"Make New Request"} onClick={() => {setShowingForm(true);}}/>
             </div>
             {/*<button onClick={() => console.log(equipmentRequests)}>Equipment Requests</button>
             <button onClick={() => console.log(securityRequests)}>Security Requests</button>
@@ -236,15 +221,14 @@ const RequestData: FC = () => {
             <RequestTable requests={equipmentRequests} caption="Pending Request Table" />
             {*/}
             {showingForm && (
-                <div className="bg-black/40 fixed top-0 z-10 w-full h-full flex items-center justify-center">
+                <div className="bg-black/40 fixed top-0 left-0 z-10 w-full h-full flex items-center justify-center">
                     <RequestForm
                         request={request}
                         setRequest={setRequest}
                         requestType={requestType}
                         setRequestType={setRequestType}
                         onSubmit={submitRequest}
-                        onCancel={() => {
-                            setShowingForm(false);
+                        onCancel={() => {setShowingForm(false);
                         }}
                     />
                 </div>

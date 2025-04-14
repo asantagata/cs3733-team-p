@@ -41,59 +41,56 @@ export interface InterpreterRequestInt {
 }
 
 
-    export const defaultExpectedTime = '2025-05-07T09:00';
-    export const [requestType, setRequestType] = useState('');
-    export const [request, setRequest] = useState<ServiceRequest>(
-        {
-            locationName: '',
-            priority: '',
-            expectedTime: '',
-            status: '',
-            description: '',
-            createdUsername: '',
-            assignedUsername: '',
-            additionalParams: {
-                create: {
-                    languageFrom: '',
-                }
+export const defaultExpectedTime = '2025-05-07T09:00';
+export const [requestType, setRequestType] = useState('');
+export const [request, setRequest] = useState<ServiceRequest>(
+    {
+        locationName: '',
+        priority: '',
+        expectedTime: '',
+        status: '',
+        description: '',
+        createdUsername: '',
+        assignedUsername: '',
+        additionalParams: {
+            create: {
+                languageFrom: '',
             }
-        }
-    );
-
-
-    export async function submitRequest(event: React.FormEvent<HTMLFormElement>) {
-        event.preventDefault();
-        console.log(request);
-        const additionalParams = request.additionalParams;
-        try {
-            const data = JSON.stringify(
-                {
-                    ...request,
-                    additionalParams: undefined,
-                    expectedTime: request.expectedTime + ':00Z',
-                    assignedUsername: request.assignedUsername != '' ? request.assignedUsername : null,
-                    EquipmentRequest: requestType !== 'Medical Equipment' ? undefined : additionalParams,
-                    SanitationRequest: requestType !== 'Sanitation' ? undefined : additionalParams,
-                    SecurityRequest: requestType !== 'Security' ? undefined : additionalParams,
-                    InterpreterRequest: requestType !== 'Interpreter' ? undefined : additionalParams,
-
-
-                }
-            )
-            console.log(data);
-            const res = await axios.post(API_ROUTES.SERVICEREQUEST, data, {
-                headers: {
-                    'Content-Type': 'application/json',
-                }
-            });
-
-            if (res.status === 200) {
-                console.log("Created Service Request:", res.data);
-            }
-        } catch (error) {
-            console.error("Error when submitting service request:", error);
         }
     }
+);
 
 
+export async function submitRequest(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    console.log(request);
+    const additionalParams = request.additionalParams;
+    try {
+        const data = JSON.stringify(
+            {
+                ...request,
+                additionalParams: undefined,
+                expectedTime: request.expectedTime + ':00Z',
+                assignedUsername: request.assignedUsername != '' ? request.assignedUsername : null,
+                EquipmentRequest: requestType !== 'Medical Equipment' ? undefined : additionalParams,
+                SanitationRequest: requestType !== 'Sanitation' ? undefined : additionalParams,
+                SecurityRequest: requestType !== 'Security' ? undefined : additionalParams,
+                InterpreterRequest: requestType !== 'Interpreter' ? undefined : additionalParams,
 
+
+            }
+        )
+        console.log(data);
+        const res = await axios.post(API_ROUTES.SERVICEREQUEST, data, {
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        });
+
+        if (res.status === 200) {
+            console.log("Created Service Request:", res.data);
+        }
+    } catch (error) {
+        console.error("Error when submitting service request:", error);
+    }
+}
