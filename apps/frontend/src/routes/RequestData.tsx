@@ -61,6 +61,7 @@ const RequestData: FC = () => {
     const [showingForm, setShowingForm] = useState(false);
     const defaultExpectedTime = '2025-05-07T09:00';
     const [requestType, setRequestType] = useState('');
+
     const [request, setRequest] = useState<ServiceRequest>(
         {
             locationName: '',
@@ -80,7 +81,6 @@ const RequestData: FC = () => {
 
     async function submitRequest(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
-        console.log(request);
         const additionalParams = request.additionalParams;
         try {
             const data = JSON.stringify(
@@ -93,8 +93,6 @@ const RequestData: FC = () => {
                     SanitationRequest: requestType !== 'Sanitation' ? undefined : additionalParams,
                     SecurityRequest: requestType !== 'Security' ? undefined : additionalParams,
                     InterpreterRequest: requestType !== 'Interpreter' ? undefined : additionalParams,
-
-
                 }
             )
             console.log(data);
@@ -107,6 +105,26 @@ const RequestData: FC = () => {
             if (res.status === 200) {
                 console.log("Created Service Request:", res.data);
             }
+
+            switch(requestType){
+                case 'Medical Equipment':
+                    getReqs(API_ROUTES.MEDICALEQUIPMENTREQUEST, setEquipmentRequests)
+                    return;
+                case 'Sanitation':
+                    getReqs(API_ROUTES.SANITATIONREQUEST, setSanitationRequests)
+                    return;
+                case 'Security':
+                    getReqs(API_ROUTES.SECURITYREQUEST, setSecurityRequests)
+                    return;
+                case 'Interpreter':
+                    getReqs(API_ROUTES.INTERPRETERREQUEST, setInterpreterRequests)
+                    return;
+                default:
+                    break;
+
+
+            }
+
         } catch (error) {
             console.error("Error when submitting service request:", error);
         }
@@ -214,9 +232,9 @@ const RequestData: FC = () => {
             <button onClick={() => console.log(sanitationRequests)}>Sanitation Requests</button>
             <button onClick={() => console.log(interpreterRequests)}>Interpreter Requests</button>*/}
             <br />
-            <Card className='overflow-x-scroll' children={
-                createTable(displayedType)
-            } />
+            <Card className='overflow-x-scroll'>
+                {createTable(displayedType)}
+            </Card>
             {/*}
             <RequestTable requests={equipmentRequests} caption="Pending Request Table" />
             {*/}
