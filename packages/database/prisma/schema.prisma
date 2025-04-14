@@ -22,7 +22,7 @@ model Employee {
 }
 
 model ServiceRequest {
-    id               Int       @id @default(autoincrement())
+    id               Int       @id
     locationName     String
     priority         String
     expectedTime     DateTime?
