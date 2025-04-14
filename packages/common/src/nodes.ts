@@ -7,10 +7,16 @@ export interface Node {
 export interface Edge {
     edge_id: number;
     distance: number;
-    node1Id: number;
-    node2Id: number;
+    node1?: Node;
+    node2?: Node;
+}
+
+export interface NodesInEdges {
+    node_id: number;
+    edge_id: number;
 }
 
 export interface Connection {
+    self: Node;
     connected: Node[];
 }

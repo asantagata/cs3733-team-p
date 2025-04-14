@@ -11,6 +11,7 @@ export interface HospitalLocation {
     floor: number;
     building: string;
     side: string | null;
+    node_id: number;
 }
 
 interface Props {

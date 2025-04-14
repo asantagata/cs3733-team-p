@@ -52,6 +52,7 @@ model SanitationRequest {
     hazardLevel String
     request     ServiceRequest @relation(fields: [request_id], references: [id])
 }
+
 model SecurityRequest {
     request_id  Int            @id @default(autoincrement())
     threatLevel String
@@ -76,20 +77,25 @@ model HospitalLocation {
 }
 
 model Node {
-    node_id  Int               @id @default(autoincrement())
-    xCoord   Float
-    yCoord   Float
-    floor    String
-    location HospitalLocation? @relation("location")
-    edge1    Edge?             @relation("node1")
-    edge2    Edge?             @relation("node2")
+    node_id      Int               @id @default(autoincrement())
+    xCoord       Float
+    yCoord       Float
+    floor        String
+    location     HospitalLocation? @relation("location")
+    nodesInEdges NodesInEdges[]
 }
 
 model Edge {
-    edge_id  Int  @id @default(autoincrement())
-    distance Int
-    node1    Node @relation("node1", fields: [node1Id], references: [node_id])
-    node1Id  Int  @unique
-    node2    Node @relation("node2", fields: [node2Id], references: [node_id])
-    node2Id  Int  @unique
+    edge_id      Int            @id @default(autoincrement())
+    distance     Int
+    nodesInEdges NodesInEdges[]
+}
+
+model NodesInEdges {
+    node_id Int
+    node    Node @relation(fields: [node_id], references: [node_id])
+    edge_id Int
+    edge    Edge @relation(fields: [edge_id], references: [edge_id])
+
+    @@id([node_id, edge_id])
 }
