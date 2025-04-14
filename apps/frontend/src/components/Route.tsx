@@ -11,13 +11,6 @@ interface Props {
 }
 
 const Route: FC<Props> = ({ apiClient, origin, destination, routeOptions }) => {
-    const appearance = {
-        walkingPolylineColor: '#006ca6',
-        defaultPolylineColor: '#006ca6',
-        stepMarkerFillColor: '#ffffff',
-        stepMarkerBorderColor: '#ffffff',
-    };
-
     const [route, setRoute] = useState(null);
 
     const map = useMap();
@@ -54,16 +47,15 @@ const Route: FC<Props> = ({ apiClient, origin, destination, routeOptions }) => {
     // color and weight depend on the travel mode. For public transit lines
     // with established colors, the official color will be used.
     const polylines = routeSteps.map((step, index) => {
-        const isWalking = step.travelMode === 'WALK';
-        const color = isWalking
-            ? appearance.walkingPolylineColor
-            : (step?.transitDetails?.transitLine?.color ?? appearance.defaultPolylineColor);
+        const travelMode = step.travelMode;
+        const weight = travelMode === 'BICYCLE' || travelMode === 'WALK' ? 3 : 6;
+        const color = travelMode === 'TRANSIT' ? '#ad46ff' : '#2b7fff';
 
         return (
             <Polyline
                 key={`${index}-polyline`}
                 encodedPath={step.polyline.encodedPolyline}
-                strokeWeight={isWalking ? 2 : 6}
+                strokeWeight={weight}
                 strokeColor={color}
             />
         );
@@ -71,15 +63,6 @@ const Route: FC<Props> = ({ apiClient, origin, destination, routeOptions }) => {
 
     // At the beginning of every step, an AdvancedMarker with a small circle is placed.
     // The beginning of the first step is omitted for a different marker.
-    const stepMarkerStyle = {
-        backgroundColor: appearance.stepMarkerFillColor,
-        borderColor: appearance.stepMarkerBorderColor,
-        width: 8,
-        height: 8,
-        border: `1px solid`,
-        borderRadius: '50%',
-    };
-
     const stepMarkers = routeSteps.slice(1).map((step, index) => {
         const position = {
             lat: step.startLocation.latLng.latitude,
@@ -92,18 +75,19 @@ const Route: FC<Props> = ({ apiClient, origin, destination, routeOptions }) => {
                 anchorPoint={AdvancedMarkerAnchorPoint.CENTER}
                 position={position}
             >
-                <div style={stepMarkerStyle} />
+                <div className="w-2 h-2 rounded-full bg-white border-1 border-blue-500" />
             </AdvancedMarker>
         );
     });
 
     return (
         <>
-            <AdvancedMarker position={origin} />
-            <AdvancedMarker position={destination} />
-
             {polylines}
             {stepMarkers}
+            <AdvancedMarker position={origin} anchorPoint={AdvancedMarkerAnchorPoint.CENTER}>
+                <div className="w-4 h-4 rounded-full bg-blue-500 border-2 border-white" />
+            </AdvancedMarker>
+            <AdvancedMarker position={destination} />
         </>
     );
 };
