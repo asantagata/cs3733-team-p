@@ -8,10 +8,13 @@ import {
     SanitationRequestInt,
     SecurityRequestInt,
     ServiceRequest
-} from "./Requests.tsx";
+} from "frontend/Requests.ts";
 import Button from "../components/Button.tsx"
 import { Link } from 'react-router-dom'
 import { useNavigate } from 'react-router-dom';
+import LoginForm from "../components/LoginForm.tsx";
+import RequestForm from "../components/RequestForm.tsx";
+
 
 interface ServiceRequestData {
     locationName: string;
@@ -53,6 +56,59 @@ const RequestData: FC = () => {
     const [sanitationRequests, setSanitationRequests] = useState();
     const [interpreterRequests, setInterpreterRequests] = useState();
     const [securityRequests, setSecurityRequests] = useState();
+    const [showingForm, setShowingForm] = useState(false);
+    const defaultExpectedTime = '2025-05-07T09:00';
+    const [requestType, setRequestType] = useState('');
+    const [request, setRequest] = useState<ServiceRequest>(
+        {
+            locationName: '',
+            priority: '',
+            expectedTime: '',
+            status: '',
+            description: '',
+            createdUsername: '',
+            assignedUsername: '',
+            additionalParams: {
+                create: {
+                    languageFrom: '',
+                }
+            }
+        }
+    );
+
+    async function submitRequest(event: React.FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+        console.log(request);
+        const additionalParams = request.additionalParams;
+        try {
+            const data = JSON.stringify(
+                {
+                    ...request,
+                    additionalParams: undefined,
+                    expectedTime: request.expectedTime+':00Z',
+                    assignedUsername: request.assignedUsername != ''? request.assignedUsername : null,
+                    EquipmentRequest: requestType !== 'Medical Equipment'? undefined : additionalParams,
+                    SanitationRequest: requestType !== 'Sanitation'? undefined : additionalParams,
+                    SecurityRequest: requestType !== 'Security'? undefined : additionalParams,
+                    InterpreterRequest: requestType !== 'Interpreter'? undefined : additionalParams,
+
+
+                }
+            )
+            console.log(data);
+            const res = await axios.post(API_ROUTES.SERVICEREQUEST, data, {
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            });
+
+            if (res.status === 200) {
+                console.log("Created Service Request:", res.data);
+            }
+        } catch (error) {
+            console.error("Error when submitting service request:", error);
+        }
+    }
 
     useEffect(() => {
         async function getReqs(api_route: string, setter: Dispatch<SetStateAction<undefined>>) {
@@ -78,17 +134,29 @@ const RequestData: FC = () => {
     }
 
     return (
-        <main className="p-10 flex flex-col w-full gap-4">
+        <main>
             <br />
-            <Button type="button" variant={"suggested"} text={"Make New Request"} className="m-auto" onClick={newRequest}/>
-            <button onClick={() => console.log(equipmentRequests)}>Equipment Requests</button>
-            <button onClick={() => console.log(securityRequests)}>Security Requests</button>
-            <button onClick={() => console.log(sanitationRequests)}>Sanitation Requests</button>
-            <button onClick={() => console.log(interpreterRequests)}>Interpreter Requests</button>
+            <div className="p-10 flex flex-col w-full gap-4">
+                <Button type="button" variant={"suggested"} text={"Make New Request"} className="m-auto" onClick={() => {setShowingForm(true);}}/>
+            </div>
             <br />
             {/*}
             <RequestTable requests={equipmentRequests} caption="Pending Request Table" />
             {*/}
+            {showingForm && (
+                <div className="bg-black/40 fixed top-0 z-10 w-full h-full flex items-center justify-center">
+                    <RequestForm
+                        request={request}
+                        setRequest={setRequest}
+                        requestType={requestType}
+                        setRequestType={setRequestType}
+                        onSubmit={submitRequest}
+                        onCancel={() => {
+                            setShowingForm(false);
+                        }}
+                    />
+                </div>
+            )}
         </main>
     );
 }

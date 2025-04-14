@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import {FC, useEffect, useState } from 'react';
 import Input from './Input.tsx';
 import Button from './Button.tsx';
 import Card from './Card.tsx';
@@ -9,6 +9,7 @@ import { API_ROUTES } from 'common/src/constants.ts';
 import { Link } from 'react-router-dom';
 import Notification from './Notification.tsx';
 import {ServiceRequest, InterpreterRequestInt, SecurityRequestInt, SanitationRequestInt, EquipmentRequestInt} from "../routes/Requests.tsx";
+
 
 interface HospitalLocation {
     department: string | null;
@@ -31,17 +32,20 @@ interface RequestFormProps {
     requestType: string;
     setRequestType: (type: string) => void;
     onSubmit: (request: React.FormEvent<HTMLFormElement>) => void;
+    onCancel: () => void;
 }
 
-const RequestForm = ({
+const RequestForm: FC<RequestFormProps> = ({
     request,
     setRequest,
     requestType,
     setRequestType,
     onSubmit,
-}: RequestFormProps) => {
+    onCancel,
+}) => {
 
-    const requestTypes = ['Interpreter',
+    const requestTypes = [
+        'Interpreter',
         'Sanitation',
         'Medical Equipment',
         'Security']
@@ -292,6 +296,7 @@ const RequestForm = ({
                         )
                     }}
                 />
+
                 {needEmployee && (
                     <div className="flex flex-col gap-2">
                         <label>Select employee: </label>
@@ -309,7 +314,7 @@ const RequestForm = ({
                     </div>
                 )}
 
-                {requestType === "Medical Equipment" ? (
+                {requestType === "Medical Equipment" && (
                     <div>
                         <div className="flex flex-col gap-2">
                             <label>Equipment:</label>
@@ -330,75 +335,62 @@ const RequestForm = ({
                             />
                         </div>
                     </div>
+                )}
 
-                ) : (<div></div>) }
-
-                {requestType === "Sanitation" ? (
-                    <div>
-                        <div className="flex flex-col gap-2">
-                            <label>Hazard Level:</label>
-                            <Input
-                                name={"hazardLevel"}
-                                value={sanitation.create.hazardLevel}
-                                onChange={handleChangedSpecificField}
-                            />
-                        </div>
-                        <div className="flex flex-col gap-2">
-                            <label>Hazard Type:</label>
-                            <Input
-                                name={"hazardType"}
-                                value={sanitation.create.hazardType}
-                                onChange={handleChangedSpecificField}
-                            />
-                        </div>
-                    </div>
-
-                ) : (<div></div>) }
-
-                {requestType === "Security" ? (
-                    <div>
-                        <div className="flex flex-col gap-2">
-                            <label>Threat Level:</label>
-                            <Input
-                                name={"threatLevel"}
-                                value={security.create.threatLevel}
-                                onChange={handleChangedSpecificField}
-                            />
-                        </div>
-                        <div className="flex flex-col gap-2">
-                            <label>Threat Type:</label>
-                            <Input
-                                name={"threatType"}
-                                value={security.create.threatType}
-                                onChange={handleChangedSpecificField}
-                            />
-                        </div>
-                    </div>
-
-                ) : (<div></div>) }
-
-                {requestType === "Interpreter" ? (
-                    <div>
-                        <div className="flex flex-col gap-2">
-                            <label>Language From:</label>
-                            <Input
-                                name={"languageFrom"}
-                                value={interpreter.create.languageFrom}
-                                onChange={handleChangedSpecificField}
-                            />
-                        </div>
-                    </div>
-
-                ) : (<div></div>) }
-                <div className="flex gap-4 grow">
-                    <Link to="/requestdata" className={'w-full'}>
-                        <Button
-                            type={'button'}
-                            text={'Cancel'}
-                            variant={'regular'}
-                            className={'w-full'}
+                {requestType === "Sanitation"  && (
+                    <div className="flex flex-col gap-2">
+                        <label>Hazard Level:</label>
+                        <Input
+                            name={"hazardLevel"}
+                            value={sanitation.create.hazardLevel}
+                            onChange={handleChangedSpecificField}
                         />
-                    </Link>
+
+                        <label>Hazard Type:</label>
+                        <Input
+                            name={"hazardType"}
+                            value={sanitation.create.hazardType}
+                            onChange={handleChangedSpecificField}
+                        />
+                    </div>
+                )}
+
+                {requestType === "Security" && (
+                    <div className="flex flex-col gap-2">
+                        <label>Threat Level:</label>
+                        <Input
+                            name={"threatLevel"}
+                            value={security.create.threatLevel}
+                            onChange={handleChangedSpecificField}
+                        />
+                        <label>Threat Type:</label>
+                        <Input
+                            name={"threatType"}
+                            value={security.create.threatType}
+                            onChange={handleChangedSpecificField}
+                        />
+                    </div>
+                )}
+
+                {requestType === "Interpreter" && (
+                    <div className="flex flex-col gap-2">
+                        <label>Language From:</label>
+                        <Input
+                            name={"languageFrom"}
+                            value={interpreter.create.languageFrom}
+                            onChange={handleChangedSpecificField}
+                        />
+                    </div>
+                )}
+
+                <div className="flex gap-4 grow">
+                    <Button
+                        onClick={onCancel}
+                        type={'button'}
+                        text={'Cancel'}
+                        variant={'regular'}
+                        className={'w-full'}
+                    />
                     <Button
                         onClick={() => swapAdditionalParams(requestType)}
                         type={'submit'}
@@ -407,7 +399,6 @@ const RequestForm = ({
                         className={'w-full'}
                     />
                 </div>
-                <p onClick={() => console.log(request)}>CLICK ME</p>
             </form>
             {showingNotif ? <Notification message='Request submitted!' variant='success' /> : <></>}
         </Card>
