@@ -3,6 +3,11 @@ import Directory, { HospitalLocation } from '../components/Directory';
 import GoogleMap from '../components/GoogleMap.tsx';
 import MapButton from '../components/MapButton.tsx';
 import Canvas from '../components/Canvas';
+import Button from '../components/Button.tsx';
+import Input from '../components/Input.tsx';
+import Select from '../components/Select.tsx';
+import { LocateFixed, Circle, EllipsisVertical, MapPin } from 'lucide-react';
+import { ComputeRoutesOptions } from '../routes-api.ts';
 
 const Map: FC = () => {
     const [routeName, setRouteName] = useState('');
@@ -18,22 +23,58 @@ const Map: FC = () => {
 
     const [tabState, setTabState] = useState(true);
 
-    const [hospitalLocation, setHospitalLocation] = useState<google.maps.LatLngLiteral>({
-        lat: 42.0922265,
-        lng: -71.2665491,
-    });
+    const hospitalLocations: { [key: string]: google.maps.LatLngLiteral } = {
+        patriotPlace: { lat: 42.0922265, lng: -71.2665491 },
+        chestnutHill: { lat: 42.32642698120494, lng: -71.14987068240728 },
+    };
 
-    const [userLocation, setUserLocation] = useState<google.maps.LatLngLiteral>(hospitalLocation);
+    const [hospitalLocation, setHospitalLocation] = useState<google.maps.LatLngLiteral>(
+        hospitalLocations.patriotPlace
+    );
 
-    useEffect(() => {
+    const [userLocation, setUserLocation] = useState<google.maps.LatLngLiteral>();
+    const [userAddress, setUserAddress] = useState<string>('');
+
+    const [travelMode, setTravelMode] = useState<ComputeRoutesOptions['travelMode']>('DRIVE');
+
+    const getCurrentLocation = () => {
         if (navigator.geolocation) {
             navigator.geolocation.getCurrentPosition((position) => {
-                setUserLocation({
+                const newLocation = {
                     lat: position.coords.latitude,
                     lng: position.coords.longitude,
+                };
+                setUserLocation(newLocation);
+
+                const geocoder = new google.maps.Geocoder();
+                geocoder.geocode({ location: newLocation }, (results, status) => {
+                    if (status === 'OK' && results && results[0]) {
+                        setUserAddress(results[0].formatted_address);
+                    }
                 });
             });
         }
+    };
+
+    const handleAddressChange = (address: string) => {
+        setUserAddress(address);
+
+        if (address.trim()) {
+            const geocoder = new google.maps.Geocoder();
+            geocoder.geocode({ address }, (results, status) => {
+                if (status === 'OK' && results && results[0] && results[0].geometry.location) {
+                    const location = results[0].geometry.location;
+                    setUserLocation({
+                        lat: location.lat(),
+                        lng: location.lng(),
+                    });
+                }
+            });
+        }
+    };
+
+    useEffect(() => {
+        getCurrentLocation();
     }, []);
 
     return (
@@ -47,12 +88,62 @@ const Map: FC = () => {
                 onClick1={() => setTabState(true)}
                 onClick2={() => setTabState(false)}
             />
-                {tabState ? (
+            {tabState ? (
                 <GoogleMap
                     userLocation={userLocation}
                     destinationLocation={hospitalLocation}
-                    travelMode="DRIVE"
-                />
+                    travelMode={travelMode}
+                >
+                    <div className="absolute top-14 z-10 m-4 p-2 gap-2 flex flex-col bg-white shadow-sm rounded-2xl">
+                        <div className="flex gap-2">
+                            <div className="flex flex-col items-center justify-evenly mt-2">
+                                <Circle width={14} height={14} strokeWidth={3} />
+                                <EllipsisVertical width={18} height={18} />
+                                <MapPin width={22} height={22} />
+                            </div>
+                            <div className="flex flex-col gap-2">
+                                <div className="flex gap-2 items-center">
+                                    <Input
+                                        placeholder="Enter your address"
+                                        value={userAddress}
+                                        onChange={(e) => handleAddressChange(e.target.value)}
+                                    />
+                                    <Button
+                                        variant="flat"
+                                        icon={<LocateFixed />}
+                                        onClick={getCurrentLocation}
+                                    />
+                                </div>
+                                <Select
+                                    options={[
+                                        {
+                                            label: 'Patriot Place',
+                                            value: JSON.stringify(hospitalLocations.patriotPlace),
+                                        },
+                                        {
+                                            label: 'Chestnut Hill',
+                                            value: JSON.stringify(hospitalLocations.chestnutHill),
+                                        },
+                                    ]}
+                                    onChange={(e) =>
+                                        setHospitalLocation(JSON.parse(e.target.value))
+                                    }
+                                />
+                            </div>
+                        </div>
+                        <Select
+                            options={[
+                                { label: 'Driving', value: 'DRIVE' },
+                                { label: 'Bicycling', value: 'BICYCLE' },
+                                { label: 'Walking', value: 'WALK' },
+                                { label: 'Transit', value: 'TRANSIT' },
+                            ]}
+                            onChange={(e) =>
+                                setTravelMode(e.target.value as ComputeRoutesOptions['travelMode'])
+                            }
+                        />
+                    </div>
+                </GoogleMap>
             ) : (
                 <div className="bg-[#C3F1D5] w-full">
                     <div className="mx-auto my-0 w-fit">
