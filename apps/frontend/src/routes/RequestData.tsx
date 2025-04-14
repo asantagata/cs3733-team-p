@@ -214,7 +214,7 @@ const RequestData: FC = () => {
             <button onClick={() => console.log(sanitationRequests)}>Sanitation Requests</button>
             <button onClick={() => console.log(interpreterRequests)}>Interpreter Requests</button>*/}
             <br />
-            <Card className='overflow-x-scroll' children={
+            <Card className='overflow-x-scroll w-auto mx-auto' children={
                 createTable(displayedType)
             } />
             {/*}

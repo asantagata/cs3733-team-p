@@ -402,7 +402,7 @@ const RequestForm: FC<RequestFormProps> = ({
                         onClick={onCancel}
                     />
                     <Button
-                        onClick={() => swapAdditionalParams(requestType)}
+                        onClick={() => {swapAdditionalParams(requestType); onCancel()}}
                         type={'submit'}
                         text={'Submit'}
                         variant={'suggested'}
