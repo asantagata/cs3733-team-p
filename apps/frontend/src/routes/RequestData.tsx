@@ -93,8 +93,6 @@ const RequestData: FC = () => {
                     SanitationRequest: requestType !== 'Sanitation' ? undefined : additionalParams,
                     SecurityRequest: requestType !== 'Security' ? undefined : additionalParams,
                     InterpreterRequest: requestType !== 'Interpreter' ? undefined : additionalParams,
-
-
                 }
             )
             console.log(data);
@@ -107,6 +105,26 @@ const RequestData: FC = () => {
             if (res.status === 200) {
                 console.log("Created Service Request:", res.data);
             }
+
+            switch(requestType){
+                case 'Medical Equipment':
+                    getReqs(API_ROUTES.MEDICALEQUIPMENTREQUEST, setEquipmentRequests)
+                    return;
+                case 'Sanitation':
+                    getReqs(API_ROUTES.SANITATIONREQUEST, setSanitationRequests)
+                    return;
+                case 'Security':
+                    getReqs(API_ROUTES.SECURITYREQUEST, setSecurityRequests)
+                    return;
+                case 'Interpreter':
+                    getReqs(API_ROUTES.INTERPRETERREQUEST, setInterpreterRequests)
+                    return;
+                default:
+                    break;
+
+
+            }
+
         } catch (error) {
             console.error("Error when submitting service request:", error);
         }
