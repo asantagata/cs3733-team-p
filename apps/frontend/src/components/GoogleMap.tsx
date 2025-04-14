@@ -17,7 +17,7 @@ const GoogleMap: FC<Props> = ({ userLocation, destinationLocation, travelMode, c
     return (
         <APIProvider apiKey={API_KEY}>
             <Map
-                className="w-4/5 h-[calc(100vh-57px)]"
+                className="w-full h-[calc(100vh-57px)]"
                 mapId={import.meta.env.VITE_GOOGLE_MAPS_ID}
                 gestureHandling={'greedy'}
                 disableDefaultUI={true}
