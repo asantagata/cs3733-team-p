@@ -14,7 +14,7 @@ import servicerequest from './routes/servicerequest.ts';
 import hospitallocation from './routes/hospitallocation.ts';
 import assigned from './routes/assigned';
 import directorycsv from './routes/directorycsv.ts';
-import breadthfirst from './routes/breadthfirst.ts';
+import nodehandler from './routes/nodehandler.ts';
 const app: Express = express(); // Setup the backend
 
 // Setup generic middlewear
@@ -43,7 +43,7 @@ app.use(API_ROUTES.SERVICEREQUEST, servicerequest);
 app.use(API_ROUTES.ASSIGNED, assigned);
 app.use(API_ROUTES.HOSPITALLOCATION, hospitallocation);
 app.use(API_ROUTES.DIRECTORYCSV, directorycsv);
-app.use(API_ROUTES.BREADTHFIRST, breadthfirst);
+app.use(API_ROUTES.NODEHANDLER, nodehandler);
 /**
  * Catch all 404 errors, and forward them to the error handler
  */

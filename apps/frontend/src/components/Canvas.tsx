@@ -72,7 +72,9 @@ const Canvas: React.FC<{destinationNodeID: number}> =
         }
 
         const getPath = async () => {
-            await axios.get(`${API_ROUTES.BREADTHFIRST}/${parkingLotNodeID}/${destinationNodeID}`, {
+
+            // In the future, adding floor into the search algo requires changing param '-1'
+            await axios.get(`${API_ROUTES.NODEHANDLER}/breadthfirst/-1/${parkingLotNodeID}/${destinationNodeID}`, {
                 headers: {
                     'Content-Type': 'application/json',
                 }
