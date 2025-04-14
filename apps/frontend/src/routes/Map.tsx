@@ -71,7 +71,7 @@ const Map: FC = () => {
 
     return (
         <main className="flex">
-            <Directory onSelect={selectLocation} />
+            {!tabState && <Directory onSelect={selectLocation} />}
             <MapButton
                 text1="Map"
                 text2="Hospital Map"
