@@ -1,5 +1,4 @@
 import { Node, Edge, Connection, NodesInEdges } from 'common/src/nodes.ts';
-import PrismaClient from '../bin/prisma-client';
 import prismaClient from '../bin/prisma-client';
 
 const AdjacencyList = async (): Promise<Connection[]> => {
@@ -34,4 +33,4 @@ const AdjacencyList = async (): Promise<Connection[]> => {
     return adjList;
 };
 
-export default AdjacencyList();
+export default AdjacencyList;
