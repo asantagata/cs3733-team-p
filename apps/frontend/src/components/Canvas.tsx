@@ -4,27 +4,20 @@ import { Node, Edge } from 'common/src/nodes.ts';
 import {API_ROUTES} from "common/src/constants.ts";
 import axios from 'axios';
 
-const Canvas: React.FC<{routeName: string, key?: string}> =
-    ({routeName, key} : {routeName: string, key?: string}) => {
+const Canvas: React.FC<{destinationNodeID: number}> =
+    ({destinationNodeID} : {destinationNodeID: number}) => {
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
     const canvasCtxRef = React.useRef<CanvasRenderingContext2D | null>(null);
     const resolution = 2;
     const [displayedRoute, setDisplayedRoute] = useState([]);
 
-
-    /*const parkingLot: Node = nodes[0];
-    const kiosk22: Node = nodes[2];
-    const kiosk20L: Node = nodes[4];
-    const kiosk20R: Node = nodes[7];*/
-
-    /*function BFSLocal(start: Node, end: Node): Node[] {
-        return BreadthFirstSearch(start, end, nodes, edges);
-    }*/
+    const parkingLotNodeID: number = 0 ;
 
     function drawPath( myRoute: Node[], ctx: CanvasRenderingContext2D) {
         if (myRoute.length > 0) {
             ctx.lineWidth = 3 * resolution;
             ctx.strokeStyle = '#009ca6';
+            ctx.beginPath();
             ctx.moveTo(myRoute[0].xCoord * resolution, myRoute[0].yCoord * resolution);
             for (let i = 1; i < myRoute.length; i++) { // draw edges
                 ctx.lineTo(myRoute[i].xCoord * resolution, myRoute[i].yCoord * resolution);
@@ -62,24 +55,35 @@ const Canvas: React.FC<{routeName: string, key?: string}> =
         }
     }
 
-
-
     useEffect(() => {
-
+        if (destinationNodeID == -1) {
+            const canvas = canvasRef.current;
+            if (canvas) {
+                const ctx = canvas.getContext('2d');
+                if (ctx) {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    const image = new Image();
+                    image.src = Map;
+                    image.onload = () => {
+                        ctx.drawImage(image, 0, 0, 640 * resolution, 640 * resolution);
+                    }
+                }
+            }
+        }
 
         const getPath = async () => {
-            await axios.get(`${API_ROUTES.BREADTHFIRST}/${2}/${7}`, {
+            await axios.get(`${API_ROUTES.BREADTHFIRST}/${parkingLotNodeID}/${destinationNodeID}`, {
                 headers: {
                     'Content-Type': 'application/json',
                 }
             }).then((response) => {
                 setDisplayedRoute(response.data);
-                //console.log(response.data);
             }).then(() => {
                 const canvas = canvasRef.current;
                 if (canvas) {
                     const ctx = canvas.getContext('2d');
                     if (ctx) {
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
                         const image = new Image();
                         image.src = Map;
                         image.onload = () => {
@@ -87,25 +91,13 @@ const Canvas: React.FC<{routeName: string, key?: string}> =
                             console.log(`DISPLAYED ROUTE IS: `)
                             console.log(displayedRoute);
                             drawPath(displayedRoute, ctx);
-
-                            /*if (routeName == '22') {
-                                drawPath(BFSLocal(parkingLot, kiosk22), ctx);
-                            } else if (routeName == '20L') {
-                                drawPath(BFSLocal(parkingLot, kiosk20L), ctx);
-                            } else if (routeName == '20R') {
-                                drawPath(BFSLocal(parkingLot, kiosk20R), ctx);
-                            } else if (routeName == '20PP-1') {
-                                drawAll(nodes, edges, ctx);
-                            } else {
-                                drawPath([], ctx);
-                            }*/
                         }
                     }
                 }
             })
         };
         getPath();
-    }, []);
+    }, [destinationNodeID]);
     return <canvas ref={canvasRef} height={640 * resolution} width={650 * resolution} className='w-[calc(100vh-57px)] h-[calc(100vh-57px)]'></canvas>;
 };
 
