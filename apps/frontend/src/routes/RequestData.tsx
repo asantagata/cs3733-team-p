@@ -7,13 +7,16 @@ import {
     SanitationRequestInt,
     SecurityRequestInt,
     ServiceRequest
-} from "./Requests.tsx";
+} from "frontend/Requests.ts";
 import Button from "../components/Button.tsx"
 import { Link } from 'react-router-dom'
 import { useNavigate } from 'react-router-dom';
 import Card from '../components/Card.tsx';
 import Table from '../components/Table.tsx';
 import H from '../components/H.tsx';
+import LoginForm from "../components/LoginForm.tsx";
+import RequestForm from "../components/RequestForm.tsx";
+import {request, requestType} from "../../Requests.ts";
 
 interface ServiceRequestData {
     locationName: string;
@@ -55,6 +58,59 @@ const RequestData: FC = () => {
     const [sanitationRequests, setSanitationRequests] = useState<SanitationRequest[]>([]);
     const [interpreterRequests, setInterpreterRequests] = useState<InterpreterRequest[]>([]);
     const [securityRequests, setSecurityRequests] = useState<SecurityRequest[]>([]);
+    const [showingForm, setShowingForm] = useState(false);
+    const defaultExpectedTime = '2025-05-07T09:00';
+    const [requestType, setRequestType] = useState('');
+    const [request, setRequest] = useState<ServiceRequest>(
+        {
+            locationName: '',
+            priority: '',
+            expectedTime: '',
+            status: '',
+            description: '',
+            createdUsername: '',
+            assignedUsername: '',
+            additionalParams: {
+                create: {
+                    languageFrom: '',
+                }
+            }
+        }
+    );
+
+    async function submitRequest(event: React.FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+        console.log(request);
+        const additionalParams = request.additionalParams;
+        try {
+            const data = JSON.stringify(
+                {
+                    ...request,
+                    additionalParams: undefined,
+                    expectedTime: request.expectedTime + ':00Z',
+                    assignedUsername: request.assignedUsername != '' ? request.assignedUsername : null,
+                    EquipmentRequest: requestType !== 'Medical Equipment' ? undefined : additionalParams,
+                    SanitationRequest: requestType !== 'Sanitation' ? undefined : additionalParams,
+                    SecurityRequest: requestType !== 'Security' ? undefined : additionalParams,
+                    InterpreterRequest: requestType !== 'Interpreter' ? undefined : additionalParams,
+
+
+                }
+            )
+            console.log(data);
+            const res = await axios.post(API_ROUTES.SERVICEREQUEST, data, {
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            });
+
+            if (res.status === 200) {
+                console.log("Created Service Request:", res.data);
+            }
+        } catch (error) {
+            console.error("Error when submitting service request:", error);
+        }
+    }
 
     async function getReqs(api_route: string, setter:
         Dispatch<SetStateAction<EquipmentRequest[]>>
@@ -141,7 +197,7 @@ const RequestData: FC = () => {
     }
 
     return (
-        <main className="p-10 flex flex-col w-full gap-4">
+        <main className= 'p-10 flex flex-col w-full gap-4'>
             <br />
             <div className='flex justify-between items-center'>
                 <select className='p-2 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors duration-200'
@@ -151,7 +207,7 @@ const RequestData: FC = () => {
                     <option value='sanitation'>Sanitation Requests</option>
                     <option value='interpreter'>Language Interpreter Requests</option>
                 </select>
-                <Button type="button" variant={"suggested"} text={"Make New Request"} onClick={newRequest}/>
+                <Button type="button" variant={"suggested"} text={"Make New Request"} onClick={() => {setShowingForm(true);}}/>
             </div>
             {/*<button onClick={() => console.log(equipmentRequests)}>Equipment Requests</button>
             <button onClick={() => console.log(securityRequests)}>Security Requests</button>
@@ -164,6 +220,19 @@ const RequestData: FC = () => {
             {/*}
             <RequestTable requests={equipmentRequests} caption="Pending Request Table" />
             {*/}
+            {showingForm && (
+                <div className="bg-black/40 fixed top-0 left-0 z-10 w-full h-full flex items-center justify-center">
+                    <RequestForm
+                        request={request}
+                        setRequest={setRequest}
+                        requestType={requestType}
+                        setRequestType={setRequestType}
+                        onSubmit={submitRequest}
+                        onCancel={() => {setShowingForm(false);
+                        }}
+                    />
+                </div>
+            )}
         </main>
     );
 }

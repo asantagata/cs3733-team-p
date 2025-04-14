@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import {FC, useEffect, useState } from 'react';
 import Input from './Input.tsx';
 import Button from './Button.tsx';
 import Card from './Card.tsx';
@@ -8,7 +8,7 @@ import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
 import { Link } from 'react-router-dom';
 import Notification from './Notification.tsx';
-import {ServiceRequest, InterpreterRequestInt, SecurityRequestInt, SanitationRequestInt, EquipmentRequestInt} from "../routes/Requests.tsx";
+import {ServiceRequest, InterpreterRequestInt, SecurityRequestInt, SanitationRequestInt, EquipmentRequestInt} from "frontend/Requests.ts";
 
 interface HospitalLocation {
     department: string | null;
@@ -31,17 +31,20 @@ interface RequestFormProps {
     requestType: string;
     setRequestType: (type: string) => void;
     onSubmit: (request: React.FormEvent<HTMLFormElement>) => void;
+    onCancel: () => void;
 }
 
-const RequestForm = ({
+const RequestForm: FC<RequestFormProps> = ({
     request,
     setRequest,
     requestType,
     setRequestType,
     onSubmit,
-}: RequestFormProps) => {
+    onCancel,
+}) => {
 
-    const requestTypes = ['Interpreter',
+    const requestTypes = [
+        'Interpreter',
         'Sanitation',
         'Medical Equipment',
         'Security']
@@ -203,7 +206,7 @@ const RequestForm = ({
     }, []);
 
     return (
-        <Card className="m-auto w-110">
+        <Card className="m-auto w-110 overflow-auto">
             <form onSubmit={
                 (event: React.FormEvent<HTMLFormElement>) => {
                     onSubmit(event);
@@ -212,7 +215,7 @@ const RequestForm = ({
                         setShowingNotif(false);
                     }, 1500);
                 }
-            } className="flex flex-col gap-4">
+            } className="flex flex-col gap-4 overflow-y-auto">
                 <H variant={4} text="Service Request Form" className="text-center mb-4" />
                 <div className="flex flex-col gap-2">
                     <label>Service Type: </label>
@@ -309,7 +312,7 @@ const RequestForm = ({
                     </div>
                 )}
 
-                {requestType === "Medical Equipment" ? (
+                {requestType === "Medical Equipment" && (
                     <div>
                         <div className="flex flex-col gap-2">
                             <label>Equipment:</label>
@@ -331,9 +334,9 @@ const RequestForm = ({
                         </div>
                     </div>
 
-                ) : (<div></div>) }
+                )}
 
-                {requestType === "Sanitation" ? (
+                {requestType === "Sanitation" && (
                     <div>
                         <div className="flex flex-col gap-2">
                             <label>Hazard Level:</label>
@@ -353,9 +356,9 @@ const RequestForm = ({
                         </div>
                     </div>
 
-                ) : (<div></div>) }
+                )}
 
-                {requestType === "Security" ? (
+                {requestType === "Security" && (
                     <div>
                         <div className="flex flex-col gap-2">
                             <label>Threat Level:</label>
@@ -374,10 +377,9 @@ const RequestForm = ({
                             />
                         </div>
                     </div>
+                )}
 
-                ) : (<div></div>) }
-
-                {requestType === "Interpreter" ? (
+                {requestType === "Interpreter" && (
                     <div>
                         <div className="flex flex-col gap-2">
                             <label>Language From:</label>
@@ -389,16 +391,16 @@ const RequestForm = ({
                         </div>
                     </div>
 
-                ) : (<div></div>) }
+                )}
+
                 <div className="flex gap-4 grow">
-                    <Link to="/requestdata" className={'w-full'}>
-                        <Button
-                            type={'button'}
-                            text={'Cancel'}
-                            variant={'regular'}
-                            className={'w-full'}
-                        />
-                    </Link>
+                    <Button
+                        type={'button'}
+                        text={'Cancel'}
+                        variant={'regular'}
+                        className={'w-full'}
+                        onClick={onCancel}
+                    />
                     <Button
                         onClick={() => swapAdditionalParams(requestType)}
                         type={'submit'}
@@ -407,7 +409,6 @@ const RequestForm = ({
                         className={'w-full'}
                     />
                 </div>
-                <p onClick={() => console.log(request)}>CLICK ME</p>
             </form>
             {showingNotif ? <Notification message='Request submitted!' variant='success' /> : <></>}
         </Card>
