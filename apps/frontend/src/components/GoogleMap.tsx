@@ -4,7 +4,7 @@ import Route from './Route';
 import RoutesApi, { ComputeRoutesOptions } from '../routes-api';
 
 interface Props {
-    userLocation: google.maps.LatLngLiteral;
+    userLocation?: google.maps.LatLngLiteral;
     destinationLocation: google.maps.LatLngLiteral;
     travelMode: ComputeRoutesOptions['travelMode'];
     children?: ReactNode;
@@ -21,17 +21,20 @@ const GoogleMap: FC<Props> = ({ userLocation, destinationLocation, travelMode, c
                 mapId={import.meta.env.VITE_GOOGLE_MAPS_ID}
                 gestureHandling={'greedy'}
                 disableDefaultUI={true}
-                defaultCenter={userLocation}
+                defaultZoom={18}
+                defaultCenter={userLocation ? userLocation : destinationLocation}
             >
-                <Route
-                    apiClient={api_client}
-                    origin={userLocation}
-                    destination={destinationLocation}
-                    routeOptions={{
-                        units: 'IMPERIAL',
-                        travelMode: travelMode,
-                    }}
-                />
+                {userLocation && (
+                    <Route
+                        apiClient={api_client}
+                        origin={userLocation}
+                        destination={destinationLocation}
+                        routeOptions={{
+                            units: 'IMPERIAL',
+                            travelMode: travelMode,
+                        }}
+                    />
+                )}
                 {children}
             </Map>
         </APIProvider>

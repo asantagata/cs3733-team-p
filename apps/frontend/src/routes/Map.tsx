@@ -31,18 +31,44 @@ const Map: FC = () => {
     const [hospitalLocation, setHospitalLocation] = useState<google.maps.LatLngLiteral>(
         hospitalLocations.patriotPlace
     );
-    const [userLocation, setUserLocation] = useState<google.maps.LatLngLiteral>(
-        hospitalLocations.patriotPlace
-    );
+
+    const [userLocation, setUserLocation] = useState<google.maps.LatLngLiteral>();
+    const [userAddress, setUserAddress] = useState<string>('');
+
     const [travelMode, setTravelMode] = useState<ComputeRoutesOptions['travelMode']>('DRIVE');
 
     const getCurrentLocation = () => {
         if (navigator.geolocation) {
             navigator.geolocation.getCurrentPosition((position) => {
-                setUserLocation({
+                const newLocation = {
                     lat: position.coords.latitude,
                     lng: position.coords.longitude,
+                };
+                setUserLocation(newLocation);
+
+                const geocoder = new google.maps.Geocoder();
+                geocoder.geocode({ location: newLocation }, (results, status) => {
+                    if (status === 'OK' && results && results[0]) {
+                        setUserAddress(results[0].formatted_address);
+                    }
                 });
+            });
+        }
+    };
+
+    const handleAddressChange = (address: string) => {
+        setUserAddress(address);
+
+        if (address.trim()) {
+            const geocoder = new google.maps.Geocoder();
+            geocoder.geocode({ address }, (results, status) => {
+                if (status === 'OK' && results && results[0] && results[0].geometry.location) {
+                    const location = results[0].geometry.location;
+                    setUserLocation({
+                        lat: location.lat(),
+                        lng: location.lng(),
+                    });
+                }
             });
         }
     };
@@ -78,11 +104,9 @@ const Map: FC = () => {
                             <div className="flex flex-col gap-2">
                                 <div className="flex gap-2 items-center">
                                     <Input
-                                        placeholder="From"
-                                        value={JSON.stringify(userLocation)}
-                                        onChange={(e) =>
-                                            setUserLocation(JSON.parse(e.target.value))
-                                        }
+                                        placeholder="Enter your address"
+                                        value={userAddress}
+                                        onChange={(e) => handleAddressChange(e.target.value)}
                                     />
                                     <Button
                                         variant="flat"
