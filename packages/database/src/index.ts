@@ -19,26 +19,69 @@ async function main() {
 
     await prisma.node.createMany({
         data: [
-            {xCoord: 297, yCoord: 549, floor: "20PP-1"},
-            {xCoord: 305, yCoord: 382, floor: "20PP-1"},
-            {xCoord: 248, yCoord: 387, floor: "20PP-1"},
-            {xCoord: 300, yCoord: 500, floor: "20PP-1"},
-            {xCoord: 387, yCoord: 400, floor: "20PP-1"},
-            {xCoord: 642, yCoord: 350, floor: "20PP-1"},
-            {xCoord: 637, yCoord: 260, floor: "20PP-1"},
-            {xCoord: 600, yCoord: 300, floor: "20PP-1"}
+            {xCoord: 298, yCoord: 551, floor: '20PP-1'}, // Parking lot start
+            {xCoord: 359, yCoord: 455, floor: '20PP-1'}, // Parking lot top right
+            {xCoord: 643, yCoord: 350, floor: '20PP-1'},
+            {xCoord: 626, yCoord: 258, floor: '20PP-1'},
+            {xCoord: 600, yCoord: 300, floor: '20PP-1'},
+            {xCoord: 587, yCoord: 294, floor: '20PP-1'},
+            {xCoord: 573, yCoord: 315, floor: '20PP-1'},
+            {xCoord: 584, yCoord: 352, floor: '20PP-1'},
+            {xCoord: 527, yCoord: 374, floor: '20PP-1'},
+            {xCoord: 518, yCoord: 351, floor: '20PP-1'}, // 20 right check in
+            {xCoord: 345, yCoord: 444, floor: '20PP-1'}, // Parking lot 20 entrance
+            {xCoord: 390, yCoord: 390, floor: '20PP-1'},
+            {xCoord: 385, yCoord: 375, floor: '20PP-1'},
+            {xCoord: 376, yCoord: 380, floor: '20PP-1'},
+            {xCoord: 365, yCoord: 370, floor: '20PP-1'}, // 20 left check in
+            {xCoord: 304, yCoord: 422, floor: '20PP-1'}, // Parking lot top left
+            {xCoord: 305, yCoord: 381, floor: '20PP-1'}, // Parking lot 22 entrance
+            {xCoord: 245, yCoord: 380, floor: '20PP-1'}, // 22-1 elevator
+            {xCoord: 248, yCoord: 382, floor: '22PP-4'}, // elevators
+            {xCoord: 233, yCoord: 402, floor: '22PP-4'},
+            {xCoord: 243, yCoord: 406, floor: '22PP-4'},
+            {xCoord: 238, yCoord: 413, floor: '22PP-4'}, // phlebotomy check-in
+            {xCoord: 270, yCoord: 352, floor: '22PP-4'},
+            {xCoord: 280, yCoord: 379, floor: '22PP-4'}, // check-in
+            {xCoord: 235, yCoord: 374, floor: '22PP-3'}, // 22-3 Elevators
+            {xCoord: 240, yCoord: 386, floor: '22PP-3'},
+            {xCoord: 220, yCoord: 413, floor: '22PP-3'},
+            {xCoord: 223, yCoord: 442, floor: '22PP-3'}, // 22-3 Check-in Desk
+            {xCoord: 466, yCoord: 339, floor: 'CH-1'}, // Check in desk
+            {xCoord: 409, yCoord: 433, floor: 'CH-1'},
+            {xCoord: 400, yCoord: 180, floor: 'CH-1'}, // Parking Lot
         ]
     });
 
     await prisma.edge.createMany({
         data: [
-            {distance: 2},
             {distance: 4},
             {distance: 4},
             {distance: 4},
             {distance: 4},
             {distance: 4},
-            {distance: 4}
+            {distance: 4},
+            {distance: 4},
+            {distance: 4},
+            {distance: 4},
+            {distance: 4},
+            {distance: 4},
+            {distance: 4},
+            {distance: 4},
+            {distance: 4},
+            {distance: 4},
+            {distance: 4},
+            {distance: 4},
+            {distance: 4},
+            {distance: 4},
+            {distance: 4},
+            {distance: 4},
+            {distance: 4},
+            {distance: 4},
+            {distance: 4},
+            {distance: 4},
+            {distance: 4},
+            {distance: 4},
         ]
     });
 
@@ -47,18 +90,58 @@ async function main() {
         data: [
             {node_id: 1, edge_id: 1},
             {node_id: 2, edge_id: 1},
-            {node_id: 1, edge_id: 2},
-            {node_id: 4, edge_id: 2},
-            {node_id: 1, edge_id: 3},
-            {node_id: 6, edge_id: 3},
-            {node_id: 2, edge_id: 4},
-            {node_id: 3, edge_id: 4},
-            {node_id: 4, edge_id: 5},
+            {node_id: 2, edge_id: 2},
+            {node_id: 3, edge_id: 2},
+            {node_id: 3, edge_id: 3},
+            {node_id: 4, edge_id: 3},
+            {node_id: 4, edge_id: 4},
+            {node_id: 5, edge_id: 4},
             {node_id: 5, edge_id: 5},
+            {node_id: 6, edge_id: 5},
             {node_id: 6, edge_id: 6},
             {node_id: 7, edge_id: 6},
             {node_id: 7, edge_id: 7},
-            {node_id: 8, edge_id: 7}
+            {node_id: 8, edge_id: 7},
+            {node_id: 8, edge_id: 8},
+            {node_id: 9, edge_id: 8},
+            {node_id: 9, edge_id: 9},
+            {node_id: 10, edge_id: 9},
+            {node_id: 2, edge_id: 10},
+            {node_id: 11, edge_id: 10},
+            {node_id: 11, edge_id: 11},
+            {node_id: 12, edge_id: 11},
+            {node_id: 12, edge_id: 12},
+            {node_id: 13, edge_id: 12},
+            {node_id: 13, edge_id: 13},
+            {node_id: 14, edge_id: 13},
+            {node_id: 14, edge_id: 14},
+            {node_id: 15, edge_id: 14},
+            {node_id: 11, edge_id: 15},
+            {node_id: 16, edge_id: 15},
+            {node_id: 16, edge_id: 16},
+            {node_id: 17, edge_id: 16},
+            {node_id: 17, edge_id: 17},
+            {node_id: 18, edge_id: 17},
+            {node_id: 19, edge_id: 18},
+            {node_id: 20, edge_id: 18},
+            {node_id: 20, edge_id: 19},
+            {node_id: 21, edge_id: 19},
+            {node_id: 21, edge_id: 20},
+            {node_id: 22, edge_id: 20},
+            {node_id: 19, edge_id: 21},
+            {node_id: 23, edge_id: 21},
+            {node_id: 23, edge_id: 22},
+            {node_id: 24, edge_id: 22},
+            {node_id: 25, edge_id: 23},
+            {node_id: 26, edge_id: 23},
+            {node_id: 26, edge_id: 24},
+            {node_id: 27, edge_id: 24},
+            {node_id: 27, edge_id: 25},
+            {node_id: 28, edge_id: 25},
+            {node_id: 31, edge_id: 26},
+            {node_id: 30, edge_id: 26},
+            {node_id: 30, edge_id: 27},
+            {node_id: 29, edge_id: 27},
         ]
     })
 
