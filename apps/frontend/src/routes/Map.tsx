@@ -86,10 +86,8 @@ const Map: FC = () => {
     return (
         <main className="flex relative">
             <MapButton
-                text1="Map"
+                text1="Google Map"
                 text2="Hospital Map"
-                className1={`${tabState ? 'mx-2.5' : 'mx-2.5 font-medium'}`}
-                className2={`${tabState ? 'mx-2.5 font-medium' : 'mx-2.5'}`}
                 onClick1={() => setTabState(true)}
                 onClick2={() => setTabState(false)}
             />
