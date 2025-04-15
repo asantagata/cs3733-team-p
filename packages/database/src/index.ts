@@ -48,7 +48,7 @@ async function main() {
             {xCoord: 220, yCoord: 413, floor: '22PP-3'},
             {xCoord: 223, yCoord: 442, floor: '22PP-3'}, // 22-3 Check-in Desk
             {xCoord: 466, yCoord: 339, floor: 'CH-1'}, // Check in desk
-            {xCoord: 409, yCoord: 433, floor: 'CH-1'},
+            {xCoord: 409, yCoord: 343, floor: 'CH-1'},
             {xCoord: 400, yCoord: 180, floor: 'CH-1'}, // Parking Lot
         ]
     });
@@ -350,9 +350,9 @@ async function main() {
 
 }
 
-/*main()
-  .then(() => console.log('✅ Seeded'))
-  .catch((e) => console.error(e))
-  .finally(() => prisma.$disconnect());*/
+// main()
+//   .then(() => console.log('✅ Seeded'))
+//   .catch((e) => console.error(e))
+//   .finally(() => prisma.$disconnect());
 
 

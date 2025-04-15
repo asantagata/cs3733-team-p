@@ -13,16 +13,18 @@ const AllNodesAndEdges = async (curFloor: string): Promise<[Node[], Edge[]]> => 
     const alreadyHaveOneNode: boolean[] = new Array<boolean>(edges.length).fill(false);
 
     for (let i = 0; i < nodesInEdges.length; i++) {
-        if (nodes[nodesInEdges[i].node_id - 1].floor != curFloor) {
+        const curNodeArray = nodes.filter((n) => n.node_id == nodesInEdges[i].node_id);
+        if (curNodeArray.length == 0) {
             continue;
         }
+        const curNode = curNodeArray[0];
         let currentEdge = edges[nodesInEdges[i].edge_id - 1];
         if (!alreadyHaveOneNode[nodesInEdges[i].edge_id - 1]) {
-            currentEdge.node1 = nodes[nodesInEdges[i].node_id - 1];
-            currentEdge.floor = nodes[nodesInEdges[i].node_id - 1].floor;
+            currentEdge.node1 = curNode;
+            currentEdge.floor = curNode.floor;
             alreadyHaveOneNode[nodesInEdges[i].edge_id - 1] = true;
         } else {
-            currentEdge.node2 = nodes[nodesInEdges[i].node_id - 1];
+            currentEdge.node2 = curNode;
         }
     }
 
