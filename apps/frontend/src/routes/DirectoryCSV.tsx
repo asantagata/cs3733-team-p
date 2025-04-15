@@ -91,6 +91,7 @@ const ImportDisplay: React.FC = () => {
                         floor: data[i].floor,
                         building: data[i].building,
                         side: data[i].side,
+                        node_id: data[i].node_id,
                     });
                 }
                 // extract headers from first row
