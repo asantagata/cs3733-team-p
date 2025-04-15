@@ -212,24 +212,12 @@ async function main() {
         data: [
             { request_id: 1, equipment: 'Ventilator', reservationDuration: 2 },
             { request_id: 2, equipment: 'Microscope', reservationDuration: 4 },
-            { request_id: 4, equipment: 'ECG Machine', reservationDuration: 7},
-            { request_id: 6, equipment: 'MRI Scanner', reservationDuration: 1},
             { request_id: 8, equipment: 'Thermometer', reservationDuration: 8},
         ]
     });
 
     await prisma.sanitationRequest.createMany({
         data: [
-            {
-                request_id: 3,
-                hazardType: 'Chemical Spill',
-                hazardLevel: 'High'
-            },
-            {
-                request_id: 5,
-                hazardType: 'Biohazard Waste',
-                hazardLevel: 'Medium'
-            },
             {
                 request_id: 9,
                 hazardType: 'General Debris',
@@ -251,11 +239,6 @@ async function main() {
                 threatType: 'Unauthorized Access'
             },
             {
-                request_id: 2,
-                threatLevel: 'Medium',
-                threatType: 'Suspicious Package'
-            },
-            {
                 request_id: 4,
                 threatLevel: 'Low',
                 threatType: 'Loitering'
@@ -265,11 +248,6 @@ async function main() {
                 threatLevel: 'High',
                 threatType: 'Theft'
             },
-            {
-                request_id: 8,
-                threatLevel: 'Medium',
-                threatType: 'Disturbance'
-            }
         ]
     });
 
@@ -283,18 +261,6 @@ async function main() {
                 request_id: 5,
                 languageFrom: 'Mandarin',
             },
-            {
-                request_id: 6,
-                languageFrom: 'Arabic',
-            },
-            {
-                request_id: 7,
-                languageFrom: 'Russian',
-            },
-            {
-                request_id: 8,
-                languageFrom: 'Vietnamese',
-            }
         ]
     });
 
