@@ -23,6 +23,10 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
     const [displayedRoute, setDisplayedRoute] = useState([]);
     const [nodes, setNodes] = useState([]);
     const [edges, setEdges] = useState([]);
+    const nodeColor = '#2b7fff';
+    const edgeColor = '#72a4ed';
+    const nodeRadius = 2;
+    const edgeWidth = 3;
 
     const floorPlans = {
         '20PP-1': FloorPlan20PP1,
@@ -37,8 +41,8 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
 
     function drawPath(myRoute: Node[], ctx: CanvasRenderingContext2D) {
         if (myRoute.length > 0) {
-            ctx.lineWidth = 3 * resolution;
-            ctx.strokeStyle = '#009ca6';
+            ctx.lineWidth = edgeWidth * resolution;
+            ctx.strokeStyle = edgeColor;
             ctx.beginPath();
             ctx.moveTo(myRoute[0].xCoord * resolution, myRoute[0].yCoord * resolution);
             for (let i = 1; i < myRoute.length; i++) {
@@ -47,15 +51,15 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
                 ctx.stroke();
                 ctx.moveTo(myRoute[i].xCoord * resolution, myRoute[i].yCoord * resolution);
             }
-            ctx.strokeStyle = '#66c3c9';
-            ctx.fillStyle = '#66c3c9';
+            ctx.strokeStyle = nodeColor;
+            ctx.fillStyle = nodeColor;
             for (let i = 0; i < myRoute.length; i++) {
                 // draw nodes
                 ctx.beginPath();
                 ctx.arc(
                     myRoute[i].xCoord * resolution,
                     myRoute[i].yCoord * resolution,
-                    5 * resolution,
+                    nodeRadius * resolution,
                     0,
                     2 * Math.PI
                 );
@@ -66,8 +70,9 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
     }
 
     function drawAll(nodes: Node[], edges: Edge[], ctx: CanvasRenderingContext2D) {
-        ctx.lineWidth = 3 * resolution;
-        ctx.strokeStyle = '#009ca6';
+        ctx.lineWidth = edgeWidth * resolution;
+        ctx.strokeStyle = edgeColor;
+        ctx.beginPath();
 
         for (const edge of edges) {
             // draw edges
@@ -76,14 +81,14 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
             ctx.stroke();
         }
 
-        ctx.strokeStyle = '#66c3c9';
-        ctx.fillStyle = '#66c3c9';
+        ctx.strokeStyle = nodeColor;
+        ctx.fillStyle = nodeColor;
         for (const node of nodes) {
             ctx.beginPath();
             ctx.arc(
                 node.xCoord * resolution,
                 node.yCoord * resolution,
-                5 * resolution,
+                nodeRadius * resolution,
                 0,
                 2 * Math.PI
             );
@@ -98,15 +103,9 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
             return;
         }
 
-        if (floor != '20PP-1') {
-            // once other floors have nodes and edges, delete
-            setNodes([]);
-            setEdges([]);
-            return;
-        }
-
         const getNodesAndEdges = async () => {
             // In the future, adding floor into the search algo requires changing param '-1'
+            console.log("got new floor " + floor);
             await axios
                 .get(`${API_ROUTES.NODEHANDLER}/editor/${floor}/-1/-1`, {
                     headers: {
@@ -116,7 +115,7 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
                 .then((response) => {
                     console.log(response.data);
                     setNodes(response.data.nodes);
-                    setEdges(response.data.edges);
+                    setEdges(response.data.edges.filter((e: Edge) => e.floor != undefined));
                 });
         };
         getNodesAndEdges();
