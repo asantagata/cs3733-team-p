@@ -35,9 +35,12 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
         'CH-1': FloorPlanCH1,
     };
 
-    const floorPlan = floorPlans[floor];
-
-    const parkingLotNodeID: number = 1;
+    const startNodeIDs = {
+        '20PP-1': 1,
+        '22PP-3': 25,
+        '22PP-4': 19,
+        'CH-1': 31,
+    }
 
     function drawPath(myRoute: Node[], ctx: CanvasRenderingContext2D) {
         if (myRoute.length > 0) {
@@ -132,7 +135,7 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
             if (ctx) {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
                 const image = new Image();
-                image.src = floorPlan;
+                image.src = floorPlans[floor];
                 image.onload = () => {
                     ctx.drawImage(image, 0, 0, 640 * resolution, 640 * resolution);
                     drawAll(nodes, edges, ctx);
@@ -154,7 +157,7 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
                 if (ctx) {
                     ctx.clearRect(0, 0, canvas.width, canvas.height);
                     const image = new Image();
-                    image.src = floorPlan;
+                    image.src = floorPlans[floor];
                     image.onload = () => {
                         ctx.drawImage(image, 0, 0, 640 * resolution, 640 * resolution);
                     };
@@ -163,10 +166,14 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
         }
 
         const getPath = async () => {
+            if (isEditor) {
+                return;
+            }
+
             // In the future, adding floor into the search algo requires changing param '-1'
             await axios
                 .get(
-                    `${API_ROUTES.NODEHANDLER}/breadthfirst/-1/${parkingLotNodeID}/${destinationNodeID}`,
+                    `${API_ROUTES.NODEHANDLER}/breadthfirst/-1/${startNodeIDs[floor]}/${destinationNodeID}`,
                     {
                         headers: {
                             'Content-Type': 'application/json',
@@ -191,7 +198,7 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
             if (ctx) {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
                 const image = new Image();
-                image.src = floorPlan;
+                image.src = floorPlans[floor];
                 image.onload = () => {
                     ctx.drawImage(image, 0, 0, 640 * resolution, 640 * resolution);
                     drawPath(displayedRoute, ctx);
@@ -199,6 +206,8 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
             }
         }
     }, [displayedRoute]);
+
+
 
     return (
         <>
