@@ -17,6 +17,7 @@ router.post('/', async function (req: Request, res: Response) {
             floor: parseInt(loc.floor),
             building: loc.building,
             side: loc.side,
+            node_id: parseInt(loc.node_id),
         }));
 
         // Clear the table before inserting new data

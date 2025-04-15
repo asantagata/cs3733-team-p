@@ -13,12 +13,13 @@ interface DirectoryEntry {
     floor: number;
     building: string;
     side: string | null;
+    node_id: number;
 }
 
 const DirectoryView: React.FC = () => {
     const [data, setData] = useState<DirectoryEntry[]>([]);
     const navigate = useNavigate();
-    const headers = ['name', 'department', 'floor', 'building', 'side'];
+    const headers = ['name', 'department', 'floor', 'building', 'side', 'node ID'];
     const { isAuthenticated } = useAuth();
 
     // Fetch the current hospital directory data on component mount
@@ -61,6 +62,7 @@ const DirectoryView: React.FC = () => {
                                 row.floor.toString(),
                                 row.building,
                                 row.side ?? '',
+                                row.node_id.toString(),
                             ])}
                         />
                     </Card>
