@@ -17,7 +17,7 @@ const Editor: FC = () => {
             </div>
             <div className='bg-[#C3F1D5] w-full'>
                 <div className='mx-auto my-0 w-fit'>
-                    <Canvas routeName={location} key={location} />
+                    <Canvas floor={location} isEditor={true} />
                 </div>
             </div>
         </main>
