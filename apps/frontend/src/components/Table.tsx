@@ -6,7 +6,7 @@ import axios from "axios";
 interface Props {
     elements: string[][];
     headers: string[];
-    onDelete: (id: string) => void;
+    onDelete?: (id: string) => void;
     caption?: string;
     className?: string;
 }
@@ -28,7 +28,9 @@ const Table: FC<Props> = ({
             <tbody>
                 {...elements.map((x) => <tr className="odd:bg-gray-50">
                     {...x.map((y) => <td className='p-3'>{y}</td>)}
-                    <td><Button variant={"destructive"} text={"Delete"} onClick={() => (onDelete(x[0]))} /></td>
+                    {onDelete && (
+                        <td><Button variant={"destructive"} text={"Delete"} onClick={() => (onDelete(x[0]))} /></td>
+                    )}
                 </tr>)}
             </tbody>
         </table>
