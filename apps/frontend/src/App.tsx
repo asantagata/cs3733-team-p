@@ -1,6 +1,7 @@
 import { FC } from 'react';
 import { Routes, Route, BrowserRouter, Outlet } from 'react-router-dom';
 import { AuthProvider, useAuth } from './components/AuthContext.tsx';
+import LoginForm, { LoginFormProvider } from './components/LoginForm.tsx';
 import Nav from './components/Nav.tsx';
 import Index from './routes/Index.tsx';
 import Map from './routes/Map.tsx';
@@ -21,26 +22,29 @@ const ProtectedRoute: FC = () => {
 
 const App: FC = () => (
     <AuthProvider>
-        <BrowserRouter>
-            <Nav />
-            <Routes>
-                <Route path="/" element={<Index />} />
-                <Route path="/map" element={<Map />} />
+        <LoginFormProvider>
+            <BrowserRouter>
+                <Nav />
+                <LoginForm />
+                <Routes>
+                    <Route path="/" element={<Index />} />
+                    <Route path="/map" element={<Map />} />
 
-                <Route element={<ProtectedRoute />}>
-                    <Route path="/user" element={<User />} />
-                    <Route path="/employee" element={<Employee />} />
-                    <Route path="/servicereqs" element={<Servicereqs />} />
-                    <Route path="/assigned" element={<Assigned />} />
-                    <Route path="/requestdata" element={<RequestData />} />
-                    <Route path="/directory/csv" element={<DirectoryCSV />} />
-                    <Route path="/directory/view" element={<DirectoryView />} />
-                    <Route path="/editor" element={<Editor />} />
-                </Route>
+                    <Route element={<ProtectedRoute />}>
+                        <Route path="/user" element={<User />} />
+                        <Route path="/employee" element={<Employee />} />
+                        <Route path="/servicereqs" element={<Servicereqs />} />
+                        <Route path="/assigned" element={<Assigned />} />
+                        <Route path="/requestdata" element={<RequestData />} />
+                        <Route path="/directory/csv" element={<DirectoryCSV />} />
+                        <Route path="/directory/view" element={<DirectoryView />} />
+                        <Route path="/editor" element={<Editor />} />
+                    </Route>
 
-                <Route path="*" element={<NotFound />} />
-            </Routes>
-        </BrowserRouter>
+                    <Route path="*" element={<NotFound />} />
+                </Routes>
+            </BrowserRouter>
+        </LoginFormProvider>
     </AuthProvider>
 );
 

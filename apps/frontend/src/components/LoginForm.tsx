@@ -1,16 +1,47 @@
-import { FC, useState } from 'react';
+import { FC, useState, createContext, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from './AuthContext';
 import Card from './Card.tsx';
 import Input from './Input';
 import Button from './Button';
 import H from './H.tsx';
+import Dialog from './Dialog.tsx';
 
-const LoginForm: FC<{ onCancel: () => void }> = ({ onCancel }: { onCancel: () => void }) => {
+interface LoginFormContext {
+    loginFormVisible: boolean;
+    setLoginFormVisible: React.Dispatch<React.SetStateAction<boolean>>;
+}
+
+const LoginFormContext = createContext<LoginFormContext | undefined>(undefined);
+
+export const LoginFormProvider: FC<{ children: React.ReactNode }> = ({ children }) => {
+    const [visible, setVisible] = useState(false);
+
+    return (
+        <LoginFormContext.Provider
+            value={{ loginFormVisible: visible, setLoginFormVisible: setVisible }}
+        >
+            {children}
+        </LoginFormContext.Provider>
+    );
+};
+
+export const useLoginForm = () => {
+    const context = useContext(LoginFormContext);
+    if (!context) {
+        throw new Error('useLoginForm must be used within a LoginFormProvider');
+    }
+    return context;
+};
+
+const LoginForm: FC = () => {
+    const { login } = useAuth();
+    const { loginFormVisible, setLoginFormVisible } = useLoginForm();
+
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
+
     const navigate = useNavigate();
-    const { login } = useAuth();
 
     const erroneousInputClassName =
         'placeholder-red-300 border-red-300 hover:border-red-400 outline-red-400';
@@ -25,7 +56,10 @@ const LoginForm: FC<{ onCancel: () => void }> = ({ onCancel }: { onCancel: () =>
         const loginSuccessful = login(username, password);
 
         if (loginSuccessful) {
+            setLoginFormVisible(false);
             navigate('/map');
+            setUsername('');
+            setPassword('');
         } else {
             setInputClassName(erroneousInputClassName);
             setInvalidMsgClassName(erroneousInvalidMsgClassName);
@@ -33,37 +67,44 @@ const LoginForm: FC<{ onCancel: () => void }> = ({ onCancel }: { onCancel: () =>
     }
 
     return (
-        <Card className="m-auto w-100">
-            <form className="flex flex-col gap-4" onSubmit={submitLoginForm}>
-                <H variant={4} text="Staff Login" className="text-center mb-4" />
-                <Input
-                    placeholder="Username"
-                    value={username}
-                    onChange={(e) => {
-                        setUsername(e.target.value);
-                        setInputClassName('');
-                        setInvalidMsgClassName(defaultInvalidMsgClassName);
-                    }}
-                    className={inputClassName}
-                />
-                <Input
-                    type="password"
-                    placeholder="Password"
-                    value={password}
-                    onChange={(e) => {
-                        setPassword(e.target.value);
-                        setInputClassName('');
-                        setInvalidMsgClassName(defaultInvalidMsgClassName);
-                    }}
-                    className={inputClassName}
-                />
-                <p className={invalidMsgClassName}>Invalid login</p>
-                <div className="grid grid-cols-2 gap-4 mt-2">
-                    <Button type="button" variant="regular" text="Cancel" onClick={onCancel} />
-                    <Button type="submit" variant="suggested" text="Login" />
-                </div>
-            </form>
-        </Card>
+        <Dialog visible={loginFormVisible}>
+            <Card className="w-90">
+                <form className="flex flex-col gap-4" onSubmit={submitLoginForm}>
+                    <H variant={4} text="Staff Login" className="text-center mb-4" />
+                    <Input
+                        placeholder="Username"
+                        value={username}
+                        onChange={(e) => {
+                            setUsername(e.target.value);
+                            setInputClassName('');
+                            setInvalidMsgClassName(defaultInvalidMsgClassName);
+                        }}
+                        className={inputClassName}
+                    />
+                    <Input
+                        type="password"
+                        placeholder="Password"
+                        value={password}
+                        onChange={(e) => {
+                            setPassword(e.target.value);
+                            setInputClassName('');
+                            setInvalidMsgClassName(defaultInvalidMsgClassName);
+                        }}
+                        className={inputClassName}
+                    />
+                    <p className={invalidMsgClassName}>Invalid login</p>
+                    <div className="grid grid-cols-2 gap-4 mt-2">
+                        <Button
+                            type="button"
+                            variant="regular"
+                            text="Cancel"
+                            onClick={() => setLoginFormVisible(false)}
+                        />
+                        <Button type="submit" variant="suggested" text="Login" />
+                    </div>
+                </form>
+            </Card>
+        </Dialog>
     );
 };
 
