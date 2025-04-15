@@ -19,146 +19,184 @@ async function main() {
 
     await prisma.node.createMany({
         data: [
-            {xCoord: 298, yCoord: 551, floor: '20PP-1'}, // Parking lot start
-            {xCoord: 359, yCoord: 455, floor: '20PP-1'}, // Parking lot top right
-            {xCoord: 643, yCoord: 350, floor: '20PP-1'},
-            {xCoord: 626, yCoord: 258, floor: '20PP-1'},
-            {xCoord: 600, yCoord: 300, floor: '20PP-1'},
-            {xCoord: 587, yCoord: 294, floor: '20PP-1'},
-            {xCoord: 573, yCoord: 315, floor: '20PP-1'},
-            {xCoord: 584, yCoord: 352, floor: '20PP-1'},
-            {xCoord: 527, yCoord: 374, floor: '20PP-1'},
-            {xCoord: 518, yCoord: 351, floor: '20PP-1'}, // 20 right check in
-            {xCoord: 345, yCoord: 444, floor: '20PP-1'}, // Parking lot 20 entrance
-            {xCoord: 390, yCoord: 390, floor: '20PP-1'},
-            {xCoord: 385, yCoord: 375, floor: '20PP-1'},
-            {xCoord: 376, yCoord: 380, floor: '20PP-1'},
-            {xCoord: 365, yCoord: 370, floor: '20PP-1'}, // 20 left check in
-            {xCoord: 304, yCoord: 422, floor: '20PP-1'}, // Parking lot top left
-            {xCoord: 305, yCoord: 381, floor: '20PP-1'}, // Parking lot 22 entrance
-            {xCoord: 245, yCoord: 380, floor: '20PP-1'}, // 22-1 elevator
-            {xCoord: 248, yCoord: 382, floor: '22PP-4'}, // elevators
-            {xCoord: 233, yCoord: 402, floor: '22PP-4'},
-            {xCoord: 243, yCoord: 406, floor: '22PP-4'},
-            {xCoord: 238, yCoord: 413, floor: '22PP-4'}, // phlebotomy check-in
-            {xCoord: 270, yCoord: 352, floor: '22PP-4'},
-            {xCoord: 280, yCoord: 379, floor: '22PP-4'}, // check-in
-            {xCoord: 235, yCoord: 374, floor: '22PP-3'}, // 22-3 Elevators
-            {xCoord: 240, yCoord: 386, floor: '22PP-3'},
-            {xCoord: 220, yCoord: 413, floor: '22PP-3'},
-            {xCoord: 223, yCoord: 442, floor: '22PP-3'}, // 22-3 Check-in Desk
-            {xCoord: 466, yCoord: 339, floor: 'CH-1'}, // Check in desk
-            {xCoord: 409, yCoord: 343, floor: 'CH-1'},
-            {xCoord: 400, yCoord: 180, floor: 'CH-1'}, // Parking Lot
-        ]
+            { xCoord: 298, yCoord: 551, floor: '20PP-1' }, // Parking lot start
+            { xCoord: 359, yCoord: 455, floor: '20PP-1' }, // Parking lot top right
+            { xCoord: 643, yCoord: 350, floor: '20PP-1' },
+            { xCoord: 626, yCoord: 258, floor: '20PP-1' },
+            { xCoord: 600, yCoord: 300, floor: '20PP-1' },
+            { xCoord: 587, yCoord: 294, floor: '20PP-1' },
+            { xCoord: 573, yCoord: 315, floor: '20PP-1' },
+            { xCoord: 584, yCoord: 352, floor: '20PP-1' },
+            { xCoord: 527, yCoord: 374, floor: '20PP-1' },
+            { xCoord: 518, yCoord: 351, floor: '20PP-1' }, // 20 right check in
+            { xCoord: 345, yCoord: 444, floor: '20PP-1' }, // Parking lot 20 entrance
+            { xCoord: 390, yCoord: 390, floor: '20PP-1' },
+            { xCoord: 385, yCoord: 375, floor: '20PP-1' },
+            { xCoord: 376, yCoord: 380, floor: '20PP-1' },
+            { xCoord: 365, yCoord: 370, floor: '20PP-1' }, // 20 left check in
+            { xCoord: 304, yCoord: 422, floor: '20PP-1' }, // Parking lot top left
+            { xCoord: 305, yCoord: 381, floor: '20PP-1' }, // Parking lot 22 entrance
+            { xCoord: 245, yCoord: 380, floor: '20PP-1' }, // 22-1 elevator
+            { xCoord: 248, yCoord: 382, floor: '22PP-4' }, // elevators
+            { xCoord: 233, yCoord: 402, floor: '22PP-4' },
+            { xCoord: 243, yCoord: 406, floor: '22PP-4' },
+            { xCoord: 238, yCoord: 413, floor: '22PP-4' }, // phlebotomy check-in
+            { xCoord: 270, yCoord: 352, floor: '22PP-4' },
+            { xCoord: 280, yCoord: 379, floor: '22PP-4' }, // check-in
+            { xCoord: 235, yCoord: 374, floor: '22PP-3' }, // 22-3 Elevators
+            { xCoord: 240, yCoord: 386, floor: '22PP-3' },
+            { xCoord: 220, yCoord: 413, floor: '22PP-3' },
+            { xCoord: 223, yCoord: 442, floor: '22PP-3' }, // 22-3 Check-in Desk
+            { xCoord: 466, yCoord: 339, floor: 'CH-1' }, // Check in desk
+            { xCoord: 409, yCoord: 343, floor: 'CH-1' },
+            { xCoord: 400, yCoord: 180, floor: 'CH-1' }, // Parking Lot
+        ],
     });
 
     await prisma.edge.createMany({
         data: [
-            {distance: 4},
-            {distance: 4},
-            {distance: 4},
-            {distance: 4},
-            {distance: 4},
-            {distance: 4},
-            {distance: 4},
-            {distance: 4},
-            {distance: 4},
-            {distance: 4},
-            {distance: 4},
-            {distance: 4},
-            {distance: 4},
-            {distance: 4},
-            {distance: 4},
-            {distance: 4},
-            {distance: 4},
-            {distance: 4},
-            {distance: 4},
-            {distance: 4},
-            {distance: 4},
-            {distance: 4},
-            {distance: 4},
-            {distance: 4},
-            {distance: 4},
-            {distance: 4},
-            {distance: 4},
-        ]
+            { distance: 4 },
+            { distance: 4 },
+            { distance: 4 },
+            { distance: 4 },
+            { distance: 4 },
+            { distance: 4 },
+            { distance: 4 },
+            { distance: 4 },
+            { distance: 4 },
+            { distance: 4 },
+            { distance: 4 },
+            { distance: 4 },
+            { distance: 4 },
+            { distance: 4 },
+            { distance: 4 },
+            { distance: 4 },
+            { distance: 4 },
+            { distance: 4 },
+            { distance: 4 },
+            { distance: 4 },
+            { distance: 4 },
+            { distance: 4 },
+            { distance: 4 },
+            { distance: 4 },
+            { distance: 4 },
+            { distance: 4 },
+            { distance: 4 },
+        ],
     });
-
 
     await prisma.nodesInEdges.createMany({
         data: [
-            {node_id: 1, edge_id: 1},
-            {node_id: 2, edge_id: 1},
-            {node_id: 2, edge_id: 2},
-            {node_id: 3, edge_id: 2},
-            {node_id: 3, edge_id: 3},
-            {node_id: 4, edge_id: 3},
-            {node_id: 4, edge_id: 4},
-            {node_id: 5, edge_id: 4},
-            {node_id: 5, edge_id: 5},
-            {node_id: 6, edge_id: 5},
-            {node_id: 6, edge_id: 6},
-            {node_id: 7, edge_id: 6},
-            {node_id: 7, edge_id: 7},
-            {node_id: 8, edge_id: 7},
-            {node_id: 8, edge_id: 8},
-            {node_id: 9, edge_id: 8},
-            {node_id: 9, edge_id: 9},
-            {node_id: 10, edge_id: 9},
-            {node_id: 2, edge_id: 10},
-            {node_id: 11, edge_id: 10},
-            {node_id: 11, edge_id: 11},
-            {node_id: 12, edge_id: 11},
-            {node_id: 12, edge_id: 12},
-            {node_id: 13, edge_id: 12},
-            {node_id: 13, edge_id: 13},
-            {node_id: 14, edge_id: 13},
-            {node_id: 14, edge_id: 14},
-            {node_id: 15, edge_id: 14},
-            {node_id: 11, edge_id: 15},
-            {node_id: 16, edge_id: 15},
-            {node_id: 16, edge_id: 16},
-            {node_id: 17, edge_id: 16},
-            {node_id: 17, edge_id: 17},
-            {node_id: 18, edge_id: 17},
-            {node_id: 19, edge_id: 18},
-            {node_id: 20, edge_id: 18},
-            {node_id: 20, edge_id: 19},
-            {node_id: 21, edge_id: 19},
-            {node_id: 21, edge_id: 20},
-            {node_id: 22, edge_id: 20},
-            {node_id: 19, edge_id: 21},
-            {node_id: 23, edge_id: 21},
-            {node_id: 23, edge_id: 22},
-            {node_id: 24, edge_id: 22},
-            {node_id: 25, edge_id: 23},
-            {node_id: 26, edge_id: 23},
-            {node_id: 26, edge_id: 24},
-            {node_id: 27, edge_id: 24},
-            {node_id: 27, edge_id: 25},
-            {node_id: 28, edge_id: 25},
-            {node_id: 31, edge_id: 26},
-            {node_id: 30, edge_id: 26},
-            {node_id: 30, edge_id: 27},
-            {node_id: 29, edge_id: 27},
-        ]
-    })
-
+            { node_id: 1, edge_id: 1 },
+            { node_id: 2, edge_id: 1 },
+            { node_id: 2, edge_id: 2 },
+            { node_id: 3, edge_id: 2 },
+            { node_id: 3, edge_id: 3 },
+            { node_id: 4, edge_id: 3 },
+            { node_id: 4, edge_id: 4 },
+            { node_id: 5, edge_id: 4 },
+            { node_id: 5, edge_id: 5 },
+            { node_id: 6, edge_id: 5 },
+            { node_id: 6, edge_id: 6 },
+            { node_id: 7, edge_id: 6 },
+            { node_id: 7, edge_id: 7 },
+            { node_id: 8, edge_id: 7 },
+            { node_id: 8, edge_id: 8 },
+            { node_id: 9, edge_id: 8 },
+            { node_id: 9, edge_id: 9 },
+            { node_id: 10, edge_id: 9 },
+            { node_id: 2, edge_id: 10 },
+            { node_id: 11, edge_id: 10 },
+            { node_id: 11, edge_id: 11 },
+            { node_id: 12, edge_id: 11 },
+            { node_id: 12, edge_id: 12 },
+            { node_id: 13, edge_id: 12 },
+            { node_id: 13, edge_id: 13 },
+            { node_id: 14, edge_id: 13 },
+            { node_id: 14, edge_id: 14 },
+            { node_id: 15, edge_id: 14 },
+            { node_id: 11, edge_id: 15 },
+            { node_id: 16, edge_id: 15 },
+            { node_id: 16, edge_id: 16 },
+            { node_id: 17, edge_id: 16 },
+            { node_id: 17, edge_id: 17 },
+            { node_id: 18, edge_id: 17 },
+            { node_id: 19, edge_id: 18 },
+            { node_id: 20, edge_id: 18 },
+            { node_id: 20, edge_id: 19 },
+            { node_id: 21, edge_id: 19 },
+            { node_id: 21, edge_id: 20 },
+            { node_id: 22, edge_id: 20 },
+            { node_id: 19, edge_id: 21 },
+            { node_id: 23, edge_id: 21 },
+            { node_id: 23, edge_id: 22 },
+            { node_id: 24, edge_id: 22 },
+            { node_id: 25, edge_id: 23 },
+            { node_id: 26, edge_id: 23 },
+            { node_id: 26, edge_id: 24 },
+            { node_id: 27, edge_id: 24 },
+            { node_id: 27, edge_id: 25 },
+            { node_id: 28, edge_id: 25 },
+            { node_id: 31, edge_id: 26 },
+            { node_id: 30, edge_id: 26 },
+            { node_id: 30, edge_id: 27 },
+            { node_id: 29, edge_id: 27 },
+        ],
+    });
 
     await prisma.hospitalLocation.createMany({
-         data: [
+        data: [
+            // These locations do not have the correct nodes! They have different nodes to make errors go away
 
-             // These locations do not have the correct nodes! They have different nodes to make errors go away
-
-             { department: 'Surgical Specialties', name: 'Audiology', floor: 3, building: '20 Patriot Place', side: 'L', node_id: 6  },
-             { department: 'Surgical Specialties', name: 'Plastic Surgery', floor: 3, building: '20 Patriot Place', side: 'L', node_id: 1 },
-             { department: 'Multi Specialty Clinic', name: 'Allergy', floor: 3, building: '22 Patriot Place', node_id: 2},
-             { department: 'Orthopaedics', name: 'Podiatry', floor: 2, building: '20 Patriot Place', side: 'L', node_id: 3 },
-             { department: 'Rehabilitation Services', name: 'Cardiac Rehab', floor: 2, building: '20 Patriot Place', side: 'R', node_id: 4 },
-             { department: null, name: 'Pharmacy', floor: 1, building: '20 Patriot Place', side: 'L', node_id: 5 },
-         ]
-     });
+            {
+                department: 'Surgical Specialties',
+                name: 'Audiology',
+                floor: 3,
+                building: '20 Patriot Place',
+                side: 'L',
+                node_id: 6,
+            },
+            {
+                department: 'Surgical Specialties',
+                name: 'Plastic Surgery',
+                floor: 3,
+                building: '20 Patriot Place',
+                side: 'L',
+                node_id: 1,
+            },
+            {
+                department: 'Multi Specialty Clinic',
+                name: 'Allergy',
+                floor: 3,
+                building: '22 Patriot Place',
+                node_id: 2,
+            },
+            {
+                department: 'Orthopaedics',
+                name: 'Podiatry',
+                floor: 2,
+                building: '20 Patriot Place',
+                side: 'L',
+                node_id: 3,
+            },
+            {
+                department: 'Rehabilitation Services',
+                name: 'Cardiac Rehab',
+                floor: 2,
+                building: '20 Patriot Place',
+                side: 'R',
+                node_id: 4,
+            },
+            {
+                department: null,
+                name: 'Pharmacy',
+                floor: 1,
+                building: '20 Patriot Place',
+                side: 'L',
+                node_id: 5,
+            },
+        ],
+    });
 
     await prisma.employee.createMany({
         data: [
@@ -172,7 +210,7 @@ async function main() {
             { username: 'ajsantagata', password: 'a', firstName: 'Alex', lastName: 'Santagata' },
             { username: 'esshanbaum', password: 'e', firstName: 'Ethan', lastName: 'Shanbaum' },
             { username: 'ztong', password: 'c', firstName: 'Chris', lastName: 'Tong' },
-        ]
+        ],
     });
 
     await prisma.serviceRequest.createMany({
@@ -186,7 +224,7 @@ async function main() {
                 description: 'Routine equipment delivery for Audiology department.',
                 createdTime: new Date(),
                 createdUsername: 'Wilson',
-                assignedUsername: 'jjburke'
+                assignedUsername: 'jjburke',
             },
             {
                 //id: 2,
@@ -197,7 +235,7 @@ async function main() {
                 description: 'Supplies delivery for Allergy department.',
                 createdTime: new Date(),
                 createdUsername: 'Wilson',
-                assignedUsername: 'menicolas'
+                assignedUsername: 'menicolas',
             },
             {
                 //id: 3,
@@ -208,7 +246,7 @@ async function main() {
                 description: 'Janitorial tools restocking needed.',
                 createdTime: new Date(),
                 createdUsername: 'Wilson',
-                assignedUsername: null
+                assignedUsername: null,
             },
             {
                 //id: 4,
@@ -219,7 +257,7 @@ async function main() {
                 description: 'Previous request for Audiology completed.',
                 createdTime: new Date(),
                 createdUsername: 'Wilson',
-                assignedUsername: 'jjburke'
+                assignedUsername: 'jjburke',
             },
             {
                 //id: 5,
@@ -230,7 +268,7 @@ async function main() {
                 description: 'East Annex area needs inspection setup.',
                 createdTime: new Date(),
                 createdUsername: 'Wilson',
-                assignedUsername: null
+                assignedUsername: null,
             },
             {
                 //id: 6,
@@ -241,7 +279,7 @@ async function main() {
                 description: 'Podiatry equipment in transit.',
                 createdTime: new Date(),
                 createdUsername: 'Wilson',
-                assignedUsername: 'jrperveiler'
+                assignedUsername: 'jrperveiler',
             },
             {
                 //id: 7,
@@ -252,7 +290,7 @@ async function main() {
                 description: 'Plastic surgery area requires tool setup.',
                 createdTime: new Date(),
                 createdUsername: 'Wilson',
-                assignedUsername: null
+                assignedUsername: null,
             },
             {
                 //id: 8,
@@ -263,7 +301,7 @@ async function main() {
                 description: 'Ongoing setup in Cardiac Rehab.',
                 createdTime: new Date(),
                 createdUsername: 'Wilson',
-                assignedUsername: 'ztong'
+                assignedUsername: 'ztong',
             },
             {
                 //id: 9,
@@ -274,7 +312,7 @@ async function main() {
                 description: 'Urgent restock of Pharmacy materials required.',
                 createdTime: new Date(),
                 createdUsername: 'Wilson',
-                assignedUsername: null
+                assignedUsername: null,
             },
             {
                 //id: 10,
@@ -285,18 +323,17 @@ async function main() {
                 description: 'Cardiac Rehab task completed and logged.',
                 createdTime: new Date(),
                 createdUsername: 'Wilson',
-                assignedUsername: 'pdo'
-            }
-        ]
+                assignedUsername: 'pdo',
+            },
+        ],
     });
-
 
     await prisma.equipmentRequest.createMany({
         data: [
             { request_id: 1, equipment: 'Ventilator', reservationDuration: 2 },
             { request_id: 2, equipment: 'Microscope', reservationDuration: 4 },
-            { request_id: 8, equipment: 'Thermometer', reservationDuration: 8},
-        ]
+            { request_id: 8, equipment: 'Thermometer', reservationDuration: 8 },
+        ],
     });
 
     await prisma.sanitationRequest.createMany({
@@ -304,14 +341,14 @@ async function main() {
             {
                 request_id: 9,
                 hazardType: 'General Debris',
-                hazardLevel: 'Low'
+                hazardLevel: 'Low',
             },
             {
                 request_id: 10,
                 hazardType: 'Sharps Disposal',
-                hazardLevel: 'Medium'
-            }
-        ]
+                hazardLevel: 'Medium',
+            },
+        ],
     });
 
     await prisma.securityRequest.createMany({
@@ -319,19 +356,19 @@ async function main() {
             {
                 request_id: 6,
                 threatLevel: 'High',
-                threatType: 'Unauthorized Access'
+                threatType: 'Unauthorized Access',
             },
             {
                 request_id: 4,
                 threatLevel: 'Low',
-                threatType: 'Loitering'
+                threatType: 'Loitering',
             },
             {
                 request_id: 7,
                 threatLevel: 'High',
-                threatType: 'Theft'
+                threatType: 'Theft',
             },
-        ]
+        ],
     });
 
     await prisma.interpreterRequest.createMany({
@@ -344,15 +381,11 @@ async function main() {
                 request_id: 5,
                 languageFrom: 'Mandarin',
             },
-        ]
+        ],
     });
-
-
 }
 
-// main()
-//   .then(() => console.log('✅ Seeded'))
-//   .catch((e) => console.error(e))
-//   .finally(() => prisma.$disconnect());
-
-
+main()
+    .then(() => console.log('✅ Seeded'))
+    .catch((e) => console.error(e))
+    .finally(() => prisma.$disconnect());

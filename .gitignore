@@ -1,25 +1,25 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-.idea/
-.vscode/
-.run/
-.turbo/
-.prisma/
-dist/
+**/.idea
+**/.vscode
+**/.run
+**/.turbo
+**/.prisma
+**/dist
 
 out
 
 # testing
-coverage/
+**/coverage
 
 # production
-build/
+**/build
 
-node_modules/
+**/node_modules
 
 # misc
-.DS_Store
-yarn-error.log
+**/.DS_Store
+**/yarn-error.log*
 .env
 .env.wpi
 .env.prod
@@ -31,8 +31,8 @@ yarn-error.log
 !.yarn/releases/
 !.yarn/sdks/
 !.yarn/versions/
-.yarnrc.yml
-.pnp.*
+.pnp.loader.cjs
+.pnp.loader.mjs
 
-.prettiercache
-.vite
+**/.prettiercache
+**/.vite
