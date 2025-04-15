@@ -16,9 +16,11 @@ const Map: FC = () => {
     function selectLocation(h: HospitalLocation) {
         console.log(h);
         setDestinationNodeID(h.node_id);
-        if (h.building.charAt(1) == '0') { // 20 pp
+        if (h.building.charAt(1) == '0') {
+            // 20 pp
             setFloor('20PP-1');
-        } else if (h.building.charAt(1) == '2') { // 22 pp
+        } else if (h.building.charAt(1) == '2') {
+            // 22 pp
             if (h.floor == 3) {
                 setFloor('22PP-3');
             } else {
@@ -82,13 +84,10 @@ const Map: FC = () => {
     }, []);
 
     return (
-        <main className="flex">
-            {!tabState && <Directory onSelect={selectLocation} />}
+        <main className="flex relative">
             <MapButton
-                text1="Map"
+                text1="Google Map"
                 text2="Hospital Map"
-                className1={`${tabState ? 'mx-2.5' : 'mx-2.5 font-medium'}`}
-                className2={`${tabState ? 'mx-2.5 font-medium' : 'mx-2.5'}`}
                 onClick1={() => setTabState(true)}
                 onClick2={() => setTabState(false)}
             />
@@ -98,7 +97,7 @@ const Map: FC = () => {
                     destinationLocation={hospitalLocation}
                     travelMode={travelMode}
                 >
-                    <div className="absolute top-14 z-10 m-4 p-2 gap-2 flex flex-col bg-white shadow-sm rounded-2xl">
+                    <div className="absolute left-0 top-0 m-4 p-2 gap-2 flex flex-col bg-white shadow-sm rounded-2xl">
                         <div className="flex gap-2">
                             <div className="flex flex-col items-center justify-evenly mt-2">
                                 <Circle width={14} height={14} strokeWidth={3} />
@@ -161,7 +160,13 @@ const Map: FC = () => {
             ) : (
                 <div className="bg-[#C3F1D5] w-full">
                     <div className="mx-auto my-0 w-fit">
-                        <Canvas destinationNodeID={destinationNodeID} isEditor={false} floor={floor} />
+                        <Canvas
+                            destinationNodeID={destinationNodeID}
+                            isEditor={false}
+                            floor={floor}
+                        >
+                            <Directory onSelect={selectLocation} />
+                        </Canvas>
                     </div>
                 </div>
             )}

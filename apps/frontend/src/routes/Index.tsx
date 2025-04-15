@@ -1,14 +1,14 @@
-import { FC, useState } from 'react';
+import { FC } from 'react';
 import Splash from '../assets/splash2.jpg';
 import H from '../components/H';
 import Button from '../components/Button.tsx';
 import { useAuth } from '../components/AuthContext.tsx';
-import LoginForm from '../components/LoginForm.tsx';
+import { useLoginForm } from '../components/LoginForm.tsx';
 import Logo from '../assets/logo.svg?react';
 
 const Index: FC = () => {
     const { isAuthenticated, user } = useAuth();
-    const [showingForm, setShowingForm] = useState(false);
+    const { setLoginFormVisible } = useLoginForm();
 
     return (
         <main className="text-center">
@@ -32,19 +32,10 @@ const Index: FC = () => {
                         variant="suggested"
                         rounded={true}
                         text="Log In to My Account"
-                        onClick={() => setShowingForm(true)}
+                        onClick={() => setLoginFormVisible(true)}
                     />
                 )}
             </div>
-            {showingForm && (
-                <div className="bg-black/40 fixed top-0 z-10 w-full h-full flex items-center justify-center">
-                    <LoginForm
-                        onCancel={() => {
-                            setShowingForm(false);
-                        }}
-                    />
-                </div>
-            )}
         </main>
     );
 };

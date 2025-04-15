@@ -1,41 +1,34 @@
-import { FC, MouseEvent, JSX } from 'react';
+import { FC, MouseEvent, useState } from 'react';
+import Button from './Button';
 
 interface MapButtonProps {
     text1?: string;
     text2?: string;
-    onClick1?: (event: MouseEvent<HTMLButtonElement>) => void;
-    onClick2?: (event: MouseEvent<HTMLButtonElement>) => void;
-    className1?: string;
-    className2?: string;
+    onClick1: (event: MouseEvent<HTMLButtonElement>) => void;
+    onClick2: (event: MouseEvent<HTMLButtonElement>) => void;
 }
 
-const MapButton: FC<MapButtonProps> = ({
-                                           text1,
-                                           text2,
-                                           onClick1,
-                                           onClick2,
-                                           className1,
-                                           className2,
-                                       }) => {
-    const style = 'fixed my-2.5 z-20 font-extrabold border border-transition-colors border-5 border-accent-500 duration-200 px-4 py-2 text-white bg-accent-500 hover:bg-accent-400 hover:cursor-pointer whitespace-nowrap';
+const MapButton: FC<MapButtonProps> = ({ text1, text2, onClick1, onClick2 }) => {
+    const [active, setActive] = useState(true);
+
+    const variant1 = active ? 'regular' : 'flat';
+    const variant2 = active ? 'flat' : 'regular';
+
+    const handleClick1 = (event: MouseEvent<HTMLButtonElement>) => {
+        setActive(true);
+        onClick1(event);
+    };
+
+    const handleClick2 = (event: MouseEvent<HTMLButtonElement>) => {
+        setActive(false);
+        onClick2(event);
+    };
 
     return (
-        <>
-            <button
-                className={`right-34 border-r-0 rounded-l-lg ${style} ${className1}`}
-                type="button"
-                onClick={onClick1}
-            >
-                {text1 && <span>{text1}</span>}
-            </button>
-            <button
-                className={`right-0 border-l-0 rounded-r-lg ${style} ${className2}`}
-                type="button"
-                onClick={onClick2}
-            >
-                {text2 && <span>{text2}</span>}
-            </button>
-        </>
+        <div className="absolute right-0 top-0 z-10 flex m-4 p-1 gap-1 rounded-xl bg-white shadow-sm">
+            <Button variant={variant1} text={text1} onClick={handleClick1} />
+            <Button variant={variant2} text={text2} onClick={handleClick2} />
+        </div>
     );
 };
 

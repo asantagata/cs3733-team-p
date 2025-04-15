@@ -3,7 +3,6 @@ import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
 import H from './H.tsx';
 import Input from './Input.tsx';
-import { PanelLeftClose } from 'lucide-react';
 
 export interface HospitalLocation {
     department: string | null;
@@ -89,12 +88,9 @@ const Directory: FC<Props> = ({ onSelect }) => {
     );
 
     return (
-        <div className="bg-white flex flex-col h-[calc(100vh-57px)] min-w-1/5 border-r border-gray-200">
+        <div className="flex flex-col absolute left-0 top-0 m-4 max-h-[calc(100vh-89px)] bg-white shadow-sm rounded-2xl">
             <div className="flex flex-col p-4 gap-2">
-                <div className="flex items-center justify-between">
-                    <H variant={5} text="Directory" />
-                    <PanelLeftClose />
-                </div>
+                <H variant={5} text="Directory" />
                 <Input
                     type="search"
                     placeholder="Search"
