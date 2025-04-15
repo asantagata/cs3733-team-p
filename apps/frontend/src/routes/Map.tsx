@@ -11,10 +11,22 @@ import { ComputeRoutesOptions } from '../routes-api.ts';
 
 const Map: FC = () => {
     const [destinationNodeID, setDestinationNodeID] = useState<number>(-1);
+    const [floor, setFloor] = useState<'20PP-1' | '22PP-3' | '22PP-4' | 'CH-1'>('20PP-1');
 
     function selectLocation(h: HospitalLocation) {
         console.log(h);
         setDestinationNodeID(h.node_id);
+        if (h.building.charAt(1) == '0') { // 20 pp
+            setFloor('20PP-1');
+        } else if (h.building.charAt(1) == '2') { // 22 pp
+            if (h.floor == 3) {
+                setFloor('22PP-3');
+            } else {
+                setFloor('22PP-4');
+            }
+        } else {
+            setFloor('CH-1');
+        }
     }
 
     const [tabState, setTabState] = useState(true);
@@ -149,7 +161,7 @@ const Map: FC = () => {
             ) : (
                 <div className="bg-[#C3F1D5] w-full">
                     <div className="mx-auto my-0 w-fit">
-                        <Canvas destinationNodeID={destinationNodeID} />
+                        <Canvas destinationNodeID={destinationNodeID} isEditor={false} floor={floor} />
                     </div>
                 </div>
             )}

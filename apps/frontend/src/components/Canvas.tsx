@@ -1,15 +1,36 @@
 import React, { useRef, useState, useEffect } from 'react';
-import Map from '../assets/FloorPlan.svg'
+
+import FloorPlan20PP1 from '../assets/svgs/20PP-1.svg';
+import FloorPlan22PP3 from '../assets/svgs/22PP-3.svg';
+import FloorPlan22PP4 from '../assets/svgs/22PP-4.svg';
+import FloorPlanCH1 from '../assets/svgs/CH-1.svg';
+
 import { Node, Edge } from 'common/src/nodes.ts';
 import {API_ROUTES} from "common/src/constants.ts";
 import axios from 'axios';
 
-const Canvas: React.FC<{destinationNodeID: number}> =
-    ({destinationNodeID} : {destinationNodeID: number}) => {
+interface Props {
+    isEditor: boolean;
+    destinationNodeID?: number;
+    floor: '20PP-1' | '22PP-3' | '22PP-4' | 'CH-1';
+}
+
+const Canvas: React.FC<Props> = ({isEditor, destinationNodeID, floor} : Props) => {
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
     const canvasCtxRef = React.useRef<CanvasRenderingContext2D | null>(null);
     const resolution = 2;
     const [displayedRoute, setDisplayedRoute] = useState([]);
+    const [nodes, setNodes] = useState([]);
+    const [edges, setEdges] = useState([]);
+
+    const floorPlans = {
+        '20PP-1': FloorPlan20PP1,
+        '22PP-3': FloorPlan22PP3,
+        '22PP-4': FloorPlan22PP4,
+        'CH-1': FloorPlanCH1
+    }
+
+    const floorPlan = floorPlans[floor];
 
     const parkingLotNodeID: number = 1;
 
@@ -40,8 +61,8 @@ const Canvas: React.FC<{destinationNodeID: number}> =
         ctx.strokeStyle = '#009ca6';
 
         for (const edge of edges) { // draw edges
-            //ctx.moveTo(edge.node1.xCoord * resolution, edge.node1.yCoord * resolution);
-            //ctx.lineTo(edge.node2.xCoord * resolution, edge.node2.yCoord * resolution);
+            ctx.moveTo(edge.node1!.xCoord * resolution, edge.node1!.yCoord * resolution);
+            ctx.lineTo(edge.node2!.xCoord * resolution, edge.node2!.yCoord * resolution);
             ctx.stroke();
         }
 
@@ -55,7 +76,58 @@ const Canvas: React.FC<{destinationNodeID: number}> =
         }
     }
 
+    useEffect(() => { // NODE/EDGE DRAWING FOR EDITOR
+        if (!isEditor) {
+            return;
+        }
+
+        if (floor != '20PP-1') { // once other floors have nodes and edges, delete
+            setNodes([]);
+            setEdges([]);
+            return;
+        }
+
+        const getNodesAndEdges = async () => {
+
+            // In the future, adding floor into the search algo requires changing param '-1'
+            await axios.get(`${API_ROUTES.NODEHANDLER}/editor/${floor}/-1/-1`, {
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            }).then((response) => {
+                console.log(response.data);
+                setNodes(response.data.nodes);
+                setEdges(response.data.edges);
+            })
+        };
+        getNodesAndEdges();
+    }, [floor])
+
     useEffect(() => {
+        if (!isEditor) {
+            return;
+        }
+
+        const canvas = canvasRef.current;
+        if (canvas) {
+            const ctx = canvas.getContext('2d');
+            if (ctx) {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                const image = new Image();
+                image.src = floorPlan;
+                image.onload = () => {
+                    ctx.drawImage(image, 0, 0, 640 * resolution, 640 * resolution);
+                    drawAll(nodes, edges, ctx);
+                }
+            }
+        }
+    }, [nodes, edges])
+
+    useEffect(() => { // ROUTE TRACING FOR FLOOR PLAN
+        if (isEditor) {
+            return;
+        }
+
         if (destinationNodeID == -1) {
             const canvas = canvasRef.current;
             if (canvas) {
@@ -63,7 +135,7 @@ const Canvas: React.FC<{destinationNodeID: number}> =
                 if (ctx) {
                     ctx.clearRect(0, 0, canvas.width, canvas.height);
                     const image = new Image();
-                    image.src = Map;
+                    image.src = floorPlan;
                     image.onload = () => {
                         ctx.drawImage(image, 0, 0, 640 * resolution, 640 * resolution);
                     }
@@ -86,13 +158,17 @@ const Canvas: React.FC<{destinationNodeID: number}> =
     }, [destinationNodeID]);
 
     useEffect(() => {
+        if (isEditor) {
+            return;
+        }
+
         const canvas = canvasRef.current;
         if (canvas) {
             const ctx = canvas.getContext('2d');
             if (ctx) {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
                 const image = new Image();
-                image.src = Map;
+                image.src = floorPlan;
                 image.onload = () => {
                     ctx.drawImage(image, 0, 0, 640 * resolution, 640 * resolution);
                     drawPath(displayedRoute, ctx);

@@ -1,15 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<svg version="1.0" xmlns="http://www.w3.org/2000/svg" width="1280.000000pt" height="1280.000000pt" viewBox="0 0 1280.000000 1280.000000" preserveAspectRatio="xMidYMid meet" xmlns:bx="https://boxy-svg.com">
-    <defs>
-        <bx:export>
-            <bx:file format="svg" href="#object-0" units="pt"/>
-            <bx:file format="svg" href="#object-1" path="Untitled 2.svg" units="pt" excluded="true"/>
-            <bx:file format="svg" href="#object-2" path="Untitled 3.svg" units="pt"/>
-            <bx:file format="svg" href="#object-1" path="Untitled 4.svg" units="pt"/>
-            <bx:file format="svg" href="#object-3" path="Untitled 5.svg" units="pt"/>
-            <bx:file format="svg" href="#object-4" path="Untitled 6.svg" units="pt"/>
-        </bx:export>
-    </defs>
+<svg version="1.0" xmlns="http://www.w3.org/2000/svg" width="1280.000000pt" height="1280.000000pt" viewBox="0 0 1280.000000 1280.000000" preserveAspectRatio="xMidYMid meet">
     <g id="object-0">
         <polygon style="fill: rgb(250, 245, 255); stroke: rgb(0, 0, 0); paint-order: fill; stroke-opacity: 0;" points="16.56 869.318 412.308 352.314 482.93 401.616 509.58 485.562 494.923 510.879 565.544 734.737 598.856 745.397 608.184 770.714 590.861 786.704 558.882 781.374 319.034 1101.17" id="object-2"/>
         <polygon style="fill: rgb(250, 245, 255); stroke: rgb(0, 0, 0); paint-order: fill; stroke-opacity: 0;" points="605.256 410.02 615.414 441.564 609.533 446.376 605.256 441.564 599.375 445.307 708.739 788.751 693.303 795.462 719.476 885.316 1273.809 685.326 1271.125 678.615 1265.756 679.287 1240.925 598.754 1253.676 577.95 1215.423 551.777 1203.343 563.856 815.444 314.205" id="object-1"/>
