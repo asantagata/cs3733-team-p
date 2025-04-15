@@ -210,6 +210,7 @@ const RequestForm: FC<RequestFormProps> = ({
             <form onSubmit={
                 (event: React.FormEvent<HTMLFormElement>) => {
                     onSubmit(event);
+                    console.log("Hello world");
                     setShowingNotif(true);
                     window.setTimeout(() => {
                         setShowingNotif(false);
@@ -402,7 +403,7 @@ const RequestForm: FC<RequestFormProps> = ({
                         onClick={onCancel}
                     />
                     <Button
-                        onClick={() => {swapAdditionalParams(requestType); onCancel()}}
+                        onClick={() => {swapAdditionalParams(requestType);}}
                         type={'submit'}
                         text={'Submit'}
                         variant={'suggested'}
