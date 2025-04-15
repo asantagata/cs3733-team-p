@@ -28,4 +28,18 @@ router.get('/', async function (req: Request, res: Response) {
     }
 });
 
+// delete service request and associated
+router.delete('/:id', async function (req: Request, res: Response) {
+    try {
+        const deleteServiceRequest = await PrismaClient.serviceRequest.delete({
+            where: {
+                id: parseInt(req.params.id),
+            },
+        });
+        res.status(200).send(deleteServiceRequest);
+    } catch (error) {
+        console.error(error);
+    }
+});
+
 export default router;

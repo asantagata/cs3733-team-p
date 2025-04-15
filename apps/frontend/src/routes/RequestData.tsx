@@ -19,6 +19,7 @@ import RequestForm from "../components/RequestForm.tsx";
 import {request, requestType} from "../../Requests.ts";
 
 interface ServiceRequestData {
+    id: string;
     locationName: string;
     priority: string;
     expectedTime: string;
@@ -147,6 +148,21 @@ const RequestData: FC = () => {
         })
     }
 
+    const deleteServiceRequest = async (id: string) => {
+        try {
+            const res = await axios.delete(API_ROUTES.SERVICEREQUEST+'/'+id)
+            if (res.status === 200) {
+                console.log("Deleted Service Request:", res.data);
+            }
+            getReqs(API_ROUTES.MEDICALEQUIPMENTREQUEST, setEquipmentRequests)
+            getReqs(API_ROUTES.SANITATIONREQUEST, setSanitationRequests)
+            getReqs(API_ROUTES.INTERPRETERREQUEST, setInterpreterRequests)
+            getReqs(API_ROUTES.SECURITYREQUEST, setSecurityRequests)
+        } catch (error) {
+            console.error("Error when submitting service request:", error);
+        }
+    }
+
     const [displayedType, setDisplayedType] = useState('equipment');
     useEffect(() => {
         getReqs(API_ROUTES.MEDICALEQUIPMENTREQUEST, setEquipmentRequests)
@@ -159,7 +175,7 @@ const RequestData: FC = () => {
         navigate('/requests');
     }
 
-    const genericHeader = ['Location', 'Priority', 'Expected Time', 'Status', 'Description', 'Assigned Employee'];
+    const genericHeader = ['ID', 'Location', 'Priority', 'Expected Time', 'Status', 'Description', 'Assigned Employee'];
 
     const headers = {
         equipment: [...genericHeader, 'Equipment', 'Reservation Duration'],
@@ -169,7 +185,7 @@ const RequestData: FC = () => {
     }
 
     function genericStringify(r: ServiceRequestData) {
-        return [r.locationName, r.priority, r.expectedTime.replace(/(\d+)-0?(\d+)-0?(\d+)T0?(\d+):(\d+):[.\d]+Z/g,
+        return [r.id, r.locationName, r.priority, r.expectedTime.replace(/(\d+)-0?(\d+)-0?(\d+)T0?(\d+):(\d+):[.\d]+Z/g,
             (match, year, month, date, hour, minute) =>
                 `${month}/${date}/${year} ${Number(hour) > 12 ? Number(hour) - 12 : hour}:${minute} ${Number(hour) > 12 ? 'PM' : 'AM'}`),
             r.status, r.description, r.assignedUsername];
@@ -178,7 +194,9 @@ const RequestData: FC = () => {
     function createTable(type: string) {
         switch (type) {
             case 'equipment':
-                return <Table headers={headers.equipment} elements={
+                return <Table headers={headers.equipment}
+                              onDelete={deleteServiceRequest}
+                              elements={
                     equipmentRequests.map((r: EquipmentRequest) =>
                         [...genericStringify(r.request),
                             r.equipment,
@@ -188,14 +206,18 @@ const RequestData: FC = () => {
                                 : `${r.reservationDuration}m`)])
                 } />
             case 'security':
-                return <Table headers={headers.security} elements={
+                return <Table headers={headers.security}
+                              onDelete={deleteServiceRequest}
+                              elements={
                     securityRequests.map((r: SecurityRequest) =>
                         [...genericStringify(r.request),
                             r.threatLevel,
                             r.threatType])
                 } />
             case 'sanitation':
-                return <Table headers={headers.sanitation} elements={
+                return <Table headers={headers.sanitation}
+                              onDelete={deleteServiceRequest}
+                              elements={
                     sanitationRequests.map((r: SanitationRequest) =>
                         [...genericStringify(r.request),
                             r.hazardLevel,
@@ -203,7 +225,9 @@ const RequestData: FC = () => {
                 } />
                 break;
             case 'interpreter':
-                return <Table headers={headers.interpreter} elements={
+                return <Table headers={headers.interpreter}
+                              onDelete={deleteServiceRequest}
+                              elements={
                     interpreterRequests.map((r: InterpreterRequest) =>
                         [...genericStringify(r.request),
                             r.languageFrom])

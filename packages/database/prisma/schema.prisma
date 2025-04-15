@@ -43,27 +43,27 @@ model EquipmentRequest {
     request_id          Int            @id
     equipment           String
     reservationDuration Int
-    request             ServiceRequest @relation(fields: [request_id], references: [id])
+    request             ServiceRequest @relation(fields: [request_id], references: [id], onDelete: Cascade)
 }
 
 model SanitationRequest {
     request_id  Int            @id
     hazardType  String
     hazardLevel String
-    request     ServiceRequest @relation(fields: [request_id], references: [id])
+    request     ServiceRequest @relation(fields: [request_id], references: [id], onDelete: Cascade)
 }
 
 model SecurityRequest {
     request_id  Int            @id
     threatLevel String
     threatType  String
-    request     ServiceRequest @relation(fields: [request_id], references: [id])
+    request     ServiceRequest @relation(fields: [request_id], references: [id], onDelete: Cascade)
 }
 
 model InterpreterRequest {
     request_id   Int            @id
     languageFrom String
-    request      ServiceRequest @relation(fields: [request_id], references: [id])
+    request      ServiceRequest @relation(fields: [request_id], references: [id], onDelete: Cascade)
 }
 
 model HospitalLocation {
