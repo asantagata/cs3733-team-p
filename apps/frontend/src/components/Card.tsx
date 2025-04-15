@@ -5,12 +5,8 @@ interface Props {
     className?: string;
 }
 
-const Card: FC<Props> = ({ children, className }) => {
-    return (
-        <div className={`p-8 rounded-xl border-1 border-gray-200 bg-white shadow-sm ${className}`}>
-            {children}
-        </div>
-    );
-};
+const Card: FC<Props> = ({ children, className }) => (
+    <div className={`rounded-2xl bg-white shadow-sm ${className}`}>{children}</div>
+);
 
 export default Card;
