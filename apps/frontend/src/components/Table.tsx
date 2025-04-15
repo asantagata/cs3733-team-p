@@ -5,8 +5,8 @@ import { X } from 'lucide-react';
 interface Props {
     elements: string[][];
     headers: string[];
+    onDelete?: (id: string) => void;
     caption?: string;
-    onDelete: (id: string) => void;
     className?: string;
 }
 
@@ -28,12 +28,15 @@ const Table: FC<Props> = ({ elements, headers, caption, onDelete, className }) =
                         <td key={`cell-${rowIndex}-${cellIndex}`}>{cell}</td>
                     ))}
                     <td>
-                        <Button
-                            className="m-auto"
-                            variant={'destructive'}
-                            icon={<X />}
-                            onClick={() => onDelete(row[0])}
-                        />
+                        {onDelete && (
+                            <Button
+                                className="m-auto"
+                                variant={'destructive'}
+                                icon={<X />}
+                                onClick={() => onDelete(row[0])}
+                            />
+                        )}
+
                     </td>
                 </tr>
             ))}
