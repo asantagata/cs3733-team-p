@@ -16,6 +16,8 @@ router.get('/:method/:floor/:startid/:endid', async function (req: Request, res:
         if (method === 'breadthfirst') {
             const adjList = await AdjacencyList();
 
+            console.log(adjList, startID, endID);
+
             const path: Node[] = BreadthFirstSearch(
                 adjList[startID - 1].self,
                 adjList[endID - 1].self,

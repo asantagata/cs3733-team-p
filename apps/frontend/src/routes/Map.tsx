@@ -47,6 +47,8 @@ const Map: FC = () => {
 
     const [travelMode, setTravelMode] = useState<ComputeRoutesOptions['travelMode']>('DRIVE');
 
+    const [selectedBuilding, setSelectedBuilding] = useState('PP');
+
     const getCurrentLocation = () => {
         if (navigator.geolocation) {
             navigator.geolocation.getCurrentPosition((position) => {
@@ -131,15 +133,19 @@ const Map: FC = () => {
                                     options={[
                                         {
                                             label: 'Patriot Place',
-                                            value: JSON.stringify(hospitalLocations.patriotPlace),
+                                            value: 'PP',
                                         },
                                         {
                                             label: 'Chestnut Hill',
-                                            value: JSON.stringify(hospitalLocations.chestnutHill),
+                                            value: 'CH',
                                         },
                                     ]}
                                     onChange={(e) =>
-                                        setHospitalLocation(JSON.parse(e.target.value))
+                                    {
+                                        setHospitalLocation(e.target.value == 'PP' ? hospitalLocations.patriotPlace : hospitalLocations.chestnutHill);
+                                        setSelectedBuilding(e.target.value);
+                                        setFloor(e.target.value == 'PP' ? '20PP-1' : 'CH-1');
+                                    }
                                     }
                                 />
                             </div>
@@ -165,7 +171,7 @@ const Map: FC = () => {
                             isEditor={false}
                             floor={floor}
                         >
-                            <Directory onSelect={selectLocation} />
+                            <Directory onSelect={selectLocation} selectedBuilding={selectedBuilding} />
                         </Canvas>
                     </div>
                 </div>

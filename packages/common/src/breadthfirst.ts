@@ -8,8 +8,7 @@ function BreadthFirstSearch(startNode: Node, endNode: Node, adjList: Connection[
     let visited: Node[] = [startNode];
     let queue: Node[] = [startNode];
     let curNode: Node;
-    let prevNodes: Node[] = new Array<Node>(adjList.length);
-    prevNodes[0] = startNode;
+    let prevNodes: Map<Node, Node> = new Map<Node, Node>();
     loop: while (queue.length > 0) {
         curNode = queue.shift() as Node;
 
@@ -18,7 +17,7 @@ function BreadthFirstSearch(startNode: Node, endNode: Node, adjList: Connection[
             if (!visited.includes(curNeighbor)) {
                 queue.push(curNeighbor);
                 visited.push(curNeighbor);
-                prevNodes[curNeighbor.node_id - 1] = curNode;
+                prevNodes.set(curNeighbor, curNode);
                 if (curNeighbor.node_id == endNode.node_id) {
                     break loop;
                 }
@@ -33,7 +32,7 @@ function BreadthFirstSearch(startNode: Node, endNode: Node, adjList: Connection[
         if (curNode === startNode) {
             break;
         }
-        curNode = prevNodes[curNode.node_id - 1];
+        curNode = prevNodes.get(curNode)!;
     }
 
     return path;

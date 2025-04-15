@@ -15,9 +15,10 @@ export interface HospitalLocation {
 
 interface Props {
     onSelect: (location: HospitalLocation) => void;
+    selectedBuilding: string;
 }
 
-const Directory: FC<Props> = ({ onSelect }) => {
+const Directory: FC<Props> = ({ onSelect, selectedBuilding }) => {
     const [locations, setLocations] = useState<HospitalLocation[]>([]);
     const [query, setQuery] = useState('');
     const [displayedLocations, setDisplayedLocations] = useState<HospitalLocation[]>([]);
@@ -103,7 +104,8 @@ const Directory: FC<Props> = ({ onSelect }) => {
             </div>
             <div className="p-4 pt-0 overflow-y-auto">
                 {displayedLocations.length > 0 ? (
-                    displayedLocations.map((x) => (
+                    displayedLocations.filter((x) => (x.building.charAt(3) == 'P' && selectedBuilding == 'PP') || (x.building.charAt(0) == 'C' && selectedBuilding == 'CH'))
+                        .map((x) => (
                         <DirectoryEntry text={x.name} onClick={() => onSelect(x)} />
                     ))
                 ) : (
