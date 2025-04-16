@@ -68,7 +68,7 @@ const LoginForm: FC = () => {
 
     return (
         <Dialog visible={loginFormVisible}>
-            <Card className="w-90">
+            <Card className="p-8 w-90">
                 <form className="flex flex-col gap-4" onSubmit={submitLoginForm}>
                     <H variant={4} text="Staff Login" className="text-center mb-4" />
                     <Input
