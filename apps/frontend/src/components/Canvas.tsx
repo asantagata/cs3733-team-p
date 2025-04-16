@@ -25,6 +25,7 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
     const [edges, setEdges] = useState([]);
     const nodeColor = '#2b7fff';
     const edgeColor = '#72a4ed';
+    const destinationColor = '#2b7fff';
     const nodeRadius = 2;
     const edgeWidth = 3;
 
@@ -69,6 +70,17 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
                 ctx.fill();
                 ctx.stroke();
             }
+            ctx.strokeStyle = destinationColor;
+            const lastNode = myRoute[myRoute.length - 1];
+            ctx.beginPath();
+            ctx.arc(
+                lastNode.xCoord * resolution,
+                lastNode.yCoord * resolution,
+                (nodeRadius + edgeWidth + 2) * resolution,
+                0,
+                2 * Math.PI
+             )
+            ctx.stroke();
         }
     }
 
