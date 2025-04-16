@@ -385,7 +385,7 @@ async function main() {
     });
 }
 
-main()
+/*main()
     .then(() => console.log('✅ Seeded'))
     .catch((e) => console.error(e))
-    .finally(() => prisma.$disconnect());
+    .finally(() => prisma.$disconnect());*/
