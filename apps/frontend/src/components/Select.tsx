@@ -28,8 +28,8 @@ const Select: FC<Props> = ({ className, onChange, name, disabled, showDefault, d
             }}
         >
             {showingDefault && <option key={defaultValue ?? ''} value={defaultValue ?? ''}>Please Select...</option>}
-            {options.options.map((option) => (
-                <option key={option.value} value={option.value}>
+            {options.options.map((option, idx) => (
+                <option key={idx} value={option.value}>
                     {option.label}
                 </option>
             ))}

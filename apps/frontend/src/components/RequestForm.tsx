@@ -6,7 +6,6 @@ import H from './H.tsx';
 import Checkbox from './Checkbox.tsx';
 import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
-import Notification from './Notification.tsx';
 import Dialog from './Dialog.tsx';
 import Select from './Select.tsx';
 import {
@@ -39,6 +38,8 @@ interface RequestFormProps {
     setRequestType: (type: string) => void;
     onSubmit: (request: React.FormEvent<HTMLFormElement>) => void;
     visible: [boolean, React.Dispatch<React.SetStateAction<boolean>>];
+    justSubmittedSuccessfully: boolean;
+    setJustSubmittedSuccessfully: (b: boolean) => void;
 }
 
 const RequestForm: FC<RequestFormProps> = ({
@@ -48,9 +49,10 @@ const RequestForm: FC<RequestFormProps> = ({
     setRequestType,
     onSubmit,
     visible: [showingForm, setShowingForm],
+    justSubmittedSuccessfully,
+    setJustSubmittedSuccessfully
 }) => {
     const requestTypes = ['Interpreter', 'Sanitation', 'Medical Equipment', 'Security'];
-    const [showingNotif, setShowingNotif] = useState(false);
     const [employees, setEmployees] = useState<Employee[]>([]);
     const [hospitalLocations, setHospitalLocations] = useState<HospitalLocation[]>([]);
     const [needEmployee, setNeedEmployee] = useState(false);
@@ -216,19 +218,20 @@ const RequestForm: FC<RequestFormProps> = ({
         console.log('test');
     }, []);
 
+    useEffect(() => {
+        if (justSubmittedSuccessfully) {
+            setJustSubmittedSuccessfully(false);
+            setNeedEmployee(false);
+            setShowingForm(false);
+            setRequestType('Interpreter');
+        }
+    }, [justSubmittedSuccessfully])
+
     return (
         <Dialog visible={showingForm}>
             <Card className="p-8 w-110 max-h-[calc(100vh-64px)] overflow-y-auto">
                 <form
-                    onSubmit={(event: React.FormEvent<HTMLFormElement>) => {
-                        onSubmit(event);
-                        setShowingNotif(true);
-                        window.setTimeout(() => {
-                            setShowingNotif(false);
-                            setShowingForm(false);
-                            setNeedEmployee(false);
-                        }, 1500);
-                    }}
+                    onSubmit={onSubmit}
                     className="flex flex-col gap-4"
                 >
                     <H variant={4} text="Service Request Form" className="text-center mb-4" />
@@ -420,11 +423,6 @@ const RequestForm: FC<RequestFormProps> = ({
                         />
                     </div>
                 </form>
-                {showingNotif ? (
-                    <Notification message="Request submitted!" variant="success" />
-                ) : (
-                    <></>
-                )}
             </Card>
         </Dialog>
     );
