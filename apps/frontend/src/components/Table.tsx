@@ -18,7 +18,7 @@ const Table: FC<Props> = ({ elements, headers, caption, onDelete, className }) =
                 {headers.map((header, index) => (
                     <th key={`header-${index}`}>{header}</th>
                 ))}
-                <th>Actions</th>
+                {onDelete && (<th>Actions</th>)}
             </tr>
         </thead>
         <tbody>
