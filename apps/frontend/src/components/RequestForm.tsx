@@ -8,6 +8,7 @@ import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
 import Notification from './Notification.tsx';
 import Dialog from './Dialog.tsx';
+import Select from './Select.tsx';
 import {
     ServiceRequest,
     InterpreterRequestInt,
@@ -225,6 +226,7 @@ const RequestForm: FC<RequestFormProps> = ({
                         window.setTimeout(() => {
                             setShowingNotif(false);
                             setShowingForm(false);
+                            setNeedEmployee(false);
                         }, 1500);
                     }}
                     className="flex flex-col gap-4"
@@ -243,27 +245,27 @@ const RequestForm: FC<RequestFormProps> = ({
                     </div>
                     <div className="flex flex-col gap-2">
                         <label>Select Location: </label>
-                        <select
+                        <Select
                             name={'locationName'}
                             className="p-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors duration-200"
                             onChange={handleChangedSharedField}
-                        >
-                            {...hospitalLocations.map((location) => (
-                                <option value={location.name}>{location.name}</option>
+                            showDefault={true}
+                            options={hospitalLocations.map((location) => (
+                                {label: location.name, value: location.name}
                             ))}
-                        </select>
+                        />
                     </div>
                     <div className="flex flex-col gap-2">
                         <label>Priority: </label>
-                        <select
+                        <Select
                             name={'priority'}
                             className="p-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors duration-200"
                             onChange={handleChangedSharedField}
-                        >
-                            {['Low', 'Medium', 'High', 'Emergency'].map((priority) => (
-                                <option value={priority}>{priority}</option>
+                            showDefault={true}
+                            options={['Low', 'Medium', 'High', 'Emergency'].map((priority) => (
+                                {label: priority, value: priority}
                             ))}
-                        </select>
+                        />
                     </div>
                     <div className="flex flex-col gap-2">
                         <label>Expected time: </label>
@@ -276,15 +278,15 @@ const RequestForm: FC<RequestFormProps> = ({
                     </div>
                     <div className="flex flex-col gap-2">
                         <label>Status: </label>
-                        <select
+                        <Select
                             name={'status'}
                             className="p-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors duration-200"
                             onChange={handleChangedSharedField}
-                        >
-                            {['Unassigned', 'Assigned', 'Working', 'Done'].map((status) => (
-                                <option value={status}>{status}</option>
+                            showDefault={true}
+                            options={['Unassigned', 'Assigned', 'Working', 'Done'].map((status) => (
+                                {value: status, label: status}
                             ))}
-                        </select>
+                            />
                     </div>
                     <div className="flex flex-col gap-2">
                         <label>Description: </label>
@@ -302,24 +304,24 @@ const RequestForm: FC<RequestFormProps> = ({
                             setNeedEmployee(checked);
                             setRequest({
                                 ...request,
-                                assignedUsername: '',
+                                assignedUsername: checked ? 'UNSET' : '',
                             });
                         }}
                     />
                     {needEmployee && (
                         <div className="flex flex-col gap-2">
                             <label>Select employee: </label>
-                            <select
+                            <Select
                                 name={'assignedUsername'}
                                 className="p-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors duration-200"
                                 onChange={handleChangedSharedField}
-                            >
-                                {...employees.map((employee) => (
-                                    <option value={employee.username}>
-                                        {employee.firstName} {employee.lastName}
-                                    </option>
+                                showDefault={true}
+                                defaultValue='UNSET'
+                                options={employees.map((employee) => (
+                                    {value: employee.username,
+                                        label: employee.firstName + ' ' + employee.lastName}
                                 ))}
-                            </select>
+                                />
                         </div>
                     )}
                     {requestType === 'Medical Equipment' && (
@@ -402,7 +404,10 @@ const RequestForm: FC<RequestFormProps> = ({
                             text={'Cancel'}
                             variant={'regular'}
                             className={'w-full'}
-                            onClick={() => setShowingForm(false)}
+                            onClick={() => {
+                                setNeedEmployee(false);
+                                setShowingForm(false);
+                            }}
                         />
                         <Button
                             onClick={() => {

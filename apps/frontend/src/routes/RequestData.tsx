@@ -48,7 +48,7 @@ const RequestData: FC = () => {
     const [interpreterRequests, setInterpreterRequests] = useState<InterpreterRequest[]>([]);
     const [securityRequests, setSecurityRequests] = useState<SecurityRequest[]>([]);
     const [showingForm, setShowingForm] = useState(false);
-    const [requestType, setRequestType] = useState('');
+    const [requestType, setRequestType] = useState('Interpreter');
     const [request, setRequest] = useState<ServiceRequest>({
         locationName: '',
         priority: '',
@@ -67,6 +67,12 @@ const RequestData: FC = () => {
     async function submitRequest(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
         console.log(request);
+        let invalidRequest = false;
+        if (request.locationName == '') {console.log('Invalid location!'); invalidRequest = true}
+        if (request.expectedTime == '') {console.log('Invalid time!'); invalidRequest = true} // tweak
+        if (request.status == '') {console.log('Invalid status!'); invalidRequest = true}
+        if (request.assignedUsername == 'UNSET') {console.log('Invalid assignee!'); invalidRequest = true}
+        if (invalidRequest) {return}
         const additionalParams = request.additionalParams;
         try {
             const data = JSON.stringify({
