@@ -6,6 +6,7 @@ import Button from '../components/Button.tsx';
 import Card from '../components/Card.tsx';
 import Table from '../components/Table.tsx';
 import RequestForm from '../components/RequestForm.tsx';
+import { Plus } from 'lucide-react';
 
 interface ServiceRequestData {
     id: string;
@@ -260,6 +261,7 @@ const RequestData: FC = () => {
                     type="button"
                     variant={'suggested'}
                     text={'Make New Request'}
+                    icon={<Plus />}
                     onClick={() => {
                         setShowingForm(true);
                     }}
