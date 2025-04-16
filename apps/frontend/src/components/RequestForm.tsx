@@ -227,6 +227,8 @@ const RequestForm: FC<RequestFormProps> = ({
         }
     }, [justSubmittedSuccessfully])
 
+    const nameSubheading = 'm-0 text-xs text-accent-500'
+
     return (
         <Dialog visible={showingForm}>
             <Card className="p-8 w-110 max-h-[calc(100vh-64px)] overflow-y-auto">
@@ -245,6 +247,9 @@ const RequestForm: FC<RequestFormProps> = ({
                                 <option value={request}>{request}</option>
                             ))}
                         </select>
+                        {requestType == 'Medical Equipment' && <p className={nameSubheading}>by Ethan & Michael</p>}
+                        {requestType == 'Interpreter' && <p className={nameSubheading}>by Alex & Mai</p>}
+                        {requestType == 'Security' && <p className={nameSubheading}>by Chris & Matt</p>}
                     </div>
                     <div className="flex flex-col gap-2">
                         <label>Select Location: </label>
@@ -410,6 +415,7 @@ const RequestForm: FC<RequestFormProps> = ({
                             onClick={() => {
                                 setNeedEmployee(false);
                                 setShowingForm(false);
+                                setRequestType('Interpreter');
                             }}
                         />
                         <Button
