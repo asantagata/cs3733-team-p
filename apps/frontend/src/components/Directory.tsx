@@ -16,9 +16,10 @@ export interface HospitalLocation {
 interface Props {
     onSelect: (location: HospitalLocation) => void;
     selectedBuilding: string;
+    selectedDepartment: HospitalLocation | null;
 }
 
-const Directory: FC<Props> = ({ onSelect, selectedBuilding }) => {
+const Directory: FC<Props> = ({ onSelect, selectedBuilding, selectedDepartment }) => {
     const [locations, setLocations] = useState<HospitalLocation[]>([]);
     const [query, setQuery] = useState('');
     const [displayedLocations, setDisplayedLocations] = useState<HospitalLocation[]>([]);
@@ -75,13 +76,17 @@ const Directory: FC<Props> = ({ onSelect, selectedBuilding }) => {
     interface EntryProps {
         text: string;
         onClick?: (event: MouseEvent<HTMLDivElement>) => void;
+        thisDepartment: HospitalLocation;
     }
 
-    const DirectoryEntry: FC<EntryProps> = ({ text, onClick }) => (
+    const DirectoryEntry: FC<EntryProps> = ({ text, onClick, thisDepartment }) => (
         <div
             onClick={onClick}
             className={
-                'p-2 rounded-lg hover:bg-gray-100 active:bg-gray-200 transition-colors duration-100'
+                'p-2 rounded-lg transition-colors duration-100 '
+                + (selectedDepartment != null && selectedDepartment == thisDepartment
+                ? 'font-bold bg-accent-400 text-white'
+                : 'hover:bg-gray-100 active:bg-gray-200')
             }
         >
             {text}
@@ -106,7 +111,7 @@ const Directory: FC<Props> = ({ onSelect, selectedBuilding }) => {
                 {displayedLocations.length > 0 ? (
                     displayedLocations.filter((x) => (x.building.charAt(3) == 'P' && selectedBuilding == 'PP') || (x.building.charAt(0) == 'C' && selectedBuilding == 'CH'))
                         .map((x) => (
-                        <DirectoryEntry text={x.name} onClick={() => onSelect(x)} />
+                        <DirectoryEntry text={x.name} onClick={() => onSelect(x)} thisDepartment={x} />
                     ))
                 ) : (
                     <div className="text-gray-400 text-center p-2">No locations found</div>
