@@ -7,6 +7,7 @@ import Card from '../components/Card.tsx';
 import Table from '../components/Table.tsx';
 import RequestForm from '../components/RequestForm.tsx';
 import { Plus } from 'lucide-react';
+import Notification from '../components/Notification.tsx';
 
 interface ServiceRequestData {
     id: string;
@@ -49,6 +50,7 @@ const RequestData: FC = () => {
     const [securityRequests, setSecurityRequests] = useState<SecurityRequest[]>([]);
     const [showingForm, setShowingForm] = useState(false);
     const [requestType, setRequestType] = useState('Interpreter');
+    const [justSubmittedSuccessfully, setJustSubmittedSuccessfully] = useState(false);
     const [request, setRequest] = useState<ServiceRequest>({
         locationName: '',
         priority: '',
@@ -64,15 +66,42 @@ const RequestData: FC = () => {
         },
     });
 
+    const [notifMessage, setNotifMessage] = useState('');
+    const [notifVariant, setNotifVariant] = useState<'success' | 'failure' | 'warning'>('success');
+    const [displayNotif, setDisplayNotif] = useState(false);
+
+
+    function displayNotification(successful: boolean, message: string) {
+        console.log(successful, message);
+        setDisplayNotif(true);
+        setNotifVariant(successful ? 'success' : 'failure');
+        setNotifMessage(message);
+        window.setTimeout(() => {setDisplayNotif(false)}, 1500);
+    }
+
     async function submitRequest(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
         console.log(request);
-        let invalidRequest = false;
-        if (request.locationName == '') {console.log('Invalid location!'); invalidRequest = true}
-        if (request.expectedTime == '') {console.log('Invalid time!'); invalidRequest = true} // tweak
-        if (request.status == '') {console.log('Invalid status!'); invalidRequest = true}
-        if (request.assignedUsername == 'UNSET') {console.log('Invalid assignee!'); invalidRequest = true}
-        if (invalidRequest) {return}
+        if (request.locationName == '') {
+            displayNotification(false, 'Invalid location!');
+            return;
+        }
+        if (request.priority == '') {
+            displayNotification(false, 'Invalid priority!');
+            return;
+        } // tweak
+        if (request.expectedTime == '') {
+            displayNotification(false, 'Invalid time!');
+            return;
+        } // tweak
+        if (request.status == '') {
+            displayNotification(false, 'Invalid status!');
+            return;
+        }
+        if (request.assignedUsername == 'UNSET') {
+            displayNotification(false, 'Invalid assignee!');
+            return;
+        }
         const additionalParams = request.additionalParams;
         try {
             const data = JSON.stringify({
@@ -97,24 +126,49 @@ const RequestData: FC = () => {
                 console.log('Created Service Request:', res.data);
             }
 
+            setRequest({
+                locationName: '',
+                priority: '',
+                expectedTime: '',
+                status: '',
+                description: '',
+                createdUsername: '',
+                assignedUsername: '',
+                additionalParams: {
+                    create: {
+                        languageFrom: '',
+                    },
+                },
+            });
+
             switch (requestType) {
                 case 'Medical Equipment':
                     getReqs(API_ROUTES.MEDICALEQUIPMENTREQUEST, setEquipmentRequests);
+                    setJustSubmittedSuccessfully(true);
+                    displayNotification(true, 'Request submitted!');
                     return;
                 case 'Sanitation':
                     getReqs(API_ROUTES.SANITATIONREQUEST, setSanitationRequests);
+                    setJustSubmittedSuccessfully(true);
+                    displayNotification(true, 'Request submitted!');
                     return;
                 case 'Security':
                     getReqs(API_ROUTES.SECURITYREQUEST, setSecurityRequests);
+                    setJustSubmittedSuccessfully(true);
+                    displayNotification(true, 'Request submitted!');
                     return;
                 case 'Interpreter':
                     getReqs(API_ROUTES.INTERPRETERREQUEST, setInterpreterRequests);
+                    setJustSubmittedSuccessfully(true);
+                    displayNotification(true, 'Request submitted!');
                     return;
                 default:
-                    break;
+                    return;
             }
         } catch (error) {
             console.error('Error when submitting service request:', error);
+            displayNotification(false, 'Error submitting request');
+            return;
         }
     }
 
@@ -281,7 +335,10 @@ const RequestData: FC = () => {
                 setRequestType={setRequestType}
                 onSubmit={submitRequest}
                 visible={[showingForm, setShowingForm]}
+                justSubmittedSuccessfully={justSubmittedSuccessfully}
+                setJustSubmittedSuccessfully={setJustSubmittedSuccessfully}
             />
+            {displayNotif && <Notification message={notifMessage} variant={notifVariant} />}
         </main>
     );
 };
