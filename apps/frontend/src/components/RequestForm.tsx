@@ -8,6 +8,7 @@ import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
 import Dialog from './Dialog.tsx';
 import Select from './Select.tsx';
+import NumberInput from './NumberInput.tsx';
 import {
     ServiceRequest,
     InterpreterRequestInt,
@@ -345,11 +346,12 @@ const RequestForm: FC<RequestFormProps> = ({
                             </div>
                             <div className="flex flex-col gap-2">
                                 <label>Reservation Duration (minutes):</label>
-                                <Input
-                                    placeholder="mins"
+                                <NumberInput
                                     name={'reservationDuration'}
-                                    value={equipment.create.reservationDuration.toString()}
+                                    value={equipment.create.reservationDuration}
                                     onChange={handleChangedSpecificField}
+                                    min={0}
+                                    step={5}
                                 />
                             </div>
                         </div>
