@@ -1,7 +1,6 @@
 import { FC } from 'react';
 import Button from './Button';
-import {API_ROUTES} from "common/src/constants.ts";
-import axios from "axios";
+import { X } from 'lucide-react';
 
 interface Props {
     elements: string[][];
@@ -11,30 +10,38 @@ interface Props {
     className?: string;
 }
 
-const Table: FC<Props> = ({
-     elements, headers, caption, className, onDelete
- }) => {
-    const td = 'p-3';
+const Table: FC<Props> = ({ elements, headers, caption, onDelete, className }) => (
+    <table className={`w-full text-center border-collapse ${className}`}>
+        <caption>{caption}</caption>
+        <thead>
+            <tr className="[&>th]:text-sm [&>th]:p-3">
+                {headers.map((header, index) => (
+                    <th key={`header-${index}`}>{header}</th>
+                ))}
+                {onDelete && (<th>Actions</th>)}
+            </tr>
+        </thead>
+        <tbody>
+            {elements.map((row, rowIndex) => (
+                <tr key={`row-${row[0]}-${rowIndex}`} className="odd:bg-gray-50 [&>td]:p-3">
+                    {row.map((cell, cellIndex) => (
+                        <td key={`cell-${rowIndex}-${cellIndex}`}>{cell}</td>
+                    ))}
+                    <td>
+                        {onDelete && (
+                            <Button
+                                className="m-auto"
+                                variant={'destructive'}
+                                icon={<X />}
+                                onClick={() => onDelete(row[0])}
+                            />
+                        )}
 
-    return (
-        <table className={className}>
-            <caption>{caption}</caption>
-            <thead>
-                <tr>
-                    {...headers.map((x) => <th className='p-3'>{x}</th>)}
-                    <th>Actions</th>
+                    </td>
                 </tr>
-            </thead>
-            <tbody>
-                {...elements.map((x) => <tr className="odd:bg-gray-50">
-                    {...x.map((y) => <td className='p-3'>{y}</td>)}
-                    {onDelete && (
-                        <td><Button variant={"destructive"} text={"Delete"} onClick={() => (onDelete(x[0]))} /></td>
-                    )}
-                </tr>)}
-            </tbody>
-        </table>
-    );
-}
+            ))}
+        </tbody>
+    </table>
+);
 
 export default Table;
