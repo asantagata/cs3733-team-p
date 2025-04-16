@@ -266,20 +266,14 @@ const RequestData: FC = () => {
                 />
             </div>
             <Card className="overflow-x-scroll" children={createTable(displayedType)} />
-            {showingForm && (
-                <div className="bg-black/40 fixed top-0 left-0 z-10 w-full h-full flex items-center justify-center">
-                    <RequestForm
-                        request={request}
-                        setRequest={setRequest}
-                        requestType={requestType}
-                        setRequestType={setRequestType}
-                        onSubmit={submitRequest}
-                        onCancel={() => {
-                            setShowingForm(false);
-                        }}
-                    />
-                </div>
-            )}
+            <RequestForm
+                request={request}
+                setRequest={setRequest}
+                requestType={requestType}
+                setRequestType={setRequestType}
+                onSubmit={submitRequest}
+                visible={[showingForm, setShowingForm]}
+            />
         </main>
     );
 };

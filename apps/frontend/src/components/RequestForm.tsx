@@ -1,4 +1,4 @@
-import {FC, useEffect, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 import Input from './Input.tsx';
 import Button from './Button.tsx';
 import Card from './Card.tsx';
@@ -6,9 +6,15 @@ import H from './H.tsx';
 import Checkbox from './Checkbox.tsx';
 import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
-import { Link } from 'react-router-dom';
 import Notification from './Notification.tsx';
-import {ServiceRequest, InterpreterRequestInt, SecurityRequestInt, SanitationRequestInt, EquipmentRequestInt} from "frontend/Requests.ts";
+import Dialog from './Dialog.tsx';
+import {
+    ServiceRequest,
+    InterpreterRequestInt,
+    SecurityRequestInt,
+    SanitationRequestInt,
+    EquipmentRequestInt,
+} from 'frontend/Requests.ts';
 
 interface HospitalLocation {
     department: string | null;
@@ -31,7 +37,7 @@ interface RequestFormProps {
     requestType: string;
     setRequestType: (type: string) => void;
     onSubmit: (request: React.FormEvent<HTMLFormElement>) => void;
-    onCancel: () => void;
+    visible: [boolean, React.Dispatch<React.SetStateAction<boolean>>];
 }
 
 const RequestForm: FC<RequestFormProps> = ({
@@ -40,157 +46,161 @@ const RequestForm: FC<RequestFormProps> = ({
     requestType,
     setRequestType,
     onSubmit,
-    onCancel,
+    visible: [showingForm, setShowingForm],
 }) => {
-
-    const requestTypes = [
-        'Interpreter',
-        'Sanitation',
-        'Medical Equipment',
-        'Security']
+    const requestTypes = ['Interpreter', 'Sanitation', 'Medical Equipment', 'Security'];
     const [showingNotif, setShowingNotif] = useState(false);
     const [employees, setEmployees] = useState<Employee[]>([]);
     const [hospitalLocations, setHospitalLocations] = useState<HospitalLocation[]>([]);
     const [needEmployee, setNeedEmployee] = useState(false);
     const [security, setSecurity] = useState<SecurityRequestInt>({
-            create: {
-                threatLevel: '',
-                threatType: '',
-            }
+        create: {
+            threatLevel: '',
+            threatType: '',
+        },
     });
 
     const [equipment, setEquipment] = useState<EquipmentRequestInt>({
-            create: {
-                equipment: '',
-                reservationDuration: 0,
-            }
+        create: {
+            equipment: '',
+            reservationDuration: 0,
+        },
     });
 
     const [sanitation, setSanitation] = useState<SanitationRequestInt>({
-            create: {
-                hazardLevel: '',
-                hazardType: '',
-            }
+        create: {
+            hazardLevel: '',
+            hazardType: '',
+        },
     });
     const [interpreter, setInterpreter] = useState<InterpreterRequestInt>({
-            create: {
-                languageFrom: '',
-            }
+        create: {
+            languageFrom: '',
+        },
     });
 
-    const handleChangedSharedField = (event: React.ChangeEvent<HTMLInputElement>
-        | React.ChangeEvent<HTMLSelectElement>
-        | React.ChangeEvent<HTMLTextAreaElement>) => {
+    const handleChangedSharedField = (
+        event:
+            | React.ChangeEvent<HTMLInputElement>
+            | React.ChangeEvent<HTMLSelectElement>
+            | React.ChangeEvent<HTMLTextAreaElement>
+    ) => {
         const { name, value } = event.target;
         setRequest({
             ...request,
-            [name] : value,
-        })
+            [name]: value,
+        });
     };
 
     const swapAdditionalParams = (reqType: string) => {
         if (reqType === 'Interpreter') {
             setRequest({
                 ...request,
-                additionalParams: interpreter
-            })
+                additionalParams: interpreter,
+            });
         }
         if (reqType === 'Sanitation') {
             setRequest({
                 ...request,
-                additionalParams: sanitation
-            })
+                additionalParams: sanitation,
+            });
         }
         if (reqType === 'Medical Equipment') {
             setRequest({
                 ...request,
-                additionalParams: equipment
-            })
+                additionalParams: equipment,
+            });
         }
         if (reqType === 'Security') {
             setRequest({
                 ...request,
-                additionalParams: security
-            })
-        }
-
-    }
-
-    const handleChangedSpecificField = (event: React.ChangeEvent<HTMLInputElement>
-        | React.ChangeEvent<HTMLSelectElement>
-        | React.ChangeEvent<HTMLTextAreaElement>) => {
-        const { name, value } = event.target;
-        if (requestType === 'Interpreter') {
-            setInterpreter({
-                    create: {
-                        ...interpreter.create,
-                        [name]: value
-                    }
-            });
-        }
-        if (requestType === 'Sanitation') {
-            setSanitation({
-                    create: {
-                        ...sanitation.create,
-                        [name]: value
-                    }
-            });
-        }
-        if (requestType === 'Medical Equipment') {
-            setEquipment({
-                    create: {
-                        ...equipment.create,
-                        [name]: name === 'reservationDuration' ? parseInt(value) : value
-                    }
-            });
-        }
-        if (requestType === 'Security') {
-            setSecurity({
-                    create: {
-                        ...security.create,
-                        [name]: value
-                    }
+                additionalParams: security,
             });
         }
     };
 
-    const handleChangedType = (event: React.ChangeEvent<HTMLSelectElement> )=> {
+    const handleChangedSpecificField = (
+        event:
+            | React.ChangeEvent<HTMLInputElement>
+            | React.ChangeEvent<HTMLSelectElement>
+            | React.ChangeEvent<HTMLTextAreaElement>
+    ) => {
+        const { name, value } = event.target;
+        if (requestType === 'Interpreter') {
+            setInterpreter({
+                create: {
+                    ...interpreter.create,
+                    [name]: value,
+                },
+            });
+        }
+        if (requestType === 'Sanitation') {
+            setSanitation({
+                create: {
+                    ...sanitation.create,
+                    [name]: value,
+                },
+            });
+        }
+        if (requestType === 'Medical Equipment') {
+            setEquipment({
+                create: {
+                    ...equipment.create,
+                    [name]: name === 'reservationDuration' ? parseInt(value) : value,
+                },
+            });
+        }
+        if (requestType === 'Security') {
+            setSecurity({
+                create: {
+                    ...security.create,
+                    [name]: value,
+                },
+            });
+        }
+    };
+
+    const handleChangedType = (event: React.ChangeEvent<HTMLSelectElement>) => {
         const type = event.target.value;
         setRequestType(type);
         if (type === 'Interpreter') {
             setRequest({
                 ...request,
-                additionalParams: interpreter
-            })
+                additionalParams: interpreter,
+            });
         }
         if (type === 'Sanitation') {
             setRequest({
                 ...request,
-                additionalParams: sanitation
-            })
+                additionalParams: sanitation,
+            });
         }
         if (type === 'Medical Equipment') {
             setRequest({
                 ...request,
-                additionalParams: equipment
-            })
+                additionalParams: equipment,
+            });
         }
         if (type === 'Security') {
             setRequest({
                 ...request,
-                additionalParams: security
-            })
+                additionalParams: security,
+            });
         }
-    }
+    };
 
     useEffect(() => {
         const getEmployees = async () => {
-            await axios.get(API_ROUTES.EMPLOYEE, {
-                headers: {
-                    'Content-Type': 'application/json',
-                }
-            }).then((response) => {setEmployees(response.data)})
-        }
+            await axios
+                .get(API_ROUTES.EMPLOYEE, {
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                })
+                .then((response) => {
+                    setEmployees(response.data);
+                });
+        };
         getEmployees();
         const getHospitalLocations = async () => {
             await axios
@@ -206,213 +216,212 @@ const RequestForm: FC<RequestFormProps> = ({
     }, []);
 
     return (
-        <Card className="m-auto w-110 overflow-auto">
-            <form onSubmit={
-                (event: React.FormEvent<HTMLFormElement>) => {
-                    onSubmit(event);
-                    console.log("Hello world");
-                    setShowingNotif(true);
-                    window.setTimeout(() => {
-                        setShowingNotif(false);
-                    }, 1500);
-                }
-            } className="flex flex-col gap-4 overflow-y-auto">
-                <H variant={4} text="Service Request Form" className="text-center mb-4" />
-                <div className="flex flex-col gap-2">
-                    <label>Service Type: </label>
-                    <select
-                        className="p-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors duration-200"
-                        onChange={handleChangedType}
-                    >
-                        {...requestTypes.map((request) => (
-                            <option value={request}>{request}</option>
-                        ))}
-                    </select>
-                </div>
-                <div className="flex flex-col gap-2">
-                    <label>Select Location: </label>
-                    <select
-                        name={'locationName'}
-                        className="p-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors duration-200"
-                        onChange={handleChangedSharedField}
-                    >
-                        {...hospitalLocations.map((location) => (
-                            <option value={location.name}>{location.name}</option>
-                        ))}
-                    </select>
-                </div>
-                <div  className="flex flex-col gap-2">
-                    <label>Priority: </label>
-                    <select
-                        name={'priority'}
-                        className="p-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors duration-200"
-                        onChange={handleChangedSharedField}
-                    >
-                        {['Low', 'Medium', 'High', 'Emergency'].map((priority) => (
-                            <option value={priority}>{priority}</option>
-                        ))}
-                    </select>
-                </div>
-                <div className="flex flex-col gap-2">
-                    <label>Expected time: </label>
-                    <Input
-                        type="datetime-local"
-                        name='expectedTime'
-                        value={request.expectedTime}
-                        onChange={handleChangedSharedField}
-                    />
-                </div>
-                <div  className="flex flex-col gap-2">
-                    <label>Status: </label>
-                    <select
-                        name={'status'}
-                        className="p-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors duration-200"
-                        onChange={handleChangedSharedField}
-                    >
-                        {['Unassigned', 'Assigned', 'Working', 'Done'].map((status) => (
-                            <option value={status}>{status}</option>
-                        ))}
-                    </select>
-                </div>
-                <div  className="flex flex-col gap-2">
-                    <label>Description: </label>
-                    <textarea
-                        name={'description'}
-                        onChange={handleChangedSharedField}
-                        className='border'
-                    ></textarea>
-                </div>
-                <input type={"hidden"} value={'pdo'} name={'createdUsername'} />
-                <Checkbox
-                    label="Associated employee"
-                    checked={needEmployee}
-                    onChange={(checked) => {
-                        setNeedEmployee(checked);
-                        setRequest(
-                            {
-                                ...request,
-                                assignedUsername: ''
-                            }
-                        )
+        <Dialog visible={showingForm}>
+            <Card className="p-8 w-110 max-h-[calc(100vh-64px)] overflow-y-auto">
+                <form
+                    onSubmit={(event: React.FormEvent<HTMLFormElement>) => {
+                        onSubmit(event);
+                        setShowingNotif(true);
+                        window.setTimeout(() => {
+                            setShowingNotif(false);
+                            setShowingForm(false);
+                        }, 1500);
                     }}
-                />
-                {needEmployee && (
+                    className="flex flex-col gap-4"
+                >
+                    <H variant={4} text="Service Request Form" className="text-center mb-4" />
                     <div className="flex flex-col gap-2">
-                        <label>Select employee: </label>
+                        <label>Service Type: </label>
                         <select
-                            name={'assignedUsername'}
                             className="p-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors duration-200"
-                            onChange={handleChangedSharedField}
+                            onChange={handleChangedType}
                         >
-                            {...employees.map((employee) => (
-                                <option value={employee.username}>
-                                    {employee.firstName} {employee.lastName}
-                                </option>
+                            {...requestTypes.map((request) => (
+                                <option value={request}>{request}</option>
                             ))}
                         </select>
                     </div>
-                )}
-
-                {requestType === "Medical Equipment" && (
-                    <div>
-                        <div className="flex flex-col gap-2">
-                            <label>Equipment:</label>
-                            <Input
-                                placeholder="Equipment"
-                                name={"equipment"}
-                                value={equipment.create.equipment}
-                                onChange={handleChangedSpecificField}
-                            />
-                        </div>
-                        <div className="flex flex-col gap-2">
-                            <label>Reservation Duration (minutes):</label>
-                            <Input
-                                placeholder="mins"
-                                name={"reservationDuration"}
-                                value={equipment.create.reservationDuration.toString()}
-                                onChange={handleChangedSpecificField}
-                            />
-                        </div>
+                    <div className="flex flex-col gap-2">
+                        <label>Select Location: </label>
+                        <select
+                            name={'locationName'}
+                            className="p-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors duration-200"
+                            onChange={handleChangedSharedField}
+                        >
+                            {...hospitalLocations.map((location) => (
+                                <option value={location.name}>{location.name}</option>
+                            ))}
+                        </select>
                     </div>
-
-                )}
-
-                {requestType === "Sanitation" && (
-                    <div>
-                        <div className="flex flex-col gap-2">
-                            <label>Hazard Level:</label>
-                            <Input
-                                name={"hazardLevel"}
-                                value={sanitation.create.hazardLevel}
-                                onChange={handleChangedSpecificField}
-                            />
-                        </div>
-                        <div className="flex flex-col gap-2">
-                            <label>Hazard Type:</label>
-                            <Input
-                                name={"hazardType"}
-                                value={sanitation.create.hazardType}
-                                onChange={handleChangedSpecificField}
-                            />
-                        </div>
+                    <div className="flex flex-col gap-2">
+                        <label>Priority: </label>
+                        <select
+                            name={'priority'}
+                            className="p-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors duration-200"
+                            onChange={handleChangedSharedField}
+                        >
+                            {['Low', 'Medium', 'High', 'Emergency'].map((priority) => (
+                                <option value={priority}>{priority}</option>
+                            ))}
+                        </select>
                     </div>
-
-                )}
-
-                {requestType === "Security" && (
-                    <div>
-                        <div className="flex flex-col gap-2">
-                            <label>Threat Level:</label>
-                            <Input
-                                name={"threatLevel"}
-                                value={security.create.threatLevel}
-                                onChange={handleChangedSpecificField}
-                            />
-                        </div>
-                        <div className="flex flex-col gap-2">
-                            <label>Threat Type:</label>
-                            <Input
-                                name={"threatType"}
-                                value={security.create.threatType}
-                                onChange={handleChangedSpecificField}
-                            />
-                        </div>
+                    <div className="flex flex-col gap-2">
+                        <label>Expected time: </label>
+                        <Input
+                            type="datetime-local"
+                            name="expectedTime"
+                            value={request.expectedTime}
+                            onChange={handleChangedSharedField}
+                        />
                     </div>
-                )}
-
-                {requestType === "Interpreter" && (
-                    <div>
-                        <div className="flex flex-col gap-2">
-                            <label>Language From:</label>
-                            <Input
-                                name={"languageFrom"}
-                                value={interpreter.create.languageFrom}
-                                onChange={handleChangedSpecificField}
-                            />
-                        </div>
+                    <div className="flex flex-col gap-2">
+                        <label>Status: </label>
+                        <select
+                            name={'status'}
+                            className="p-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors duration-200"
+                            onChange={handleChangedSharedField}
+                        >
+                            {['Unassigned', 'Assigned', 'Working', 'Done'].map((status) => (
+                                <option value={status}>{status}</option>
+                            ))}
+                        </select>
                     </div>
-
-                )}
-
-                <div className="flex gap-4 grow">
-                    <Button
-                        type={'button'}
-                        text={'Cancel'}
-                        variant={'regular'}
-                        className={'w-full'}
-                        onClick={onCancel}
+                    <div className="flex flex-col gap-2">
+                        <label>Description: </label>
+                        <textarea
+                            name={'description'}
+                            onChange={handleChangedSharedField}
+                            className="border"
+                        ></textarea>
+                    </div>
+                    <input type={'hidden'} value={'pdo'} name={'createdUsername'} />
+                    <Checkbox
+                        label="Associated employee"
+                        checked={needEmployee}
+                        onChange={(checked) => {
+                            setNeedEmployee(checked);
+                            setRequest({
+                                ...request,
+                                assignedUsername: '',
+                            });
+                        }}
                     />
-                    <Button
-                        onClick={() => {swapAdditionalParams(requestType);}}
-                        type={'submit'}
-                        text={'Submit'}
-                        variant={'suggested'}
-                        className={'w-full'}
-                    />
-                </div>
-            </form>
-            {showingNotif ? <Notification message='Request submitted!' variant='success' /> : <></>}
-        </Card>
+                    {needEmployee && (
+                        <div className="flex flex-col gap-2">
+                            <label>Select employee: </label>
+                            <select
+                                name={'assignedUsername'}
+                                className="p-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors duration-200"
+                                onChange={handleChangedSharedField}
+                            >
+                                {...employees.map((employee) => (
+                                    <option value={employee.username}>
+                                        {employee.firstName} {employee.lastName}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+                    )}
+                    {requestType === 'Medical Equipment' && (
+                        <div>
+                            <div className="flex flex-col gap-2">
+                                <label>Equipment:</label>
+                                <Input
+                                    placeholder="Equipment"
+                                    name={'equipment'}
+                                    value={equipment.create.equipment}
+                                    onChange={handleChangedSpecificField}
+                                />
+                            </div>
+                            <div className="flex flex-col gap-2">
+                                <label>Reservation Duration (minutes):</label>
+                                <Input
+                                    placeholder="mins"
+                                    name={'reservationDuration'}
+                                    value={equipment.create.reservationDuration.toString()}
+                                    onChange={handleChangedSpecificField}
+                                />
+                            </div>
+                        </div>
+                    )}
+                    {requestType === 'Sanitation' && (
+                        <div>
+                            <div className="flex flex-col gap-2">
+                                <label>Hazard Level:</label>
+                                <Input
+                                    name={'hazardLevel'}
+                                    value={sanitation.create.hazardLevel}
+                                    onChange={handleChangedSpecificField}
+                                />
+                            </div>
+                            <div className="flex flex-col gap-2">
+                                <label>Hazard Type:</label>
+                                <Input
+                                    name={'hazardType'}
+                                    value={sanitation.create.hazardType}
+                                    onChange={handleChangedSpecificField}
+                                />
+                            </div>
+                        </div>
+                    )}
+                    {requestType === 'Security' && (
+                        <div>
+                            <div className="flex flex-col gap-2">
+                                <label>Threat Level:</label>
+                                <Input
+                                    name={'threatLevel'}
+                                    value={security.create.threatLevel}
+                                    onChange={handleChangedSpecificField}
+                                />
+                            </div>
+                            <div className="flex flex-col gap-2">
+                                <label>Threat Type:</label>
+                                <Input
+                                    name={'threatType'}
+                                    value={security.create.threatType}
+                                    onChange={handleChangedSpecificField}
+                                />
+                            </div>
+                        </div>
+                    )}
+                    {requestType === 'Interpreter' && (
+                        <div>
+                            <div className="flex flex-col gap-2">
+                                <label>Language From:</label>
+                                <Input
+                                    name={'languageFrom'}
+                                    value={interpreter.create.languageFrom}
+                                    onChange={handleChangedSpecificField}
+                                />
+                            </div>
+                        </div>
+                    )}
+                    <div className="flex gap-4 grow">
+                        <Button
+                            type={'button'}
+                            text={'Cancel'}
+                            variant={'regular'}
+                            className={'w-full'}
+                            onClick={() => setShowingForm(false)}
+                        />
+                        <Button
+                            onClick={() => {
+                                swapAdditionalParams(requestType);
+                            }}
+                            type={'submit'}
+                            text={'Submit'}
+                            variant={'suggested'}
+                            className={'w-full'}
+                        />
+                    </div>
+                </form>
+                {showingNotif ? (
+                    <Notification message="Request submitted!" variant="success" />
+                ) : (
+                    <></>
+                )}
+            </Card>
+        </Dialog>
     );
 };
 
