@@ -18,7 +18,7 @@ const User: FC = () => {
         <main>
             <div className="p-10 text-center">
                 <H variant={3} text={`Hi, ${user?.firstName}.`} className='mb-4' />
-                <Card className='mb-4 w-fit mx-auto' children={
+                <Card className='mb-4 w-fit mx-auto p-6' children={
                     <div>
                         <H variant={5} text={`Use admin powers`} className='mb-4' />
                         <Link to="/directory/view" className=''>
