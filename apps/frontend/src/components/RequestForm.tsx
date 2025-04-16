@@ -396,7 +396,7 @@ const RequestForm: FC<RequestFormProps> = ({
                             </div>
                         </div>
                     )}
-                    <div className="flex gap-4 grow">
+                    <div className="flex gap-4 mt-2 grow">
                         <Button
                             type={'button'}
                             text={'Cancel'}
