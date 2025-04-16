@@ -10,7 +10,7 @@ const Nav: FC = () => {
     const { setLoginFormVisible } = useLoginForm();
 
     const a: string =
-        'flex flex-col p-1 gap-0 rounded-lg items-center text-xs bg-accent-500 hover:bg-accent-600 active:bg-accent-700 transition-colors duration-200 sm:flex-row sm:p-2 sm:gap-1 sm:text-base';
+        'flex flex-col p-1 gap-0 rounded-lg items-center text-xs hover:bg-accent-600 active:bg-accent-700 transition-colors duration-200 sm:flex-row sm:p-2 sm:gap-1 sm:text-base';
     const centerA: string = a + ' grow basis-1/3 sm:grow-0';
 
     return (
