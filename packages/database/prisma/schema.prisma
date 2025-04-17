@@ -67,13 +67,14 @@ model InterpreterRequest {
 }
 
 model Node {
-    node_id  Int     @id @default(autoincrement())
-    xCoord   Float
-    yCoord   Float
-    floor    String
-    building String
-    name     String?
-    type     String
+    node_id     Int     @id @default(autoincrement())
+    xCoord      Float
+    yCoord      Float
+    floor       String
+    building    String
+    name        String?
+    type        String
+    isDirectory Boolean
 
     startEdges Edge[] @relation("startNode")
     endEdges   Edge[] @relation("endNode")
