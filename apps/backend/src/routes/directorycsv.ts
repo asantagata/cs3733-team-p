@@ -21,10 +21,10 @@ router.post('/', async function (req: Request, res: Response) {
         }));
 
         // Clear the table before inserting new data
-        await prismaClient.hospitalLocation.deleteMany();
+        await prismaClient.node.deleteMany();
 
         // create new data in table
-        await prismaClient.hospitalLocation.createMany({
+        await prismaClient.node.createMany({
             data,
         });
 
@@ -40,7 +40,7 @@ router.post('/', async function (req: Request, res: Response) {
 // export data of hospital location, a little different from backend/src/routes/hospitallocation.ts
 router.get('/export', async function (req: Request, res: Response) {
     try {
-        const data = await prismaClient.hospitalLocation.findMany();
+        const data = await prismaClient.node.findMany();
         res.status(200).json(data); // send raw JSON
     } catch (error) {
         console.error('Export Error:', error);

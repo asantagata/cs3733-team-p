@@ -11,7 +11,6 @@ import interpreterRouter from './routes/interpreterrequest.ts';
 
 import { API_ROUTES } from 'common/src/constants';
 import servicerequest from './routes/servicerequest.ts';
-import hospitallocation from './routes/hospitallocation.ts';
 import assigned from './routes/assigned';
 import directorycsv from './routes/directorycsv.ts';
 import nodehandler from './routes/nodehandler.ts';
@@ -41,7 +40,6 @@ app.use(API_ROUTES.MEDICALEQUIPMENTREQUEST, medicalEquipmentRequestRouter);
 app.use(API_ROUTES.EMPLOYEE, employeeRouter);
 app.use(API_ROUTES.SERVICEREQUEST, servicerequest);
 app.use(API_ROUTES.ASSIGNED, assigned);
-app.use(API_ROUTES.HOSPITALLOCATION, hospitallocation);
 app.use(API_ROUTES.DIRECTORYCSV, directorycsv);
 app.use(API_ROUTES.NODEHANDLER, nodehandler);
 /**

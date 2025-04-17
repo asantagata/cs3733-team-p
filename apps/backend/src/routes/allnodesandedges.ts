@@ -1,6 +1,7 @@
 import { Node, Edge, NodesInEdges } from 'common/src/nodes.ts';
 import prismaClient from '../bin/prisma-client';
 
+/*
 const AllNodesAndEdges = async (curFloor: string): Promise<[Node[], Edge[]]> => {
     const nodes: Node[] = await prismaClient.node.findMany({
         where: {
@@ -32,3 +33,4 @@ const AllNodesAndEdges = async (curFloor: string): Promise<[Node[], Edge[]]> => 
 };
 
 export default AllNodesAndEdges;
+*/
