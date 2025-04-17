@@ -66,38 +66,26 @@ model InterpreterRequest {
     request      ServiceRequest @relation(fields: [request_id], references: [id], onDelete: Cascade)
 }
 
-model HospitalLocation {
-    department String?
-    name       String
-    floor      Int
-    building   String
-    side       String?
-    node       Node    @relation("location", fields: [node_id], references: [node_id])
-    node_id    Int
-
-    @@id([name, building])
-}
-
 model Node {
-    node_id      Int                @id @default(autoincrement())
-    xCoord       Float
-    yCoord       Float
-    floor        String
-    location     HospitalLocation[] @relation("location")
-    nodesInEdges NodesInEdges[]
+    node_id  Int     @id @default(autoincrement())
+    xCoord   Float
+    yCoord   Float
+    floor    String
+    building String
+    name     String?
+    type     String
+
+    startEdges Edge[] @relation("startNode")
+    endEdges   Edge[] @relation("endNode")
 }
 
 model Edge {
-    edge_id      Int            @id @default(autoincrement())
-    distance     Int
-    nodesInEdges NodesInEdges[]
-}
+    edge_id     Int    @id @default(autoincrement())
+    startNodeID Int
+    endNodeID   Int
+    floor       String
+    building    String
 
-model NodesInEdges {
-    node_id Int
-    node    Node @relation(fields: [node_id], references: [node_id])
-    edge_id Int
-    edge    Edge @relation(fields: [edge_id], references: [edge_id])
-
-    @@id([node_id, edge_id])
+    startNode Node @relation("startNode", fields: [startNodeID], references: [node_id])
+    endNode   Node @relation("endNode", fields: [endNodeID], references: [node_id])
 }
