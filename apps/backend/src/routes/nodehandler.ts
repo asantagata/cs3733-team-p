@@ -1,8 +1,9 @@
 import express, { Router, Request, Response } from 'express';
 import { Node } from 'common/src/nodes.ts';
 import BreadthFirstSearch from 'common/src/breadthfirst.ts';
-import AdjacencyList from './adjacencylist.ts';
-import AllNodesAndEdges from './allnodesandedges.ts';
+// import AdjacencyList from './adjacencylist.ts';
+// import AllNodesAndEdges from './allnodesandedges.ts';
+import PrismaClient from "../bin/prisma-client.ts";
 
 const router: Router = express.Router();
 
@@ -14,6 +15,7 @@ router.get('/:method/:floor/:startid/:endid', async function (req: Request, res:
 
     try {
         if (method === 'breadthfirst') {
+            /*
             const adjList = await AdjacencyList();
 
             const path: Node[] = BreadthFirstSearch(
@@ -23,10 +25,10 @@ router.get('/:method/:floor/:startid/:endid', async function (req: Request, res:
             );
 
             res.status(200).send(JSON.stringify(path));
+             */
         } else if (method === 'editor') {
-            const [nodes, edges] = await AllNodesAndEdges(floor);
-
-            res.status(200).send(JSON.stringify({ nodes: nodes, edges: edges }));
+            //const [nodes, edges] = await AllNodesAndEdges(floor);
+            //res.status(200).send(JSON.stringify({ nodes: nodes, edges: edges }));
         } else {
             res.status(422).send();
         }
@@ -47,6 +49,16 @@ router.get('/:method/:floor/:startid/:endid', async function (req: Request, res:
          */
         console.error('Export Error:', error);
         res.status(500).json({ error: 'Failed to export data' });
+    }
+});
+
+router.get('/', async function (req: Request, res: Response) {
+    try {
+        const data = await PrismaClient.node.findMany();
+        res.status(200).send(data);
+    } catch (error) {
+        console.log(error);
+        res.status(500);
     }
 });
 

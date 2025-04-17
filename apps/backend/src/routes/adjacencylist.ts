@@ -1,6 +1,7 @@
 import { Node, Edge, Connection, NodesInEdges } from 'common/src/nodes.ts';
 import prismaClient from '../bin/prisma-client';
 
+/*
 const AdjacencyList = async (): Promise<Connection[]> => {
     const nodes: Node[] = await prismaClient.node.findMany();
     let edges: Edge[] = await prismaClient.edge.findMany();
@@ -34,3 +35,4 @@ const AdjacencyList = async (): Promise<Connection[]> => {
 };
 
 export default AdjacencyList;
+*/
