@@ -17,12 +17,15 @@ import {
     EquipmentRequestInt,
 } from 'frontend/Requests.ts';
 
-interface HospitalLocation {
-    department: string | null;
-    name: string;
-    floor: number;
+interface Node {
+    node_id: number;
+    xCoord: number;
+    yCoord: number;
+    floor: string;
     building: string;
-    side: string | null;
+    name: string;
+    type: string;
+    isDirectory: boolean;
 }
 
 interface Employee {
@@ -55,7 +58,7 @@ const RequestForm: FC<RequestFormProps> = ({
 }) => {
     const requestTypes = ['Interpreter', 'Sanitation', 'Medical Equipment', 'Security'];
     const [employees, setEmployees] = useState<Employee[]>([]);
-    const [hospitalLocations, setHospitalLocations] = useState<HospitalLocation[]>([]);
+    const [hospitalLocations, setHospitalLocations] = useState<Node[]>([]);
     const [needEmployee, setNeedEmployee] = useState(false);
     const [security, setSecurity] = useState<SecurityRequestInt>({
         create: {
@@ -208,7 +211,7 @@ const RequestForm: FC<RequestFormProps> = ({
         getEmployees();
         const getHospitalLocations = async () => {
             await axios
-                .get(API_ROUTES.HOSPITALLOCATION, {
+                .get(API_ROUTES.NODEHANDLER+'/directory', {
                     headers: {
                         'Content-Type': 'application/json',
                     },
