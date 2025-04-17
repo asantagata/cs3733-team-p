@@ -3,7 +3,7 @@ import { Node } from 'common/src/nodes.ts';
 import BreadthFirstSearch from 'common/src/breadthfirst.ts';
 // import AdjacencyList from './adjacencylist.ts';
 // import AllNodesAndEdges from './allnodesandedges.ts';
-import PrismaClient from "../bin/prisma-client.ts";
+import PrismaClient from '../bin/prisma-client.ts';
 
 const router: Router = express.Router();
 
@@ -55,6 +55,22 @@ router.get('/:method/:floor/:startid/:endid', async function (req: Request, res:
 router.get('/', async function (req: Request, res: Response) {
     try {
         const data = await PrismaClient.node.findMany();
+        res.status(200).send(data);
+    } catch (error) {
+        console.log(error);
+        res.status(500);
+    }
+});
+
+router.get('/directory', async function (req: Request, res: Response) {
+    try {
+        const data = await PrismaClient.node.findMany({
+            where: {
+                name: {
+                    not: '',
+                },
+            },
+        });
         res.status(200).send(data);
     } catch (error) {
         console.log(error);
