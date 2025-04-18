@@ -818,6 +818,123 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
+    ["@floating-ui/core", [\
+      ["npm:1.6.9", {\
+        "packageLocation": "./.yarn/cache/@floating-ui-core-npm-1.6.9-6b15c93868-77debdfc26.zip/node_modules/@floating-ui/core/",\
+        "packageDependencies": [\
+          ["@floating-ui/core", "npm:1.6.9"],\
+          ["@floating-ui/utils", "npm:0.2.9"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@floating-ui/dom", [\
+      ["npm:1.6.13", {\
+        "packageLocation": "./.yarn/cache/@floating-ui-dom-npm-1.6.13-faaec36e87-272242d2eb.zip/node_modules/@floating-ui/dom/",\
+        "packageDependencies": [\
+          ["@floating-ui/dom", "npm:1.6.13"],\
+          ["@floating-ui/core", "npm:1.6.9"],\
+          ["@floating-ui/utils", "npm:0.2.9"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@floating-ui/react", [\
+      ["npm:0.26.28", {\
+        "packageLocation": "./.yarn/cache/@floating-ui-react-npm-0.26.28-e1fc92e4f3-a42df129e1.zip/node_modules/@floating-ui/react/",\
+        "packageDependencies": [\
+          ["@floating-ui/react", "npm:0.26.28"]\
+        ],\
+        "linkType": "SOFT"\
+      }],\
+      ["virtual:d0d9137f1d0a1678ff55270f46849837cb40bf62958c725c88068e2c4bb6df0b3f6786c5fcffbfef4e99e70a579350e00030657fe040da09c97a190218d70d92#npm:0.26.28", {\
+        "packageLocation": "./.yarn/__virtual__/@floating-ui-react-virtual-5edb5657e2/0/cache/@floating-ui-react-npm-0.26.28-e1fc92e4f3-a42df129e1.zip/node_modules/@floating-ui/react/",\
+        "packageDependencies": [\
+          ["@floating-ui/react", "virtual:d0d9137f1d0a1678ff55270f46849837cb40bf62958c725c88068e2c4bb6df0b3f6786c5fcffbfef4e99e70a579350e00030657fe040da09c97a190218d70d92#npm:0.26.28"],\
+          ["@floating-ui/react-dom", "virtual:5edb5657e2baf7aaa43463783c3a892d5c729161e1f5e5ac46f1c0f8b4cec053a7a66be8a089edeced5221683be1313847b15d7a5fe6b92b9312ae6e6095eaaf#npm:2.1.2"],\
+          ["@floating-ui/utils", "npm:0.2.9"],\
+          ["@types/react", "npm:18.3.20"],\
+          ["@types/react-dom", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:18.3.5"],\
+          ["react", "npm:18.3.1"],\
+          ["react-dom", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:18.3.1"],\
+          ["tabbable", "npm:6.2.0"]\
+        ],\
+        "packagePeers": [\
+          "@types/react-dom",\
+          "@types/react",\
+          "react-dom",\
+          "react"\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@floating-ui/react-dom", [\
+      ["npm:2.1.2", {\
+        "packageLocation": "./.yarn/cache/@floating-ui-react-dom-npm-2.1.2-9e283fcbfa-e855131c74.zip/node_modules/@floating-ui/react-dom/",\
+        "packageDependencies": [\
+          ["@floating-ui/react-dom", "npm:2.1.2"]\
+        ],\
+        "linkType": "SOFT"\
+      }],\
+      ["virtual:5edb5657e2baf7aaa43463783c3a892d5c729161e1f5e5ac46f1c0f8b4cec053a7a66be8a089edeced5221683be1313847b15d7a5fe6b92b9312ae6e6095eaaf#npm:2.1.2", {\
+        "packageLocation": "./.yarn/__virtual__/@floating-ui-react-dom-virtual-754be9ace3/0/cache/@floating-ui-react-dom-npm-2.1.2-9e283fcbfa-e855131c74.zip/node_modules/@floating-ui/react-dom/",\
+        "packageDependencies": [\
+          ["@floating-ui/react-dom", "virtual:5edb5657e2baf7aaa43463783c3a892d5c729161e1f5e5ac46f1c0f8b4cec053a7a66be8a089edeced5221683be1313847b15d7a5fe6b92b9312ae6e6095eaaf#npm:2.1.2"],\
+          ["@floating-ui/dom", "npm:1.6.13"],\
+          ["@types/react", "npm:18.3.20"],\
+          ["@types/react-dom", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:18.3.5"],\
+          ["react", "npm:18.3.1"],\
+          ["react-dom", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:18.3.1"]\
+        ],\
+        "packagePeers": [\
+          "@types/react-dom",\
+          "@types/react",\
+          "react-dom",\
+          "react"\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@floating-ui/utils", [\
+      ["npm:0.2.9", {\
+        "packageLocation": "./.yarn/cache/@floating-ui-utils-npm-0.2.9-f2d9dffc79-48bbed10f9.zip/node_modules/@floating-ui/utils/",\
+        "packageDependencies": [\
+          ["@floating-ui/utils", "npm:0.2.9"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@headlessui/react", [\
+      ["npm:2.2.2", {\
+        "packageLocation": "./.yarn/cache/@headlessui-react-npm-2.2.2-fe72b1a3b4-73d2687295.zip/node_modules/@headlessui/react/",\
+        "packageDependencies": [\
+          ["@headlessui/react", "npm:2.2.2"]\
+        ],\
+        "linkType": "SOFT"\
+      }],\
+      ["virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:2.2.2", {\
+        "packageLocation": "./.yarn/__virtual__/@headlessui-react-virtual-d0d9137f1d/0/cache/@headlessui-react-npm-2.2.2-fe72b1a3b4-73d2687295.zip/node_modules/@headlessui/react/",\
+        "packageDependencies": [\
+          ["@headlessui/react", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:2.2.2"],\
+          ["@floating-ui/react", "virtual:d0d9137f1d0a1678ff55270f46849837cb40bf62958c725c88068e2c4bb6df0b3f6786c5fcffbfef4e99e70a579350e00030657fe040da09c97a190218d70d92#npm:0.26.28"],\
+          ["@react-aria/focus", "virtual:d0d9137f1d0a1678ff55270f46849837cb40bf62958c725c88068e2c4bb6df0b3f6786c5fcffbfef4e99e70a579350e00030657fe040da09c97a190218d70d92#npm:3.20.2"],\
+          ["@react-aria/interactions", "virtual:d0d9137f1d0a1678ff55270f46849837cb40bf62958c725c88068e2c4bb6df0b3f6786c5fcffbfef4e99e70a579350e00030657fe040da09c97a190218d70d92#npm:3.25.0"],\
+          ["@tanstack/react-virtual", "virtual:d0d9137f1d0a1678ff55270f46849837cb40bf62958c725c88068e2c4bb6df0b3f6786c5fcffbfef4e99e70a579350e00030657fe040da09c97a190218d70d92#npm:3.13.6"],\
+          ["@types/react", "npm:18.3.20"],\
+          ["@types/react-dom", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:18.3.5"],\
+          ["react", "npm:18.3.1"],\
+          ["react-dom", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:18.3.1"],\
+          ["use-sync-external-store", "virtual:d0d9137f1d0a1678ff55270f46849837cb40bf62958c725c88068e2c4bb6df0b3f6786c5fcffbfef4e99e70a579350e00030657fe040da09c97a190218d70d92#npm:1.5.0"]\
+        ],\
+        "packagePeers": [\
+          "@types/react-dom",\
+          "@types/react",\
+          "react-dom",\
+          "react"\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
     ["@humanfs/core", [\
       ["npm:0.19.1", {\
         "packageLocation": "./.yarn/cache/@humanfs-core-npm-0.19.1-e2e7aaeb6e-aa4e015217.zip/node_modules/@humanfs/core/",\
@@ -1115,6 +1232,178 @@ const RAW_RUNTIME_STATE =
         "packageDependencies": [\
           ["@prisma/get-platform", "npm:6.5.0"],\
           ["@prisma/debug", "npm:6.5.0"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@react-aria/focus", [\
+      ["npm:3.20.2", {\
+        "packageLocation": "./.yarn/cache/@react-aria-focus-npm-3.20.2-f88a2e4c0c-83c7ce227a.zip/node_modules/@react-aria/focus/",\
+        "packageDependencies": [\
+          ["@react-aria/focus", "npm:3.20.2"]\
+        ],\
+        "linkType": "SOFT"\
+      }],\
+      ["virtual:d0d9137f1d0a1678ff55270f46849837cb40bf62958c725c88068e2c4bb6df0b3f6786c5fcffbfef4e99e70a579350e00030657fe040da09c97a190218d70d92#npm:3.20.2", {\
+        "packageLocation": "./.yarn/__virtual__/@react-aria-focus-virtual-77f3ff7051/0/cache/@react-aria-focus-npm-3.20.2-f88a2e4c0c-83c7ce227a.zip/node_modules/@react-aria/focus/",\
+        "packageDependencies": [\
+          ["@react-aria/focus", "virtual:d0d9137f1d0a1678ff55270f46849837cb40bf62958c725c88068e2c4bb6df0b3f6786c5fcffbfef4e99e70a579350e00030657fe040da09c97a190218d70d92#npm:3.20.2"],\
+          ["@react-aria/interactions", "virtual:d0d9137f1d0a1678ff55270f46849837cb40bf62958c725c88068e2c4bb6df0b3f6786c5fcffbfef4e99e70a579350e00030657fe040da09c97a190218d70d92#npm:3.25.0"],\
+          ["@react-aria/utils", "virtual:77f3ff70512710f1cd0fffdd507e9aebba042fe38bd6f19db3d0d5d6fda44d5582861bd9b5728fc52cb75163c75e5c3a74b62fedc0648867ff0556fda5f2c583#npm:3.28.2"],\
+          ["@react-types/shared", "virtual:77f3ff70512710f1cd0fffdd507e9aebba042fe38bd6f19db3d0d5d6fda44d5582861bd9b5728fc52cb75163c75e5c3a74b62fedc0648867ff0556fda5f2c583#npm:3.29.0"],\
+          ["@swc/helpers", "npm:0.5.17"],\
+          ["@types/react", "npm:18.3.20"],\
+          ["@types/react-dom", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:18.3.5"],\
+          ["clsx", "npm:2.1.1"],\
+          ["react", "npm:18.3.1"],\
+          ["react-dom", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:18.3.1"]\
+        ],\
+        "packagePeers": [\
+          "@types/react-dom",\
+          "@types/react",\
+          "react-dom",\
+          "react"\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@react-aria/interactions", [\
+      ["npm:3.25.0", {\
+        "packageLocation": "./.yarn/cache/@react-aria-interactions-npm-3.25.0-a16d79d1f0-091c7b7b2f.zip/node_modules/@react-aria/interactions/",\
+        "packageDependencies": [\
+          ["@react-aria/interactions", "npm:3.25.0"]\
+        ],\
+        "linkType": "SOFT"\
+      }],\
+      ["virtual:d0d9137f1d0a1678ff55270f46849837cb40bf62958c725c88068e2c4bb6df0b3f6786c5fcffbfef4e99e70a579350e00030657fe040da09c97a190218d70d92#npm:3.25.0", {\
+        "packageLocation": "./.yarn/__virtual__/@react-aria-interactions-virtual-b19e8e3972/0/cache/@react-aria-interactions-npm-3.25.0-a16d79d1f0-091c7b7b2f.zip/node_modules/@react-aria/interactions/",\
+        "packageDependencies": [\
+          ["@react-aria/interactions", "virtual:d0d9137f1d0a1678ff55270f46849837cb40bf62958c725c88068e2c4bb6df0b3f6786c5fcffbfef4e99e70a579350e00030657fe040da09c97a190218d70d92#npm:3.25.0"],\
+          ["@react-aria/ssr", "virtual:3ff16ada76cbb1a4becdbc3738f6ba74a6f203114b3a87caf128061575133d049fd706c0853ce5dde49955a7fb8b528df655c4f4c3a936d7662a2318535a4106#npm:3.9.8"],\
+          ["@react-aria/utils", "virtual:77f3ff70512710f1cd0fffdd507e9aebba042fe38bd6f19db3d0d5d6fda44d5582861bd9b5728fc52cb75163c75e5c3a74b62fedc0648867ff0556fda5f2c583#npm:3.28.2"],\
+          ["@react-stately/flags", "npm:3.1.1"],\
+          ["@react-types/shared", "virtual:77f3ff70512710f1cd0fffdd507e9aebba042fe38bd6f19db3d0d5d6fda44d5582861bd9b5728fc52cb75163c75e5c3a74b62fedc0648867ff0556fda5f2c583#npm:3.29.0"],\
+          ["@swc/helpers", "npm:0.5.17"],\
+          ["@types/react", "npm:18.3.20"],\
+          ["@types/react-dom", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:18.3.5"],\
+          ["react", "npm:18.3.1"],\
+          ["react-dom", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:18.3.1"]\
+        ],\
+        "packagePeers": [\
+          "@types/react-dom",\
+          "@types/react",\
+          "react-dom",\
+          "react"\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@react-aria/ssr", [\
+      ["npm:3.9.8", {\
+        "packageLocation": "./.yarn/cache/@react-aria-ssr-npm-3.9.8-00fdc5952f-848cac34f8.zip/node_modules/@react-aria/ssr/",\
+        "packageDependencies": [\
+          ["@react-aria/ssr", "npm:3.9.8"]\
+        ],\
+        "linkType": "SOFT"\
+      }],\
+      ["virtual:3ff16ada76cbb1a4becdbc3738f6ba74a6f203114b3a87caf128061575133d049fd706c0853ce5dde49955a7fb8b528df655c4f4c3a936d7662a2318535a4106#npm:3.9.8", {\
+        "packageLocation": "./.yarn/__virtual__/@react-aria-ssr-virtual-9b492f5108/0/cache/@react-aria-ssr-npm-3.9.8-00fdc5952f-848cac34f8.zip/node_modules/@react-aria/ssr/",\
+        "packageDependencies": [\
+          ["@react-aria/ssr", "virtual:3ff16ada76cbb1a4becdbc3738f6ba74a6f203114b3a87caf128061575133d049fd706c0853ce5dde49955a7fb8b528df655c4f4c3a936d7662a2318535a4106#npm:3.9.8"],\
+          ["@swc/helpers", "npm:0.5.17"],\
+          ["@types/react", "npm:18.3.20"],\
+          ["react", "npm:18.3.1"]\
+        ],\
+        "packagePeers": [\
+          "@types/react",\
+          "react"\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@react-aria/utils", [\
+      ["npm:3.28.2", {\
+        "packageLocation": "./.yarn/cache/@react-aria-utils-npm-3.28.2-5612aebae6-69fc00d5db.zip/node_modules/@react-aria/utils/",\
+        "packageDependencies": [\
+          ["@react-aria/utils", "npm:3.28.2"]\
+        ],\
+        "linkType": "SOFT"\
+      }],\
+      ["virtual:77f3ff70512710f1cd0fffdd507e9aebba042fe38bd6f19db3d0d5d6fda44d5582861bd9b5728fc52cb75163c75e5c3a74b62fedc0648867ff0556fda5f2c583#npm:3.28.2", {\
+        "packageLocation": "./.yarn/__virtual__/@react-aria-utils-virtual-3ff16ada76/0/cache/@react-aria-utils-npm-3.28.2-5612aebae6-69fc00d5db.zip/node_modules/@react-aria/utils/",\
+        "packageDependencies": [\
+          ["@react-aria/utils", "virtual:77f3ff70512710f1cd0fffdd507e9aebba042fe38bd6f19db3d0d5d6fda44d5582861bd9b5728fc52cb75163c75e5c3a74b62fedc0648867ff0556fda5f2c583#npm:3.28.2"],\
+          ["@react-aria/ssr", "virtual:3ff16ada76cbb1a4becdbc3738f6ba74a6f203114b3a87caf128061575133d049fd706c0853ce5dde49955a7fb8b528df655c4f4c3a936d7662a2318535a4106#npm:3.9.8"],\
+          ["@react-stately/flags", "npm:3.1.1"],\
+          ["@react-stately/utils", "virtual:3ff16ada76cbb1a4becdbc3738f6ba74a6f203114b3a87caf128061575133d049fd706c0853ce5dde49955a7fb8b528df655c4f4c3a936d7662a2318535a4106#npm:3.10.6"],\
+          ["@react-types/shared", "virtual:77f3ff70512710f1cd0fffdd507e9aebba042fe38bd6f19db3d0d5d6fda44d5582861bd9b5728fc52cb75163c75e5c3a74b62fedc0648867ff0556fda5f2c583#npm:3.29.0"],\
+          ["@swc/helpers", "npm:0.5.17"],\
+          ["@types/react", "npm:18.3.20"],\
+          ["@types/react-dom", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:18.3.5"],\
+          ["clsx", "npm:2.1.1"],\
+          ["react", "npm:18.3.1"],\
+          ["react-dom", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:18.3.1"]\
+        ],\
+        "packagePeers": [\
+          "@types/react-dom",\
+          "@types/react",\
+          "react-dom",\
+          "react"\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@react-stately/flags", [\
+      ["npm:3.1.1", {\
+        "packageLocation": "./.yarn/cache/@react-stately-flags-npm-3.1.1-22dc665b59-3f64deb7b5.zip/node_modules/@react-stately/flags/",\
+        "packageDependencies": [\
+          ["@react-stately/flags", "npm:3.1.1"],\
+          ["@swc/helpers", "npm:0.5.17"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@react-stately/utils", [\
+      ["npm:3.10.6", {\
+        "packageLocation": "./.yarn/cache/@react-stately-utils-npm-3.10.6-72afadbbf1-0940374628.zip/node_modules/@react-stately/utils/",\
+        "packageDependencies": [\
+          ["@react-stately/utils", "npm:3.10.6"]\
+        ],\
+        "linkType": "SOFT"\
+      }],\
+      ["virtual:3ff16ada76cbb1a4becdbc3738f6ba74a6f203114b3a87caf128061575133d049fd706c0853ce5dde49955a7fb8b528df655c4f4c3a936d7662a2318535a4106#npm:3.10.6", {\
+        "packageLocation": "./.yarn/__virtual__/@react-stately-utils-virtual-e130946541/0/cache/@react-stately-utils-npm-3.10.6-72afadbbf1-0940374628.zip/node_modules/@react-stately/utils/",\
+        "packageDependencies": [\
+          ["@react-stately/utils", "virtual:3ff16ada76cbb1a4becdbc3738f6ba74a6f203114b3a87caf128061575133d049fd706c0853ce5dde49955a7fb8b528df655c4f4c3a936d7662a2318535a4106#npm:3.10.6"],\
+          ["@swc/helpers", "npm:0.5.17"],\
+          ["@types/react", "npm:18.3.20"],\
+          ["react", "npm:18.3.1"]\
+        ],\
+        "packagePeers": [\
+          "@types/react",\
+          "react"\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@react-types/shared", [\
+      ["npm:3.29.0", {\
+        "packageLocation": "./.yarn/cache/@react-types-shared-npm-3.29.0-2a57c34f04-a629e4fe9c.zip/node_modules/@react-types/shared/",\
+        "packageDependencies": [\
+          ["@react-types/shared", "npm:3.29.0"]\
+        ],\
+        "linkType": "SOFT"\
+      }],\
+      ["virtual:77f3ff70512710f1cd0fffdd507e9aebba042fe38bd6f19db3d0d5d6fda44d5582861bd9b5728fc52cb75163c75e5c3a74b62fedc0648867ff0556fda5f2c583#npm:3.29.0", {\
+        "packageLocation": "./.yarn/__virtual__/@react-types-shared-virtual-7966a5ed04/0/cache/@react-types-shared-npm-3.29.0-2a57c34f04-a629e4fe9c.zip/node_modules/@react-types/shared/",\
+        "packageDependencies": [\
+          ["@react-types/shared", "virtual:77f3ff70512710f1cd0fffdd507e9aebba042fe38bd6f19db3d0d5d6fda44d5582861bd9b5728fc52cb75163c75e5c3a74b62fedc0648867ff0556fda5f2c583#npm:3.29.0"],\
+          ["@types/react", "npm:18.3.20"],\
+          ["react", "npm:18.3.1"]\
+        ],\
+        "packagePeers": [\
+          "@types/react",\
+          "react"\
         ],\
         "linkType": "HARD"\
       }]\
@@ -1774,6 +2063,14 @@ const RAW_RUNTIME_STATE =
           ["tslib", "npm:2.8.1"]\
         ],\
         "linkType": "HARD"\
+      }],\
+      ["npm:0.5.17", {\
+        "packageLocation": "./.yarn/cache/@swc-helpers-npm-0.5.17-53974f71e8-fe1f33ebb9.zip/node_modules/@swc/helpers/",\
+        "packageDependencies": [\
+          ["@swc/helpers", "npm:0.5.17"],\
+          ["tslib", "npm:2.8.1"]\
+        ],\
+        "linkType": "HARD"\
       }]\
     ]],\
     ["@swc/types", [\
@@ -1949,6 +2246,42 @@ const RAW_RUNTIME_STATE =
         "packagePeers": [\
           "@types/vite",\
           "vite"\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@tanstack/react-virtual", [\
+      ["npm:3.13.6", {\
+        "packageLocation": "./.yarn/cache/@tanstack-react-virtual-npm-3.13.6-cf425ce6e2-3d2fdf024c.zip/node_modules/@tanstack/react-virtual/",\
+        "packageDependencies": [\
+          ["@tanstack/react-virtual", "npm:3.13.6"]\
+        ],\
+        "linkType": "SOFT"\
+      }],\
+      ["virtual:d0d9137f1d0a1678ff55270f46849837cb40bf62958c725c88068e2c4bb6df0b3f6786c5fcffbfef4e99e70a579350e00030657fe040da09c97a190218d70d92#npm:3.13.6", {\
+        "packageLocation": "./.yarn/__virtual__/@tanstack-react-virtual-virtual-fd99eb1fad/0/cache/@tanstack-react-virtual-npm-3.13.6-cf425ce6e2-3d2fdf024c.zip/node_modules/@tanstack/react-virtual/",\
+        "packageDependencies": [\
+          ["@tanstack/react-virtual", "virtual:d0d9137f1d0a1678ff55270f46849837cb40bf62958c725c88068e2c4bb6df0b3f6786c5fcffbfef4e99e70a579350e00030657fe040da09c97a190218d70d92#npm:3.13.6"],\
+          ["@tanstack/virtual-core", "npm:3.13.6"],\
+          ["@types/react", "npm:18.3.20"],\
+          ["@types/react-dom", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:18.3.5"],\
+          ["react", "npm:18.3.1"],\
+          ["react-dom", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:18.3.1"]\
+        ],\
+        "packagePeers": [\
+          "@types/react-dom",\
+          "@types/react",\
+          "react-dom",\
+          "react"\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@tanstack/virtual-core", [\
+      ["npm:3.13.6", {\
+        "packageLocation": "./.yarn/cache/@tanstack-virtual-core-npm-3.13.6-5a8c849c8d-9c40af4dec.zip/node_modules/@tanstack/virtual-core/",\
+        "packageDependencies": [\
+          ["@tanstack/virtual-core", "npm:3.13.6"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -3584,6 +3917,15 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
+    ["clsx", [\
+      ["npm:2.1.1", {\
+        "packageLocation": "./.yarn/cache/clsx-npm-2.1.1-96125b98be-c4c8eb865f.zip/node_modules/clsx/",\
+        "packageDependencies": [\
+          ["clsx", "npm:2.1.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
     ["color-convert", [\
       ["npm:2.0.1", {\
         "packageLocation": "./.yarn/cache/color-convert-npm-2.0.1-79730e935b-37e1150172.zip/node_modules/color-convert/",\
@@ -4966,6 +5308,7 @@ const RAW_RUNTIME_STATE =
         "packageDependencies": [\
           ["frontend", "workspace:apps/frontend"],\
           ["@auth0/auth0-react", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:2.3.0"],\
+          ["@headlessui/react", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:2.2.2"],\
           ["@tailwindcss/vite", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:4.0.17"],\
           ["@types/node", "npm:22.13.13"],\
           ["@types/prop-types", "npm:15.7.14"],\
@@ -8087,6 +8430,15 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
+    ["tabbable", [\
+      ["npm:6.2.0", {\
+        "packageLocation": "./.yarn/cache/tabbable-npm-6.2.0-5a74c8b4e2-ced8b38f05.zip/node_modules/tabbable/",\
+        "packageDependencies": [\
+          ["tabbable", "npm:6.2.0"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
     ["tailwindcss", [\
       ["npm:4.0.17", {\
         "packageLocation": "./.yarn/cache/tailwindcss-npm-4.0.17-e3314c4edb-740c0a1c0d.zip/node_modules/tailwindcss/",\
@@ -8575,6 +8927,28 @@ const RAW_RUNTIME_STATE =
         "packageDependencies": [\
           ["uri-js", "npm:4.4.1"],\
           ["punycode", "npm:2.3.1"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["use-sync-external-store", [\
+      ["npm:1.5.0", {\
+        "packageLocation": "./.yarn/cache/use-sync-external-store-npm-1.5.0-556c6970f1-1b8663515c.zip/node_modules/use-sync-external-store/",\
+        "packageDependencies": [\
+          ["use-sync-external-store", "npm:1.5.0"]\
+        ],\
+        "linkType": "SOFT"\
+      }],\
+      ["virtual:d0d9137f1d0a1678ff55270f46849837cb40bf62958c725c88068e2c4bb6df0b3f6786c5fcffbfef4e99e70a579350e00030657fe040da09c97a190218d70d92#npm:1.5.0", {\
+        "packageLocation": "./.yarn/__virtual__/use-sync-external-store-virtual-fe66f4286f/0/cache/use-sync-external-store-npm-1.5.0-556c6970f1-1b8663515c.zip/node_modules/use-sync-external-store/",\
+        "packageDependencies": [\
+          ["use-sync-external-store", "virtual:d0d9137f1d0a1678ff55270f46849837cb40bf62958c725c88068e2c4bb6df0b3f6786c5fcffbfef4e99e70a579350e00030657fe040da09c97a190218d70d92#npm:1.5.0"],\
+          ["@types/react", "npm:18.3.20"],\
+          ["react", "npm:18.3.1"]\
+        ],\
+        "packagePeers": [\
+          "@types/react",\
+          "react"\
         ],\
         "linkType": "HARD"\
       }]\
