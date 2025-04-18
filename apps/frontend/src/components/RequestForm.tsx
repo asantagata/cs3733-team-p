@@ -18,7 +18,7 @@ import {
     AudioVisualRequestInt,
     FacilitiesRequestInt,
     TransportRequestInt,
-} from 'frontend/Requests.ts';
+} from '../requests.ts';
 
 interface Node {
     node_id: number;

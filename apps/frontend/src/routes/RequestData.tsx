@@ -1,7 +1,7 @@
 import { Dispatch, FC, SetStateAction, useEffect, useState } from 'react';
 import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
-import { ServiceRequest } from 'frontend/Requests.ts';
+import { ServiceRequest } from '../requests.ts';
 import Button from '../components/Button.tsx';
 import Card from '../components/Card.tsx';
 import Table from '../components/Table.tsx';
