@@ -62,4 +62,20 @@ router.get('/', async function (req: Request, res: Response) {
     }
 });
 
+router.get('/directory', async function (req: Request, res: Response) {
+    try {
+        const data = await PrismaClient.node.findMany({
+            where: {
+                name: {
+                    not: '',
+                },
+            },
+        });
+        res.status(200).send(data);
+    } catch (error) {
+        console.log(error);
+        res.status(500);
+    }
+});
+
 export default router;
