@@ -5,6 +5,7 @@ import PrismaClient from '../bin/prisma-client';
 const router: Router = express.Router();
 
 router.post('/', async function (req: Request, res: Response) {
+    console.log(req.body);
     const serviceRequestAttempt: Prisma.ServiceRequestCreateInput = req.body;
     try {
         await PrismaClient.serviceRequest.create({ data: serviceRequestAttempt });

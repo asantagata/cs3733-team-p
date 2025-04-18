@@ -122,6 +122,7 @@ const RequestData: FC = () => {
         }
         const additionalParams = request.additionalParams;
         try {
+            console.log(request);
             const data = JSON.stringify({
                 ...request,
                 additionalParams: undefined,
@@ -132,6 +133,9 @@ const RequestData: FC = () => {
                 SanitationRequest: requestType !== 'Sanitation' ? undefined : additionalParams,
                 SecurityRequest: requestType !== 'Security' ? undefined : additionalParams,
                 InterpreterRequest: requestType !== 'Interpreter' ? undefined : additionalParams,
+                AudioVisualRequest: requestType !== 'AudioVisual' ? undefined : additionalParams,
+                FacilitiesRequest: requestType !== 'Facilities' ? undefined : additionalParams,
+                TransportRequest: requestType !== 'Transport' ? undefined : additionalParams,
             });
             console.log(data);
             const res = await axios.post(API_ROUTES.SERVICEREQUEST, data, {
@@ -214,8 +218,8 @@ const RequestData: FC = () => {
             | Dispatch<SetStateAction<SecurityRequest[]>>
             | Dispatch<SetStateAction<InterpreterRequest[]>>
             | Dispatch<SetStateAction<AudioVisualRequest[]>>
-            | Dispatch<FacilitiesRequest[]>
-            | Dispatch<TransportRequest[]>
+            | Dispatch<SetStateAction<FacilitiesRequest[]>>
+            | Dispatch<SetStateAction<TransportRequest[]>>
     ) {
         await axios
             .get(api_route, {
