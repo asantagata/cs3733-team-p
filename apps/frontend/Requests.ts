@@ -10,7 +10,7 @@ export interface ServiceRequest {
     description: string;
     createdUsername: string;
     assignedUsername: string;
-    additionalParams: EquipmentRequestInt | SanitationRequestInt | SecurityRequestInt | InterpreterRequestInt;
+    additionalParams: EquipmentRequestInt | SanitationRequestInt | SecurityRequestInt | InterpreterRequestInt | AudioVisualRequestInt | FacilitiesRequestInt | TransportRequestInt;
 }
 
 export interface EquipmentRequestInt {
@@ -37,6 +37,24 @@ export interface SecurityRequestInt {
 export interface InterpreterRequestInt {
     create: {
         languageFrom: string;
+    }
+}
+
+export interface AudioVisualRequestInt {
+    create: {
+        placeholder1: string;
+    }
+}
+
+export interface FacilitiesRequestInt {
+    create: {
+        placeholder2: string;
+    }
+}
+
+export interface TransportRequestInt {
+    create: {
+        placeholder3: string;
     }
 }
 
@@ -76,7 +94,9 @@ export async function submitRequest(event: React.FormEvent<HTMLFormElement>) {
                 SanitationRequest: requestType !== 'Sanitation' ? undefined : additionalParams,
                 SecurityRequest: requestType !== 'Security' ? undefined : additionalParams,
                 InterpreterRequest: requestType !== 'Interpreter' ? undefined : additionalParams,
-
+                AudioVisualRequest: requestType !== 'Audio/Visual' ? undefined : additionalParams,
+                FacilitiesRequest: requestType !== 'Facilities' ? undefined : additionalParams,
+                TransportRequest: requestType !== 'Transport' ? undefined : additionalParams,
 
             }
         )

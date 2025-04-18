@@ -3,7 +3,7 @@ import { Node } from 'common/src/nodes.ts';
 import BreadthFirstSearch from 'common/src/breadthfirst.ts';
 // import AdjacencyList from './adjacencylist.ts';
 // import AllNodesAndEdges from './allnodesandedges.ts';
-import PrismaClient from "../bin/prisma-client.ts";
+import PrismaClient from '../bin/prisma-client.ts';
 
 const router: Router = express.Router();
 

@@ -15,6 +15,9 @@ import {
     SecurityRequestInt,
     SanitationRequestInt,
     EquipmentRequestInt,
+    AudioVisualRequestInt,
+    FacilitiesRequestInt,
+    TransportRequestInt,
 } from 'frontend/Requests.ts';
 
 interface HospitalLocation {
@@ -53,7 +56,7 @@ const RequestForm: FC<RequestFormProps> = ({
     justSubmittedSuccessfully,
     setJustSubmittedSuccessfully
 }) => {
-    const requestTypes = ['Interpreter', 'Sanitation', 'Medical Equipment', 'Security'];
+    const requestTypes = ['Interpreter', 'Sanitation', 'Medical Equipment', 'Security', 'Audio/Visual', 'Facilities', 'Transport'];
     const [employees, setEmployees] = useState<Employee[]>([]);
     const [hospitalLocations, setHospitalLocations] = useState<HospitalLocation[]>([]);
     const [needEmployee, setNeedEmployee] = useState(false);
@@ -80,6 +83,24 @@ const RequestForm: FC<RequestFormProps> = ({
     const [interpreter, setInterpreter] = useState<InterpreterRequestInt>({
         create: {
             languageFrom: '',
+        },
+    });
+
+    const [audioVisual, setAudioVisual] = useState<AudioVisualRequestInt>({
+        create: {
+            placeholder1: '',
+        },
+    });
+
+    const [facilities, setFacilities] = useState<FacilitiesRequestInt>({
+        create: {
+            placeholder2: '',
+        },
+    });
+
+    const [transport, setTransport] = useState<TransportRequestInt>({
+        create: {
+            placeholder3: '',
         },
     });
 
@@ -119,6 +140,24 @@ const RequestForm: FC<RequestFormProps> = ({
             setRequest({
                 ...request,
                 additionalParams: security,
+            });
+        }
+        if (reqType === 'Audio/Visual') {
+            setRequest({
+                ...request,
+                additionalParams: audioVisual,
+            });
+        }
+        if (reqType === 'Facilities') {
+            setRequest({
+                ...request,
+                additionalParams: facilities,
+            });
+        }
+        if (reqType === 'Transport') {
+            setRequest({
+                ...request,
+                additionalParams: transport,
             });
         }
     };
@@ -162,6 +201,30 @@ const RequestForm: FC<RequestFormProps> = ({
                 },
             });
         }
+        if (requestType === 'Audio/Visual') {
+            setAudioVisual({
+                create: {
+                    ...audioVisual.create,
+                    [name]: value,
+                },
+            });
+        }
+        if (requestType === 'Facilities') {
+            setFacilities({
+                create: {
+                    ...facilities.create,
+                    [name]: value,
+                },
+            });
+        }
+        if (requestType === 'Transport') {
+            setTransport({
+                create: {
+                    ...transport.create,
+                    [name]: value,
+                },
+            });
+        }
     };
 
     const handleChangedType = (event: React.ChangeEvent<HTMLSelectElement>) => {
@@ -189,6 +252,24 @@ const RequestForm: FC<RequestFormProps> = ({
             setRequest({
                 ...request,
                 additionalParams: security,
+            });
+        }
+        if (type === 'Audio/Visual') {
+            setRequest({
+                ...request,
+                additionalParams: audioVisual,
+            });
+        }
+        if (type === 'Facilities') {
+            setRequest({
+                ...request,
+                additionalParams: facilities,
+            });
+        }
+        if (type === 'Transport') {
+            setRequest({
+                ...request,
+                additionalParams: transport,
             });
         }
     };
@@ -251,6 +332,9 @@ const RequestForm: FC<RequestFormProps> = ({
                         {requestType == 'Medical Equipment' && <p className={nameSubheading}>by Ethan & Michael</p>}
                         {requestType == 'Interpreter' && <p className={nameSubheading}>by Alex & Mai</p>}
                         {requestType == 'Security' && <p className={nameSubheading}>by Chris & Matt</p>}
+                        {requestType == 'Audio/Visual' && <p className={nameSubheading}> </p>}
+                        {requestType == 'Facilities' && <p className={nameSubheading}> </p>}
+                        {requestType == 'Transport' && <p className={nameSubheading}> </p>}
                     </div>
                     <div className="flex flex-col gap-2">
                         <label>Select Location: </label>
@@ -403,6 +487,42 @@ const RequestForm: FC<RequestFormProps> = ({
                                 <Input
                                     name={'languageFrom'}
                                     value={interpreter.create.languageFrom}
+                                    onChange={handleChangedSpecificField}
+                                />
+                            </div>
+                        </div>
+                    )}
+                    {requestType === 'Audio/Visual' && (
+                        <div>
+                            <div className="flex flex-col gap-2">
+                                <label>Placeholder 1:</label>
+                                <Input
+                                    name={'placeholder1'}
+                                    value={audioVisual.create.placeholder1}
+                                    onChange={handleChangedSpecificField}
+                                />
+                            </div>
+                        </div>
+                    )}
+                    {requestType === 'Facilities' && (
+                        <div>
+                            <div className="flex flex-col gap-2">
+                                <label>Placeholder 2:</label>
+                                <Input
+                                    name={'placeholer2'}
+                                    value={facilities.create.placeholder2}
+                                    onChange={handleChangedSpecificField}
+                                />
+                            </div>
+                        </div>
+                    )}
+                    {requestType === 'Transport' && (
+                        <div>
+                            <div className="flex flex-col gap-2">
+                                <label>Placeholder 3:</label>
+                                <Input
+                                    name={'placeholer3'}
+                                    value={transport.create.placeholder3}
                                     onChange={handleChangedSpecificField}
                                 />
                             </div>
