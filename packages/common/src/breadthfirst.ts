@@ -1,6 +1,9 @@
-import { Node, Connection } from './nodes.ts'
+import { Node } from './nodes.ts'
+import AdjacencyList from '../../../apps/backend/src/routes/adjacencylist.ts';
 
-function BreadthFirstSearch(startNode: Node, endNode: Node, adjList: Connection[]) {
+function BreadthFirstSearch(startNode: Node, endNode: Node, adjList: AdjacencyList) {
+    //console.log(adjList);
+
     if (startNode === endNode) {
         return [startNode];
     }
@@ -12,8 +15,8 @@ function BreadthFirstSearch(startNode: Node, endNode: Node, adjList: Connection[
     loop: while (queue.length > 0) {
         curNode = queue.shift() as Node;
 
-        for (let i = 0; i < adjList[curNode.node_id - 1].connected.length; i++) {
-            const curNeighbor = adjList[curNode.node_id - 1].connected[i];
+        for (let i = 0; i < adjList.connections.get(curNode)!.length; i++) {
+            const curNeighbor = adjList.connections.get(curNode)![i];
             if (!visited.includes(curNeighbor)) {
                 queue.push(curNeighbor);
                 visited.push(curNeighbor);

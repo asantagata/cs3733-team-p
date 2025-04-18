@@ -3,30 +3,32 @@ import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
 import H from './H.tsx';
 import Input from './Input.tsx';
+import {Node} from '../../../../packages/common/src/nodes.ts';
 
-export interface HospitalLocation {
-    department: string | null;
-    name: string;
-    floor: number;
-    building: string;
-    side: string | null;
-    node_id: number;
-}
+// export interface Node {
+//     department: string | null;
+//     name: string;
+//     floor: number;
+//     building: string;
+//     side: string | null;
+//     node_id: number;
+// }
 
 interface Props {
-    onSelect: (location: HospitalLocation) => void;
+    onSelect: (location: Node) => void;
     selectedBuilding: string;
-    selectedDepartment: HospitalLocation | null;
+    selectedDepartment: Node | null;
 }
 
 const Directory: FC<Props> = ({ onSelect, selectedBuilding, selectedDepartment }) => {
-    const [locations, setLocations] = useState<HospitalLocation[]>([]);
+    const [locations, setLocations] = useState<Node[]>([]);
     const [query, setQuery] = useState('');
-    const [displayedLocations, setDisplayedLocations] = useState<HospitalLocation[]>([]);
+    const [displayedLocations, setDisplayedLocations] = useState<Node[]>([]);
+
 
     useEffect(() => {
         axios
-            .get(API_ROUTES.HOSPITALLOCATION, {
+            .get(API_ROUTES.NODEHANDLER+'/directory', {
                 headers: {
                     'Content-Type': 'application/json',
                 },
@@ -36,8 +38,9 @@ const Directory: FC<Props> = ({ onSelect, selectedBuilding, selectedDepartment }
                 setLocations(response.data);
                 // sorting alphabetically
                 setDisplayedLocations(
-                    response.data.sort((a: HospitalLocation, b: HospitalLocation) =>
-                        a.name > b.name ? 1 : -1
+                    response.data
+                        .sort((a: Node, b: Node) =>
+                        a.name! > b.name! ? 1 : -1
                     )
                 );
             });
@@ -63,12 +66,12 @@ const Directory: FC<Props> = ({ onSelect, selectedBuilding, selectedDepartment }
 
     function search(inputQuery: string) {
         if (inputQuery.length == 0) {
-            setDisplayedLocations(locations.sort((a, b) => (a.name > b.name ? 1 : -1)));
+            setDisplayedLocations(locations.sort((a, b) => (a.name! > b.name! ? 1 : -1)));
         } else {
             setDisplayedLocations(
                 locations
-                    .filter((x) => searchMatches(x.name, inputQuery))
-                    .sort((a, b) => (a.name > b.name ? 1 : -1))
+                    .filter((x) => searchMatches(x.name!, inputQuery))
+                    .sort((a, b) => (a.name! > b.name! ? 1 : -1))
             );
         }
     }
@@ -76,7 +79,7 @@ const Directory: FC<Props> = ({ onSelect, selectedBuilding, selectedDepartment }
     interface EntryProps {
         text: string;
         onClick?: (event: MouseEvent<HTMLDivElement>) => void;
-        thisDepartment: HospitalLocation;
+        thisDepartment: Node;
     }
 
     const DirectoryEntry: FC<EntryProps> = ({ text, onClick, thisDepartment }) => (
@@ -109,9 +112,9 @@ const Directory: FC<Props> = ({ onSelect, selectedBuilding, selectedDepartment }
             </div>
             <div className="p-4 pt-0 overflow-y-auto">
                 {displayedLocations.length > 0 ? (
-                    displayedLocations.filter((x) => (x.building.charAt(3) == 'P' && selectedBuilding == 'PP') || (x.building.charAt(0) == 'C' && selectedBuilding == 'CH'))
+                    displayedLocations.filter((x) => x.building == selectedBuilding)
                         .map((x) => (
-                        <DirectoryEntry text={x.name} onClick={() => onSelect(x)} thisDepartment={x} />
+                        <DirectoryEntry text={x.name!} onClick={() => onSelect(x)} thisDepartment={x} />
                     ))
                 ) : (
                     <div className="text-gray-400 text-center p-2">No locations found</div>
