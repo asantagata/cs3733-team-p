@@ -133,7 +133,7 @@ const RequestData: FC = () => {
                 SanitationRequest: requestType !== 'Sanitation' ? undefined : additionalParams,
                 SecurityRequest: requestType !== 'Security' ? undefined : additionalParams,
                 InterpreterRequest: requestType !== 'Interpreter' ? undefined : additionalParams,
-                AudioVisualRequest: requestType !== 'AudioVisual' ? undefined : additionalParams,
+                AudioVisualRequest: requestType !== 'Audio/Visual' ? undefined : additionalParams,
                 FacilitiesRequest: requestType !== 'Facilities' ? undefined : additionalParams,
                 TransportRequest: requestType !== 'Transport' ? undefined : additionalParams,
             });

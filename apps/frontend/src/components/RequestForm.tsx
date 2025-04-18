@@ -332,12 +332,12 @@ const RequestForm: FC<RequestFormProps> = ({
                                 <option value={request}>{request}</option>
                             ))}
                         </select>
-                        {requestType == 'Medical Equipment' && <p className={nameSubheading}>by Ethan & Michael</p>}
-                        {requestType == 'Interpreter' && <p className={nameSubheading}>by Alex & Mai</p>}
-                        {requestType == 'Security' && <p className={nameSubheading}>by Chris & Matt</p>}
-                        {requestType == 'Audio/Visual' && <p className={nameSubheading}> </p>}
-                        {requestType == 'Facilities' && <p className={nameSubheading}> </p>}
-                        {requestType == 'Transport' && <p className={nameSubheading}> </p>}
+                        {requestType == 'Medical Equipment' && <p className={nameSubheading}></p>}
+                        {requestType == 'Interpreter' && <p className={nameSubheading}></p>}
+                        {requestType == 'Security' && <p className={nameSubheading}></p>}
+                        {requestType == 'Audio/Visual' && <p className={nameSubheading}></p>}
+                        {requestType == 'Facilities' && <p className={nameSubheading}></p>}
+                        {requestType == 'Transport' && <p className={nameSubheading}></p>}
                     </div>
                     <div className="flex flex-col gap-2">
                         <label>Select Location: </label>
@@ -512,7 +512,7 @@ const RequestForm: FC<RequestFormProps> = ({
                             <div className="flex flex-col gap-2">
                                 <label>Placeholder 2:</label>
                                 <Input
-                                    name={'placeholer2'}
+                                    name={'placeholder2'}
                                     value={facilities.create.placeholder2}
                                     onChange={handleChangedSpecificField}
                                 />
@@ -524,7 +524,7 @@ const RequestForm: FC<RequestFormProps> = ({
                             <div className="flex flex-col gap-2">
                                 <label>Placeholder 3:</label>
                                 <Input
-                                    name={'placeholer3'}
+                                    name={'placeholder3'}
                                     value={transport.create.placeholder3}
                                     onChange={handleChangedSpecificField}
                                 />
