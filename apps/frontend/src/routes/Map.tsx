@@ -6,9 +6,10 @@ import Canvas from '../components/Canvas';
 import Button from '../components/Button.tsx';
 import Input from '../components/Input.tsx';
 import Select from '../components/Select.tsx';
+import { SelectOption } from '../components/Select.tsx';
 import { LocateFixed, Circle, EllipsisVertical, MapPin, SendHorizonal } from 'lucide-react';
 import { ComputeRoutesOptions } from '../routes-api.ts';
-import {Node} from '../../../../packages/common/src/nodes.ts';
+import { Node } from '../../../../packages/common/src/nodes.ts';
 
 const Map: FC = () => {
     const [destinationNodeID, setDestinationNodeID] = useState<number>(-1);
@@ -27,8 +28,7 @@ const Map: FC = () => {
                 setFloor('PP-1');
                 setCanvasFloor('PP-1');
                 setCanvasDestinationNodeID(h.node_id);
-            }
-            else if (h.floor == '3') {
+            } else if (h.floor == '3') {
                 setFloor('PP-3');
                 setCanvasFloor('PP-1');
                 setCanvasDestinationNodeID(elevator20PP1NodeID);
@@ -58,9 +58,19 @@ const Map: FC = () => {
     const [userLocation, setUserLocation] = useState<google.maps.LatLngLiteral>();
     const [userAddress, setUserAddress] = useState<string>('');
 
-    const [travelMode, setTravelMode] = useState<ComputeRoutesOptions['travelMode']>('DRIVE');
+    const travelModeOptions: Array<SelectOption & { value: ComputeRoutesOptions['travelMode'] }> = [
+        { label: 'Driving', value: 'DRIVE' },
+        { label: 'Bicycling', value: 'BICYCLE' },
+        { label: 'Walking', value: 'WALK' },
+        { label: 'Transit', value: 'TRANSIT' },
+    ];
+    const [travelMode, setTravelMode] = useState<SelectOption>(travelModeOptions[0]);
 
-    const [selectedBuilding, setSelectedBuilding] = useState('PP');
+    const buildingOptions: SelectOption[] = [
+        { label: 'Patriot Place', value: 'PP' },
+        { label: 'Chestnut Hill', value: 'CH' },
+    ];
+    const [selectedBuilding, setSelectedBuilding] = useState<SelectOption>(buildingOptions[0]);
 
     const getCurrentLocation = () => {
         if (navigator.geolocation) {
@@ -101,37 +111,43 @@ const Map: FC = () => {
     function floorButton() {
         switch (floor) {
             case 'PP-3':
-                return (<MapButton
-                    text1="Floor 1"
-                    text2="Floor 3"
-                    onClick1={() => {
-                        setCanvasFloor('PP-1');
-                        setCanvasDestinationNodeID(elevator20PP1NodeID);
-                    }}
-                    onClick2={() => {
-                        setCanvasFloor('PP-3');
-                        setCanvasDestinationNodeID(destinationNodeID);
-                    }}
-                    className='top-[4em] right-0'
-                />);
+                return (
+                    <MapButton
+                        text1="Floor 1"
+                        text2="Floor 3"
+                        onClick1={() => {
+                            setCanvasFloor('PP-1');
+                            setCanvasDestinationNodeID(elevator20PP1NodeID);
+                        }}
+                        onClick2={() => {
+                            setCanvasFloor('PP-3');
+                            setCanvasDestinationNodeID(destinationNodeID);
+                        }}
+                        className="top-[4em] right-0"
+                    />
+                );
             case 'PP-4':
-                return (<MapButton
-                    text1="Floor 1"
-                    text2="Floor 4"
-                    onClick1={() => {
-                        setCanvasFloor('PP-1');
-                        setCanvasDestinationNodeID(elevator20PP1NodeID);
-                    }}
-                    onClick2={() => {
-                        setCanvasFloor('PP-4');
-                        setCanvasDestinationNodeID(destinationNodeID);
-                    }}
-                    className='top-[4em] right-0'
-                />);
+                return (
+                    <MapButton
+                        text1="Floor 1"
+                        text2="Floor 4"
+                        onClick1={() => {
+                            setCanvasFloor('PP-1');
+                            setCanvasDestinationNodeID(elevator20PP1NodeID);
+                        }}
+                        onClick2={() => {
+                            setCanvasFloor('PP-4');
+                            setCanvasDestinationNodeID(destinationNodeID);
+                        }}
+                        className="top-[4em] right-0"
+                    />
+                );
             default:
-                return (<div className='absolute right-0 top-[4em] z-10 flex m-4 px-4 py-3 gap-1 rounded-xl bg-white shadow-sm'>
-                    <b>Floor 1</b>
-                </div>)
+                return (
+                    <div className="absolute right-0 top-[4em] z-10 flex m-4 px-4 py-3 gap-1 rounded-xl bg-white shadow-sm">
+                        <b>Floor 1</b>
+                    </div>
+                );
         }
     }
 
@@ -144,20 +160,21 @@ const Map: FC = () => {
                     setTabState(true);
                     setDestinationNodeID(-1);
                     setCanvasDestinationNodeID(-1);
-                    setSelectedDepartment(null);}}
+                    setSelectedDepartment(null);
+                }}
                 onClick2={() => setTabState(false)}
-                className='top-0 right-0'
+                className="top-0 right-0"
             />
             {!tabState && destinationNodeID > -1 && floorButton()}
             {tabState ? (
                 <GoogleMap
                     userLocation={userLocation}
                     destinationLocation={hospitalLocation}
-                    travelMode={travelMode}
+                    travelMode={travelMode.value as ComputeRoutesOptions['travelMode']}
                 >
                     <div className="absolute left-0 top-0 m-4 p-2 gap-2 flex flex-col bg-white shadow-sm rounded-2xl">
                         <div className="flex gap-2">
-                            <div className="flex flex-col items-center justify-evenly mt-2">
+                            <div className="flex flex-col items-center justify-evenly mt-1.5">
                                 <Circle width={14} height={14} strokeWidth={3} />
                                 <EllipsisVertical width={18} height={18} />
                                 <MapPin width={22} height={22} />
@@ -186,40 +203,28 @@ const Map: FC = () => {
                                     />
                                 </div>
                                 <Select
-                                    options={[
-                                        {
-                                            label: 'Patriot Place',
-                                            value: 'PP',
-                                        },
-                                        {
-                                            label: 'Chestnut Hill',
-                                            value: 'CH',
-                                        },
-                                    ]}
-                                    onChange={(e) =>
-                                    {
-                                        setHospitalLocation(e.target.value == 'PP' ? hospitalLocations.patriotPlace : hospitalLocations.chestnutHill);
-                                        setSelectedBuilding(e.target.value);
-                                        setFloor(e.target.value == 'PP' ? 'PP-1' : 'CH-1');
-                                        setCanvasFloor(e.target.value == 'PP' ? 'PP-1' : 'CH-1');
+                                    selected={selectedBuilding}
+                                    setSelected={(option) => {
+                                        setSelectedBuilding(option);
+                                        setHospitalLocation(
+                                            option.value == 'PP'
+                                                ? hospitalLocations.patriotPlace
+                                                : hospitalLocations.chestnutHill
+                                        );
+                                        setFloor(option.value == 'PP' ? 'PP-1' : 'CH-1');
+                                        setCanvasFloor(option.value == 'PP' ? 'PP-1' : 'CH-1');
                                         setDestinationNodeID(-1);
                                         setCanvasDestinationNodeID(-1);
                                         setSelectedDepartment(null);
-                                    }
-                                    }
+                                    }}
+                                    options={buildingOptions}
                                 />
                             </div>
                         </div>
                         <Select
-                            options={[
-                                { label: 'Driving', value: 'DRIVE' },
-                                { label: 'Bicycling', value: 'BICYCLE' },
-                                { label: 'Walking', value: 'WALK' },
-                                { label: 'Transit', value: 'TRANSIT' },
-                            ]}
-                            onChange={(e) =>
-                                setTravelMode(e.target.value as ComputeRoutesOptions['travelMode'])
-                            }
+                            selected={travelMode}
+                            setSelected={setTravelMode}
+                            options={travelModeOptions}
                         />
                     </div>
                 </GoogleMap>
@@ -231,7 +236,11 @@ const Map: FC = () => {
                             isEditor={false}
                             floor={canvasFloor}
                         >
-                            <Directory onSelect={selectLocation} selectedBuilding={selectedBuilding} selectedDepartment={selectedDepartment} />
+                            <Directory
+                                onSelect={selectLocation}
+                                selectedBuilding={selectedBuilding.value}
+                                selectedDepartment={selectedDepartment}
+                            />
                         </Canvas>
                     </div>
                 </div>
