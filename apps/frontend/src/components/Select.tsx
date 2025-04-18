@@ -1,39 +1,44 @@
-import { FC, useState } from 'react';
+import { FC } from 'react';
+import { Listbox, ListboxButton, ListboxOptions, ListboxOption } from '@headlessui/react';
+import { ChevronsUpDown } from 'lucide-react';
 
-interface Props {
-    name?: string;
-    options: {
-        label: string;
-        value: string;
-    }[];
-    disabled?: boolean;
-    onChange?: (event: React.ChangeEvent<HTMLSelectElement>) => void;
-    className?: string;
-    showDefault?: boolean;
-    defaultValue?: string;
+export interface SelectOption {
+    label: string;
+    value: any;
 }
 
-const Select: FC<Props> = ({ className, onChange, name, disabled, showDefault, defaultValue, ...options }) => {
-    const [showingDefault, setShowingDefault] = useState(showDefault ?? false);
+interface Props {
+    selected: SelectOption;
+    setSelected: (value: SelectOption) => void;
+    options: SelectOption[];
+    disabled?: boolean;
+    className?: string;
+}
 
+const Select: FC<Props> = ({ selected, setSelected, options, disabled, className }) => {
     return (
-        <select
-            className={`bg-gray-200 hover:bg-gray-300 transition-colors duration-200 rounded-lg p-2 ${className}`}
-            name={name}
-            disabled={disabled}
-            onChange={(e) => {
-                setShowingDefault(false);
-                if (onChange != undefined)
-                    onChange(e);
-            }}
-        >
-            {showingDefault && <option key={defaultValue ?? ''} value={defaultValue ?? ''}>Please Select...</option>}
-            {options.options.map((option, idx) => (
-                <option key={idx} value={option.value}>
-                    {option.label}
-                </option>
-            ))}
-        </select>
+        <Listbox value={selected} onChange={setSelected} disabled={disabled}>
+            <div className={`relative ${className}`}>
+                <ListboxButton className="flex p-2 gap-2 w-full justify-between rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors duration-200">
+                    <span>{selected.label}</span>
+                    <ChevronsUpDown className="stroke-gray-400" />
+                </ListboxButton>
+                <ListboxOptions
+                    transition
+                    className="absolute z-10 w-full flex flex-col p-1 mt-1 rounded-xl bg-white shadow focus:outline-hidden duration-200 ease-out data-[closed]:transform-[scale(95%)] data-[closed]:opacity-0"
+                >
+                    {options.map((option, idx) => (
+                        <ListboxOption
+                            className="px-2.5 py-1.5 rounded-lg hover:bg-gray-100 transition-colors duration-100"
+                            key={idx}
+                            value={option}
+                        >
+                            {option.label}
+                        </ListboxOption>
+                    ))}
+                </ListboxOptions>
+            </div>
+        </Listbox>
     );
 };
 
