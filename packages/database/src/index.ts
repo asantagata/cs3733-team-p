@@ -10,6 +10,9 @@ async function main() {
     await prisma.securityRequest.deleteMany({});
     await prisma.sanitationRequest.deleteMany({});
     await prisma.interpreterRequest.deleteMany({});
+    await prisma.audioVisualRequest.deleteMany({});
+    await prisma.facilitiesRequest.deleteMany({});
+    await prisma.transportRequest.deleteMany({});
     await prisma.employee.deleteMany({});
     await prisma.serviceRequest.deleteMany({});
     await prisma.node.deleteMany({});
@@ -210,14 +213,59 @@ async function main() {
                 createdUsername: 'Wilson',
                 assignedUsername: 'pdo',
             },
+            {
+                //id: 11,
+                locationName: 'Cardiac Rehab',
+                priority: 'Low',
+                expectedTime: new Date(),
+                status: 'Working',
+                description: 'Ongoing setup in Cardiac Rehab.',
+                createdTime: new Date(),
+                createdUsername: 'Wilson',
+                assignedUsername: 'ztong',
+            },
+            {
+                //id: 12,
+                locationName: 'Pharmacy',
+                priority: 'Medium',
+                expectedTime: new Date(),
+                status: 'Unassigned',
+                description: 'Urgent restock of Pharmacy materials required.',
+                createdTime: new Date(),
+                createdUsername: 'Wilson',
+                assignedUsername: null,
+            },
+            {
+                //id: 13,
+                locationName: 'Cardiac Rehab',
+                priority: 'Medium',
+                expectedTime: new Date(),
+                status: 'Done',
+                description: 'Cardiac Rehab task completed and logged.',
+                createdTime: new Date(),
+                createdUsername: 'Wilson',
+                assignedUsername: 'pdo',
+            },
         ],
     });
 
     await prisma.equipmentRequest.createMany({
         data: [
-            { request_id: 1, equipment: 'Ventilator', reservationDuration: 2 },
-            { request_id: 2, equipment: 'Microscope', reservationDuration: 4 },
-            { request_id: 8, equipment: 'Thermometer', reservationDuration: 8 },
+            {
+                request_id: 1,
+                equipment: 'Ventilator',
+                reservationDuration: 2
+            },
+            {
+                request_id: 2,
+                equipment: 'Microscope',
+                reservationDuration: 4
+            },
+            {
+                request_id: 8,
+                equipment: 'Thermometer',
+                reservationDuration: 8
+            },
         ],
     });
 
@@ -268,9 +316,36 @@ async function main() {
             },
         ],
     });
+
+    await prisma.audioVisualRequest.createMany({
+        data: [
+            {
+                request_id: 11,
+                placeholder1: 'Test',
+            }
+        ]
+    })
+
+    await prisma.facilitiesRequest.createMany({
+        data: [
+            {
+                request_id: 12,
+                placeholder2: 'Test',
+            }
+        ]
+    })
+
+    await prisma.transportRequest.createMany({
+        data: [
+            {
+                request_id: 13,
+                placeholder3: 'Test',
+            }
+        ]
+    })
 }
 
 // main()
 //     .then(() => console.log('✅ Seeded'))
 //     .catch((e) => console.error(e))
-//     .finally(() => prisma.$disconnect());
+//    .finally(() => prisma.$disconnect());

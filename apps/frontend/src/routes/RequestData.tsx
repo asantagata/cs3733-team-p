@@ -43,11 +43,29 @@ interface InterpreterRequest {
     request: ServiceRequestData;
 }
 
+interface AudioVisualRequest {
+    placeholder1: string;
+    request: ServiceRequestData;
+}
+
+interface FacilitiesRequest {
+    placeholder2: string;
+    request: ServiceRequestData;
+}
+
+interface TransportRequest {
+    placeholder3: string;
+    request: ServiceRequestData;
+}
+
 const RequestData: FC = () => {
     const [equipmentRequests, setEquipmentRequests] = useState<EquipmentRequest[]>([]);
     const [sanitationRequests, setSanitationRequests] = useState<SanitationRequest[]>([]);
     const [interpreterRequests, setInterpreterRequests] = useState<InterpreterRequest[]>([]);
     const [securityRequests, setSecurityRequests] = useState<SecurityRequest[]>([]);
+    const [audioVisualRequests, setAudioVisualRequests] = useState<AudioVisualRequest[]>([]);
+    const [facilitiesRequests, setFacilitiesRequests] = useState<FacilitiesRequest[]>([]);
+    const [transportRequests, setTransportRequests] = useState<TransportRequest[]>([]);
     const [showingForm, setShowingForm] = useState(false);
     const [requestType, setRequestType] = useState('Interpreter');
     const [justSubmittedSuccessfully, setJustSubmittedSuccessfully] = useState(false);
@@ -104,6 +122,7 @@ const RequestData: FC = () => {
         }
         const additionalParams = request.additionalParams;
         try {
+            console.log(request);
             const data = JSON.stringify({
                 ...request,
                 additionalParams: undefined,
@@ -114,6 +133,9 @@ const RequestData: FC = () => {
                 SanitationRequest: requestType !== 'Sanitation' ? undefined : additionalParams,
                 SecurityRequest: requestType !== 'Security' ? undefined : additionalParams,
                 InterpreterRequest: requestType !== 'Interpreter' ? undefined : additionalParams,
+                AudioVisualRequest: requestType !== 'Audio/Visual' ? undefined : additionalParams,
+                FacilitiesRequest: requestType !== 'Facilities' ? undefined : additionalParams,
+                TransportRequest: requestType !== 'Transport' ? undefined : additionalParams,
             });
             console.log(data);
             const res = await axios.post(API_ROUTES.SERVICEREQUEST, data, {
@@ -162,9 +184,25 @@ const RequestData: FC = () => {
                     setJustSubmittedSuccessfully(true);
                     displayNotification(true, 'Request submitted!');
                     return;
+                case 'Audio/Visual':
+                    getReqs(API_ROUTES.AUDIOVISUALREQUEST, setAudioVisualRequests);
+                    setJustSubmittedSuccessfully(true);
+                    displayNotification(true, 'Request submitted!');
+                    return;
+                case 'Facilities':
+                    getReqs(API_ROUTES.FACILITIESREQUEST, setFacilitiesRequests);
+                    setJustSubmittedSuccessfully(true);
+                    displayNotification(true, 'Request submitted!');
+                    return;
+                case 'Transport':
+                    getReqs(API_ROUTES.TRANSPORTREQUEST, setTransportRequests);
+                    setJustSubmittedSuccessfully(true);
+                    displayNotification(true, 'Request submitted!');
+                    return;
                 default:
                     return;
             }
+
         } catch (error) {
             console.error('Error when submitting service request:', error);
             displayNotification(false, 'Error submitting request');
@@ -179,6 +217,9 @@ const RequestData: FC = () => {
             | Dispatch<SetStateAction<SanitationRequest[]>>
             | Dispatch<SetStateAction<SecurityRequest[]>>
             | Dispatch<SetStateAction<InterpreterRequest[]>>
+            | Dispatch<SetStateAction<AudioVisualRequest[]>>
+            | Dispatch<SetStateAction<FacilitiesRequest[]>>
+            | Dispatch<SetStateAction<TransportRequest[]>>
     ) {
         await axios
             .get(api_route, {
@@ -201,6 +242,9 @@ const RequestData: FC = () => {
             getReqs(API_ROUTES.SANITATIONREQUEST, setSanitationRequests);
             getReqs(API_ROUTES.INTERPRETERREQUEST, setInterpreterRequests);
             getReqs(API_ROUTES.SECURITYREQUEST, setSecurityRequests);
+            getReqs(API_ROUTES.AUDIOVISUALREQUEST, setAudioVisualRequests);
+            getReqs(API_ROUTES.FACILITIESREQUEST, setFacilitiesRequests);
+            getReqs(API_ROUTES.TRANSPORTREQUEST, setTransportRequests);
         } catch (error) {
             console.error('Error when submitting service request:', error);
         }
@@ -212,6 +256,9 @@ const RequestData: FC = () => {
         getReqs(API_ROUTES.SANITATIONREQUEST, setSanitationRequests);
         getReqs(API_ROUTES.INTERPRETERREQUEST, setInterpreterRequests);
         getReqs(API_ROUTES.SECURITYREQUEST, setSecurityRequests);
+        getReqs(API_ROUTES.AUDIOVISUALREQUEST, setAudioVisualRequests);
+        getReqs(API_ROUTES.FACILITIESREQUEST, setFacilitiesRequests);
+        getReqs(API_ROUTES.TRANSPORTREQUEST, setTransportRequests);
     }, []);
 
     const genericHeader = [
@@ -229,6 +276,9 @@ const RequestData: FC = () => {
         security: [...genericHeader, 'Threat Level', 'Threat Type'],
         sanitation: [...genericHeader, 'Hazard Level', 'Hazard Type'],
         interpreter: [...genericHeader, 'Language'],
+        audiovisual: [...genericHeader, 'Test 1'],
+        facilities: [...genericHeader, 'Test 2'],
+        transport: [...genericHeader, 'Test 3'],
     };
 
     function genericStringify(r: ServiceRequestData) {
@@ -300,6 +350,39 @@ const RequestData: FC = () => {
                         ])}
                     />
                 );
+            case 'audiovisual':
+                return (
+                    <Table
+                        headers={headers.audiovisual}
+                        onDelete={deleteServiceRequest}
+                        elements={audioVisualRequests.map((r: AudioVisualRequest) => [
+                            ...genericStringify(r.request),
+                            r.placeholder1,
+                        ])}
+                    />
+                );
+            case 'facilities':
+                return (
+                    <Table
+                        headers={headers.facilities}
+                        onDelete={deleteServiceRequest}
+                        elements={facilitiesRequests.map((r: FacilitiesRequest) => [
+                            ...genericStringify(r.request),
+                            r.placeholder2,
+                        ])}
+                    />
+                );
+            case 'transport':
+                return (
+                    <Table
+                        headers={headers.transport}
+                        onDelete={deleteServiceRequest}
+                        elements={transportRequests.map((r: TransportRequest) => [
+                            ...genericStringify(r.request),
+                            r.placeholder3,
+                        ])}
+                    />
+                );
             default:
                 break;
         }
@@ -316,6 +399,9 @@ const RequestData: FC = () => {
                     <option value="security">Security Requests</option>
                     <option value="sanitation">Sanitation Requests</option>
                     <option value="interpreter">Language Interpreter Requests</option>
+                    <option value="audiovisual">Audio/Visual</option>
+                    <option value="facilities">Facilities</option>
+                    <option value="transport">External Patient Transport</option>
                 </select>
                 <Button
                     type="button"
