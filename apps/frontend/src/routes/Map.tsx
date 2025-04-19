@@ -1,5 +1,5 @@
 import { FC, useState, useEffect } from 'react';
-import Directory, { HospitalLocation } from '../components/Directory';
+import Directory from '../components/Directory';
 import GoogleMap from '../components/GoogleMap.tsx';
 import MapButton from '../components/MapButton.tsx';
 import Canvas from '../components/Canvas';
@@ -8,33 +8,33 @@ import Input from '../components/Input.tsx';
 import Select from '../components/Select.tsx';
 import { LocateFixed, Circle, EllipsisVertical, MapPin, SendHorizonal } from 'lucide-react';
 import { ComputeRoutesOptions } from '../routes-api.ts';
+import {Node} from '../../../../packages/common/src/nodes.ts';
 
 const Map: FC = () => {
     const [destinationNodeID, setDestinationNodeID] = useState<number>(-1);
-    const [floor, setFloor] = useState<'20PP-1' | '22PP-3' | '22PP-4' | 'CH-1'>('20PP-1');
-    const [canvasFloor, setCanvasFloor] = useState<'20PP-1' | '22PP-3' | '22PP-4' | 'CH-1'>('20PP-1');
+    const [floor, setFloor] = useState<'PP-1' | 'PP-3' | 'PP-4' | 'CH-1'>('PP-1');
+    const [canvasFloor, setCanvasFloor] = useState<'PP-1' | 'PP-3' | 'PP-4' | 'CH-1'>('PP-1');
     const [canvasDestinationNodeID, setCanvasDestinationNodeID] = useState<number>(-1);
     const elevator20PP1NodeID = 18;
-    const [selectedDepartment, setSelectedDepartment] = useState<HospitalLocation | null>(null);
+    const [selectedDepartment, setSelectedDepartment] = useState<Node | null>(null);
 
-    function selectLocation(h: HospitalLocation) {
+    function selectLocation(h: Node) {
         console.log(h);
         setSelectedDepartment(h);
         setDestinationNodeID(h.node_id);
-        if (h.building.charAt(1) == '0') {
-            // 20 pp
-            setFloor('20PP-1');
-            setCanvasFloor('20PP-1');
-            setCanvasDestinationNodeID(h.node_id);
-        } else if (h.building.charAt(1) == '2') {
-            // 22 pp
-            if (h.floor == 3) {
-                setFloor('22PP-3');
-                setCanvasFloor('20PP-1');
+        if (h.building.charAt(0) == 'P') {
+            if (h.floor == '1') {
+                setFloor('PP-1');
+                setCanvasFloor('PP-1');
+                setCanvasDestinationNodeID(h.node_id);
+            }
+            else if (h.floor == '3') {
+                setFloor('PP-3');
+                setCanvasFloor('PP-1');
                 setCanvasDestinationNodeID(elevator20PP1NodeID);
             } else {
-                setFloor('22PP-4');
-                setCanvasFloor('20PP-1');
+                setFloor('PP-4');
+                setCanvasFloor('PP-1');
                 setCanvasDestinationNodeID(elevator20PP1NodeID);
             }
         } else {
@@ -100,30 +100,30 @@ const Map: FC = () => {
 
     function floorButton() {
         switch (floor) {
-            case '22PP-3':
+            case 'PP-3':
                 return (<MapButton
                     text1="Floor 1"
                     text2="Floor 3"
                     onClick1={() => {
-                        setCanvasFloor('20PP-1');
+                        setCanvasFloor('PP-1');
                         setCanvasDestinationNodeID(elevator20PP1NodeID);
                     }}
                     onClick2={() => {
-                        setCanvasFloor('22PP-3');
+                        setCanvasFloor('PP-3');
                         setCanvasDestinationNodeID(destinationNodeID);
                     }}
                     className='top-[4em] right-0'
                 />);
-            case '22PP-4':
+            case 'PP-4':
                 return (<MapButton
                     text1="Floor 1"
                     text2="Floor 4"
                     onClick1={() => {
-                        setCanvasFloor('20PP-1');
+                        setCanvasFloor('PP-1');
                         setCanvasDestinationNodeID(elevator20PP1NodeID);
                     }}
                     onClick2={() => {
-                        setCanvasFloor('22PP-4');
+                        setCanvasFloor('PP-4');
                         setCanvasDestinationNodeID(destinationNodeID);
                     }}
                     className='top-[4em] right-0'
@@ -200,8 +200,8 @@ const Map: FC = () => {
                                     {
                                         setHospitalLocation(e.target.value == 'PP' ? hospitalLocations.patriotPlace : hospitalLocations.chestnutHill);
                                         setSelectedBuilding(e.target.value);
-                                        setFloor(e.target.value == 'PP' ? '20PP-1' : 'CH-1');
-                                        setCanvasFloor(e.target.value == 'PP' ? '20PP-1' : 'CH-1');
+                                        setFloor(e.target.value == 'PP' ? 'PP-1' : 'CH-1');
+                                        setCanvasFloor(e.target.value == 'PP' ? 'PP-1' : 'CH-1');
                                         setDestinationNodeID(-1);
                                         setCanvasDestinationNodeID(-1);
                                         setSelectedDepartment(null);

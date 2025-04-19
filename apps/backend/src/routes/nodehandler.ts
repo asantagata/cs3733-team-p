@@ -1,9 +1,9 @@
 import express, { Router, Request, Response } from 'express';
-import { Node } from 'common/src/nodes.ts';
+import { Node, Edge } from 'common/src/nodes.ts';
 import BreadthFirstSearch from 'common/src/breadthfirst.ts';
-// import AdjacencyList from './adjacencylist.ts';
-// import AllNodesAndEdges from './allnodesandedges.ts';
-import PrismaClient from '../bin/prisma-client.ts';
+import AdjacencyList from './adjacencylist.ts';
+import AllNodesAndEdges from './allnodesandedges.ts';
+import prismaClient from '../bin/prisma-client.ts';
 
 const router: Router = express.Router();
 
@@ -13,22 +13,27 @@ router.get('/:method/:floor/:startid/:endid', async function (req: Request, res:
     const endID: number = Number(req.params.endid);
     const method: string = String(req.params.method);
 
+    const nodes: Node[] = await prismaClient.node.findMany();
+    const edges: Edge[] = await prismaClient.edge.findMany();
+
     try {
         if (method === 'breadthfirst') {
-            /*
-            const adjList = await AdjacencyList();
+            const adjList = new AdjacencyList(nodes, edges);
+
+            console.log(nodes.find((x) => x.node_id == startID)!);
+            console.log(nodes.find((x) => x.node_id == endID)!);
+            console.log(nodes);
 
             const path: Node[] = BreadthFirstSearch(
-                adjList[startID - 1].self,
-                adjList[endID - 1].self,
+                nodes.find((x) => x.node_id == startID)!,
+                nodes.find((x) => x.node_id == endID)!,
                 adjList
             );
 
             res.status(200).send(JSON.stringify(path));
-             */
         } else if (method === 'editor') {
-            //const [nodes, edges] = await AllNodesAndEdges(floor);
-            //res.status(200).send(JSON.stringify({ nodes: nodes, edges: edges }));
+            const [nodes, edges] = await AllNodesAndEdges(floor);
+            res.status(200).send(JSON.stringify({ nodes: nodes, edges: edges }));
         } else {
             res.status(422).send();
         }
@@ -54,7 +59,7 @@ router.get('/:method/:floor/:startid/:endid', async function (req: Request, res:
 
 router.get('/', async function (req: Request, res: Response) {
     try {
-        const data = await PrismaClient.node.findMany();
+        const data = await prismaClient.node.findMany();
         res.status(200).send(data);
     } catch (error) {
         console.log(error);
@@ -64,11 +69,9 @@ router.get('/', async function (req: Request, res: Response) {
 
 router.get('/directory', async function (req: Request, res: Response) {
     try {
-        const data = await PrismaClient.node.findMany({
+        const data = await prismaClient.node.findMany({
             where: {
-                name: {
-                    not: '',
-                },
+                isDirectory: true,
             },
         });
         res.status(200).send(data);

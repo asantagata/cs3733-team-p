@@ -1,38 +1,25 @@
-import { Node, Edge, Connection, NodesInEdges } from 'common/src/nodes.ts';
+import { Node, Edge } from 'common/src/nodes.ts';
 import prismaClient from '../bin/prisma-client';
 
-/*
-const AdjacencyList = async (): Promise<Connection[]> => {
-    const nodes: Node[] = await prismaClient.node.findMany();
-    let edges: Edge[] = await prismaClient.edge.findMany();
-    const nodesInEdges: NodesInEdges[] = await prismaClient.nodesInEdges.findMany();
+class AdjacencyList {
+    public connections: Map<Node, Node[]>;
 
-    let adjList: Connection[] = new Array<Connection>(nodes.length);
-    for (let i = 0; i < nodes.length; i++) {
-        adjList[i] = { connected: [], self: nodes[i] };
-    }
+    constructor(nodes: Node[], edges: Edge[]) {
+        //console.log(edges);
+        //console.log(nodes.find((x) => x.node_id == edges[0].startNodeID));
+        //console.log(edges.map((e) => [e.startNode, e.endNode]));
+        this.connections = new Map();
+        for (const n of nodes) {
+            this.connections.set(n, []);
+        }
+        for (const e of edges) {
+            const startNode = nodes.find((x) => x.node_id == e.startNodeID)!;
+            const endNode = nodes.find((x) => x.node_id == e.endNodeID)!;
 
-    const alreadyHaveOneNode: boolean[] = new Array<boolean>(edges.length).fill(false);
-
-    for (let i = 0; i < nodesInEdges.length; i++) {
-        let currentEdge = edges[nodesInEdges[i].edge_id - 1];
-        if (!alreadyHaveOneNode[nodesInEdges[i].edge_id - 1]) {
-            currentEdge.node1 = nodes[nodesInEdges[i].node_id - 1];
-            alreadyHaveOneNode[nodesInEdges[i].edge_id - 1] = true;
-        } else {
-            currentEdge.node2 = nodes[nodesInEdges[i].node_id - 1];
+            this.connections.set(startNode, [...this.connections.get(startNode)!, endNode]);
+            this.connections.set(endNode, [...this.connections.get(endNode)!, startNode]);
         }
     }
-
-    for (let i = 0; i < edges.length; i++) {
-        let node1 = edges[i].node1;
-        let node2 = edges[i].node2;
-        adjList[node1!.node_id - 1].connected.push(node2!);
-        adjList[node2!.node_id - 1].connected.push(node1!);
-    }
-
-    return adjList;
-};
+}
 
 export default AdjacencyList;
-*/
