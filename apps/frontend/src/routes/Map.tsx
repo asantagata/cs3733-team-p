@@ -56,21 +56,25 @@ const Map: FC = () => {
     );
 
     const [userLocation, setUserLocation] = useState<google.maps.LatLngLiteral>();
-    const [userAddress, setUserAddress] = useState<string>('');
+    const [userAddress, setUserAddress] = useState('');
 
-    const travelModeOptions: Array<SelectOption & { value: ComputeRoutesOptions['travelMode'] }> = [
+    const travelModeOptions: SelectOption<ComputeRoutesOptions['travelMode']>[] = [
         { label: 'Driving', value: 'DRIVE' },
         { label: 'Bicycling', value: 'BICYCLE' },
         { label: 'Walking', value: 'WALK' },
         { label: 'Transit', value: 'TRANSIT' },
     ];
-    const [travelMode, setTravelMode] = useState<SelectOption>(travelModeOptions[0]);
+    const [travelMode, setTravelMode] = useState<SelectOption<ComputeRoutesOptions['travelMode']>>(
+        travelModeOptions[0]
+    );
 
-    const buildingOptions: SelectOption[] = [
+    const buildingOptions: SelectOption<string>[] = [
         { label: 'Patriot Place', value: 'PP' },
         { label: 'Chestnut Hill', value: 'CH' },
     ];
-    const [selectedBuilding, setSelectedBuilding] = useState<SelectOption>(buildingOptions[0]);
+    const [selectedBuilding, setSelectedBuilding] = useState<SelectOption<string>>(
+        buildingOptions[0]
+    );
 
     const getCurrentLocation = () => {
         if (navigator.geolocation) {

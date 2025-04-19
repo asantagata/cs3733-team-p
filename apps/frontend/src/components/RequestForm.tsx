@@ -116,25 +116,27 @@ const RequestForm: FC<RequestFormProps> = ({
         },
     });
 
-    const requestTypeOptions: SelectOption[] = requestTypes.map((type) => ({
+    const requestTypeOptions: SelectOption<string>[] = requestTypes.map((type) => ({
         label: type,
         value: type,
     }));
-    const [requestTypeOption, setRequestTypeOption] = useState<SelectOption>(requestTypeOptions[0]);
+    const [requestTypeOption, setRequestTypeOption] = useState<SelectOption<string>>(
+        requestTypeOptions[0]
+    );
 
-    const [locationOption, setLocationOption] = useState<SelectOption>({
+    const [locationOption, setLocationOption] = useState<SelectOption<string>>({
         label: 'Select a location',
         value: '',
     });
-    const [priorityOption, setPriorityOption] = useState<SelectOption>({
+    const [priorityOption, setPriorityOption] = useState<SelectOption<string>>({
         label: 'Select a priority',
         value: '',
     });
-    const [statusOption, setStatusOption] = useState<SelectOption>({
+    const [statusOption, setStatusOption] = useState<SelectOption<string>>({
         label: 'Select a status',
         value: '',
     });
-    const [employeeOption, setEmployeeOption] = useState<SelectOption>({
+    const [employeeOption, setEmployeeOption] = useState<SelectOption<string>>({
         label: 'Select an employee',
         value: 'UNSET',
     });

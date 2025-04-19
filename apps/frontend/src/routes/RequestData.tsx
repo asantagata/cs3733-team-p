@@ -251,7 +251,7 @@ const RequestData: FC = () => {
         }
     };
 
-    const displayTypeOptions: SelectOption[] = [
+    const displayTypeOptions: SelectOption<string>[] = [
         { label: 'Medical Equipment Requests', value: 'equipment' },
         { label: 'Security Requests', value: 'security' },
         { label: 'Sanitation Requests', value: 'sanitation' },
@@ -260,7 +260,7 @@ const RequestData: FC = () => {
         { label: 'Facilities', value: 'facilities' },
         { label: 'External Patient Transport', value: 'transport' },
     ];
-    const [displayedTypeOption, setDisplayedTypeOption] = useState<SelectOption>(
+    const [displayedTypeOption, setDisplayedTypeOption] = useState<SelectOption<string>>(
         displayTypeOptions[0]
     );
 

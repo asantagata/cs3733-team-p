@@ -1,21 +1,26 @@
-import { FC } from 'react';
 import { Listbox, ListboxButton, ListboxOptions, ListboxOption } from '@headlessui/react';
 import { ChevronsUpDown } from 'lucide-react';
 
-export interface SelectOption {
+export interface SelectOption<T> {
     label: string;
-    value: any;
+    value: T;
 }
 
-interface Props {
-    selected: SelectOption;
-    setSelected: (value: SelectOption) => void;
-    options: SelectOption[];
+interface Props<T> {
+    selected: SelectOption<T>;
+    setSelected: (value: SelectOption<T>) => void;
+    options: SelectOption<T>[];
     disabled?: boolean;
     className?: string;
 }
 
-const Select: FC<Props> = ({ selected, setSelected, options, disabled, className }) => {
+const Select = <T,>({
+    selected,
+    setSelected,
+    options,
+    disabled,
+    className,
+}: Props<T>): JSX.Element => {
     return (
         <Listbox value={selected} onChange={setSelected} disabled={disabled}>
             <div className={`relative ${className}`}>
