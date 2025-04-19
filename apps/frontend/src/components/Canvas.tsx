@@ -43,7 +43,7 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
         'CH-1': 29,
     }
 
-    const headLength = 15;
+
 
     function drawPath(myRoute: Node[], ctx: CanvasRenderingContext2D) {
         if (myRoute.length > 0) {
@@ -55,7 +55,7 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
                 // draw edges
                 ctx.lineTo(myRoute[i].xCoord * resolution, myRoute[i].yCoord * resolution);
                 ctx.stroke();
-                arrow(ctx, myRoute[i-1].xCoord * resolution, myRoute[i].xCoord * resolution, myRoute[i-1].yCoord * resolution, myRoute[i].yCoord * resolution);
+
                 ctx.moveTo(myRoute[i].xCoord * resolution, myRoute[i].yCoord * resolution);
             }
             ctx.strokeStyle = nodeColor;
@@ -84,6 +84,10 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
                 2 * Math.PI
              )
             ctx.stroke();
+            ctx.strokeStyle = edgeColor;
+            for (let i = 1; i < myRoute.length; i++) {
+                arrow(ctx, myRoute[i-1].xCoord * resolution, myRoute[i].xCoord * resolution, myRoute[i-1].yCoord * resolution, myRoute[i].yCoord * resolution);
+            }
         }
     }
 
@@ -119,9 +123,11 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
     }
 
     function arrow(ctx: CanvasRenderingContext2D, fromX: number, toX: number, fromY: number, toY: number) {
+        const headLength = 16;
         const dx = toX - fromX;
         const dy = toY - fromY;
         const angle = Math.atan2(dy, dx);
+        ctx.fillStyle = edgeColor;
         ctx.beginPath();
         ctx.moveTo(toX, toY);
         ctx.lineTo(toX - headLength * Math.cos(angle-Math.PI / 6), toY - headLength * Math.sin(angle - Math.PI / 6));
