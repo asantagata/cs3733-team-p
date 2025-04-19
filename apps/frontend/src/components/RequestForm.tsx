@@ -7,7 +7,7 @@ import Checkbox from './Checkbox.tsx';
 import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
 import Dialog from './Dialog.tsx';
-import Select from './Select.tsx';
+import Select, { SelectOption } from './Select.tsx';
 import NumberInput from './NumberInput.tsx';
 import {
     ServiceRequest,
@@ -68,6 +68,7 @@ const RequestForm: FC<RequestFormProps> = ({
         'Facilities',
         'Transport',
     ];
+
     const [employees, setEmployees] = useState<Employee[]>([]);
     const [hospitalLocations, setHospitalLocations] = useState<Node[]>([]);
     const [needEmployee, setNeedEmployee] = useState(false);
@@ -113,6 +114,29 @@ const RequestForm: FC<RequestFormProps> = ({
         create: {
             placeholder3: '',
         },
+    });
+
+    const requestTypeOptions: SelectOption[] = requestTypes.map((type) => ({
+        label: type,
+        value: type,
+    }));
+    const [requestTypeOption, setRequestTypeOption] = useState<SelectOption>(requestTypeOptions[0]);
+
+    const [locationOption, setLocationOption] = useState<SelectOption>({
+        label: 'Select a location',
+        value: '',
+    });
+    const [priorityOption, setPriorityOption] = useState<SelectOption>({
+        label: 'Select a priority',
+        value: '',
+    });
+    const [statusOption, setStatusOption] = useState<SelectOption>({
+        label: 'Select a status',
+        value: '',
+    });
+    const [employeeOption, setEmployeeOption] = useState<SelectOption>({
+        label: 'Select an employee',
+        value: 'UNSET',
     });
 
     const handleChangedSharedField = (
@@ -330,14 +354,15 @@ const RequestForm: FC<RequestFormProps> = ({
                         <H variant={4} text="Service Request Form" className="text-center mb-4" />
                         <div className="flex flex-col gap-2">
                             <label>Service Type: </label>
-                            <select
-                                className="p-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors duration-200"
-                                onChange={handleChangedType}
-                            >
-                                {...requestTypes.map((request) => (
-                                    <option value={request}>{request}</option>
-                                ))}
-                            </select>
+                            <Select
+                                selected={requestTypeOption}
+                                setSelected={(option) => {
+                                    setRequestTypeOption(option);
+                                    setRequestType(option.value);
+                                    swapAdditionalParams(option.value);
+                                }}
+                                options={requestTypeOptions}
+                            />
                             {requestType == 'Medical Equipment' && (
                                 <p className={nameSubheading}></p>
                             )}
@@ -350,10 +375,14 @@ const RequestForm: FC<RequestFormProps> = ({
                         <div className="flex flex-col gap-2">
                             <label>Select Location: </label>
                             <Select
-                                name={'locationName'}
-                                className="p-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors duration-200"
-                                onChange={handleChangedSharedField}
-                                showDefault={true}
+                                selected={locationOption}
+                                setSelected={(option) => {
+                                    setLocationOption(option);
+                                    setRequest({
+                                        ...request,
+                                        locationName: option.value,
+                                    });
+                                }}
                                 options={hospitalLocations.map((location) => ({
                                     label: location.name,
                                     value: location.name,
@@ -363,10 +392,14 @@ const RequestForm: FC<RequestFormProps> = ({
                         <div className="flex flex-col gap-2">
                             <label>Priority: </label>
                             <Select
-                                name={'priority'}
-                                className="p-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors duration-200"
-                                onChange={handleChangedSharedField}
-                                showDefault={true}
+                                selected={priorityOption}
+                                setSelected={(option) => {
+                                    setPriorityOption(option);
+                                    setRequest({
+                                        ...request,
+                                        priority: option.value,
+                                    });
+                                }}
                                 options={['Low', 'Medium', 'High', 'Emergency'].map((priority) => ({
                                     label: priority,
                                     value: priority,
@@ -385,12 +418,16 @@ const RequestForm: FC<RequestFormProps> = ({
                         <div className="flex flex-col gap-2">
                             <label>Status: </label>
                             <Select
-                                name={'status'}
-                                className="p-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors duration-200"
-                                onChange={handleChangedSharedField}
-                                showDefault={true}
+                                selected={statusOption}
+                                setSelected={(option) => {
+                                    setStatusOption(option);
+                                    setRequest({
+                                        ...request,
+                                        status: option.value,
+                                    });
+                                }}
                                 options={['Unassigned', 'Assigned', 'Working', 'Done'].map(
-                                    (status) => ({ value: status, label: status })
+                                    (status) => ({ label: status, value: status })
                                 )}
                             />
                         </div>
@@ -418,14 +455,17 @@ const RequestForm: FC<RequestFormProps> = ({
                             <div className="flex flex-col gap-2">
                                 <label>Select employee: </label>
                                 <Select
-                                    name={'assignedUsername'}
-                                    className="p-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors duration-200"
-                                    onChange={handleChangedSharedField}
-                                    showDefault={true}
-                                    defaultValue="UNSET"
+                                    selected={employeeOption}
+                                    setSelected={(option) => {
+                                        setEmployeeOption(option);
+                                        setRequest({
+                                            ...request,
+                                            assignedUsername: option.value,
+                                        });
+                                    }}
                                     options={employees.map((employee) => ({
                                         value: employee.username,
-                                        label: employee.firstName + ' ' + employee.lastName,
+                                        label: `${employee.firstName} ${employee.lastName}`,
                                     }))}
                                 />
                             </div>
@@ -542,7 +582,7 @@ const RequestForm: FC<RequestFormProps> = ({
                             </div>
                         )}
                     </div>
-                    <div className="grid grid-cols-2 p-8 gap-4 bg-gray-100 position-sticky bottom-0">
+                    <div className="grid grid-cols-2 p-8 gap-4 bg-gray-100 sticky bottom-0">
                         <Button
                             type={'button'}
                             text={'Cancel'}

@@ -8,6 +8,7 @@ import Table from '../components/Table.tsx';
 import RequestForm from '../components/RequestForm.tsx';
 import { Plus } from 'lucide-react';
 import Notification from '../components/Notification.tsx';
+import Select, { SelectOption } from '../components/Select.tsx';
 
 interface ServiceRequestData {
     id: string;
@@ -88,13 +89,14 @@ const RequestData: FC = () => {
     const [notifVariant, setNotifVariant] = useState<'success' | 'failure' | 'warning'>('success');
     const [displayNotif, setDisplayNotif] = useState(false);
 
-
     function displayNotification(successful: boolean, message: string) {
         console.log(successful, message);
         setDisplayNotif(true);
         setNotifVariant(successful ? 'success' : 'failure');
         setNotifMessage(message);
-        window.setTimeout(() => {setDisplayNotif(false)}, 1500);
+        window.setTimeout(() => {
+            setDisplayNotif(false);
+        }, 1500);
     }
 
     async function submitRequest(event: React.FormEvent<HTMLFormElement>) {
@@ -202,7 +204,6 @@ const RequestData: FC = () => {
                 default:
                     return;
             }
-
         } catch (error) {
             console.error('Error when submitting service request:', error);
             displayNotification(false, 'Error submitting request');
@@ -250,7 +251,19 @@ const RequestData: FC = () => {
         }
     };
 
-    const [displayedType, setDisplayedType] = useState('equipment');
+    const displayTypeOptions: SelectOption[] = [
+        { label: 'Medical Equipment Requests', value: 'equipment' },
+        { label: 'Security Requests', value: 'security' },
+        { label: 'Sanitation Requests', value: 'sanitation' },
+        { label: 'Language Interpreter Requests', value: 'interpreter' },
+        { label: 'Audio/Visual', value: 'audiovisual' },
+        { label: 'Facilities', value: 'facilities' },
+        { label: 'External Patient Transport', value: 'transport' },
+    ];
+    const [displayedTypeOption, setDisplayedTypeOption] = useState<SelectOption>(
+        displayTypeOptions[0]
+    );
+
     useEffect(() => {
         getReqs(API_ROUTES.MEDICALEQUIPMENTREQUEST, setEquipmentRequests);
         getReqs(API_ROUTES.SANITATIONREQUEST, setSanitationRequests);
@@ -391,18 +404,13 @@ const RequestData: FC = () => {
     return (
         <main className="p-10 flex flex-col w-full gap-4">
             <div className="flex justify-between items-center">
-                <select
-                    className="p-2 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors duration-200"
-                    onChange={(event) => setDisplayedType(event.target.value)}
-                >
-                    <option value="equipment">Medical Equipment Requests</option>
-                    <option value="security">Security Requests</option>
-                    <option value="sanitation">Sanitation Requests</option>
-                    <option value="interpreter">Language Interpreter Requests</option>
-                    <option value="audiovisual">Audio/Visual</option>
-                    <option value="facilities">Facilities</option>
-                    <option value="transport">External Patient Transport</option>
-                </select>
+                <Select
+                    selected={displayedTypeOption}
+                    setSelected={(option) => {
+                        setDisplayedTypeOption(option);
+                    }}
+                    options={displayTypeOptions}
+                />
                 <Button
                     type="button"
                     variant={'suggested'}
@@ -413,7 +421,7 @@ const RequestData: FC = () => {
                     }}
                 />
             </div>
-            <Card className="overflow-x-scroll" children={createTable(displayedType)} />
+            <Card className="overflow-x-scroll" children={createTable(displayedTypeOption.value)} />
             <RequestForm
                 request={request}
                 setRequest={setRequest}
