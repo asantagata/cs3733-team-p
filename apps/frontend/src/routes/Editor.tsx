@@ -3,16 +3,16 @@ import Card from '../components/Card.tsx';
 import Canvas from '../components/Canvas.tsx';
 
 const Editor: FC = () => {
-    type floorType = '20PP-1' | '22PP-3' | '22PP-4' | 'CH-1';
-    const [location, setLocation] = useState<floorType>('20PP-1')
+    type floorType = 'PP-1' | 'PP-3' | 'PP-4' | 'CH-1';
+    const [location, setLocation] = useState<floorType>('PP-1')
 
     return (
         <main>
             <div className='bg-white p-2 fixed m-2 rounded-lg shadow-sm'>
                 <select onChange={(e) => setLocation(e.target.value as floorType)}>
-                    <option value='20PP-1'>20 Patriot Place, 1st floor</option>
-                    <option value='22PP-3'>22 Patriot Place, 3rd floor</option>
-                    <option value='22PP-4'>22 Patriot Place, 4th floor</option>
+                    <option value='PP-1'>20 Patriot Place, 1st floor</option>
+                    <option value='PP-3'>22 Patriot Place, 3rd floor</option>
+                    <option value='PP-4'>22 Patriot Place, 4th floor</option>
                     <option value='CH-1'>Chestnut Hill, 1st floor</option>
                 </select>
             </div>

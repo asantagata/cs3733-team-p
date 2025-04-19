@@ -1,8 +1,8 @@
 import React, { useRef, useState, useEffect } from 'react';
 
-import FloorPlan20PP1 from '../assets/svgs/20PP-1.svg';
-import FloorPlan22PP3 from '../assets/svgs/22PP-3.svg';
-import FloorPlan22PP4 from '../assets/svgs/22PP-4.svg';
+import FloorPlanPP1 from '../assets/svgs/PP-1.svg';
+import FloorPlanPP3 from '../assets/svgs/PP-3.svg';
+import FloorPlanPP4 from '../assets/svgs/PP-4.svg';
 import FloorPlanCH1 from '../assets/svgs/CH-1.svg';
 
 import { Node, Edge } from 'common/src/nodes.ts';
@@ -12,7 +12,7 @@ import axios from 'axios';
 interface Props {
     isEditor: boolean;
     destinationNodeID?: number;
-    floor: '20PP-1' | '22PP-3' | '22PP-4' | 'CH-1';
+    floor: 'PP-1' | 'PP-3' | 'PP-4' | 'CH-1';
     children?: React.ReactNode;
 }
 
@@ -30,17 +30,17 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
     const edgeWidth = 3;
 
     const floorPlans = {
-        '20PP-1': FloorPlan20PP1,
-        '22PP-3': FloorPlan22PP3,
-        '22PP-4': FloorPlan22PP4,
+        'PP-1': FloorPlanPP1,
+        'PP-3': FloorPlanPP3,
+        'PP-4': FloorPlanPP4,
         'CH-1': FloorPlanCH1,
     };
 
     const startNodeIDs = {
-        '20PP-1': 1,
-        '22PP-3': 25,
-        '22PP-4': 19,
-        'CH-1': 31,
+        'PP-1': 1,
+        'PP-3': 25,
+        'PP-4': 19,
+        'CH-1': 29,
     }
 
     const headLength = 15;
@@ -94,8 +94,11 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
 
         for (const edge of edges) {
             // draw edges
-            ctx.moveTo(edge.node1!.xCoord * resolution, edge.node1!.yCoord * resolution);
-            ctx.lineTo(edge.node2!.xCoord * resolution, edge.node2!.yCoord * resolution);
+            const startNode = nodes.find((x) => x.node_id == edge.startNodeID)!;
+            const endNode = nodes.find((x) => x.node_id == edge.endNodeID)!;
+
+            ctx.moveTo(startNode.xCoord * resolution, startNode.yCoord * resolution);
+            ctx.lineTo(endNode.xCoord * resolution, endNode.yCoord * resolution);
             ctx.stroke();
         }
 
@@ -210,6 +213,7 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
                     }
                 )
                 .then((response) => {
+                    console.log(response.data);
                     setDisplayedRoute(response.data);
                 });
         };
