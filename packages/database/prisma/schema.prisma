@@ -89,23 +89,7 @@ model TransportRequest {
     request       ServiceRequest @relation(fields: [request_id], references: [id], onDelete: Cascade)
 }
 
-model AudioVisualRequest {
-    request_id   Int            @id
-    placeholder1 String
-    request      ServiceRequest @relation(fields: [request_id], references: [id], onDelete: Cascade)
-}
 
-model FacilitiesRequest {
-    request_id   Int            @id
-    placeholder2 String
-    request      ServiceRequest @relation(fields: [request_id], references: [id], onDelete: Cascade)
-}
-
-model TransportRequest {
-    request_id   Int            @id
-    placeholder3 String
-    request      ServiceRequest @relation(fields: [request_id], references: [id], onDelete: Cascade)
-}
 
 model Node {
     node_id     Int     @id @default(autoincrement())
