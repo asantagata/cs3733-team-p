@@ -67,33 +67,35 @@ const LoginForm: FC = () => {
     }
 
     return (
-        <Dialog visible={loginFormVisible}>
-            <Card className="p-8 w-90">
-                <form className="flex flex-col gap-4" onSubmit={submitLoginForm}>
-                    <H variant={4} text="Staff Login" className="text-center mb-4" />
-                    <Input
-                        placeholder="Username"
-                        value={username}
-                        onChange={(e) => {
-                            setUsername(e.target.value);
-                            setInputClassName('');
-                            setInvalidMsgClassName(defaultInvalidMsgClassName);
-                        }}
-                        className={inputClassName}
-                    />
-                    <Input
-                        type="password"
-                        placeholder="Password"
-                        value={password}
-                        onChange={(e) => {
-                            setPassword(e.target.value);
-                            setInputClassName('');
-                            setInvalidMsgClassName(defaultInvalidMsgClassName);
-                        }}
-                        className={inputClassName}
-                    />
-                    <p className={invalidMsgClassName}>Invalid login</p>
-                    <div className="grid grid-cols-2 gap-4 mt-2">
+        <Dialog isOpen={loginFormVisible} setIsOpen={setLoginFormVisible}>
+            <Card className="w-90 overflow-y-auto">
+                <form onSubmit={submitLoginForm}>
+                    <div className="flex flex-col p-8 gap-4">
+                        <H variant={4} text="Staff Login" className="text-center mb-4" />
+                        <Input
+                            placeholder="Username"
+                            value={username}
+                            onChange={(e) => {
+                                setUsername(e.target.value);
+                                setInputClassName('');
+                                setInvalidMsgClassName(defaultInvalidMsgClassName);
+                            }}
+                            className={inputClassName}
+                        />
+                        <Input
+                            type="password"
+                            placeholder="Password"
+                            value={password}
+                            onChange={(e) => {
+                                setPassword(e.target.value);
+                                setInputClassName('');
+                                setInvalidMsgClassName(defaultInvalidMsgClassName);
+                            }}
+                            className={inputClassName}
+                        />
+                        <p className={invalidMsgClassName}>Invalid login</p>
+                    </div>
+                    <div className="grid grid-cols-2 p-8 gap-4 bg-gray-100">
                         <Button
                             type="button"
                             variant="regular"
