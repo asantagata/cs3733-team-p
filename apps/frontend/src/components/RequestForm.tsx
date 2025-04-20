@@ -69,10 +69,37 @@ const RequestForm: FC<RequestFormProps> = ({
         'Facilities',
         'Transport',
     ];
+    const requestTypeOptions: SelectOption<ServiceRequestType>[] = requestTypes.map((type) => ({
+        label: type,
+        value: type,
+    }));
+    const [requestTypeOption, setRequestTypeOption] = useState<SelectOption<ServiceRequestType>>(
+        requestTypeOptions[0]
+    );
+
+    const [hospitalLocations, setHospitalLocations] = useState<Node[]>([]);
+    const [locationOption, setLocationOption] = useState<SelectOption<string>>({
+        label: 'Select a location',
+        value: '',
+    });
+
+    const [priorityOption, setPriorityOption] = useState<SelectOption<string>>({
+        label: 'Select a priority',
+        value: '',
+    });
+
+    const [statusOption, setStatusOption] = useState<SelectOption<string>>({
+        label: 'Select a status',
+        value: '',
+    });
 
     const [employees, setEmployees] = useState<Employee[]>([]);
-    const [hospitalLocations, setHospitalLocations] = useState<Node[]>([]);
     const [needEmployee, setNeedEmployee] = useState(false);
+    const [employeeOption, setEmployeeOption] = useState<SelectOption<string>>({
+        label: 'Select an employee',
+        value: 'UNSET',
+    });
+
     const [security, setSecurity] = useState<SecurityRequestParams>({
         create: {
             threatLevel: '',
@@ -115,31 +142,6 @@ const RequestForm: FC<RequestFormProps> = ({
         create: {
             placeholder3: '',
         },
-    });
-
-    const requestTypeOptions: SelectOption<ServiceRequestType>[] = requestTypes.map((type) => ({
-        label: type,
-        value: type,
-    }));
-    const [requestTypeOption, setRequestTypeOption] = useState<SelectOption<ServiceRequestType>>(
-        requestTypeOptions[0]
-    );
-
-    const [locationOption, setLocationOption] = useState<SelectOption<string>>({
-        label: 'Select a location',
-        value: '',
-    });
-    const [priorityOption, setPriorityOption] = useState<SelectOption<string>>({
-        label: 'Select a priority',
-        value: '',
-    });
-    const [statusOption, setStatusOption] = useState<SelectOption<string>>({
-        label: 'Select a status',
-        value: '',
-    });
-    const [employeeOption, setEmployeeOption] = useState<SelectOption<string>>({
-        label: 'Select an employee',
-        value: 'UNSET',
     });
 
     const handleChangedSharedField = (

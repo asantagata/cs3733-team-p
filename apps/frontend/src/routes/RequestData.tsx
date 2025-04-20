@@ -1,7 +1,12 @@
 import { Dispatch, FC, SetStateAction, useEffect, useState } from 'react';
-import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
-import { ServiceRequest, ServiceRequestType } from '../requests.ts';
+import {
+    ServiceRequest,
+    ServiceRequestType,
+    createServiceRequest,
+    fetchServiceRequests,
+    deleteServiceRequest as deleteRequest,
+} from '../requests.ts';
 import Button from '../components/Button.tsx';
 import Card from '../components/Card.tsx';
 import Table from '../components/Table.tsx';
@@ -104,7 +109,7 @@ const RequestData: FC = () => {
         }, 1500);
     }
 
-    async function submitRequest(event: React.FormEvent<HTMLFormElement>) {
+    async function submitServiceRequest(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
         console.log(request);
         if (request.locationName == '') {
@@ -127,69 +132,50 @@ const RequestData: FC = () => {
             displayNotification(false, 'Invalid assignee!');
             return;
         }
-        const additionalParams = request.typeParams;
-        try {
-            console.log(request);
-            const data = JSON.stringify({
-                ...request,
-                additionalParams: undefined,
-                expectedTime: request.expectedTime + ':00Z',
-                assignedUsername: request.assignedUsername != '' ? request.assignedUsername : null,
-                EquipmentRequest:
-                    requestType !== 'Medical Equipment' ? undefined : additionalParams,
-                SanitationRequest: requestType !== 'Sanitation' ? undefined : additionalParams,
-                SecurityRequest: requestType !== 'Security' ? undefined : additionalParams,
-                InterpreterRequest: requestType !== 'Interpreter' ? undefined : additionalParams,
-                AudioVisualRequest: requestType !== 'Audio/Visual' ? undefined : additionalParams,
-                FacilitiesRequest: requestType !== 'Facilities' ? undefined : additionalParams,
-                TransportRequest: requestType !== 'Transport' ? undefined : additionalParams,
-            });
-            console.log(data);
-            const res = await axios.post(API_ROUTES.SERVICEREQUEST, data, {
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-            });
 
-            if (res.status === 200) {
-                console.log('Created Service Request:', res.data);
+        try {
+            const result = await createServiceRequest(request, requestType);
+
+            if (!result.success) {
+                throw result.error;
             }
 
+            console.log('Created Service Request:', result.data);
             setRequest(defaultRequest);
 
             switch (requestType) {
                 case 'Medical Equipment':
-                    getReqs(API_ROUTES.MEDICALEQUIPMENTREQUEST, setEquipmentRequests);
+                    getServiceRequests(API_ROUTES.MEDICALEQUIPMENTREQUEST, setEquipmentRequests);
                     setJustSubmittedSuccessfully(true);
                     displayNotification(true, 'Request submitted!');
                     return;
                 case 'Sanitation':
-                    getReqs(API_ROUTES.SANITATIONREQUEST, setSanitationRequests);
+                    getServiceRequests(API_ROUTES.SANITATIONREQUEST, setSanitationRequests);
                     setJustSubmittedSuccessfully(true);
                     displayNotification(true, 'Request submitted!');
                     return;
                 case 'Security':
-                    getReqs(API_ROUTES.SECURITYREQUEST, setSecurityRequests);
+                    getServiceRequests(API_ROUTES.SECURITYREQUEST, setSecurityRequests);
                     setJustSubmittedSuccessfully(true);
                     displayNotification(true, 'Request submitted!');
                     return;
                 case 'Interpreter':
-                    getReqs(API_ROUTES.INTERPRETERREQUEST, setInterpreterRequests);
+                    getServiceRequests(API_ROUTES.INTERPRETERREQUEST, setInterpreterRequests);
                     setJustSubmittedSuccessfully(true);
                     displayNotification(true, 'Request submitted!');
                     return;
                 case 'Audio/Visual':
-                    getReqs(API_ROUTES.AUDIOVISUALREQUEST, setAudioVisualRequests);
+                    getServiceRequests(API_ROUTES.AUDIOVISUALREQUEST, setAudioVisualRequests);
                     setJustSubmittedSuccessfully(true);
                     displayNotification(true, 'Request submitted!');
                     return;
                 case 'Facilities':
-                    getReqs(API_ROUTES.FACILITIESREQUEST, setFacilitiesRequests);
+                    getServiceRequests(API_ROUTES.FACILITIESREQUEST, setFacilitiesRequests);
                     setJustSubmittedSuccessfully(true);
                     displayNotification(true, 'Request submitted!');
                     return;
                 case 'Transport':
-                    getReqs(API_ROUTES.TRANSPORTREQUEST, setTransportRequests);
+                    getServiceRequests(API_ROUTES.TRANSPORTREQUEST, setTransportRequests);
                     setJustSubmittedSuccessfully(true);
                     displayNotification(true, 'Request submitted!');
                     return;
@@ -203,8 +189,8 @@ const RequestData: FC = () => {
         }
     }
 
-    async function getReqs(
-        api_route: string,
+    async function getServiceRequests(
+        apiRoute: string,
         setter:
             | Dispatch<SetStateAction<EquipmentRequestData[]>>
             | Dispatch<SetStateAction<SanitationRequestData[]>>
@@ -214,32 +200,23 @@ const RequestData: FC = () => {
             | Dispatch<SetStateAction<FacilitiesRequestData[]>>
             | Dispatch<SetStateAction<TransportRequestData[]>>
     ) {
-        await axios
-            .get(api_route, {
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-            })
-            .then((response) => {
-                setter(response.data);
-            });
+        const result = await fetchServiceRequests(apiRoute);
+        if (result.success) {
+            setter(result.data);
+        }
     }
 
     const deleteServiceRequest = async (id: string) => {
-        try {
-            const res = await axios.delete(API_ROUTES.SERVICEREQUEST + '/' + id);
-            if (res.status === 200) {
-                console.log('Deleted Service Request:', res.data);
-            }
-            getReqs(API_ROUTES.MEDICALEQUIPMENTREQUEST, setEquipmentRequests);
-            getReqs(API_ROUTES.SANITATIONREQUEST, setSanitationRequests);
-            getReqs(API_ROUTES.INTERPRETERREQUEST, setInterpreterRequests);
-            getReqs(API_ROUTES.SECURITYREQUEST, setSecurityRequests);
-            getReqs(API_ROUTES.AUDIOVISUALREQUEST, setAudioVisualRequests);
-            getReqs(API_ROUTES.FACILITIESREQUEST, setFacilitiesRequests);
-            getReqs(API_ROUTES.TRANSPORTREQUEST, setTransportRequests);
-        } catch (error) {
-            console.error('Error when submitting service request:', error);
+        const result = await deleteRequest(id);
+        if (result.success) {
+            console.log('Deleted Service Request:', result.data);
+            getServiceRequests(API_ROUTES.MEDICALEQUIPMENTREQUEST, setEquipmentRequests);
+            getServiceRequests(API_ROUTES.SANITATIONREQUEST, setSanitationRequests);
+            getServiceRequests(API_ROUTES.INTERPRETERREQUEST, setInterpreterRequests);
+            getServiceRequests(API_ROUTES.SECURITYREQUEST, setSecurityRequests);
+            getServiceRequests(API_ROUTES.AUDIOVISUALREQUEST, setAudioVisualRequests);
+            getServiceRequests(API_ROUTES.FACILITIESREQUEST, setFacilitiesRequests);
+            getServiceRequests(API_ROUTES.TRANSPORTREQUEST, setTransportRequests);
         }
     };
 
@@ -257,13 +234,13 @@ const RequestData: FC = () => {
     );
 
     useEffect(() => {
-        getReqs(API_ROUTES.MEDICALEQUIPMENTREQUEST, setEquipmentRequests);
-        getReqs(API_ROUTES.SANITATIONREQUEST, setSanitationRequests);
-        getReqs(API_ROUTES.INTERPRETERREQUEST, setInterpreterRequests);
-        getReqs(API_ROUTES.SECURITYREQUEST, setSecurityRequests);
-        getReqs(API_ROUTES.AUDIOVISUALREQUEST, setAudioVisualRequests);
-        getReqs(API_ROUTES.FACILITIESREQUEST, setFacilitiesRequests);
-        getReqs(API_ROUTES.TRANSPORTREQUEST, setTransportRequests);
+        getServiceRequests(API_ROUTES.MEDICALEQUIPMENTREQUEST, setEquipmentRequests);
+        getServiceRequests(API_ROUTES.SANITATIONREQUEST, setSanitationRequests);
+        getServiceRequests(API_ROUTES.INTERPRETERREQUEST, setInterpreterRequests);
+        getServiceRequests(API_ROUTES.SECURITYREQUEST, setSecurityRequests);
+        getServiceRequests(API_ROUTES.AUDIOVISUALREQUEST, setAudioVisualRequests);
+        getServiceRequests(API_ROUTES.FACILITIESREQUEST, setFacilitiesRequests);
+        getServiceRequests(API_ROUTES.TRANSPORTREQUEST, setTransportRequests);
     }, []);
 
     const genericHeader = [
@@ -419,7 +396,7 @@ const RequestData: FC = () => {
                 setRequest={setRequest}
                 requestType={requestType}
                 setRequestType={setRequestType}
-                onSubmit={submitRequest}
+                onSubmit={submitServiceRequest}
                 visible={[showingForm, setShowingForm]}
                 justSubmittedSuccessfully={justSubmittedSuccessfully}
                 setJustSubmittedSuccessfully={setJustSubmittedSuccessfully}
