@@ -11,13 +11,14 @@ import Select, { SelectOption } from './Select.tsx';
 import NumberInput from './NumberInput.tsx';
 import {
     ServiceRequest,
-    InterpreterRequestInt,
-    SecurityRequestInt,
-    SanitationRequestInt,
-    EquipmentRequestInt,
-    AudioVisualRequestInt,
-    FacilitiesRequestInt,
-    TransportRequestInt,
+    ServiceRequestType,
+    InterpreterRequestParams,
+    SecurityRequestParams,
+    SanitationRequestParams,
+    EquipmentRequestParams,
+    AudioVisualRequestParams,
+    FacilitiesRequestParams,
+    TransportRequestParams,
 } from '../requests.ts';
 
 interface Node {
@@ -41,8 +42,8 @@ interface Employee {
 interface RequestFormProps {
     request: ServiceRequest;
     setRequest: (request: ServiceRequest) => void;
-    requestType: string;
-    setRequestType: (type: string) => void;
+    requestType: ServiceRequestType;
+    setRequestType: (type: ServiceRequestType) => void;
     onSubmit: (request: React.FormEvent<HTMLFormElement>) => void;
     visible: [boolean, React.Dispatch<React.SetStateAction<boolean>>];
     justSubmittedSuccessfully: boolean;
@@ -59,7 +60,7 @@ const RequestForm: FC<RequestFormProps> = ({
     justSubmittedSuccessfully,
     setJustSubmittedSuccessfully,
 }) => {
-    const requestTypes = [
+    const requestTypes: ServiceRequestType[] = [
         'Interpreter',
         'Sanitation',
         'Medical Equipment',
@@ -72,55 +73,55 @@ const RequestForm: FC<RequestFormProps> = ({
     const [employees, setEmployees] = useState<Employee[]>([]);
     const [hospitalLocations, setHospitalLocations] = useState<Node[]>([]);
     const [needEmployee, setNeedEmployee] = useState(false);
-    const [security, setSecurity] = useState<SecurityRequestInt>({
+    const [security, setSecurity] = useState<SecurityRequestParams>({
         create: {
             threatLevel: '',
             threatType: '',
         },
     });
 
-    const [equipment, setEquipment] = useState<EquipmentRequestInt>({
+    const [equipment, setEquipment] = useState<EquipmentRequestParams>({
         create: {
             equipment: '',
             reservationDuration: 0,
         },
     });
 
-    const [sanitation, setSanitation] = useState<SanitationRequestInt>({
+    const [sanitation, setSanitation] = useState<SanitationRequestParams>({
         create: {
             hazardLevel: '',
             hazardType: '',
         },
     });
-    const [interpreter, setInterpreter] = useState<InterpreterRequestInt>({
+    const [interpreter, setInterpreter] = useState<InterpreterRequestParams>({
         create: {
             languageFrom: '',
         },
     });
 
-    const [audioVisual, setAudioVisual] = useState<AudioVisualRequestInt>({
+    const [audioVisual, setAudioVisual] = useState<AudioVisualRequestParams>({
         create: {
             placeholder1: '',
         },
     });
 
-    const [facilities, setFacilities] = useState<FacilitiesRequestInt>({
+    const [facilities, setFacilities] = useState<FacilitiesRequestParams>({
         create: {
             placeholder2: '',
         },
     });
 
-    const [transport, setTransport] = useState<TransportRequestInt>({
+    const [transport, setTransport] = useState<TransportRequestParams>({
         create: {
             placeholder3: '',
         },
     });
 
-    const requestTypeOptions: SelectOption<string>[] = requestTypes.map((type) => ({
+    const requestTypeOptions: SelectOption<ServiceRequestType>[] = requestTypes.map((type) => ({
         label: type,
         value: type,
     }));
-    const [requestTypeOption, setRequestTypeOption] = useState<SelectOption<string>>(
+    const [requestTypeOption, setRequestTypeOption] = useState<SelectOption<ServiceRequestType>>(
         requestTypeOptions[0]
     );
 
@@ -154,47 +155,47 @@ const RequestForm: FC<RequestFormProps> = ({
         });
     };
 
-    const swapAdditionalParams = (reqType: string) => {
+    const swapAdditionalParams = (reqType: ServiceRequestType) => {
         if (reqType === 'Interpreter') {
             setRequest({
                 ...request,
-                additionalParams: interpreter,
+                typeParams: interpreter,
             });
         }
         if (reqType === 'Sanitation') {
             setRequest({
                 ...request,
-                additionalParams: sanitation,
+                typeParams: sanitation,
             });
         }
         if (reqType === 'Medical Equipment') {
             setRequest({
                 ...request,
-                additionalParams: equipment,
+                typeParams: equipment,
             });
         }
         if (reqType === 'Security') {
             setRequest({
                 ...request,
-                additionalParams: security,
+                typeParams: security,
             });
         }
         if (reqType === 'Audio/Visual') {
             setRequest({
                 ...request,
-                additionalParams: audioVisual,
+                typeParams: audioVisual,
             });
         }
         if (reqType === 'Facilities') {
             setRequest({
                 ...request,
-                additionalParams: facilities,
+                typeParams: facilities,
             });
         }
         if (reqType === 'Transport') {
             setRequest({
                 ...request,
-                additionalParams: transport,
+                typeParams: transport,
             });
         }
     };
@@ -260,53 +261,6 @@ const RequestForm: FC<RequestFormProps> = ({
                     ...transport.create,
                     [name]: value,
                 },
-            });
-        }
-    };
-
-    const handleChangedType = (event: React.ChangeEvent<HTMLSelectElement>) => {
-        const type = event.target.value;
-        setRequestType(type);
-        if (type === 'Interpreter') {
-            setRequest({
-                ...request,
-                additionalParams: interpreter,
-            });
-        }
-        if (type === 'Sanitation') {
-            setRequest({
-                ...request,
-                additionalParams: sanitation,
-            });
-        }
-        if (type === 'Medical Equipment') {
-            setRequest({
-                ...request,
-                additionalParams: equipment,
-            });
-        }
-        if (type === 'Security') {
-            setRequest({
-                ...request,
-                additionalParams: security,
-            });
-        }
-        if (type === 'Audio/Visual') {
-            setRequest({
-                ...request,
-                additionalParams: audioVisual,
-            });
-        }
-        if (type === 'Facilities') {
-            setRequest({
-                ...request,
-                additionalParams: facilities,
-            });
-        }
-        if (type === 'Transport') {
-            setRequest({
-                ...request,
-                additionalParams: transport,
             });
         }
     };
