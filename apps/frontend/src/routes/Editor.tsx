@@ -8,7 +8,7 @@ const Editor: FC = () => {
 
     return (
         <main>
-            <div className='bg-white p-2 fixed m-2 rounded-lg shadow-sm'>
+            <div className='bg-white p-2 fixed m-2 rounded-lg shadow-sm z-10'>
                 <select onChange={(e) => setLocation(e.target.value as floorType)}>
                     <option value='PP-1'>20 Patriot Place, 1st floor</option>
                     <option value='PP-3'>22 Patriot Place, 3rd floor</option>
