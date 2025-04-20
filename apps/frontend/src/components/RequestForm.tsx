@@ -391,13 +391,15 @@ const RequestForm: FC<RequestFormProps> = ({
                         </div>
                         <div className="flex flex-col gap-2">
                             <label>Description: </label>
-                            <textarea
-                                name={'description'}
+                            <Input
+                                type="long"
+                                name="description"
+                                placeholder="Description"
+                                value={request.description}
                                 onChange={handleChangedSharedField}
-                                className="border"
-                            ></textarea>
+                            />
                         </div>
-                        <input type={'hidden'} value={'pdo'} name={'createdUsername'} />
+                        <input type="hidden" value="pdo" name="createdUsername" />
                         <Checkbox
                             label="Associated employee"
                             checked={needEmployee}
@@ -429,12 +431,12 @@ const RequestForm: FC<RequestFormProps> = ({
                             </div>
                         )}
                         {requestType === 'Medical Equipment' && (
-                            <div>
+                            <div className="flex flex-col gap-4">
                                 <div className="flex flex-col gap-2">
                                     <label>Equipment:</label>
                                     <Input
                                         placeholder="Equipment"
-                                        name={'equipment'}
+                                        name="equipment"
                                         value={equipment.create.equipment}
                                         onChange={handleChangedSpecificField}
                                     />
@@ -442,7 +444,7 @@ const RequestForm: FC<RequestFormProps> = ({
                                 <div className="flex flex-col gap-2">
                                     <label>Reservation Duration (minutes):</label>
                                     <NumberInput
-                                        name={'reservationDuration'}
+                                        name="reservationDuration"
                                         value={equipment.create.reservationDuration}
                                         onChange={handleChangedSpecificField}
                                         min={0}
@@ -452,11 +454,12 @@ const RequestForm: FC<RequestFormProps> = ({
                             </div>
                         )}
                         {requestType === 'Sanitation' && (
-                            <div>
+                            <div className="flex flex-col gap-4">
                                 <div className="flex flex-col gap-2">
                                     <label>Hazard Level:</label>
                                     <Input
-                                        name={'hazardLevel'}
+                                        name="hazardLevel"
+                                        placeholder="Hazard Level"
                                         value={sanitation.create.hazardLevel}
                                         onChange={handleChangedSpecificField}
                                     />
@@ -464,7 +467,8 @@ const RequestForm: FC<RequestFormProps> = ({
                                 <div className="flex flex-col gap-2">
                                     <label>Hazard Type:</label>
                                     <Input
-                                        name={'hazardType'}
+                                        name="hazardType"
+                                        placeholder="Hazard Type"
                                         value={sanitation.create.hazardType}
                                         onChange={handleChangedSpecificField}
                                     />
@@ -472,11 +476,12 @@ const RequestForm: FC<RequestFormProps> = ({
                             </div>
                         )}
                         {requestType === 'Security' && (
-                            <div>
+                            <div className="flex flex-col gap-4">
                                 <div className="flex flex-col gap-2">
                                     <label>Threat Level:</label>
                                     <Input
-                                        name={'threatLevel'}
+                                        name="threatLevel"
+                                        placeholder="Threat Level"
                                         value={security.create.threatLevel}
                                         onChange={handleChangedSpecificField}
                                     />
@@ -484,7 +489,8 @@ const RequestForm: FC<RequestFormProps> = ({
                                 <div className="flex flex-col gap-2">
                                     <label>Threat Type:</label>
                                     <Input
-                                        name={'threatType'}
+                                        name="threatType"
+                                        placeholder="Threat Type"
                                         value={security.create.threatType}
                                         onChange={handleChangedSpecificField}
                                     />
@@ -492,59 +498,55 @@ const RequestForm: FC<RequestFormProps> = ({
                             </div>
                         )}
                         {requestType === 'Interpreter' && (
-                            <div>
-                                <div className="flex flex-col gap-2">
-                                    <label>Language From:</label>
-                                    <Input
-                                        name={'languageFrom'}
-                                        value={interpreter.create.languageFrom}
-                                        onChange={handleChangedSpecificField}
-                                    />
-                                </div>
+                            <div className="flex flex-col gap-2">
+                                <label>Language From:</label>
+                                <Input
+                                    name="languageFrom"
+                                    placeholder="Language From"
+                                    value={interpreter.create.languageFrom}
+                                    onChange={handleChangedSpecificField}
+                                />
                             </div>
                         )}
                         {requestType === 'Audio/Visual' && (
-                            <div>
-                                <div className="flex flex-col gap-2">
-                                    <label>Placeholder 1:</label>
-                                    <Input
-                                        name={'placeholder1'}
-                                        value={audioVisual.create.placeholder1}
-                                        onChange={handleChangedSpecificField}
-                                    />
-                                </div>
+                            <div className="flex flex-col gap-2">
+                                <label>Placeholder 1:</label>
+                                <Input
+                                    name="placeholder1"
+                                    placeholder="Placeholder 1"
+                                    value={audioVisual.create.placeholder1}
+                                    onChange={handleChangedSpecificField}
+                                />
                             </div>
                         )}
                         {requestType === 'Facilities' && (
-                            <div>
-                                <div className="flex flex-col gap-2">
-                                    <label>Placeholder 2:</label>
-                                    <Input
-                                        name={'placeholder2'}
-                                        value={facilities.create.placeholder2}
-                                        onChange={handleChangedSpecificField}
-                                    />
-                                </div>
+                            <div className="flex flex-col gap-2">
+                                <label>Placeholder 2:</label>
+                                <Input
+                                    name="placeholder2"
+                                    placeholder="Placeholder 2"
+                                    value={facilities.create.placeholder2}
+                                    onChange={handleChangedSpecificField}
+                                />
                             </div>
                         )}
                         {requestType === 'Transport' && (
-                            <div>
-                                <div className="flex flex-col gap-2">
-                                    <label>Placeholder 3:</label>
-                                    <Input
-                                        name={'placeholder3'}
-                                        value={transport.create.placeholder3}
-                                        onChange={handleChangedSpecificField}
-                                    />
-                                </div>
+                            <div className="flex flex-col gap-2">
+                                <label>Placeholder 3:</label>
+                                <Input
+                                    name="placeholder3"
+                                    placeholder="Placeholder 3"
+                                    value={transport.create.placeholder3}
+                                    onChange={handleChangedSpecificField}
+                                />
                             </div>
                         )}
                     </div>
                     <div className="grid grid-cols-2 p-8 gap-4 bg-gray-100 sticky bottom-0">
                         <Button
-                            type={'button'}
-                            text={'Cancel'}
-                            variant={'regular'}
+                            type="button"
+                            text="Cancel"
+                            variant="regular"
                             onClick={() => {
                                 setNeedEmployee(false);
                                 setShowingForm(false);
@@ -555,9 +557,9 @@ const RequestForm: FC<RequestFormProps> = ({
                             onClick={() => {
                                 swapAdditionalParams(requestType);
                             }}
-                            type={'submit'}
-                            text={'Submit'}
-                            variant={'suggested'}
+                            type="submit"
+                            text="Submit"
+                            variant="suggested"
                         />
                     </div>
                 </form>
