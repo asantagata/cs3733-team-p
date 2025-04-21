@@ -147,7 +147,11 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
                 ? <EditorSidebar selectedNode={selectedNode == null ? null : nodes.find((x) => x.node_id == selectedNode.node_id)!}
                                  movingNode={movingNode}
                                  onMoveClick={() => onMoveClick(setMovingNode)}
-                                 setMovingNode={setMovingNode}/>
+                                 setMovingNode={setMovingNode}
+                                 nodes={nodes}
+                                 setNodes={setNodes}
+                                 edges={edges}
+                                 setEdges={setEdges}/>
                 : children}
         </>
     );

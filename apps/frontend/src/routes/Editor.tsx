@@ -1,6 +1,5 @@
 import { FC, useState } from 'react';
 import Canvas from '../components/Canvas.tsx';
-import EditorSidebar from '../components/EditorSidebar.tsx';
 
 const Editor: FC = () => {
     type floorType = 'PP-1' | 'PP-3' | 'PP-4' | 'CH-1';
