@@ -4,7 +4,7 @@ import {drawingSettings} from './canvas-routing.ts';
 import {API_ROUTES} from "common/src/constants.ts";
 import axios from 'axios';
 
-function drawAll(nodes: Node[], edges: Edge[], ctx: CanvasRenderingContext2D, zoomState: ZoomState) {
+function drawAll(nodes: Node[], edges: Edge[], ctx: CanvasRenderingContext2D, zoomState: ZoomState, selectedNodeID: number | null) {
     ctx.lineWidth = drawingSettings.edgeWidth * zoomState.nodeScaling;
     ctx.strokeStyle = drawingSettings.edgeColor;
     ctx.beginPath();
@@ -33,9 +33,22 @@ function drawAll(nodes: Node[], edges: Edge[], ctx: CanvasRenderingContext2D, zo
         ctx.fill();
         ctx.stroke();
     }
+
+    if (selectedNodeID != null) {
+        const selectedNode = nodes.find((x) => x.node_id == selectedNodeID)
+        ctx.beginPath();
+        ctx.arc(
+            selectedNode!.xCoord * zoomState.imageScaling,
+            selectedNode!.yCoord * zoomState.imageScaling,
+            (drawingSettings.nodeRadius + drawingSettings.edgeWidth + 2) * zoomState.nodeScaling,
+            0,
+            2 * Math.PI
+        )
+        ctx.stroke();
+    }
 }
 
-export function drawAllOnCanvas(canvas: HTMLCanvasElement, nodes: Node[], edges: Edge[], floorPlan: string, zoomState: ZoomState) {
+export function drawAllOnCanvas(canvas: HTMLCanvasElement, nodes: Node[], edges: Edge[], floorPlan: string, zoomState: ZoomState, selectedNodeID: number | null) {
     const ctx = canvas.getContext('2d');
     if (ctx) {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -43,7 +56,7 @@ export function drawAllOnCanvas(canvas: HTMLCanvasElement, nodes: Node[], edges:
         image.src = floorPlan;
         image.onload = () => {
             ctx.drawImage(image, 0, 0, 640 * zoomState.imageScaling, 640 * zoomState.imageScaling);
-            drawAll(nodes, edges, ctx, zoomState);
+            drawAll(nodes, edges, ctx, zoomState, selectedNodeID);
         };
     }
 }
@@ -64,7 +77,15 @@ export const setNodesAndEdges = async (floor: string, setNodes: (n: Node[]) => v
         });
 };
 
-export function editorClick(event: React.MouseEvent, nodes: Node[], zoomState: ZoomState)  {
+export function editorClick(
+    event: React.MouseEvent,
+    nodes: Node[],
+    zoomState: ZoomState,
+    selectedNode: Node | null,
+    setSelectedNode: (n: Node | null) => void,
+    movingNode: boolean,
+    setMovingNode: (b: boolean) => void,
+    setNodes: (n: Node[]) => void)  {
     if (event.target instanceof HTMLElement) {
         const element: HTMLElement = event.target;
         const rect = element.getBoundingClientRect();
@@ -74,20 +95,34 @@ export function editorClick(event: React.MouseEvent, nodes: Node[], zoomState: Z
         const x = (event.clientX - rect.left) * scaleX;
         const y = (event.clientY - rect.top) * scaleY;
 
-        const absDiff = (a: number, b: number) => Math.abs(a - b);
+        if (movingNode) {
 
-        let selectedNode: Node | null = null;
+            setNodes([...nodes.filter((n) => n.node_id != selectedNode!.node_id),
+                {...selectedNode!, xCoord: x, yCoord: y}])
+            setMovingNode(false);
 
-        const unscaledThreshold = drawingSettings.nodeRadius * zoomState.nodeScaling * 3;
-        const threshold = (unscaledThreshold + unscaledThreshold / zoomState.imageScaling) / 2;
+        } else {
 
-        for (const n of nodes) {
-            if (absDiff(x, n.xCoord) < threshold && absDiff(y, n.yCoord) < threshold) {
-                selectedNode = n;
-                break;
+            const absDiff = (a: number, b: number) => Math.abs(a - b);
+
+            let selectedNode: Node | null = null;
+
+            const unscaledThreshold = drawingSettings.nodeRadius * zoomState.nodeScaling * 3;
+            const threshold = (unscaledThreshold + unscaledThreshold / zoomState.imageScaling) / 2;
+
+            for (const n of nodes) {
+                if (absDiff(x, n.xCoord) < threshold && absDiff(y, n.yCoord) < threshold) {
+                    selectedNode = n;
+                    break;
+                }
             }
-        }
 
-        console.log(x, y, selectedNode == null ? "No node selected" : selectedNode);
+            setSelectedNode(selectedNode)
+
+        }
     }
+}
+
+export function onMoveClick(setMovingNode: (b: boolean) => void) {
+    setMovingNode(true)
 }

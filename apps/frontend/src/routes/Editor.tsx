@@ -1,5 +1,4 @@
 import { FC, useState } from 'react';
-import Card from '../components/Card.tsx';
 import Canvas from '../components/Canvas.tsx';
 
 const Editor: FC = () => {
@@ -10,9 +9,9 @@ const Editor: FC = () => {
         <main>
             <div className='bg-white p-2 fixed m-2 rounded-lg shadow-sm z-10'>
                 <select onChange={(e) => setLocation(e.target.value as floorType)}>
-                    <option value='PP-1'>20 Patriot Place, 1st floor</option>
-                    <option value='PP-3'>22 Patriot Place, 3rd floor</option>
-                    <option value='PP-4'>22 Patriot Place, 4th floor</option>
+                    <option value='PP-1'>Patriot Place, 1st floor</option>
+                    <option value='PP-3'>Patriot Place, 3rd floor</option>
+                    <option value='PP-4'>Patriot Place, 4th floor</option>
                     <option value='CH-1'>Chestnut Hill, 1st floor</option>
                 </select>
             </div>
