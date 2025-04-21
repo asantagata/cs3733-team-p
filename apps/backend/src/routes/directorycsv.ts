@@ -12,12 +12,14 @@ router.post('/', async function (req: Request, res: Response) {
     // specify data
     try {
         const data = locations.map((loc: any) => ({
-            name: loc.name,
-            department: loc.department || null,
-            floor: parseInt(loc.floor),
-            building: loc.building,
-            side: loc.side,
             node_id: parseInt(loc.node_id),
+            xCoord: parseFloat(loc.xCoord),
+            yCoord: parseFloat(loc.yCoord),
+            floor: loc.floor,
+            building: loc.building,
+            name: loc.name,
+            type: loc.type,
+            isDirectory: loc.isDirectory == 'TRUE',
         }));
 
         // Clear the table before inserting new data

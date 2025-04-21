@@ -8,18 +8,29 @@ import { useAuth } from '../components/AuthContext.tsx';
 
 // define type for hospital directory row
 interface DirectoryEntry {
-    name: string;
-    department: string | null;
-    floor: number;
-    building: string;
-    side: string | null;
     node_id: number;
+    xCoord: number;
+    yCoord: number;
+    floor: string;
+    building: string;
+    name: string;
+    type: string;
+    isDirectory: boolean;
 }
 
 const DirectoryView: React.FC = () => {
     const [data, setData] = useState<DirectoryEntry[]>([]);
     const navigate = useNavigate();
-    const headers = ['name', 'department', 'floor', 'building', 'side', 'node ID'];
+    const headers = [
+        'node_id',
+        'xCoord',
+        'yCoord',
+        'floor',
+        'building',
+        'name',
+        'type',
+        'isDirectory',
+    ];
     const { isAuthenticated } = useAuth();
 
     // Fetch the current hospital directory data on component mount
@@ -57,12 +68,14 @@ const DirectoryView: React.FC = () => {
                                 x.replace(/^\w| \w/g, (match) => match.toUpperCase())
                             )}
                             elements={data.map((row) => [
-                                row.name,
-                                row.department ?? '',
-                                row.floor.toString(),
-                                row.building,
-                                row.side ?? '',
                                 row.node_id.toString(),
+                                row.xCoord.toString(),
+                                row.yCoord.toString(),
+                                row.floor,
+                                row.building,
+                                row.name ?? '',
+                                row.type,
+                                row.isDirectory.toString(),
                             ])}
                         />
                     </Card>

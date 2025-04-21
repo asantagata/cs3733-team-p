@@ -86,12 +86,14 @@ const ImportDisplay: React.FC = () => {
 
                 for (let i = 0; i < data.length; i++) {
                     parsedJsonData.push({
-                        department: data[i].department,
-                        name: data[i].name,
+                        node_id: data[i].node_id,
+                        xCoord: data[i].xCoord,
+                        yCoord: data[i].yCoord,
                         floor: data[i].floor,
                         building: data[i].building,
-                        side: data[i].side,
-                        node_id: data[i].node_id,
+                        name: data[i].name,
+                        type: data[i].type,
+                        isDirectory: data[i].isDirectory,
                     });
                 }
                 // extract headers from first row
