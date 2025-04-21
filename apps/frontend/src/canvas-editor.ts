@@ -1,10 +1,16 @@
-import {Edge, Node} from "common/src/nodes.ts";
-import {ZoomState} from './components/Canvas.tsx';
-import {drawingSettings} from './canvas-routing.ts';
-import {API_ROUTES} from "common/src/constants.ts";
+import { Edge, Node } from 'common/src/nodes.ts';
+import { ZoomState } from './components/Canvas.tsx';
+import { drawingSettings } from './canvas-routing.ts';
+import { API_ROUTES } from 'common/src/constants.ts';
 import axios from 'axios';
 
-function drawAll(nodes: Node[], edges: Edge[], ctx: CanvasRenderingContext2D, zoomState: ZoomState, selectedNodeID: number | null) {
+function drawAll(
+    nodes: Node[],
+    edges: Edge[],
+    ctx: CanvasRenderingContext2D,
+    zoomState: ZoomState,
+    selectedNodeID: number | null
+) {
     ctx.lineWidth = drawingSettings.edgeWidth * zoomState.nodeScaling;
     ctx.strokeStyle = drawingSettings.edgeColor;
     ctx.beginPath();
@@ -14,8 +20,14 @@ function drawAll(nodes: Node[], edges: Edge[], ctx: CanvasRenderingContext2D, zo
         const startNode = nodes.find((x) => x.node_id == edge.startNodeID)!;
         const endNode = nodes.find((x) => x.node_id == edge.endNodeID)!;
 
-        ctx.moveTo(startNode.xCoord * zoomState.imageScaling, startNode.yCoord * zoomState.imageScaling);
-        ctx.lineTo(endNode.xCoord * zoomState.imageScaling, endNode.yCoord * zoomState.imageScaling);
+        ctx.moveTo(
+            startNode.xCoord * zoomState.imageScaling,
+            startNode.yCoord * zoomState.imageScaling
+        );
+        ctx.lineTo(
+            endNode.xCoord * zoomState.imageScaling,
+            endNode.yCoord * zoomState.imageScaling
+        );
         ctx.stroke();
     }
 
@@ -35,7 +47,7 @@ function drawAll(nodes: Node[], edges: Edge[], ctx: CanvasRenderingContext2D, zo
     }
 
     if (selectedNodeID != null) {
-        const selectedNode = nodes.find((x) => x.node_id == selectedNodeID)
+        const selectedNode = nodes.find((x) => x.node_id == selectedNodeID);
         ctx.beginPath();
         ctx.arc(
             selectedNode!.xCoord * zoomState.imageScaling,
@@ -43,12 +55,19 @@ function drawAll(nodes: Node[], edges: Edge[], ctx: CanvasRenderingContext2D, zo
             (drawingSettings.nodeRadius + drawingSettings.edgeWidth + 2) * zoomState.nodeScaling,
             0,
             2 * Math.PI
-        )
+        );
         ctx.stroke();
     }
 }
 
-export function drawAllOnCanvas(canvas: HTMLCanvasElement, nodes: Node[], edges: Edge[], floorPlan: string, zoomState: ZoomState, selectedNodeID: number | null) {
+export function drawAllOnCanvas(
+    canvas: HTMLCanvasElement,
+    nodes: Node[],
+    edges: Edge[],
+    floorPlan: string,
+    zoomState: ZoomState,
+    selectedNodeID: number | null
+) {
     const ctx = canvas.getContext('2d');
     if (ctx) {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -61,9 +80,13 @@ export function drawAllOnCanvas(canvas: HTMLCanvasElement, nodes: Node[], edges:
     }
 }
 
-export const setNodesAndEdges = async (floor: string, setNodes: (n: Node[]) => void, setEdges: (e: Edge[]) => void) => {
+export const setNodesAndEdges = async (
+    floor: string,
+    setNodes: (n: Node[]) => void,
+    setEdges: (e: Edge[]) => void
+) => {
     // In the future, adding floor into the search algo requires changing param '-1'
-    console.log("got new floor " + floor);
+    console.log('got new floor ' + floor);
     await axios
         .get(`${API_ROUTES.NODEHANDLER}/editor/${floor}/-1/-1`, {
             headers: {
@@ -85,24 +108,24 @@ export function editorClick(
     setSelectedNode: (n: Node | null) => void,
     movingNode: boolean,
     setMovingNode: (b: boolean) => void,
-    setNodes: (n: Node[]) => void)  {
+    setNodes: (n: Node[]) => void
+) {
     if (event.target instanceof HTMLElement) {
         const element: HTMLElement = event.target;
         const rect = element.getBoundingClientRect();
-        const scaleX = 650 / rect.width;    // relationship bitmap vs. element for x
-        const scaleY = 640 / rect.height;  // relationship bitmap vs. element for y
+        const scaleX = 650 / rect.width; // relationship bitmap vs. element for x
+        const scaleY = 640 / rect.height; // relationship bitmap vs. element for y
 
         const x = (event.clientX - rect.left) * scaleX;
         const y = (event.clientY - rect.top) * scaleY;
 
         if (movingNode) {
-
-            setNodes([...nodes.filter((n) => n.node_id != selectedNode!.node_id),
-                {...selectedNode!, xCoord: x, yCoord: y}])
+            setNodes([
+                ...nodes.filter((n) => n.node_id != selectedNode!.node_id),
+                { ...selectedNode!, xCoord: x, yCoord: y },
+            ]);
             setMovingNode(false);
-
         } else {
-
             const absDiff = (a: number, b: number) => Math.abs(a - b);
 
             let selectedNode: Node | null = null;
@@ -117,12 +140,11 @@ export function editorClick(
                 }
             }
 
-            setSelectedNode(selectedNode)
-
+            setSelectedNode(selectedNode);
         }
     }
 }
 
 export function onMoveClick(setMovingNode: (b: boolean) => void) {
-    setMovingNode(true)
+    setMovingNode(true);
 }

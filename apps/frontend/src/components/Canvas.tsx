@@ -7,12 +7,13 @@ import FloorPlanCH1 from '../assets/svgs/CH-1.svg';
 
 import { Node, Edge } from 'common/src/nodes.ts';
 
-import { drawPathOnCanvas, drawFloorPlanOnly, setPath } from  '../canvas-routing.ts';
+import { drawPathOnCanvas, drawFloorPlanOnly, setPath } from '../canvas-routing.ts';
 import { drawAllOnCanvas, setNodesAndEdges, editorClick, onMoveClick } from '../canvas-editor.ts';
 
 import { TransformWrapper, TransformComponent } from 'react-zoom-pan-pinch';
-import EditorSidebar from "./EditorSidebar.tsx";
-
+import EditorSidebar from './EditorSidebar.tsx';
+import Button from './Button.tsx';
+import { API_ROUTES } from 'common/src/constants.ts';
 
 interface Props {
     isEditor: boolean;
@@ -21,17 +22,15 @@ interface Props {
     children?: React.ReactNode;
 }
 
-
-
 export interface ZoomState {
-    resolution: number,
-    imageScaling: number,
-    nodeScaling: number
+    resolution: number;
+    imageScaling: number;
+    nodeScaling: number;
 }
 
 interface PanState {
-    x: number,
-    y: number
+    x: number;
+    y: number;
 }
 
 const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children }) => {
@@ -47,12 +46,13 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
     const [zoomState, setZoomState] = useState<ZoomState>({
         resolution: resolution,
         imageScaling: resolution,
-        nodeScaling: resolution
-    })
+        nodeScaling: resolution,
+    });
 
     const [panState, setPanState] = useState<PanState>({
-        x: 0, y: 0
-    })
+        x: 0,
+        y: 0,
+    });
 
     const floorPlans = {
         'PP-1': FloorPlanPP1,
@@ -64,6 +64,8 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
     // editor things
     const [selectedNode, setSelectedNode] = useState<Node | null>(null);
     const [movingNode, setMovingNode] = useState(false);
+    const [addNode, setAddNode] = useState(false);
+    const [isDirty, setIsDirty] = useState(false);
 
     // EDITOR PAGE: when floor is changed, retrieve new nodes and edges
     useEffect(() => {
@@ -83,7 +85,14 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
 
         const canvas = canvasRef.current;
         if (canvas) {
-            drawAllOnCanvas(canvas, nodes, edges, floorPlans[floor], zoomState, (selectedNode == null ? null : selectedNode.node_id));
+            drawAllOnCanvas(
+                canvas,
+                nodes,
+                edges,
+                floorPlans[floor],
+                zoomState,
+                selectedNode == null ? null : selectedNode.node_id
+            );
         }
     }, [nodes, edges, zoomState, selectedNode]);
 
@@ -96,7 +105,7 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
         if (destinationNodeID == -1) {
             const canvas = canvasRef.current;
             if (canvas) {
-                drawFloorPlanOnly(canvas, floorPlans[floor], zoomState)
+                drawFloorPlanOnly(canvas, floorPlans[floor], zoomState);
             }
             return;
         }
@@ -111,48 +120,166 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
         }
         const canvas = canvasRef.current;
         if (canvas) {
-            drawPathOnCanvas(canvas, displayedRoute, floorPlans[floor], zoomState)
+            drawPathOnCanvas(canvas, displayedRoute, floorPlans[floor], zoomState);
         }
     }, [displayedRoute, zoomState]);
 
+    const handleSubmitChanges = async () => {
+        try {
+            const [buildingStr, floorStr] = floor.split('-');
+            const encodedBuilding = encodeURIComponent(buildingStr);
+
+            const res1 = await fetch(
+                `${API_ROUTES.NODEHANDLER}/editor/${floorStr}/${encodedBuilding}/nodes`,
+                {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(nodes),
+                }
+            );
+            const res2 = await fetch(
+                `${API_ROUTES.NODEHANDLER}/editor/${floorStr}/${encodedBuilding}/edges`,
+                {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(edges),
+                }
+            );
+            if (res1.ok && res2.ok) {
+                alert('Changes submitted successfully!');
+                setIsDirty(false);
+            } else {
+                alert('Error submitting changes.');
+            }
+        } catch (err) {
+            console.error(err);
+            alert('Failed to connect to the server.');
+        }
+    };
+
+    const handleCanvasClick = (event: React.MouseEvent<HTMLCanvasElement>) => {
+        if (!canvasRef.current || !isEditor) return;
+
+        const rect = canvasRef.current.getBoundingClientRect();
+        const scaleX = 650 / rect.width;
+        const scaleY = 640 / rect.height;
+
+        const x = (event.clientX - rect.left) * scaleX;
+        const y = (event.clientY - rect.top) * scaleY;
+
+        if (addNode) {
+            const newId = Math.max(0, ...nodes.map((n) => n.node_id)) + 1;
+            const newNode: Node = {
+                node_id: newId,
+                building: floor.includes('PP') ? 'Patriot Place' : 'Chestnut Hill',
+                floor: floor,
+                xCoord: x,
+                yCoord: y,
+                name: '',
+                type: 'yyy',
+                isDirectory: false,
+            };
+
+            setNodes([...nodes, newNode]);
+            setSelectedNode(newNode);
+            setMovingNode(false);
+            setAddNode(false);
+            setIsDirty(true);
+
+            console.log(newNode);
+        } else {
+            editorClick(
+                event,
+                nodes,
+                zoomState,
+                selectedNode,
+                setSelectedNode,
+                movingNode,
+                setMovingNode,
+                setNodes
+            );
+            setIsDirty(true);
+        }
+    };
+
     return (
         <>
+            {isEditor && (
+                <div className="flex justify-end gap-4 items-start p-4">
+                    <Button
+                        variant={addNode ? 'destructive' : 'regular'}
+                        onClick={() => setAddNode(!addNode)}
+                        text={addNode ? 'Cancel Add Node' : 'Add Node'}
+                    />
+                    <Button
+                        variant="suggested"
+                        onClick={handleSubmitChanges}
+                        text="Submit Changes"
+                        disabled={!isDirty}
+                    />
+                </div>
+            )}
+
             <TransformWrapper
                 onZoomStop={(e) => {
-                console.log(e)
-                setZoomState({...zoomState,
-                    imageScaling: e.state.scale * resolution,
-                    nodeScaling: (resolution * nodeScalingDullingFactor - resolution + e.state.scale * resolution) / nodeScalingDullingFactor
-                })
-            }}
+                    console.log(e);
+                    setZoomState({
+                        ...zoomState,
+                        imageScaling: e.state.scale * resolution,
+                        nodeScaling:
+                            (resolution * nodeScalingDullingFactor -
+                                resolution +
+                                e.state.scale * resolution) /
+                            nodeScalingDullingFactor,
+                    });
+                }}
                 onPanningStop={(e) => {
-                    setPanState({x: e.state.positionX, y: e.state.positionY})
-                }}>
+                    setPanState({ x: e.state.positionX, y: e.state.positionY });
+                }}
+            >
                 <TransformComponent>
                     <canvas
                         ref={canvasRef}
                         height={640 * zoomState.imageScaling}
                         width={650 * zoomState.imageScaling}
                         className="h-[calc(100vh-57px)]"
-                        onClick={(event) => {
-                            if (isEditor) {
-                                editorClick(event, nodes, zoomState, selectedNode,
-                                    setSelectedNode, movingNode, setMovingNode, setNodes)
-                            }
-                        }}
+                        // onClick={(event) => {
+                        //     if (isEditor) {
+                        //         editorClick(
+                        //             event,
+                        //             nodes,
+                        //             zoomState,
+                        //             selectedNode,
+                        //             setSelectedNode,
+                        //             movingNode,
+                        //             setMovingNode,
+                        //             setNodes
+                        //         );
+                        //     }
+                        // }}
+                        onClick={handleCanvasClick}
                     ></canvas>
                 </TransformComponent>
             </TransformWrapper>
-            {isEditor
-                ? <EditorSidebar selectedNode={selectedNode == null ? null : nodes.find((x) => x.node_id == selectedNode.node_id)!}
-                                 movingNode={movingNode}
-                                 onMoveClick={() => onMoveClick(setMovingNode)}
-                                 setMovingNode={setMovingNode}
-                                 nodes={nodes}
-                                 setNodes={setNodes}
-                                 edges={edges}
-                                 setEdges={setEdges}/>
-                : children}
+            {isEditor ? (
+                <EditorSidebar
+                    selectedNode={
+                        selectedNode == null
+                            ? null
+                            : nodes.find((x) => x.node_id == selectedNode.node_id)!
+                    }
+                    movingNode={movingNode}
+                    onMoveClick={() => onMoveClick(setMovingNode)}
+                    setMovingNode={setMovingNode}
+                    nodes={nodes}
+                    setNodes={setNodes}
+                    edges={edges}
+                    setEdges={setEdges}
+                    setSelectedNode={setSelectedNode}
+                />
+            ) : (
+                children
+            )}
         </>
     );
 };
