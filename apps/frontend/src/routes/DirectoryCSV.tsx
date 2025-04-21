@@ -26,6 +26,9 @@ const ImportDisplay: React.FC = () => {
     const [backendMessage, setBackendMessage] = useState<string | null>(null);
     const [isError, setIsError] = useState<boolean>(false);
 
+    // track if current Tab is displaying Node or Edge
+    const [activeTab, setActiveTab] = useState<'nodeState' | 'edgeState'>('nodeState');
+
     // ask user for input file when button is clicked
     const handleImportClick = () => {
         fileInputRef.current?.click();
@@ -82,28 +85,28 @@ const ImportDisplay: React.FC = () => {
         const file = e.target.files?.[0];
         if (file) {
             ParseCSVtoJSON(file).then((data) => {
-                const parsedJsonData = [];
-
-                for (let i = 0; i < data.length; i++) {
-                    parsedJsonData.push({
-                        node_id: data[i].node_id,
-                        xCoord: data[i].xCoord,
-                        yCoord: data[i].yCoord,
-                        floor: data[i].floor,
-                        building: data[i].building,
-                        name: data[i].name,
-                        type: data[i].type,
-                        isDirectory: data[i].isDirectory,
-                    });
-                }
+                //const parsedJsonData = [];
+                //
+                // for (let i = 0; i < data.length; i++) {
+                //     parsedJsonData.push({
+                //         node_id: data[i].node_id,
+                //         xCoord: data[i].xCoord,
+                //         yCoord: data[i].yCoord,
+                //         floor: data[i].floor,
+                //         building: data[i].building,
+                //         name: data[i].name,
+                //         type: data[i].type,
+                //         isDirectory: data[i].isDirectory,
+                //     });
+                // }
                 // extract headers from first row
                 if (data.length > 0) {
                     const extractedHeaders = Object.keys(data[0]);
                     setHeaders(extractedHeaders);
                 }
 
-                console.log(parsedJsonData); // show parsed in console
-                setData(parsedJsonData); // update state to trigger re-display of table
+                //console.log(parsedJsonData); // show parsed in console
+                setData(data); // update state to trigger re-display of table
             });
         }
     };
@@ -111,7 +114,14 @@ const ImportDisplay: React.FC = () => {
     // Send parsed data to backend API to update the database
     const sendDataToBackend = async (dataToSend: CSVData[]) => {
         try {
-            const response = await fetch(API_ROUTES.DIRECTORYCSV, {
+            // check if sending Node or Edge
+            const import_endpoint =
+                activeTab === 'nodeState'
+                    ? API_ROUTES.DIRECTORYCSV + '/import'
+                    : API_ROUTES.DIRECTORYCSV + '/import/edge';
+
+            // send to the correct back-endpoint
+            const response = await fetch(import_endpoint, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -153,7 +163,13 @@ const ImportDisplay: React.FC = () => {
     // Handle exporting CSV file of current directory database
     const handleExport = async () => {
         try {
-            const response = await fetch(`${API_ROUTES.DIRECTORYCSV}/export`);
+            // check if getting data from Node or Edge
+            const export_endpoint =
+                activeTab === 'nodeState'
+                    ? API_ROUTES.DIRECTORYCSV + '/export'
+                    : API_ROUTES.DIRECTORYCSV + '/export/edge';
+
+            const response = await fetch(export_endpoint);
             if (!response.ok) throw new Error('Failed to fetch export data');
 
             const jsonData: CSVData[] = await response.json();
@@ -167,7 +183,10 @@ const ImportDisplay: React.FC = () => {
 
             const link = document.createElement('a');
             link.href = url;
-            link.setAttribute('download', 'directory_data.csv');
+            link.setAttribute(
+                'download',
+                activeTab === 'nodeState' ? 'directory_data.csv' : 'edge_data.csv'
+            );
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
@@ -184,6 +203,35 @@ const ImportDisplay: React.FC = () => {
         <main className="p-10">
             <div className="p-6">
                 <h1 className="text-2xl font-bold mb-4">Import and Export CSV</h1>
+
+                <div>
+                    <Button
+                        onClick={() => {
+                            setActiveTab('nodeState');
+                            setData([]);
+                            setHeaders([]);
+                        }}
+                        text="Node CSV"
+                        variant="flat"
+                        type="button"
+                        className={`px-4 py-2 rounded ${
+                            activeTab === 'nodeState' ? 'bg-blue-700 text-white' : 'bg-gray-200'
+                        }`}
+                    />
+                    <Button
+                        onClick={() => {
+                            setActiveTab('edgeState');
+                            setData([]);
+                            setHeaders([]);
+                        }}
+                        text="Edge CSV"
+                        variant="flat"
+                        type="button"
+                        className={`px-4 py-2 rounded ${
+                            activeTab === 'edgeState' ? 'bg-blue-700 text-white' : 'bg-gray-200'
+                        }`}
+                    />
+                </div>
 
                 <div className="mb-4 flex flex-row gap-2">
                     <Button

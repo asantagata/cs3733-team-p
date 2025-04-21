@@ -5,9 +5,9 @@ import prismaClient from '../bin/prisma-client';
 const router: Router = express.Router();
 
 // import data to database
-router.post('/', async function (req: Request, res: Response) {
+router.post('/import', async function (req: Request, res: Response) {
     const locations = req.body;
-    console.log(locations);
+    //console.log(locations);
 
     // specify data
     try {
@@ -27,6 +27,36 @@ router.post('/', async function (req: Request, res: Response) {
 
         // create new data in table
         await prismaClient.node.createMany({
+            data,
+        });
+
+        // Send success notice back to frontend
+        //res.json({ message: 'Data imported successfully' });
+        res.status(200).json({ message: 'Data imported successfully!' });
+    } catch (error) {
+        console.error('Import Error:', error);
+        res.status(500).json({ error: 'Failed to import data' });
+    }
+});
+
+// import data to database
+router.post('/import/edge', async function (req: Request, res: Response) {
+    const edge = req.body;
+
+    try {
+        const data = edge.map((loc: any) => ({
+            edge_id: parseInt(loc.edge_id),
+            startNodeID: parseInt(loc.startNodeID),
+            endNodeID: parseInt(loc.endNodeID),
+            floor: loc.floor,
+            building: loc.building,
+        }));
+
+        // Clear the table before inserting new data
+        await prismaClient.edge.deleteMany();
+
+        // create new data in table
+        await prismaClient.edge.createMany({
             data,
         });
 
