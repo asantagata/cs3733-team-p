@@ -1,6 +1,14 @@
-import { useState } from 'react';
 import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
+
+export type ServiceRequestType =
+    | 'Medical Equipment'
+    | 'Sanitation'
+    | 'Security'
+    | 'Interpreter'
+    | 'Audio/Visual'
+    | 'Facilities'
+    | 'Transport';
 
 export interface ServiceRequest {
     locationName: string;
@@ -10,88 +18,74 @@ export interface ServiceRequest {
     description: string;
     createdUsername: string;
     assignedUsername: string;
-    additionalParams:
-        | EquipmentRequestInt
-        | SanitationRequestInt
-        | SecurityRequestInt
-        | InterpreterRequestInt
-        | AudioVisualRequestInt
-        | FacilitiesRequestInt
-        | TransportRequestInt;
+    typeParams: ServiceRequestTypeParams;
 }
 
-export interface EquipmentRequestInt {
+type ServiceRequestTypeParams =
+    | EquipmentRequestParams
+    | SanitationRequestParams
+    | SecurityRequestParams
+    | InterpreterRequestParams
+    | AudioVisualRequestParams
+    | FacilitiesRequestParams
+    | TransportRequestParams;
+
+export interface EquipmentRequestParams {
     create: {
         equipment: string;
         reservationDuration: number;
     };
 }
 
-export interface SanitationRequestInt {
+export interface SanitationRequestParams {
     create: {
         hazardLevel: string;
         hazardType: string;
     };
 }
 
-export interface SecurityRequestInt {
+export interface SecurityRequestParams {
     create: {
         threatLevel: string;
         threatType: string;
     };
 }
 
-export interface InterpreterRequestInt {
+export interface InterpreterRequestParams {
     create: {
         languageFrom: string;
     };
 }
 
-export interface AudioVisualRequestInt {
+export interface AudioVisualRequestParams {
     create: {
         placeholder1: string;
     };
 }
 
-export interface FacilitiesRequestInt {
+export interface FacilitiesRequestParams {
     create: {
         placeholder2: string;
     };
 }
 
-export interface TransportRequestInt {
+export interface TransportRequestParams {
     create: {
         placeholder3: string;
     };
 }
 
-export const defaultExpectedTime = '2025-05-07T09:00';
-export const [requestType, setRequestType] = useState('');
-export const [request, setRequest] = useState<ServiceRequest>({
-    locationName: '',
-    priority: '',
-    expectedTime: '',
-    status: '',
-    description: '',
-    createdUsername: '',
-    assignedUsername: '',
-    additionalParams: {
-        create: {
-            languageFrom: '',
-        },
-    },
-});
-
-export async function submitRequest(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    console.log(request);
-    const additionalParams = request.additionalParams;
+export async function createServiceRequest(
+    request: ServiceRequest,
+    requestType: ServiceRequestType
+) {
     try {
+        const additionalParams = request.typeParams;
         const data = JSON.stringify({
             ...request,
             additionalParams: undefined,
             expectedTime: request.expectedTime + ':00Z',
-            assignedUsername: request.assignedUsername != '' ? request.assignedUsername : null,
+            assignedUsername: request.assignedUsername !== '' ? request.assignedUsername : null,
             EquipmentRequest: requestType !== 'Medical Equipment' ? undefined : additionalParams,
             SanitationRequest: requestType !== 'Sanitation' ? undefined : additionalParams,
             SecurityRequest: requestType !== 'Security' ? undefined : additionalParams,
@@ -100,17 +94,40 @@ export async function submitRequest(event: React.FormEvent<HTMLFormElement>) {
             FacilitiesRequest: requestType !== 'Facilities' ? undefined : additionalParams,
             TransportRequest: requestType !== 'Transport' ? undefined : additionalParams,
         });
-        console.log(data);
+
         const res = await axios.post(API_ROUTES.SERVICEREQUEST, data, {
             headers: {
                 'Content-Type': 'application/json',
             },
         });
 
-        if (res.status === 200) {
-            console.log('Created Service Request:', res.data);
-        }
+        return { success: true, data: res.data };
     } catch (error) {
         console.error('Error when submitting service request:', error);
+        return { success: false, error };
+    }
+}
+
+export async function fetchServiceRequests(apiRoute: string) {
+    try {
+        const res = await axios.get(apiRoute, {
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        });
+        return { success: true, data: res.data };
+    } catch (error) {
+        console.error('Error fetching requests:', error);
+        return { success: false, error };
+    }
+}
+
+export async function deleteServiceRequest(id: string) {
+    try {
+        const res = await axios.delete(API_ROUTES.SERVICEREQUEST + '/' + id);
+        return { success: true, data: res.data };
+    } catch (error) {
+        console.error('Error when deleting service request:', error);
+        return { success: false, error };
     }
 }

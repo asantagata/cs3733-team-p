@@ -11,13 +11,14 @@ import Select, { SelectOption } from './Select.tsx';
 import NumberInput from './NumberInput.tsx';
 import {
     ServiceRequest,
-    InterpreterRequestInt,
-    SecurityRequestInt,
-    SanitationRequestInt,
-    EquipmentRequestInt,
-    AudioVisualRequestInt,
-    FacilitiesRequestInt,
-    TransportRequestInt,
+    ServiceRequestType,
+    InterpreterRequestParams,
+    SecurityRequestParams,
+    SanitationRequestParams,
+    EquipmentRequestParams,
+    AudioVisualRequestParams,
+    FacilitiesRequestParams,
+    TransportRequestParams,
 } from '../requests.ts';
 
 interface Node {
@@ -41,8 +42,8 @@ interface Employee {
 interface RequestFormProps {
     request: ServiceRequest;
     setRequest: (request: ServiceRequest) => void;
-    requestType: string;
-    setRequestType: (type: string) => void;
+    requestType: ServiceRequestType;
+    setRequestType: (type: ServiceRequestType) => void;
     onSubmit: (request: React.FormEvent<HTMLFormElement>) => void;
     visible: [boolean, React.Dispatch<React.SetStateAction<boolean>>];
     justSubmittedSuccessfully: boolean;
@@ -59,7 +60,7 @@ const RequestForm: FC<RequestFormProps> = ({
     justSubmittedSuccessfully,
     setJustSubmittedSuccessfully,
 }) => {
-    const requestTypes = [
+    const requestTypes: ServiceRequestType[] = [
         'Interpreter',
         'Sanitation',
         'Medical Equipment',
@@ -68,77 +69,79 @@ const RequestForm: FC<RequestFormProps> = ({
         'Facilities',
         'Transport',
     ];
+    const requestTypeOptions: SelectOption<ServiceRequestType>[] = requestTypes.map((type) => ({
+        label: type,
+        value: type,
+    }));
+    const [requestTypeOption, setRequestTypeOption] = useState<SelectOption<ServiceRequestType>>(
+        requestTypeOptions[0]
+    );
+
+    const [hospitalLocations, setHospitalLocations] = useState<Node[]>([]);
+    const [locationOption, setLocationOption] = useState<SelectOption<string>>({
+        label: 'Select a location',
+        value: '',
+    });
+
+    const [priorityOption, setPriorityOption] = useState<SelectOption<string>>({
+        label: 'Select a priority',
+        value: '',
+    });
+
+    const [statusOption, setStatusOption] = useState<SelectOption<string>>({
+        label: 'Select a status',
+        value: '',
+    });
 
     const [employees, setEmployees] = useState<Employee[]>([]);
-    const [hospitalLocations, setHospitalLocations] = useState<Node[]>([]);
     const [needEmployee, setNeedEmployee] = useState(false);
-    const [security, setSecurity] = useState<SecurityRequestInt>({
+    const [employeeOption, setEmployeeOption] = useState<SelectOption<string>>({
+        label: 'Select an employee',
+        value: 'UNSET',
+    });
+
+    const [security, setSecurity] = useState<SecurityRequestParams>({
         create: {
             threatLevel: '',
             threatType: '',
         },
     });
 
-    const [equipment, setEquipment] = useState<EquipmentRequestInt>({
+    const [equipment, setEquipment] = useState<EquipmentRequestParams>({
         create: {
             equipment: '',
             reservationDuration: 0,
         },
     });
 
-    const [sanitation, setSanitation] = useState<SanitationRequestInt>({
+    const [sanitation, setSanitation] = useState<SanitationRequestParams>({
         create: {
             hazardLevel: '',
             hazardType: '',
         },
     });
-    const [interpreter, setInterpreter] = useState<InterpreterRequestInt>({
+    const [interpreter, setInterpreter] = useState<InterpreterRequestParams>({
         create: {
             languageFrom: '',
         },
     });
 
-    const [audioVisual, setAudioVisual] = useState<AudioVisualRequestInt>({
+    const [audioVisual, setAudioVisual] = useState<AudioVisualRequestParams>({
         create: {
             placeholder1: '',
         },
     });
 
-    const [facilities, setFacilities] = useState<FacilitiesRequestInt>({
+    const [facilities, setFacilities] = useState<FacilitiesRequestParams>({
         create: {
             placeholder2: '',
         },
     });
 
-    const [transport, setTransport] = useState<TransportRequestInt>({
+    const [transport, setTransport] = useState<TransportRequestParams>({
         create: {
             placeholder3: '',
         },
-    });
-
-    const requestTypeOptions: SelectOption<string>[] = requestTypes.map((type) => ({
-        label: type,
-        value: type,
-    }));
-    const [requestTypeOption, setRequestTypeOption] = useState<SelectOption<string>>(
-        requestTypeOptions[0]
-    );
-
-    const [locationOption, setLocationOption] = useState<SelectOption<string>>({
-        label: 'Select a location',
-        value: '',
-    });
-    const [priorityOption, setPriorityOption] = useState<SelectOption<string>>({
-        label: 'Select a priority',
-        value: '',
-    });
-    const [statusOption, setStatusOption] = useState<SelectOption<string>>({
-        label: 'Select a status',
-        value: '',
-    });
-    const [employeeOption, setEmployeeOption] = useState<SelectOption<string>>({
-        label: 'Select an employee',
-        value: 'UNSET',
     });
 
     const handleChangedSharedField = (
@@ -154,47 +157,47 @@ const RequestForm: FC<RequestFormProps> = ({
         });
     };
 
-    const swapAdditionalParams = (reqType: string) => {
+    const swapAdditionalParams = (reqType: ServiceRequestType) => {
         if (reqType === 'Interpreter') {
             setRequest({
                 ...request,
-                additionalParams: interpreter,
+                typeParams: interpreter,
             });
         }
         if (reqType === 'Sanitation') {
             setRequest({
                 ...request,
-                additionalParams: sanitation,
+                typeParams: sanitation,
             });
         }
         if (reqType === 'Medical Equipment') {
             setRequest({
                 ...request,
-                additionalParams: equipment,
+                typeParams: equipment,
             });
         }
         if (reqType === 'Security') {
             setRequest({
                 ...request,
-                additionalParams: security,
+                typeParams: security,
             });
         }
         if (reqType === 'Audio/Visual') {
             setRequest({
                 ...request,
-                additionalParams: audioVisual,
+                typeParams: audioVisual,
             });
         }
         if (reqType === 'Facilities') {
             setRequest({
                 ...request,
-                additionalParams: facilities,
+                typeParams: facilities,
             });
         }
         if (reqType === 'Transport') {
             setRequest({
                 ...request,
-                additionalParams: transport,
+                typeParams: transport,
             });
         }
     };
@@ -260,53 +263,6 @@ const RequestForm: FC<RequestFormProps> = ({
                     ...transport.create,
                     [name]: value,
                 },
-            });
-        }
-    };
-
-    const handleChangedType = (event: React.ChangeEvent<HTMLSelectElement>) => {
-        const type = event.target.value;
-        setRequestType(type);
-        if (type === 'Interpreter') {
-            setRequest({
-                ...request,
-                additionalParams: interpreter,
-            });
-        }
-        if (type === 'Sanitation') {
-            setRequest({
-                ...request,
-                additionalParams: sanitation,
-            });
-        }
-        if (type === 'Medical Equipment') {
-            setRequest({
-                ...request,
-                additionalParams: equipment,
-            });
-        }
-        if (type === 'Security') {
-            setRequest({
-                ...request,
-                additionalParams: security,
-            });
-        }
-        if (type === 'Audio/Visual') {
-            setRequest({
-                ...request,
-                additionalParams: audioVisual,
-            });
-        }
-        if (type === 'Facilities') {
-            setRequest({
-                ...request,
-                additionalParams: facilities,
-            });
-        }
-        if (type === 'Transport') {
-            setRequest({
-                ...request,
-                additionalParams: transport,
             });
         }
     };
@@ -435,13 +391,15 @@ const RequestForm: FC<RequestFormProps> = ({
                         </div>
                         <div className="flex flex-col gap-2">
                             <label>Description: </label>
-                            <textarea
-                                name={'description'}
+                            <Input
+                                type="long"
+                                name="description"
+                                placeholder="Description"
+                                value={request.description}
                                 onChange={handleChangedSharedField}
-                                className="border"
-                            ></textarea>
+                            />
                         </div>
-                        <input type={'hidden'} value={'pdo'} name={'createdUsername'} />
+                        <input type="hidden" value="pdo" name="createdUsername" />
                         <Checkbox
                             label="Associated employee"
                             checked={needEmployee}
@@ -473,12 +431,12 @@ const RequestForm: FC<RequestFormProps> = ({
                             </div>
                         )}
                         {requestType === 'Medical Equipment' && (
-                            <div>
+                            <div className="flex flex-col gap-4">
                                 <div className="flex flex-col gap-2">
                                     <label>Equipment:</label>
                                     <Input
                                         placeholder="Equipment"
-                                        name={'equipment'}
+                                        name="equipment"
                                         value={equipment.create.equipment}
                                         onChange={handleChangedSpecificField}
                                     />
@@ -486,7 +444,7 @@ const RequestForm: FC<RequestFormProps> = ({
                                 <div className="flex flex-col gap-2">
                                     <label>Reservation Duration (minutes):</label>
                                     <NumberInput
-                                        name={'reservationDuration'}
+                                        name="reservationDuration"
                                         value={equipment.create.reservationDuration}
                                         onChange={handleChangedSpecificField}
                                         min={0}
@@ -496,11 +454,12 @@ const RequestForm: FC<RequestFormProps> = ({
                             </div>
                         )}
                         {requestType === 'Sanitation' && (
-                            <div>
+                            <div className="flex flex-col gap-4">
                                 <div className="flex flex-col gap-2">
                                     <label>Hazard Level:</label>
                                     <Input
-                                        name={'hazardLevel'}
+                                        name="hazardLevel"
+                                        placeholder="Hazard Level"
                                         value={sanitation.create.hazardLevel}
                                         onChange={handleChangedSpecificField}
                                     />
@@ -508,7 +467,8 @@ const RequestForm: FC<RequestFormProps> = ({
                                 <div className="flex flex-col gap-2">
                                     <label>Hazard Type:</label>
                                     <Input
-                                        name={'hazardType'}
+                                        name="hazardType"
+                                        placeholder="Hazard Type"
                                         value={sanitation.create.hazardType}
                                         onChange={handleChangedSpecificField}
                                     />
@@ -516,11 +476,12 @@ const RequestForm: FC<RequestFormProps> = ({
                             </div>
                         )}
                         {requestType === 'Security' && (
-                            <div>
+                            <div className="flex flex-col gap-4">
                                 <div className="flex flex-col gap-2">
                                     <label>Threat Level:</label>
                                     <Input
-                                        name={'threatLevel'}
+                                        name="threatLevel"
+                                        placeholder="Threat Level"
                                         value={security.create.threatLevel}
                                         onChange={handleChangedSpecificField}
                                     />
@@ -528,7 +489,8 @@ const RequestForm: FC<RequestFormProps> = ({
                                 <div className="flex flex-col gap-2">
                                     <label>Threat Type:</label>
                                     <Input
-                                        name={'threatType'}
+                                        name="threatType"
+                                        placeholder="Threat Type"
                                         value={security.create.threatType}
                                         onChange={handleChangedSpecificField}
                                     />
@@ -536,59 +498,55 @@ const RequestForm: FC<RequestFormProps> = ({
                             </div>
                         )}
                         {requestType === 'Interpreter' && (
-                            <div>
-                                <div className="flex flex-col gap-2">
-                                    <label>Language From:</label>
-                                    <Input
-                                        name={'languageFrom'}
-                                        value={interpreter.create.languageFrom}
-                                        onChange={handleChangedSpecificField}
-                                    />
-                                </div>
+                            <div className="flex flex-col gap-2">
+                                <label>Language From:</label>
+                                <Input
+                                    name="languageFrom"
+                                    placeholder="Language From"
+                                    value={interpreter.create.languageFrom}
+                                    onChange={handleChangedSpecificField}
+                                />
                             </div>
                         )}
                         {requestType === 'Audio/Visual' && (
-                            <div>
-                                <div className="flex flex-col gap-2">
-                                    <label>Placeholder 1:</label>
-                                    <Input
-                                        name={'placeholder1'}
-                                        value={audioVisual.create.placeholder1}
-                                        onChange={handleChangedSpecificField}
-                                    />
-                                </div>
+                            <div className="flex flex-col gap-2">
+                                <label>Placeholder 1:</label>
+                                <Input
+                                    name="placeholder1"
+                                    placeholder="Placeholder 1"
+                                    value={audioVisual.create.placeholder1}
+                                    onChange={handleChangedSpecificField}
+                                />
                             </div>
                         )}
                         {requestType === 'Facilities' && (
-                            <div>
-                                <div className="flex flex-col gap-2">
-                                    <label>Placeholder 2:</label>
-                                    <Input
-                                        name={'placeholder2'}
-                                        value={facilities.create.placeholder2}
-                                        onChange={handleChangedSpecificField}
-                                    />
-                                </div>
+                            <div className="flex flex-col gap-2">
+                                <label>Placeholder 2:</label>
+                                <Input
+                                    name="placeholder2"
+                                    placeholder="Placeholder 2"
+                                    value={facilities.create.placeholder2}
+                                    onChange={handleChangedSpecificField}
+                                />
                             </div>
                         )}
                         {requestType === 'Transport' && (
-                            <div>
-                                <div className="flex flex-col gap-2">
-                                    <label>Placeholder 3:</label>
-                                    <Input
-                                        name={'placeholder3'}
-                                        value={transport.create.placeholder3}
-                                        onChange={handleChangedSpecificField}
-                                    />
-                                </div>
+                            <div className="flex flex-col gap-2">
+                                <label>Placeholder 3:</label>
+                                <Input
+                                    name="placeholder3"
+                                    placeholder="Placeholder 3"
+                                    value={transport.create.placeholder3}
+                                    onChange={handleChangedSpecificField}
+                                />
                             </div>
                         )}
                     </div>
                     <div className="grid grid-cols-2 p-8 gap-4 bg-gray-100 sticky bottom-0">
                         <Button
-                            type={'button'}
-                            text={'Cancel'}
-                            variant={'regular'}
+                            type="button"
+                            text="Cancel"
+                            variant="regular"
                             onClick={() => {
                                 setNeedEmployee(false);
                                 setShowingForm(false);
@@ -599,9 +557,9 @@ const RequestForm: FC<RequestFormProps> = ({
                             onClick={() => {
                                 swapAdditionalParams(requestType);
                             }}
-                            type={'submit'}
-                            text={'Submit'}
-                            variant={'suggested'}
+                            type="submit"
+                            text="Submit"
+                            variant="suggested"
                         />
                     </div>
                 </form>

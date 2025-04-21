@@ -1,17 +1,18 @@
-import { FC, ChangeEvent, KeyboardEvent } from 'react';
+import { ChangeEvent, KeyboardEvent } from 'react';
+import { Input as HeadlessInput, Textarea as HeadlessTextarea } from '@headlessui/react';
 
 interface Props {
-    type?: 'text' | 'email' | 'tel' | 'password' | 'search' | 'url' | string;
+    type?: 'text' | 'email' | 'tel' | 'password' | 'search' | 'url' | 'long' | string;
     placeholder?: string;
     name?: string;
     value?: string;
     disabled?: boolean;
-    onChange: (event: ChangeEvent<HTMLInputElement>) => void;
-    onKeyDown?: (event: KeyboardEvent<HTMLInputElement>) => void;
+    onChange: (event: ChangeEvent<HTMLInputElement> | ChangeEvent<HTMLTextAreaElement>) => void;
+    onKeyDown?: (event: KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
     className?: string;
 }
 
-const Input: FC<Props> = ({
+const Input = ({
     type,
     placeholder,
     value,
@@ -20,17 +21,31 @@ const Input: FC<Props> = ({
     onKeyDown,
     className,
     name,
-}) => (
-    <input
-        className={`rounded-lg p-2 placeholder-gray-400 bg-gray-200 focus:outline-2 -outline-offset-1 outline-accent-500 transition-colors duration-200" ${className}`}
-        type={type}
-        placeholder={placeholder}
-        name={name}
-        value={value}
-        disabled={disabled}
-        onChange={onChange}
-        onKeyDown={onKeyDown}
-    />
-);
+}: Props) => {
+    const style = `rounded-lg p-2 placeholder-gray-400 bg-gray-200 focus:outline-2 -outline-offset-1 outline-accent-500 transition-colors duration-200 ${className}`;
+
+    return type === 'long' ? (
+        <HeadlessTextarea
+            className={style}
+            placeholder={placeholder}
+            name={name}
+            value={value}
+            disabled={disabled}
+            onChange={onChange}
+            onKeyDown={onKeyDown}
+        />
+    ) : (
+        <HeadlessInput
+            className={style}
+            type={type}
+            placeholder={placeholder}
+            name={name}
+            value={value}
+            disabled={disabled}
+            onChange={onChange}
+            onKeyDown={onKeyDown}
+        />
+    );
+};
 
 export default Input;

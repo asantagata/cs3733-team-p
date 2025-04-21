@@ -1,7 +1,12 @@
 import { Dispatch, FC, SetStateAction, useEffect, useState } from 'react';
-import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
-import { ServiceRequest } from '../requests.ts';
+import {
+    ServiceRequest,
+    ServiceRequestType,
+    createServiceRequest,
+    fetchServiceRequests,
+    deleteServiceRequest as deleteRequest,
+} from '../requests.ts';
 import Button from '../components/Button.tsx';
 import Card from '../components/Card.tsx';
 import Table from '../components/Table.tsx';
@@ -21,56 +26,56 @@ interface ServiceRequestData {
     assignedUsername: string;
 }
 
-interface EquipmentRequest {
+interface EquipmentRequestData {
     equipment: string;
     reservationDuration: number;
     request: ServiceRequestData;
 }
 
-interface SanitationRequest {
+interface SanitationRequestData {
     hazardLevel: string;
     hazardType: string;
     request: ServiceRequestData;
 }
 
-interface SecurityRequest {
+interface SecurityRequestData {
     threatLevel: string;
     threatType: string;
     request: ServiceRequestData;
 }
 
-interface InterpreterRequest {
+interface InterpreterRequestData {
     languageFrom: string;
     request: ServiceRequestData;
 }
 
-interface AudioVisualRequest {
+interface AudioVisualRequestData {
     placeholder1: string;
     request: ServiceRequestData;
 }
 
-interface FacilitiesRequest {
+interface FacilitiesRequestData {
     placeholder2: string;
     request: ServiceRequestData;
 }
 
-interface TransportRequest {
+interface TransportRequestData {
     placeholder3: string;
     request: ServiceRequestData;
 }
 
 const RequestData: FC = () => {
-    const [equipmentRequests, setEquipmentRequests] = useState<EquipmentRequest[]>([]);
-    const [sanitationRequests, setSanitationRequests] = useState<SanitationRequest[]>([]);
-    const [interpreterRequests, setInterpreterRequests] = useState<InterpreterRequest[]>([]);
-    const [securityRequests, setSecurityRequests] = useState<SecurityRequest[]>([]);
-    const [audioVisualRequests, setAudioVisualRequests] = useState<AudioVisualRequest[]>([]);
-    const [facilitiesRequests, setFacilitiesRequests] = useState<FacilitiesRequest[]>([]);
-    const [transportRequests, setTransportRequests] = useState<TransportRequest[]>([]);
-    const [showingForm, setShowingForm] = useState(false);
-    const [requestType, setRequestType] = useState('Interpreter');
-    const [justSubmittedSuccessfully, setJustSubmittedSuccessfully] = useState(false);
-    const [request, setRequest] = useState<ServiceRequest>({
+    const [equipmentRequests, setEquipmentRequests] = useState<EquipmentRequestData[]>([]);
+    const [sanitationRequests, setSanitationRequests] = useState<SanitationRequestData[]>([]);
+    const [interpreterRequests, setInterpreterRequests] = useState<InterpreterRequestData[]>([]);
+    const [securityRequests, setSecurityRequests] = useState<SecurityRequestData[]>([]);
+    const [audioVisualRequests, setAudioVisualRequests] = useState<AudioVisualRequestData[]>([]);
+    const [facilitiesRequests, setFacilitiesRequests] = useState<FacilitiesRequestData[]>([]);
+    const [transportRequests, setTransportRequests] = useState<TransportRequestData[]>([]);
+
+    const [requestType, setRequestType] = useState<ServiceRequestType>('Interpreter');
+
+    const defaultRequest: ServiceRequest = {
         locationName: '',
         priority: '',
         expectedTime: '',
@@ -78,12 +83,17 @@ const RequestData: FC = () => {
         description: '',
         createdUsername: '',
         assignedUsername: '',
-        additionalParams: {
+        typeParams: {
             create: {
                 languageFrom: '',
             },
         },
-    });
+    };
+
+    const [request, setRequest] = useState<ServiceRequest>(defaultRequest);
+
+    const [showingForm, setShowingForm] = useState(false);
+    const [justSubmittedSuccessfully, setJustSubmittedSuccessfully] = useState(false);
 
     const [notifMessage, setNotifMessage] = useState('');
     const [notifVariant, setNotifVariant] = useState<'success' | 'failure' | 'warning'>('success');
@@ -99,7 +109,7 @@ const RequestData: FC = () => {
         }, 1500);
     }
 
-    async function submitRequest(event: React.FormEvent<HTMLFormElement>) {
+    async function submitServiceRequest(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
         console.log(request);
         if (request.locationName == '') {
@@ -122,82 +132,50 @@ const RequestData: FC = () => {
             displayNotification(false, 'Invalid assignee!');
             return;
         }
-        const additionalParams = request.additionalParams;
-        try {
-            console.log(request);
-            const data = JSON.stringify({
-                ...request,
-                additionalParams: undefined,
-                expectedTime: request.expectedTime + ':00Z',
-                assignedUsername: request.assignedUsername != '' ? request.assignedUsername : null,
-                EquipmentRequest:
-                    requestType !== 'Medical Equipment' ? undefined : additionalParams,
-                SanitationRequest: requestType !== 'Sanitation' ? undefined : additionalParams,
-                SecurityRequest: requestType !== 'Security' ? undefined : additionalParams,
-                InterpreterRequest: requestType !== 'Interpreter' ? undefined : additionalParams,
-                AudioVisualRequest: requestType !== 'Audio/Visual' ? undefined : additionalParams,
-                FacilitiesRequest: requestType !== 'Facilities' ? undefined : additionalParams,
-                TransportRequest: requestType !== 'Transport' ? undefined : additionalParams,
-            });
-            console.log(data);
-            const res = await axios.post(API_ROUTES.SERVICEREQUEST, data, {
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-            });
 
-            if (res.status === 200) {
-                console.log('Created Service Request:', res.data);
+        try {
+            const result = await createServiceRequest(request, requestType);
+
+            if (!result.success) {
+                throw result.error;
             }
 
-            setRequest({
-                locationName: '',
-                priority: '',
-                expectedTime: '',
-                status: '',
-                description: '',
-                createdUsername: '',
-                assignedUsername: '',
-                additionalParams: {
-                    create: {
-                        languageFrom: '',
-                    },
-                },
-            });
+            console.log('Created Service Request:', result.data);
+            setRequest(defaultRequest);
 
             switch (requestType) {
                 case 'Medical Equipment':
-                    getReqs(API_ROUTES.MEDICALEQUIPMENTREQUEST, setEquipmentRequests);
+                    getServiceRequests(API_ROUTES.MEDICALEQUIPMENTREQUEST, setEquipmentRequests);
                     setJustSubmittedSuccessfully(true);
                     displayNotification(true, 'Request submitted!');
                     return;
                 case 'Sanitation':
-                    getReqs(API_ROUTES.SANITATIONREQUEST, setSanitationRequests);
+                    getServiceRequests(API_ROUTES.SANITATIONREQUEST, setSanitationRequests);
                     setJustSubmittedSuccessfully(true);
                     displayNotification(true, 'Request submitted!');
                     return;
                 case 'Security':
-                    getReqs(API_ROUTES.SECURITYREQUEST, setSecurityRequests);
+                    getServiceRequests(API_ROUTES.SECURITYREQUEST, setSecurityRequests);
                     setJustSubmittedSuccessfully(true);
                     displayNotification(true, 'Request submitted!');
                     return;
                 case 'Interpreter':
-                    getReqs(API_ROUTES.INTERPRETERREQUEST, setInterpreterRequests);
+                    getServiceRequests(API_ROUTES.INTERPRETERREQUEST, setInterpreterRequests);
                     setJustSubmittedSuccessfully(true);
                     displayNotification(true, 'Request submitted!');
                     return;
                 case 'Audio/Visual':
-                    getReqs(API_ROUTES.AUDIOVISUALREQUEST, setAudioVisualRequests);
+                    getServiceRequests(API_ROUTES.AUDIOVISUALREQUEST, setAudioVisualRequests);
                     setJustSubmittedSuccessfully(true);
                     displayNotification(true, 'Request submitted!');
                     return;
                 case 'Facilities':
-                    getReqs(API_ROUTES.FACILITIESREQUEST, setFacilitiesRequests);
+                    getServiceRequests(API_ROUTES.FACILITIESREQUEST, setFacilitiesRequests);
                     setJustSubmittedSuccessfully(true);
                     displayNotification(true, 'Request submitted!');
                     return;
                 case 'Transport':
-                    getReqs(API_ROUTES.TRANSPORTREQUEST, setTransportRequests);
+                    getServiceRequests(API_ROUTES.TRANSPORTREQUEST, setTransportRequests);
                     setJustSubmittedSuccessfully(true);
                     displayNotification(true, 'Request submitted!');
                     return;
@@ -211,43 +189,34 @@ const RequestData: FC = () => {
         }
     }
 
-    async function getReqs(
-        api_route: string,
+    async function getServiceRequests(
+        apiRoute: string,
         setter:
-            | Dispatch<SetStateAction<EquipmentRequest[]>>
-            | Dispatch<SetStateAction<SanitationRequest[]>>
-            | Dispatch<SetStateAction<SecurityRequest[]>>
-            | Dispatch<SetStateAction<InterpreterRequest[]>>
-            | Dispatch<SetStateAction<AudioVisualRequest[]>>
-            | Dispatch<SetStateAction<FacilitiesRequest[]>>
-            | Dispatch<SetStateAction<TransportRequest[]>>
+            | Dispatch<SetStateAction<EquipmentRequestData[]>>
+            | Dispatch<SetStateAction<SanitationRequestData[]>>
+            | Dispatch<SetStateAction<SecurityRequestData[]>>
+            | Dispatch<SetStateAction<InterpreterRequestData[]>>
+            | Dispatch<SetStateAction<AudioVisualRequestData[]>>
+            | Dispatch<SetStateAction<FacilitiesRequestData[]>>
+            | Dispatch<SetStateAction<TransportRequestData[]>>
     ) {
-        await axios
-            .get(api_route, {
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-            })
-            .then((response) => {
-                setter(response.data);
-            });
+        const result = await fetchServiceRequests(apiRoute);
+        if (result.success) {
+            setter(result.data);
+        }
     }
 
     const deleteServiceRequest = async (id: string) => {
-        try {
-            const res = await axios.delete(API_ROUTES.SERVICEREQUEST + '/' + id);
-            if (res.status === 200) {
-                console.log('Deleted Service Request:', res.data);
-            }
-            getReqs(API_ROUTES.MEDICALEQUIPMENTREQUEST, setEquipmentRequests);
-            getReqs(API_ROUTES.SANITATIONREQUEST, setSanitationRequests);
-            getReqs(API_ROUTES.INTERPRETERREQUEST, setInterpreterRequests);
-            getReqs(API_ROUTES.SECURITYREQUEST, setSecurityRequests);
-            getReqs(API_ROUTES.AUDIOVISUALREQUEST, setAudioVisualRequests);
-            getReqs(API_ROUTES.FACILITIESREQUEST, setFacilitiesRequests);
-            getReqs(API_ROUTES.TRANSPORTREQUEST, setTransportRequests);
-        } catch (error) {
-            console.error('Error when submitting service request:', error);
+        const result = await deleteRequest(id);
+        if (result.success) {
+            console.log('Deleted Service Request:', result.data);
+            getServiceRequests(API_ROUTES.MEDICALEQUIPMENTREQUEST, setEquipmentRequests);
+            getServiceRequests(API_ROUTES.SANITATIONREQUEST, setSanitationRequests);
+            getServiceRequests(API_ROUTES.INTERPRETERREQUEST, setInterpreterRequests);
+            getServiceRequests(API_ROUTES.SECURITYREQUEST, setSecurityRequests);
+            getServiceRequests(API_ROUTES.AUDIOVISUALREQUEST, setAudioVisualRequests);
+            getServiceRequests(API_ROUTES.FACILITIESREQUEST, setFacilitiesRequests);
+            getServiceRequests(API_ROUTES.TRANSPORTREQUEST, setTransportRequests);
         }
     };
 
@@ -265,13 +234,13 @@ const RequestData: FC = () => {
     );
 
     useEffect(() => {
-        getReqs(API_ROUTES.MEDICALEQUIPMENTREQUEST, setEquipmentRequests);
-        getReqs(API_ROUTES.SANITATIONREQUEST, setSanitationRequests);
-        getReqs(API_ROUTES.INTERPRETERREQUEST, setInterpreterRequests);
-        getReqs(API_ROUTES.SECURITYREQUEST, setSecurityRequests);
-        getReqs(API_ROUTES.AUDIOVISUALREQUEST, setAudioVisualRequests);
-        getReqs(API_ROUTES.FACILITIESREQUEST, setFacilitiesRequests);
-        getReqs(API_ROUTES.TRANSPORTREQUEST, setTransportRequests);
+        getServiceRequests(API_ROUTES.MEDICALEQUIPMENTREQUEST, setEquipmentRequests);
+        getServiceRequests(API_ROUTES.SANITATIONREQUEST, setSanitationRequests);
+        getServiceRequests(API_ROUTES.INTERPRETERREQUEST, setInterpreterRequests);
+        getServiceRequests(API_ROUTES.SECURITYREQUEST, setSecurityRequests);
+        getServiceRequests(API_ROUTES.AUDIOVISUALREQUEST, setAudioVisualRequests);
+        getServiceRequests(API_ROUTES.FACILITIESREQUEST, setFacilitiesRequests);
+        getServiceRequests(API_ROUTES.TRANSPORTREQUEST, setTransportRequests);
     }, []);
 
     const genericHeader = [
@@ -317,7 +286,7 @@ const RequestData: FC = () => {
                     <Table
                         headers={headers.equipment}
                         onDelete={deleteServiceRequest}
-                        elements={equipmentRequests.map((r: EquipmentRequest) => [
+                        elements={equipmentRequests.map((r: EquipmentRequestData) => [
                             ...genericStringify(r.request),
                             r.equipment,
                             r.reservationDuration > 60 && r.reservationDuration % 60 != 0
@@ -333,7 +302,7 @@ const RequestData: FC = () => {
                     <Table
                         headers={headers.security}
                         onDelete={deleteServiceRequest}
-                        elements={securityRequests.map((r: SecurityRequest) => [
+                        elements={securityRequests.map((r: SecurityRequestData) => [
                             ...genericStringify(r.request),
                             r.threatLevel,
                             r.threatType,
@@ -345,7 +314,7 @@ const RequestData: FC = () => {
                     <Table
                         headers={headers.sanitation}
                         onDelete={deleteServiceRequest}
-                        elements={sanitationRequests.map((r: SanitationRequest) => [
+                        elements={sanitationRequests.map((r: SanitationRequestData) => [
                             ...genericStringify(r.request),
                             r.hazardLevel,
                             r.hazardType,
@@ -357,7 +326,7 @@ const RequestData: FC = () => {
                     <Table
                         headers={headers.interpreter}
                         onDelete={deleteServiceRequest}
-                        elements={interpreterRequests.map((r: InterpreterRequest) => [
+                        elements={interpreterRequests.map((r: InterpreterRequestData) => [
                             ...genericStringify(r.request),
                             r.languageFrom,
                         ])}
@@ -368,7 +337,7 @@ const RequestData: FC = () => {
                     <Table
                         headers={headers.audiovisual}
                         onDelete={deleteServiceRequest}
-                        elements={audioVisualRequests.map((r: AudioVisualRequest) => [
+                        elements={audioVisualRequests.map((r: AudioVisualRequestData) => [
                             ...genericStringify(r.request),
                             r.placeholder1,
                         ])}
@@ -379,7 +348,7 @@ const RequestData: FC = () => {
                     <Table
                         headers={headers.facilities}
                         onDelete={deleteServiceRequest}
-                        elements={facilitiesRequests.map((r: FacilitiesRequest) => [
+                        elements={facilitiesRequests.map((r: FacilitiesRequestData) => [
                             ...genericStringify(r.request),
                             r.placeholder2,
                         ])}
@@ -390,7 +359,7 @@ const RequestData: FC = () => {
                     <Table
                         headers={headers.transport}
                         onDelete={deleteServiceRequest}
-                        elements={transportRequests.map((r: TransportRequest) => [
+                        elements={transportRequests.map((r: TransportRequestData) => [
                             ...genericStringify(r.request),
                             r.placeholder3,
                         ])}
@@ -427,7 +396,7 @@ const RequestData: FC = () => {
                 setRequest={setRequest}
                 requestType={requestType}
                 setRequestType={setRequestType}
-                onSubmit={submitRequest}
+                onSubmit={submitServiceRequest}
                 visible={[showingForm, setShowingForm]}
                 justSubmittedSuccessfully={justSubmittedSuccessfully}
                 setJustSubmittedSuccessfully={setJustSubmittedSuccessfully}
