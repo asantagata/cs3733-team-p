@@ -50,4 +50,14 @@ router.get('/export', async function (req: Request, res: Response) {
     }
 });
 
+router.get('/export/edge', async function (req: Request, res: Response) {
+    try {
+        const data = await prismaClient.edge.findMany();
+        res.status(200).json(data); // send raw JSON
+    } catch (error) {
+        console.error('Export Error:', error);
+        res.status(500).json({ error: 'Failed to export data' });
+    }
+});
+
 export default router;
