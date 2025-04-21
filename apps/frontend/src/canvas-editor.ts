@@ -83,7 +83,8 @@ export function drawAllOnCanvas(
 export const setNodesAndEdges = async (
     floor: string,
     setNodes: (n: Node[]) => void,
-    setEdges: (e: Edge[]) => void
+    setEdges: (e: Edge[]) => void,
+    setTotalNodes: (n: number) => void
 ) => {
     // In the future, adding floor into the search algo requires changing param '-1'
     console.log('got new floor ' + floor);
@@ -97,6 +98,19 @@ export const setNodesAndEdges = async (
             console.log(response.data);
             setNodes(response.data.nodes);
             setEdges(response.data.edges.filter((e: Edge) => e.floor != undefined));
+        });
+    await axios
+        .get(`${API_ROUTES.DIRECTORYCSV}/export`, {
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        })
+        .then((response) => {
+            const nodeData = response.data;
+            //const edgeData = response.data.edges;
+            const totalNodes = nodeData.length;
+            setTotalNodes(totalNodes);
+            console.log('Total nodes: ' + totalNodes);
         });
 };
 

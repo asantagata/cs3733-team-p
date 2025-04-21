@@ -39,6 +39,7 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
     const [displayedRoute, setDisplayedRoute] = useState<Node[]>([]);
     const [nodes, setNodes] = useState<Node[]>([]);
     const [edges, setEdges] = useState<Edge[]>([]);
+    const [totalNodes, setTotalNodes] = useState<number>(0);
 
     const resolution = 2;
     const nodeScalingDullingFactor = 5;
@@ -74,7 +75,7 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
         }
 
         setSelectedNode(null);
-        setNodesAndEdges(floor, setNodes, setEdges);
+        setNodesAndEdges(floor, setNodes, setEdges, setTotalNodes);
     }, [floor]);
 
     // EDITOR PAGE: when nodes or edges are updated, update canvas
@@ -168,19 +169,23 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
         const y = (event.clientY - rect.top) * scaleY;
 
         if (addNode) {
-            const newId = Math.max(0, ...nodes.map((n) => n.node_id)) + 1;
+            // const newId = Math.max(0, ...nodes.map((n) => n.node_id)) + 1;
+            const newId = totalNodes + 1;
+
+            console.log('id ne === ' + newId);
             const newNode: Node = {
                 node_id: newId,
-                building: floor.includes('PP') ? 'Patriot Place' : 'Chestnut Hill',
-                floor: floor,
-                xCoord: x,
-                yCoord: y,
+                building: floor.includes('PP') ? 'PP' : 'CH',
+                floor: floor.substring(3),
+                xCoord: Math.round(x),
+                yCoord: Math.round(y),
                 name: '',
                 type: 'yyy',
                 isDirectory: false,
             };
 
             setNodes([...nodes, newNode]);
+            setTotalNodes(totalNodes + 1);
             setSelectedNode(newNode);
             setMovingNode(false);
             setAddNode(false);

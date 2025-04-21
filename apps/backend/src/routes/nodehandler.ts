@@ -111,7 +111,7 @@ router.post('/editor/:floor/:building/nodes', async (req: Request, res: Response
 });
 
 // Replace edges
-router.post('/editor/:floor/edges', async (req: Request, res: Response) => {
+router.post('/editor/:floor/:building/edges', async (req: Request, res: Response) => {
     const floor: string = req.params.floor;
     const building = decodeURIComponent(req.params.building);
     const edges: Edge[] = req.body;
