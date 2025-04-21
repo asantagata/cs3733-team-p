@@ -39,7 +39,7 @@ const Route: FC<Props> = ({ apiClient, origin, destination, routeOptions }) => {
 
     if (!route) return null;
 
-    console.log(route.legs[0].steps);
+    //console.log(route.legs[0].steps);
     // With only two waypoints, our route will have a single leg.
     // We now want to create a visualization for the steps in that leg.
     const routeSteps: any[] = route.legs[0].steps;
