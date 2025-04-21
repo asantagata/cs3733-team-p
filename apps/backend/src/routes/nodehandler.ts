@@ -81,4 +81,55 @@ router.get('/directory', async function (req: Request, res: Response) {
     }
 });
 
+// Replace nodes
+router.post('/editor/:floor/:building/nodes', async (req: Request, res: Response) => {
+    const floor = req.params.floor;
+    const building = decodeURIComponent(req.params.building);
+    const nodes: Node[] = req.body;
+
+    try {
+        // clear edges too
+        // await prismaClient.edge.deleteMany({
+        //     where: {
+        //         floor: floor,
+        //         building: building,
+        //     },
+        // });
+        await prismaClient.node.deleteMany({
+            where: {
+                floor: floor,
+                building: building,
+            },
+        });
+        await prismaClient.node.createMany({ data: nodes });
+
+        res.status(200).send({ message: 'Nodes updated successfully' });
+    } catch (error) {
+        console.error('Error updating nodes:', error);
+        res.status(500).json({ error: 'Failed to update nodes' });
+    }
+});
+
+// Replace edges
+router.post('/editor/:floor/:building/edges', async (req: Request, res: Response) => {
+    const floor: string = req.params.floor;
+    const building = decodeURIComponent(req.params.building);
+    const edges: Edge[] = req.body;
+
+    try {
+        await prismaClient.edge.deleteMany({
+            where: {
+                floor: floor,
+                building: building,
+            },
+        });
+        await prismaClient.edge.createMany({ data: edges });
+
+        res.status(200).send({ message: 'Edges updated successfully' });
+    } catch (error) {
+        console.error('Error updating edges:', error);
+        res.status(500).json({ error: 'Failed to update edges' });
+    }
+});
+
 export default router;
