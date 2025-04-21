@@ -8,9 +8,10 @@ import FloorPlanCH1 from '../assets/svgs/CH-1.svg';
 import { Node, Edge } from 'common/src/nodes.ts';
 
 import { drawPathOnCanvas, drawFloorPlanOnly, setPath } from  '../canvas-routing.ts';
-import { drawAllOnCanvas, setNodesAndEdges, editorClick } from '../canvas-editor.ts';
+import { drawAllOnCanvas, setNodesAndEdges, editorClick, onMoveClick } from '../canvas-editor.ts';
 
 import { TransformWrapper, TransformComponent } from 'react-zoom-pan-pinch';
+import EditorSidebar from "./EditorSidebar.tsx";
 
 
 interface Props {
@@ -60,12 +61,17 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
         'CH-1': FloorPlanCH1,
     };
 
+    // editor things
+    const [selectedNode, setSelectedNode] = useState<Node | null>(null);
+    const [movingNode, setMovingNode] = useState(false);
+
     // EDITOR PAGE: when floor is changed, retrieve new nodes and edges
     useEffect(() => {
         if (!isEditor) {
             return;
         }
 
+        setSelectedNode(null);
         setNodesAndEdges(floor, setNodes, setEdges);
     }, [floor]);
 
@@ -77,9 +83,9 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
 
         const canvas = canvasRef.current;
         if (canvas) {
-            drawAllOnCanvas(canvas, nodes, edges, floorPlans[floor], zoomState);
+            drawAllOnCanvas(canvas, nodes, edges, floorPlans[floor], zoomState, (selectedNode == null ? null : selectedNode.node_id));
         }
-    }, [nodes, edges, zoomState]);
+    }, [nodes, edges, zoomState, selectedNode]);
 
     // MAP PAGE: when destinationNodeID is changed, retrieve new path
     useEffect(() => {
@@ -130,13 +136,19 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
                         className="h-[calc(100vh-57px)]"
                         onClick={(event) => {
                             if (isEditor) {
-                                editorClick(event, nodes, zoomState)
+                                editorClick(event, nodes, zoomState, selectedNode,
+                                    setSelectedNode, movingNode, setMovingNode, setNodes)
                             }
                         }}
                     ></canvas>
                 </TransformComponent>
             </TransformWrapper>
-            {children}
+            {isEditor
+                ? <EditorSidebar selectedNode={selectedNode == null ? null : nodes.find((x) => x.node_id == selectedNode.node_id)!}
+                                 movingNode={movingNode}
+                                 onMoveClick={() => onMoveClick(setMovingNode)}
+                                 setMovingNode={setMovingNode}/>
+                : children}
         </>
     );
 };
