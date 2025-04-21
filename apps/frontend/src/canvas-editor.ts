@@ -33,6 +33,7 @@ function drawAll(
 
     ctx.strokeStyle = drawingSettings.nodeColor;
     ctx.fillStyle = drawingSettings.nodeColor;
+
     for (const node of nodes) {
         ctx.beginPath();
         ctx.arc(
@@ -144,13 +145,22 @@ export function editorClick(
 
             let selectedNode: Node | null = null;
 
-            const unscaledThreshold = drawingSettings.nodeRadius * zoomState.nodeScaling * 3;
-            const threshold = (unscaledThreshold + unscaledThreshold / zoomState.imageScaling) / 2;
+            const unscaledThreshold = drawingSettings.nodeRadius * zoomState.nodeScaling * 10; // increase this number to change the radius of click threshold
+            const threshold = (unscaledThreshold * 2 + unscaledThreshold / zoomState.imageScaling) / 3;
+            const scaledThreshold = threshold / zoomState.imageScaling
 
             for (const n of nodes) {
-                if (absDiff(x, n.xCoord) < threshold && absDiff(y, n.yCoord) < threshold) {
-                    selectedNode = n;
-                    break;
+                if (absDiff(x, n.xCoord) < scaledThreshold && absDiff(y, n.yCoord) < scaledThreshold) {
+                    if (selectedNode == null) {
+                        selectedNode = n;
+                    } else {
+                        // using manhattan norm for simplicity. worry not.
+                        const oldDist = absDiff(x, selectedNode.xCoord) + absDiff(y, selectedNode.yCoord);
+                        const newDist = absDiff(x, n.xCoord) + absDiff(y, n.yCoord);
+                        if (newDist < oldDist) { // if new closer than old
+                            selectedNode = n;
+                        }
+                    }
                 }
             }
 
@@ -162,3 +172,5 @@ export function editorClick(
 export function onMoveClick(setMovingNode: (b: boolean) => void) {
     setMovingNode(true);
 }
+
+

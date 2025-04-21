@@ -172,15 +172,14 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
             // const newId = Math.max(0, ...nodes.map((n) => n.node_id)) + 1;
             const newId = totalNodes + 1;
 
-            console.log('id ne === ' + newId);
             const newNode: Node = {
                 node_id: newId,
                 building: floor.includes('PP') ? 'PP' : 'CH',
                 floor: floor.substring(3),
-                xCoord: Math.round(x),
-                yCoord: Math.round(y),
+                xCoord: x,
+                yCoord: y,
                 name: '',
-                type: 'yyy',
+                type: 'HALL',
                 isDirectory: false,
             };
 
@@ -210,7 +209,7 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
     return (
         <>
             {isEditor && (
-                <div className="flex justify-end gap-4 items-start p-4">
+                <div className="flex justify-end gap-2 items-start p-2 bg-white rounded-2xl m-2 z-10 fixed shadow-sm left-0 top-[calc(4em+56px)]">
                     <Button
                         variant={addNode ? 'destructive' : 'regular'}
                         onClick={() => setAddNode(!addNode)}
