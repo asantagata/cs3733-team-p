@@ -374,6 +374,7 @@ const RequestData: FC = () => {
         <main className="p-10 flex flex-col w-full gap-4">
             <div className="flex justify-between items-center">
                 <Select
+                    className="w-70"
                     selected={displayedTypeOption}
                     setSelected={(option) => {
                         setDisplayedTypeOption(option);
