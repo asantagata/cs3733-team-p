@@ -67,6 +67,40 @@ const Map: FC = () => {
     const [canvasDestinationNodeID, setCanvasDestinationNodeID] = useState<number>(-1);
     const elevator20PP1NodeID = -2;
     const [selectedDepartment, setSelectedDepartment] = useState<Node | null>(null);
+    const [displayedPath, setDisplayedPath] = useState<string[]>([]);
+
+    const setDirections = (path: Node[]) => {
+        if (path.length == 0) {
+            return;
+        }
+        const newPath: Node[] = path.filter((x) => x.name != "");
+        const directions: string[] = [];
+        if (newPath[0].floor == '1') {
+            directions.push("Arrive at the parking lot.");
+            directions.push("Enter through the " + newPath.find((n) => n.type == 'EXIT')!.name + ".");
+        }
+        else {
+            directions.push("Get off at floor " + floor + ".");
+        }
+
+        for (let i = 1; i < newPath.length; i++) {
+            if (newPath[i].type == 'EXIT') {
+                continue;
+            }
+            if (newPath[i].type == 'DEST') {
+                directions.push("You have arrived at the " + newPath[i].name + ".");
+                break;
+            }
+            if (newPath[i].type == 'ELEV') {
+                directions.push("Board the elevator and go to floor " + floor + ".");
+                break;
+            }
+            directions.push("Proceed to the " + newPath[i].name + ".");
+        }
+
+        setDisplayedPath(directions);
+        console.log(directions);
+    }
 
     function selectLocation(h: Node) {
         console.log(h);
@@ -229,6 +263,7 @@ const Map: FC = () => {
                             destinationNodeID={canvasDestinationNodeID}
                             isEditor={false}
                             floor={canvasFloor}
+                            getPath={setDirections}
                         ></Canvas>
                     </div>
                 </div>
