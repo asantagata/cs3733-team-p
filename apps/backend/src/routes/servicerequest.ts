@@ -8,7 +8,9 @@ router.post('/', async function (req: Request, res: Response) {
     console.log(req.body);
     const serviceRequestAttempt: Prisma.ServiceRequestCreateInput = req.body;
     try {
-        await PrismaClient.serviceRequest.create({ data: serviceRequestAttempt });
+        await PrismaClient.serviceRequest.create({
+            data: serviceRequestAttempt,
+        });
         console.log('Saved service request: ', serviceRequestAttempt);
     } catch (error) {
         console.error(error);

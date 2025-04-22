@@ -4,6 +4,7 @@ import BreadthFirstSearch from 'common/src/breadthfirst.ts';
 import AdjacencyList from './adjacencylist.ts';
 import AllNodesAndEdges from './allnodesandedges.ts';
 import prismaClient from '../bin/prisma-client.ts';
+import DepthFirstSearchStart from "common/src/depthfirst.ts";
 
 const router: Router = express.Router();
 
@@ -59,9 +60,55 @@ router.get('/:method/:floor/:startid/:endid', async function (req: Request, res:
         } else if (method === 'editor') {
             const [nodes, edges, nNodes, nEdges] = await AllNodesAndEdges(floor);
             res.status(200).send(
-                JSON.stringify({ nodes: nodes, edges: edges, nNodes: nNodes, nEdges: nEdges })
+                JSON.stringify({
+                    nodes: nodes,
+                    edges: edges,
+                    nNodes: nNodes,
+                    nEdges: nEdges,
+                })
             );
-        } else {
+        }
+        else if(method === "depthfirst"){
+            const adjList = new AdjacencyList(nodes, edges);
+
+            let startNode: Node | null = null;
+            let endNode: Node | null = null;
+
+            if (endID >= 0) {
+                endNode = nodes.find((x) => x.node_id == endID)!;
+                if (endNode.floor == '1') {
+                    startNode = nodes.find(
+                        (n) =>
+                            n.floor == endNode!.floor &&
+                            n.building == endNode!.building &&
+                            n.type == 'INIT'
+                    )!;
+                } else {
+                    startNode = nodes.find(
+                        (n) =>
+                            n.floor == endNode!.floor &&
+                            n.building == endNode!.building &&
+                            n.type == 'ELEV'
+                    )!;
+                }
+            } else if (endID == -2) {
+                startNode = nodes.find(
+                    (n) => n.floor == '1' && n.building == 'PP' && n.type == 'INIT'
+                )!;
+                endNode = nodes.find(
+                    (n) => n.floor == '1' && n.building == 'PP' && n.type == 'ELEV'
+                )!;
+            }
+
+            console.log(startNode);
+            console.log(endNode);
+            //console.log(nodes);
+
+            const path: Node[] = DepthFirstSearchStart(startNode!, endNode!, adjList);
+
+            res.status(200).send(JSON.stringify(path));
+        }
+        else {
             res.status(422).send();
         }
     } catch (error) {

@@ -1,10 +1,10 @@
-import express, { Router, Request, Response } from 'express';
-import { Prisma } from 'database';
-import PrismaClient from '../bin/prisma-client';
+import express, { Router, Request, Response } from "express";
+import { Prisma } from "database";
+import PrismaClient from "../bin/prisma-client";
 
 const router: Router = express.Router();
 
-router.post('/', async function (req: Request, res: Response) {
+router.post("/", async function (req: Request, res: Response) {
     const serviceRequestAttempt: Prisma.ServiceRequestCreateInput = req.body;
 
     try {
@@ -20,7 +20,7 @@ router.post('/', async function (req: Request, res: Response) {
     }
 });
 
-router.get('/', async function (req: Request, res: Response) {
+router.get("/", async function (req: Request, res: Response) {
     try {
         const data = await PrismaClient.facilitiesRequest.findMany({
             include: {

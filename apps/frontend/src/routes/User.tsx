@@ -4,8 +4,15 @@ import { useAuth } from '../components/AuthContext.tsx';
 import Button from '../components/Button.tsx';
 import H from '../components/H.tsx';
 import Card from '../components/Card.tsx';
+import Select, {SelectOption} from "../components/Select.tsx";
+import {useState} from 'react';
 
-const User: FC = () => {
+interface Props {
+    method: string;
+}
+
+
+const User: React.FC<Props> = ({method}) => {
     const navigate = useNavigate();
 
     const { user, logout } = useAuth();
@@ -13,6 +20,15 @@ const User: FC = () => {
         logout();
         navigate('/');
     };
+
+
+    const displayTypeOptions: SelectOption<string>[] = [
+        { label: 'Breadth-First Search', value: 'breadthfirst' },
+        { label: 'Depth-First Search', value: 'depthfirst' },
+    ];
+    const [displayedTypeOption, setDisplayedTypeOption] = useState<SelectOption<string>>(
+        displayTypeOptions[0]
+    );
 
     return (
         <main>
@@ -36,6 +52,14 @@ const User: FC = () => {
                                 text='Edit nodes'
                                 className='ml-1 mt-1' />
                         </Link>
+                        <Select
+                            className="w-70"
+                            selected={displayedTypeOption}
+                            setSelected={(option) => {
+                                setDisplayedTypeOption(option);
+                            }}
+                            options={displayTypeOptions}
+                        />
                     </div>
                 } />
                 <Button

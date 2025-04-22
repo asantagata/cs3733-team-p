@@ -1,29 +1,20 @@
-/*
+import {Node} from './nodes.ts'
+import AdjacencyList from '../../../apps/backend/src/routes/adjacencylist.ts';
 
-THIS CODE FUNCTIONS!!! IT ISN'T HOOKED UP TO ANYTHING BUT IT WORKS!!!
+function DepthFirstSearchStart(startNode: Node, endNode: Node, adjList: AdjacencyList):Node[] {
 
-----------------------------------------------------------------------
+    function DFS(curNode: Node, endNode: Node, visited: Node[], path: Node[]): Node[] {
+        const empty: Node[] = [];
 
-import { nodes, edges, Node, Edge } from './breadthfirst.ts'
-
-function DepthFirstSearchStart(startId: number, endId: number, nodes: Node[], edges: Edge[]) {
-
-    interface Connection {
-        connected: Node[];
-    }
-
-    function DFS(curId: number, endId: number, adjList: Connection[], visited: number[], path: number[]): number[] {
-        const empty: number[] = [];
-
-        if (curId === endId) {
-            visited.push(curId);
-            return [...path, curId];
+        if (curNode.node_id === endNode.node_id) {
+            visited.push(curNode);
+            return [...path, curNode];
         }
 
-        if (!visited.includes(curId)) {
-            visited.push(curId);
-            for (let i = 0; i < adjList[curId].connected.length; i++) {
-                let newPath = DFS(adjList[curId].connected[i].id, endId, adjList, visited, [...path, curId])
+        if (!visited.includes(curNode)) {
+            visited.push(curNode);
+            for (let i = 0; i < adjList.connections.get(curNode)!.length; i++) {
+                let newPath = DFS(adjList.connections.get(curNode)![i], endNode, visited, [...path, curNode])
                 if (newPath.length != 0) {
                     return newPath;
                 }
@@ -33,32 +24,18 @@ function DepthFirstSearchStart(startId: number, endId: number, nodes: Node[], ed
     }
 
 
-    if (startId === endId) {
-        return [nodes[startId]];
+    if (startNode === endNode) {
+        return [startNode];
     }
 
-    let adjList: Connection[] = new Array<Connection>(nodes.length)
-    for (let i = 0; i < nodes.length; i++) {
-        adjList[i] = {connected: []}
-    }
+    let visited: Node[] = [];
+    let path: Node[] = [];
 
-
-
-    for (let i = 0; i < edges.length; i++) {
-        let node1 = edges[i].node1;
-        let node2 = edges[i].node2;
-        adjList[node1.id].connected.push(node2);
-        adjList[node2.id].connected.push(node1);
-    }
-
-    let visited: number[] = [];
-    let path: number[] = [];
-
-    return DFS(startId, endId, adjList, visited, path).map((i) => nodes[i]);
+    return DFS(startNode, endNode, visited, path);
 
 
 }
 
 export default DepthFirstSearchStart;
 
- */
+
