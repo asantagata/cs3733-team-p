@@ -3,6 +3,17 @@ import {API_ROUTES} from "common/src/constants.ts";
 import axios from 'axios';
 import {ZoomState} from './components/Canvas.tsx';
 
+import { BuildingFloorAbbr } from './routes/Map.tsx';
+
+export const nodeTypes = [
+    {value: 'HALL', label: 'Hallway', unique: false, color: '#2b7fff', tailwindColor: 'accent-400'},
+    {value: 'DEST', label: 'Destination', unique: false, color: '#05df72', tailwindColor: 'green-400'},
+    {value: 'ELEV', label: 'Elevator', unique: true, color: '#90a1b9', tailwindColor: 'slate-400'},
+    {value: 'PKLT', label: 'Parking Lot', unique: false, color: '#2b7fff', tailwindColor: 'accent-400'},
+    {value: 'INIT', label: 'Dropoff Point', unique: true, color: '#00d5be', tailwindColor: 'cyan-400'},
+    {value: 'EXIT', label: 'Entrance', unique: false, color: '#ff6467', tailwindColor: 'red-400'},
+]
+
 export const drawingSettings = {
     nodeColor: '#2b7fff',
     edgeColor: '#72a4ed',
@@ -21,7 +32,6 @@ const startNodeIDs = {
 }
 
 let animationFrame : number | null = null;
-
 function drawPath(myRoute: Node[], ctx: CanvasRenderingContext2D, zoomState: ZoomState) {
     drawingSettings.gradOffset += 0.01;
 
@@ -43,6 +53,10 @@ function drawPath(myRoute: Node[], ctx: CanvasRenderingContext2D, zoomState: Zoo
     }
 
     if (myRoute.length > 0) {
+        ctx.lineWidth = drawingSettings.edgeWidth * zoomState.nodeScaling;
+        ctx.strokeStyle = drawingSettings.edgeColor;
+        ctx.beginPath();
+        ctx.moveTo(myRoute[0].xCoord * zoomState.imageScaling, myRoute[0].yCoord * zoomState.imageScaling);
         for (let i = 1; i < myRoute.length; i++) {
             // draw edges
             const x1 = myRoute[i-1].xCoord * zoomState.imageScaling
@@ -81,8 +95,6 @@ function drawPath(myRoute: Node[], ctx: CanvasRenderingContext2D, zoomState: Zoo
             2 * Math.PI
         )
         ctx.stroke();
-
-
     }
 }
 
@@ -122,13 +134,13 @@ export function drawFloorPlanOnly(canvas: HTMLCanvasElement, floorPlan: string, 
     }
 }
 
-export const setPath = async (floor: 'PP-1' | 'PP-3' | 'PP-4' | 'CH-1',
+export const setPath = async (floor: BuildingFloorAbbr,
                               destinationNodeID: number,
                               setDisplayedRoute: ((n: Node[]) => void)) => {
 
     await axios
         .get(
-            `${API_ROUTES.NODEHANDLER}/breadthfirst/-1/${startNodeIDs[floor]}/${destinationNodeID}`,
+            `${API_ROUTES.NODEHANDLER}/breadthfirst/-1/-1/${destinationNodeID}`, // CHANGE
             {
                 headers: {
                     'Content-Type': 'application/json',

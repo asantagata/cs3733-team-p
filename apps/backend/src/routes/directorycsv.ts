@@ -19,7 +19,7 @@ router.post('/import', async function (req: Request, res: Response) {
             building: loc.building,
             name: loc.name,
             type: loc.type,
-            isDirectory: loc.isDirectory == 'TRUE',
+            isDirectory: loc.isDirectory.toUpperCase() == 'TRUE',
         }));
 
         // Clear the table before inserting new data

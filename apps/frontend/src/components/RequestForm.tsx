@@ -20,6 +20,7 @@ import {
     FacilitiesRequestParams,
     TransportRequestParams,
 } from '../requests.ts';
+import {ComputeRoutesOptions} from "../routes-api.ts";
 
 interface Node {
     node_id: number;
@@ -60,6 +61,7 @@ const RequestForm: FC<RequestFormProps> = ({
     justSubmittedSuccessfully,
     setJustSubmittedSuccessfully,
 }) => {
+
     const requestTypes: ServiceRequestType[] = [
         'Interpreter',
         'Sanitation',
@@ -128,19 +130,21 @@ const RequestForm: FC<RequestFormProps> = ({
 
     const [audioVisual, setAudioVisual] = useState<AudioVisualRequestParams>({
         create: {
-            placeholder1: '',
+            avequipment: '',
         },
     });
 
     const [facilities, setFacilities] = useState<FacilitiesRequestParams>({
         create: {
-            placeholder2: '',
+            repairtype: '',
+            damagelevel: 0,
         },
     });
 
     const [transport, setTransport] = useState<TransportRequestParams>({
         create: {
-            placeholder3: '',
+            otherlocation: '',
+            transittype: '',
         },
     });
 
@@ -253,7 +257,7 @@ const RequestForm: FC<RequestFormProps> = ({
             setFacilities({
                 create: {
                     ...facilities.create,
-                    [name]: value,
+                    [name]: name === 'damagelevel' ? parseInt(value) : value,
                 },
             });
         }
@@ -329,6 +333,7 @@ const RequestForm: FC<RequestFormProps> = ({
                             {requestType == 'Audio/Visual' && <p className={nameSubheading}></p>}
                             {requestType == 'Facilities' && <p className={nameSubheading}></p>}
                             {requestType == 'Transport' && <p className={nameSubheading}></p>}
+
                         </div>
                         <div className="flex flex-col gap-2">
                             <label>Select Location: </label>
@@ -405,10 +410,6 @@ const RequestForm: FC<RequestFormProps> = ({
                             checked={needEmployee}
                             onChange={(checked) => {
                                 setNeedEmployee(checked);
-                                setRequest({
-                                    ...request,
-                                    assignedUsername: checked ? 'UNSET' : '',
-                                });
                             }}
                         />
                         {needEmployee && (
@@ -510,33 +511,48 @@ const RequestForm: FC<RequestFormProps> = ({
                         )}
                         {requestType === 'Audio/Visual' && (
                             <div className="flex flex-col gap-2">
-                                <label>Placeholder 1:</label>
+                                <label>A/V Equipment</label>
                                 <Input
-                                    name="placeholder1"
-                                    placeholder="Placeholder 1"
-                                    value={audioVisual.create.placeholder1}
+                                    name="avequipment"
+                                    placeholder="A/V Equipment"
+                                    value={audioVisual.create.avequipment}
                                     onChange={handleChangedSpecificField}
                                 />
                             </div>
                         )}
                         {requestType === 'Facilities' && (
                             <div className="flex flex-col gap-2">
-                                <label>Placeholder 2:</label>
+                                <label>Repair Type:</label>
                                 <Input
-                                    name="placeholder2"
-                                    placeholder="Placeholder 2"
-                                    value={facilities.create.placeholder2}
+                                    name="repairtype"
+                                    placeholder="Repair Type"
+                                    value={facilities.create.repairtype}
                                     onChange={handleChangedSpecificField}
+                                />
+                                <label>Damage Level</label>
+                                <NumberInput
+                                    name="damagelevel"
+                                    value={facilities.create.damagelevel}
+                                    onChange={handleChangedSpecificField}
+                                    min={0}
+                                    step={1}
                                 />
                             </div>
                         )}
                         {requestType === 'Transport' && (
                             <div className="flex flex-col gap-2">
-                                <label>Placeholder 3:</label>
+                                <label>Other Location:</label>
                                 <Input
-                                    name="placeholder3"
-                                    placeholder="Placeholder 3"
-                                    value={transport.create.placeholder3}
+                                    name="otherlocation"
+                                    placeholder="Other Location"
+                                    value={transport.create.otherlocation}
+                                    onChange={handleChangedSpecificField}
+                                />
+                                <label>Transit Option:</label>
+                                <Input
+                                    name="transittype"
+                                    placeholder="Transit Type"
+                                    value={transport.create.transittype}
                                     onChange={handleChangedSpecificField}
                                 />
                             </div>

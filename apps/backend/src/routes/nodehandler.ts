@@ -9,7 +9,7 @@ const router: Router = express.Router();
 
 router.get('/:method/:floor/:startid/:endid', async function (req: Request, res: Response) {
     const floor: string = String(req.params.floor);
-    const startID: number = Number(req.params.startid);
+    const startID: number = Number(req.params.startid); // always -1 rn
     const endID: number = Number(req.params.endid);
     const method: string = String(req.params.method);
 
@@ -20,20 +20,47 @@ router.get('/:method/:floor/:startid/:endid', async function (req: Request, res:
         if (method === 'breadthfirst') {
             const adjList = new AdjacencyList(nodes, edges);
 
-            console.log(nodes.find((x) => x.node_id == startID)!);
-            console.log(nodes.find((x) => x.node_id == endID)!);
-            console.log(nodes);
+            let startNode: Node | null = null;
+            let endNode: Node | null = null;
 
-            const path: Node[] = BreadthFirstSearch(
-                nodes.find((x) => x.node_id == startID)!,
-                nodes.find((x) => x.node_id == endID)!,
-                adjList
-            );
+            if (endID >= 0) {
+                endNode = nodes.find((x) => x.node_id == endID)!;
+                if (endNode.floor == '1') {
+                    startNode = nodes.find(
+                        (n) =>
+                            n.floor == endNode!.floor &&
+                            n.building == endNode!.building &&
+                            n.type == 'INIT'
+                    )!;
+                } else {
+                    startNode = nodes.find(
+                        (n) =>
+                            n.floor == endNode!.floor &&
+                            n.building == endNode!.building &&
+                            n.type == 'ELEV'
+                    )!;
+                }
+            } else if (endID == -2) {
+                startNode = nodes.find(
+                    (n) => n.floor == '1' && n.building == 'PP' && n.type == 'INIT'
+                )!;
+                endNode = nodes.find(
+                    (n) => n.floor == '1' && n.building == 'PP' && n.type == 'ELEV'
+                )!;
+            }
+
+            console.log(startNode);
+            console.log(endNode);
+            //console.log(nodes);
+
+            const path: Node[] = BreadthFirstSearch(startNode!, endNode!, adjList);
 
             res.status(200).send(JSON.stringify(path));
         } else if (method === 'editor') {
-            const [nodes, edges] = await AllNodesAndEdges(floor);
-            res.status(200).send(JSON.stringify({ nodes: nodes, edges: edges }));
+            const [nodes, edges, nNodes, nEdges] = await AllNodesAndEdges(floor);
+            res.status(200).send(
+                JSON.stringify({ nodes: nodes, edges: edges, nNodes: nNodes, nEdges: nEdges })
+            );
         } else {
             res.status(422).send();
         }

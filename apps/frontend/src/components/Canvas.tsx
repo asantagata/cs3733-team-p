@@ -1,10 +1,5 @@
 import React, { useRef, useState, useEffect } from 'react';
 
-import FloorPlanPP1 from '../assets/svgs/PP-1.svg';
-import FloorPlanPP3 from '../assets/svgs/PP-3.svg';
-import FloorPlanPP4 from '../assets/svgs/PP-4.svg';
-import FloorPlanCH1 from '../assets/svgs/CH-1.svg';
-
 import { Node, Edge } from 'common/src/nodes.ts';
 
 import { drawPathOnCanvas, drawFloorPlanOnly, setPath } from '../canvas-routing.ts';
@@ -15,10 +10,12 @@ import EditorSidebar from './EditorSidebar.tsx';
 import Button from './Button.tsx';
 import { API_ROUTES } from 'common/src/constants.ts';
 
+import { BuildingFloorAbbr, buildingFloors } from '../routes/Map.tsx';
+
 interface Props {
     isEditor: boolean;
     destinationNodeID?: number;
-    floor: 'PP-1' | 'PP-3' | 'PP-4' | 'CH-1';
+    floor: BuildingFloorAbbr;
     children?: React.ReactNode;
 }
 
@@ -40,6 +37,7 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
     const [nodes, setNodes] = useState<Node[]>([]);
     const [edges, setEdges] = useState<Edge[]>([]);
     const [totalNodes, setTotalNodes] = useState<number>(0);
+    const [totalEdges, setTotalEdges] = useState<number>(0);
 
     const resolution = 2;
     const nodeScalingDullingFactor = 5;
@@ -55,17 +53,12 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
         y: 0,
     });
 
-    const floorPlans = {
-        'PP-1': FloorPlanPP1,
-        'PP-3': FloorPlanPP3,
-        'PP-4': FloorPlanPP4,
-        'CH-1': FloorPlanCH1,
-    };
 
     // editor things
     const [selectedNode, setSelectedNode] = useState<Node | null>(null);
     const [movingNode, setMovingNode] = useState(false);
     const [addNode, setAddNode] = useState(false);
+    const [connectingNode, setConnectingNode] = useState(false);
     const [isDirty, setIsDirty] = useState(false);
 
     // EDITOR PAGE: when floor is changed, retrieve new nodes and edges
@@ -75,7 +68,7 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
         }
 
         setSelectedNode(null);
-        setNodesAndEdges(floor, setNodes, setEdges, setTotalNodes);
+        setNodesAndEdges(floor, setNodes, setEdges, setTotalNodes, setTotalEdges);
     }, [floor]);
 
     // EDITOR PAGE: when nodes or edges are updated, update canvas
@@ -90,7 +83,7 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
                 canvas,
                 nodes,
                 edges,
-                floorPlans[floor],
+                buildingFloors.find((x) => x.abbr == floor)!.svg,
                 zoomState,
                 selectedNode == null ? null : selectedNode.node_id
             );
@@ -106,7 +99,7 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
         if (destinationNodeID == -1) {
             const canvas = canvasRef.current;
             if (canvas) {
-                drawFloorPlanOnly(canvas, floorPlans[floor], zoomState);
+                drawFloorPlanOnly(canvas, buildingFloors.find((x) => x.abbr == floor)!.svg, zoomState);
             }
             return;
         }
@@ -121,11 +114,12 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
         }
         const canvas = canvasRef.current;
         if (canvas) {
-            drawPathOnCanvas(canvas, displayedRoute, floorPlans[floor], zoomState);
+            drawPathOnCanvas(canvas, displayedRoute, buildingFloors.find((x) => x.abbr == floor)!.svg, zoomState);
         }
     }, [displayedRoute, zoomState]);
 
     const handleSubmitChanges = async () => {
+        console.log(nodes, edges);
         try {
             const [buildingStr, floorStr] = floor.split('-');
             const encodedBuilding = encodeURIComponent(buildingStr);
@@ -159,7 +153,9 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
     };
 
     const handleCanvasClick = (event: React.MouseEvent<HTMLCanvasElement>) => {
-        if (!canvasRef.current || !isEditor) return;
+        if (!canvasRef.current || !isEditor || blockMouseEvents) return;
+
+        console.log(event)
 
         const rect = canvasRef.current.getBoundingClientRect();
         const scaleX = 650 / rect.width;
@@ -172,17 +168,20 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
             // const newId = Math.max(0, ...nodes.map((n) => n.node_id)) + 1;
             const newId = totalNodes + 1;
 
-            console.log('id ne === ' + newId);
+            const selectedBF = buildingFloors.find((x) => x.abbr == floor)!
+
             const newNode: Node = {
                 node_id: newId,
-                building: floor.includes('PP') ? 'PP' : 'CH',
-                floor: floor.substring(3),
-                xCoord: Math.round(x),
-                yCoord: Math.round(y),
+                building: selectedBF.buildingAbbr,
+                floor: selectedBF.floor,
+                xCoord: x,
+                yCoord: y,
                 name: '',
-                type: 'yyy',
+                type: 'HALL',
                 isDirectory: false,
             };
+
+            console.log(newNode);
 
             setNodes([...nodes, newNode]);
             setTotalNodes(totalNodes + 1);
@@ -191,7 +190,7 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
             setAddNode(false);
             setIsDirty(true);
 
-            console.log(newNode);
+
         } else {
             editorClick(
                 event,
@@ -201,16 +200,26 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
                 setSelectedNode,
                 movingNode,
                 setMovingNode,
-                setNodes
+                setNodes,
+                connectingNode,
+                setConnectingNode,
+                edges,
+                setEdges,
+                totalEdges,
+                setTotalEdges,
+                buildingFloors.find((x) => x.abbr == floor)!.buildingAbbr,
+                buildingFloors.find((x) => x.abbr == floor)!.floor,
             );
             setIsDirty(true);
         }
     };
 
+    const [blockMouseEvents, setBlockMouseEvents] = useState(false);
+
     return (
         <>
             {isEditor && (
-                <div className="flex justify-end gap-4 items-start p-4">
+                <div className="flex justify-end gap-2 items-start p-2 bg-white rounded-2xl m-4 z-10 fixed shadow-sm left-0 top-[calc(4em+56px)]">
                     <Button
                         variant={addNode ? 'destructive' : 'regular'}
                         onClick={() => setAddNode(!addNode)}
@@ -238,8 +247,14 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
                             nodeScalingDullingFactor,
                     });
                 }}
+                onPanning={(e) => {
+                    setBlockMouseEvents(true);
+                }}
                 onPanningStop={(e) => {
                     setPanState({ x: e.state.positionX, y: e.state.positionY });
+                    window.setTimeout(() => {
+                        setBlockMouseEvents(false);
+                    }, 50)
                 }}
             >
                 <TransformComponent>
@@ -281,6 +296,8 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
                     edges={edges}
                     setEdges={setEdges}
                     setSelectedNode={setSelectedNode}
+                    connectingNode={connectingNode}
+                    setConnectingNode={setConnectingNode}
                 />
             ) : (
                 children

@@ -1,6 +1,6 @@
 import { Edge, Node } from 'common/src/nodes.ts';
 import { ZoomState } from './components/Canvas.tsx';
-import { drawingSettings } from './canvas-routing.ts';
+import { drawingSettings, nodeTypes } from './canvas-routing.ts';
 import { API_ROUTES } from 'common/src/constants.ts';
 import axios from 'axios';
 
@@ -31,9 +31,12 @@ function drawAll(
         ctx.stroke();
     }
 
-    ctx.strokeStyle = drawingSettings.nodeColor;
-    ctx.fillStyle = drawingSettings.nodeColor;
     for (const node of nodes) {
+        const color = nodeTypes.find((x) => x.value == node.type)!.color;
+
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+
         ctx.beginPath();
         ctx.arc(
             node.xCoord * zoomState.imageScaling,
@@ -48,6 +51,11 @@ function drawAll(
 
     if (selectedNodeID != null) {
         const selectedNode = nodes.find((x) => x.node_id == selectedNodeID);
+        const color = nodeTypes.find((x) => x.value == selectedNode!.type)!.color;
+
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+
         ctx.beginPath();
         ctx.arc(
             selectedNode!.xCoord * zoomState.imageScaling,
@@ -84,7 +92,8 @@ export const setNodesAndEdges = async (
     floor: string,
     setNodes: (n: Node[]) => void,
     setEdges: (e: Edge[]) => void,
-    setTotalNodes: (n: number) => void
+    setTotalNodes: (n: number) => void,
+    setTotalEdges: (n: number) => void
 ) => {
     // In the future, adding floor into the search algo requires changing param '-1'
     console.log('got new floor ' + floor);
@@ -98,19 +107,8 @@ export const setNodesAndEdges = async (
             console.log(response.data);
             setNodes(response.data.nodes);
             setEdges(response.data.edges.filter((e: Edge) => e.floor != undefined));
-        });
-    await axios
-        .get(`${API_ROUTES.DIRECTORYCSV}/export`, {
-            headers: {
-                'Content-Type': 'application/json',
-            },
-        })
-        .then((response) => {
-            const nodeData = response.data;
-            //const edgeData = response.data.edges;
-            const totalNodes = nodeData.length;
-            setTotalNodes(totalNodes);
-            console.log('Total nodes: ' + totalNodes);
+            setTotalNodes(response.data.nNodes);
+            setTotalEdges(response.data.nEdges);
         });
 };
 
@@ -122,7 +120,15 @@ export function editorClick(
     setSelectedNode: (n: Node | null) => void,
     movingNode: boolean,
     setMovingNode: (b: boolean) => void,
-    setNodes: (n: Node[]) => void
+    setNodes: (n: Node[]) => void,
+    connectingNode: boolean,
+    setConnectingNode: (b: boolean) => void,
+    edges: Edge[],
+    setEdges: (e: Edge[]) => void,
+    totalEdges: number,
+    setTotalEdges: (n: number) => void,
+    building: string,
+    floor: string
 ) {
     if (event.target instanceof HTMLElement) {
         const element: HTMLElement = event.target;
@@ -142,19 +148,71 @@ export function editorClick(
         } else {
             const absDiff = (a: number, b: number) => Math.abs(a - b);
 
-            let selectedNode: Node | null = null;
+            let newSelectedNode: Node | null = null;
 
-            const unscaledThreshold = drawingSettings.nodeRadius * zoomState.nodeScaling * 3;
-            const threshold = (unscaledThreshold + unscaledThreshold / zoomState.imageScaling) / 2;
+            const unscaledThreshold = drawingSettings.nodeRadius * zoomState.nodeScaling * 10; // increase this number to change the radius of click threshold
+            const threshold =
+                (unscaledThreshold * 2 + unscaledThreshold / zoomState.imageScaling) / 3;
+            const scaledThreshold = threshold / zoomState.imageScaling;
 
             for (const n of nodes) {
-                if (absDiff(x, n.xCoord) < threshold && absDiff(y, n.yCoord) < threshold) {
-                    selectedNode = n;
-                    break;
+                if (
+                    absDiff(x, n.xCoord) < scaledThreshold &&
+                    absDiff(y, n.yCoord) < scaledThreshold
+                ) {
+                    if (newSelectedNode == null) {
+                        newSelectedNode = n;
+                    } else {
+                        // using manhattan norm for simplicity. worry not.
+                        const oldDist =
+                            absDiff(x, newSelectedNode.xCoord) + absDiff(y, newSelectedNode.yCoord);
+                        const newDist = absDiff(x, n.xCoord) + absDiff(y, n.yCoord);
+                        if (newDist < oldDist) {
+                            // if new closer than old
+                            newSelectedNode = n;
+                        }
+                    }
                 }
             }
 
-            setSelectedNode(selectedNode);
+            console.log(newSelectedNode);
+
+            if (connectingNode && newSelectedNode == null) {
+                setConnectingNode(false);
+                return;
+            }
+
+            if (connectingNode && newSelectedNode && selectedNode) {
+                if (newSelectedNode.node_id === selectedNode.node_id) {
+                    alert('Cannot create an edge between a node and itself.');
+                    setConnectingNode(false);
+                    return;
+                }
+                if (
+                    !edges.find(
+                        (x) =>
+                            [x.startNodeID, x.endNodeID].includes(selectedNode.node_id) &&
+                            [x.startNodeID, x.endNodeID].includes(newSelectedNode.node_id)
+                    )
+                ) {
+                    setEdges([
+                        ...edges,
+                        {
+                            edge_id: totalEdges + 1,
+                            floor: floor,
+                            building: building,
+                            startNodeID: selectedNode.node_id,
+                            endNodeID: newSelectedNode.node_id,
+                        },
+                    ]);
+                    setTotalEdges(totalEdges + 1);
+                    //setConnectingNode(false);
+                }
+                setConnectingNode(false);
+                return;
+            }
+
+            setSelectedNode(newSelectedNode);
         }
     }
 }

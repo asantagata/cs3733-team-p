@@ -3,15 +3,16 @@ import Button from './Button';
 import Select, { SelectOption } from './Select';
 import { ComputeRoutesOptions } from '../routes-api.ts';
 import { LocateFixed, Circle, EllipsisVertical, MapPin, SendHorizonal } from 'lucide-react';
+import { BuildingAbbr } from '../routes/Map.tsx';
 
 interface Props {
     userAddress: string;
     setUserAddress: (address: string) => void;
     handleAddressSubmit: () => void;
     getCurrentLocation: () => void;
-    selectedBuilding: SelectOption<string>;
-    setSelectedBuilding: (option: SelectOption<string>) => void;
-    buildingOptions: SelectOption<string>[];
+    selectedBuilding: SelectOption<BuildingAbbr>;
+    setSelectedBuilding: (option: SelectOption<BuildingAbbr>) => void;
+    buildingOptions: SelectOption<BuildingAbbr>[];
     travelMode: SelectOption<ComputeRoutesOptions['travelMode']>;
     setTravelMode: (mode: SelectOption<ComputeRoutesOptions['travelMode']>) => void;
     travelModeOptions: SelectOption<ComputeRoutesOptions['travelMode']>[];
