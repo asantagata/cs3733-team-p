@@ -26,8 +26,8 @@ async function main() {
                 yCoord: 551,
                 floor: '1',
                 building: 'PP',
-                name: 'Parking lot dropoff',
-                type: 'LOT',
+                name: 'Patriot Place parking lot dropoff',
+                type: 'INIT',
                 isDirectory: false,
             },
             {
@@ -37,7 +37,7 @@ async function main() {
                 floor: '1',
                 building: 'PP',
                 name: '',
-                type: 'LOT',
+                type: 'PKLT',
                 isDirectory: false,
             },
             {
@@ -47,7 +47,7 @@ async function main() {
                 floor: '1',
                 building: 'PP',
                 name: '',
-                type: 'LOT',
+                type: 'PKLT',
                 isDirectory: false,
             },
             {
@@ -57,7 +57,7 @@ async function main() {
                 floor: '1',
                 building: 'PP',
                 name: '',
-                type: 'LOT',
+                type: 'PKLT',
                 isDirectory: false,
             },
             {
@@ -66,7 +66,7 @@ async function main() {
                 yCoord: 300,
                 floor: '1',
                 building: 'PP',
-                name: '20 Entrance',
+                name: '20 Patriot Place Entrance',
                 type: 'EXIT',
                 isDirectory: false,
             },
@@ -117,7 +117,7 @@ async function main() {
                 floor: '1',
                 building: 'PP',
                 name: '20 East Check-in',
-                type: 'ROOM',
+                type: 'DEST',
                 isDirectory: true,
             },
             {
@@ -167,7 +167,7 @@ async function main() {
                 floor: '1',
                 building: 'PP',
                 name: '20 West Check-in',
-                type: 'ROOM',
+                type: 'DEST',
                 isDirectory: true,
             },
             {
@@ -177,7 +177,7 @@ async function main() {
                 floor: '1',
                 building: 'PP',
                 name: '',
-                type: 'LOT',
+                type: 'PKLT',
                 isDirectory: false,
             },
             {
@@ -187,7 +187,7 @@ async function main() {
                 floor: '1',
                 building: 'PP',
                 name: '22 Entrance',
-                type: 'HALL',
+                type: 'EXIT',
                 isDirectory: false,
             },
             {
@@ -257,7 +257,7 @@ async function main() {
                 floor: '4',
                 building: 'PP',
                 name: 'Check-in',
-                type: 'ROOM',
+                type: 'DEST',
                 isDirectory: true,
             },
             {
@@ -307,7 +307,7 @@ async function main() {
                 floor: '1',
                 building: 'CH',
                 name: 'Parking lot dropoff',
-                type: 'LOT',
+                type: 'INIT',
                 isDirectory: false,
             },
             {
@@ -327,7 +327,7 @@ async function main() {
                 floor: '1',
                 building: 'CH',
                 name: 'Check-in',
-                type: 'ROOM',
+                type: 'DEST',
                 isDirectory: true,
             },
         ],
