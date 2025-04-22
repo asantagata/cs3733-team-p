@@ -1,9 +1,13 @@
-import { FC } from 'react';
+import { FC, useState, useEffect } from 'react';
 import { Node, Edge } from 'common/src/nodes.ts';
 import H from './H.tsx';
 import Button from './Button.tsx';
 import Table from './Table.tsx';
-import { Plus } from 'lucide-react';
+import { Plus, X } from 'lucide-react';
+import Input from './Input.tsx';
+import Select, { SelectOption } from './Select.tsx';
+import Checkbox from './Checkbox.tsx';
+import { nodeTypes } from '../canvas-routing.ts';
 
 interface Props {
     selectedNode: Node | null;
@@ -15,6 +19,8 @@ interface Props {
     edges: Edge[];
     setEdges: (e: Edge[]) => void;
     setSelectedNode: (n: Node | null) => void;
+    connectingNode: boolean;
+    setConnectingNode: (b: boolean) => void;
 }
 
 const EditorSidebar: FC<Props> = ({
@@ -27,30 +33,74 @@ const EditorSidebar: FC<Props> = ({
     edges,
     setEdges,
     setSelectedNode,
+    connectingNode,
+    setConnectingNode
 }) => {
     const buildingNames = {
         PP: 'Patriot Place',
         CH: 'Chestnut Hill',
     };
 
-    const directions = ['W', 'SW', 'S', 'SE', 'E', 'NE', 'N', 'NW', 'W'];
+    const directions = ['E', 'SE', 'S', 'SW', 'W', 'NW', 'N', 'NE', 'E'];
 
     function edgeDirection(n1: Node, n2: Node) {
         const xDiff = n1.xCoord - n2.xCoord;
         const yDiff = n1.yCoord - n2.yCoord;
         const angle = Math.floor(Math.atan2(yDiff, xDiff) / (Math.PI / 4) - 0.5) + 5;
-        //const eighth = angle
         return directions[angle];
     }
 
+    const [nodeName, setNodeName] = useState('');
+    const [nodeType, setNodeType] = useState<SelectOption<string>>(nodeTypes[0]);
+    const [nodeIsDirectory, setNodeIsDirectory] = useState(false);
+    const [previousNodeID, setPreviousNodeID] = useState(-1);
+
+    useEffect(() => {
+        if (selectedNode == null) {
+            setPreviousNodeID(-1);
+            setNodeName('');
+            setNodeType(nodeTypes[0]);
+            setNodeIsDirectory(false);
+        } else {
+            if (selectedNode.node_id == previousNodeID) {
+                return;
+            }
+            setPreviousNodeID(selectedNode.node_id)
+            setNodeName(selectedNode.name ?? '');
+            setNodeType(nodeTypes.find((x) => x.value == selectedNode.type) ?? nodeTypes[0]);
+            setNodeIsDirectory(selectedNode.isDirectory);
+        }
+    }, [selectedNode])
+
+    function updateSelectedNode(newName: string | null, newType: string | null, newIsDirectory: boolean | null) {
+        if (newName != null) {
+            setNodes([...nodes.filter((n) => n.node_id != selectedNode!.node_id),
+            {...selectedNode!, name: newName}])
+        } else if (newType != null) {
+            setNodes([...nodes.filter((n) => n.node_id != selectedNode!.node_id),
+            {...selectedNode!, type: newType}])
+        } else if (newIsDirectory != null) {
+            setNodes([...nodes.filter((n) => n.node_id != selectedNode!.node_id),
+            {...selectedNode!, isDirectory: newIsDirectory}])
+        }
+
+        //setNodes([...nodes.filter((n) => n.node_id != selectedNode!.node_id),
+        //    {...selectedNode!, name: nodeName, type: nodeType.value, isDirectory: nodeIsDirectory}])
+    }
+
     return (
-        <div className="flex p-4 flex-col absolute overflow-auto right-0 top-[57px] max-w-[calc((100vw-591px-8em)/2)] m-4 max-h-[calc(100vh-89px)] bg-white shadow-sm rounded-2xl">
-            {selectedNode && (
+        <div className="flex p-4 flex-col absolute overflow-auto right-0 top-[57px] max-w-[calc((100vw-591px-2em)/2)] m-2 max-h-[calc(100vh-57px-1em)] bg-white shadow-sm rounded-2xl">
+            <div className='flex justify-between items-center'>
+                <H
+                    variant={5}
+                    text={selectedNode == null ? 'No node selected' : `Node #${selectedNode.node_id}`}
+                />
+                {selectedNode &&
                 <Button
                     type="button"
                     variant="destructive"
                     text="Delete Node"
-                    className="absolute top-2 right-2 px-3 py-1 text-xs"
+                    icon={<X />}
                     onClick={() => {
                         if (window.confirm('Are you sure you want to delete this node?')) {
                             setEdges(
@@ -64,18 +114,44 @@ const EditorSidebar: FC<Props> = ({
                             setSelectedNode(null);
                         }
                     }}
-                />
-            )}
-            <H
-                variant={5}
-                text={selectedNode == null ? 'No node selected' : `Node #${selectedNode.node_id}`}
-            />
+                />}
+            </div>
             {selectedNode != null && (
                 <>
                     <p className="text-gray-400">
                         Building: {buildingNames[selectedNode.building as 'PP' | 'CH']}
                     </p>
                     <p className="text-gray-400">Floor: {selectedNode.floor}</p>
+                    <div className='flex items-center my-1'>
+                        <label>Name:&nbsp;</label>
+                        <Input type='text' value={nodeName} onChange={(event) => {
+                            setNodeName(event.target.value);
+                            updateSelectedNode(event.target.value, null, null);
+                        }} />
+                    </div>
+                    <div className='flex items-center my-1'>
+                        <label>Type:&nbsp;</label>
+                        <Select options={nodeTypes.filter((t) => (
+                            !t.unique
+                            || (!nodes.find((n) => n.floor == selectedNode.floor
+                                && n.building == selectedNode.building
+                                && n.type == t.value))
+                            || selectedNode.type == t.value
+                        ))} // use filter for uniqueness constraints later
+                                selected={nodeType}
+                                setSelected={(s: SelectOption<string>) => {
+                                    updateSelectedNode(null, s.value, null);
+                                    setNodeType(s);
+                                }}/>
+                    </div>
+                    <div className='flex items-center my-1'>
+                        <Checkbox checked={nodeIsDirectory} onChange={(b: boolean) => {
+                            console.log(b);
+                            setNodeIsDirectory(b);
+                            updateSelectedNode(null, null, b);
+                        }} />
+                        <label>&nbsp;Add to directory</label>
+                    </div>
                     <div className="flex gap-4 items-center">
                         <p>
                             Position: ({Math.floor(selectedNode.xCoord)},{' '}
@@ -85,7 +161,7 @@ const EditorSidebar: FC<Props> = ({
                             <Button
                                 type="button"
                                 variant="flat"
-                                text="Moving"
+                                text="Moving..."
                                 onClick={() => setMovingNode(false)}
                             />
                         ) : (
@@ -104,6 +180,7 @@ const EditorSidebar: FC<Props> = ({
                         <div className="overflow-auto">
                             <Table
                                 headers={['ID', 'Neighbor', 'Outgoing Direction']}
+                                className='[&_thead]:sticky [&_thead]:top-0 [&_thead]:bg-white'
                                 elements={edges
                                     .filter((e) =>
                                         [e.startNodeID, e.endNodeID].includes(selectedNode.node_id)
@@ -140,13 +217,22 @@ const EditorSidebar: FC<Props> = ({
                         <p className="text-center text-gray-600">This node has no edges.</p>
                     )}
                     <div className="p-2 m-auto">
-                        <Button
+                        {connectingNode
+                        ? <Button
+                                type="button"
+                                variant="flat"
+                                text="Choose other node..."
+                                onClick={onMoveClick}
+                            />
+                        : <Button
                             type="button"
                             variant="regular"
                             text="Add edge"
                             icon={<Plus />}
-                            onClick={() => alert('that button does nothing right now')}
-                        />
+                            onClick={() => {
+                                setConnectingNode(true);
+                            }}
+                        />}
                     </div>
                 </>
             )}

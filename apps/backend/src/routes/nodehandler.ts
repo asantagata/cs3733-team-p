@@ -32,8 +32,10 @@ router.get('/:method/:floor/:startid/:endid', async function (req: Request, res:
 
             res.status(200).send(JSON.stringify(path));
         } else if (method === 'editor') {
-            const [nodes, edges] = await AllNodesAndEdges(floor);
-            res.status(200).send(JSON.stringify({ nodes: nodes, edges: edges }));
+            const [nodes, edges, nNodes, nEdges] = await AllNodesAndEdges(floor);
+            res.status(200).send(
+                JSON.stringify({ nodes: nodes, edges: edges, nNodes: nNodes, nEdges: nEdges })
+            );
         } else {
             res.status(422).send();
         }
