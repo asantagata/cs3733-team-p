@@ -12,6 +12,7 @@ import FloorPlanPP1 from '../assets/svgs/PP-1.svg';
 import FloorPlanPP3 from '../assets/svgs/PP-3.svg';
 import FloorPlanPP4 from '../assets/svgs/PP-4.svg';
 import FloorPlanCH1 from '../assets/svgs/CH-1.svg';
+import FoldText from "../components/FoldText.tsx";
 
 export type BuildingAbbr = 'PP' | 'CH' | 'FK';
 export type BuildingFloorAbbr = 'PP-1' | 'PP-3' | 'PP-4' | 'CH-1' | 'FK-1';
@@ -117,17 +118,19 @@ const Map: FC = () => {
     const [displayedPath, setDisplayedPath] = useState<string[]>([]);
 
     const setDirections = (path: Node[]) => {
+        console.log(path)
         if (path.length == 0) {
             return;
         }
         const newPath: Node[] = path.filter((x) => x.name != "");
         const directions: string[] = [];
+        const floorNumber = floor.substring(3,4);
         if (newPath[0].floor == '1') {
             directions.push("Arrive at the parking lot.");
             directions.push("Enter through the " + newPath.find((n) => n.type == 'EXIT')!.name + ".");
         }
         else {
-            directions.push("Get off at floor " + floor + ".");
+            directions.push("Get off at floor " + floorNumber + ".");
         }
 
         for (let i = 1; i < newPath.length; i++) {
@@ -139,7 +142,7 @@ const Map: FC = () => {
                 break;
             }
             if (newPath[i].type == 'ELEV') {
-                directions.push("Board the elevator and go to floor " + floor + ".");
+                directions.push("Board the elevator and go to floor " + floorNumber + ".");
                 break;
             }
             directions.push("Proceed to the " + newPath[i].name + ".");
@@ -315,7 +318,17 @@ const Map: FC = () => {
                             getPath={setDirections}
                         ></Canvas>
                     </div>
+                    <div className='fixed inset-0 right-0 top-36'>
+                        <FoldText
+                            text={displayedPath}
+                            buttonTextClosed={'Show Text Directions'}
+                            buttonTextOpen={'Hide Text Directions'}
+                            defaultStatus={'OPEN'}
+                            className="absolute right-0 top-10 m-4"
+                        />
+                    </div>
                 </div>
+
             )}
             <Directory
                 className={tabState ? 'top-42' : 'top-0'}
