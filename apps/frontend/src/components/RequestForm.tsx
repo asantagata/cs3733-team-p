@@ -257,7 +257,7 @@ const RequestForm: FC<RequestFormProps> = ({
             setFacilities({
                 create: {
                     ...facilities.create,
-                    [name]: value,
+                    [name]: name === 'damagelevel' ? parseInt(value) : value,
                 },
             });
         }
@@ -524,14 +524,14 @@ const RequestForm: FC<RequestFormProps> = ({
                             <div className="flex flex-col gap-2">
                                 <label>Repair Type:</label>
                                 <Input
-                                    name="repairType"
+                                    name="repairtype"
                                     placeholder="Repair Type"
                                     value={facilities.create.repairtype}
                                     onChange={handleChangedSpecificField}
                                 />
                                 <label>Damage Level</label>
                                 <NumberInput
-                                    name="damageLevel"
+                                    name="damagelevel"
                                     value={facilities.create.damagelevel}
                                     onChange={handleChangedSpecificField}
                                     min={0}

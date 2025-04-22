@@ -353,7 +353,7 @@ const RequestData: FC = () => {
                         elements={facilitiesRequests.map((r: FacilitiesRequestData) => [
                             ...genericStringify(r.request),
                             r.repairtype,
-                            r.damagelevel.toString(),
+                            `${(r.damagelevel)}`,
                         ])}
                     />
                 );
