@@ -59,7 +59,6 @@ export interface InterpreterRequestParams {
 
 export interface AudioVisualRequestParams {
     create: {
-        avtype: string;
         avequipment: string;
     };
 }

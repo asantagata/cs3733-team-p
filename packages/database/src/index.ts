@@ -600,7 +600,6 @@ async function main() {
         data: [
             {
                 request_id: 11,
-                avtype: 'Audio',
                 avequipment: 'Xbox'
             },
         ],

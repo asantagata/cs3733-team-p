@@ -50,7 +50,6 @@ interface InterpreterRequestData {
 }
 
 interface AudioVisualRequestData {
-    avtype: string;
     avequipment: string;
     request: ServiceRequestData;
 }
@@ -261,7 +260,7 @@ const RequestData: FC = () => {
         security: [...genericHeader, 'Threat Level', 'Threat Type'],
         sanitation: [...genericHeader, 'Hazard Level', 'Hazard Type'],
         interpreter: [...genericHeader, 'Language'],
-        audiovisual: [...genericHeader, 'A/V Type', 'Equipment'],
+        audiovisual: [...genericHeader, 'Equipment'],
         facilities: [...genericHeader, 'Repair Type', 'Damage Level'],
         transport: [...genericHeader, 'Other Location', 'Transport Type'],
     };
@@ -342,7 +341,6 @@ const RequestData: FC = () => {
                         onDelete={deleteServiceRequest}
                         elements={audioVisualRequests.map((r: AudioVisualRequestData) => [
                             ...genericStringify(r.request),
-                            r.avtype,
                             r.avequipment,
                         ])}
                     />

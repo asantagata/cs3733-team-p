@@ -62,19 +62,6 @@ const RequestForm: FC<RequestFormProps> = ({
     setJustSubmittedSuccessfully,
 }) => {
 
-    const AVOptions: SelectOption<string>[] = [
-        { label: 'Audio', value: 'Audio'},
-        { label: 'Visual', value: 'Visual'},
-        { label: 'Both', value: 'Both'},
-    ];
-
-    const TransitOptions: SelectOption<string>[] = [
-        { label: 'Ambulance', value: 'Ambulance'},
-        { label: 'Helicopter', value: 'Helicopter'},
-        { label: 'Uber', value: 'Uber'},
-        { label: 'Ride from home', value: 'Other'},
-    ];
-
     const requestTypes: ServiceRequestType[] = [
         'Interpreter',
         'Sanitation',
@@ -143,19 +130,8 @@ const RequestForm: FC<RequestFormProps> = ({
 
     const [audioVisual, setAudioVisual] = useState<AudioVisualRequestParams>({
         create: {
-            avtype: '',
             avequipment: '',
         },
-    });
-
-    const [AVOption, setAVOption] = useState<SelectOption<string>>({
-        label: 'Select a A/V type',
-        value: '',
-    });
-
-    const [transportOption, setTransportOption] = useState<SelectOption<string>>({
-        label: 'Select a transport type',
-        value: '',
     });
 
     const [facilities, setFacilities] = useState<FacilitiesRequestParams>({
@@ -357,6 +333,7 @@ const RequestForm: FC<RequestFormProps> = ({
                             {requestType == 'Audio/Visual' && <p className={nameSubheading}></p>}
                             {requestType == 'Facilities' && <p className={nameSubheading}></p>}
                             {requestType == 'Transport' && <p className={nameSubheading}></p>}
+
                         </div>
                         <div className="flex flex-col gap-2">
                             <label>Select Location: </label>
@@ -538,12 +515,6 @@ const RequestForm: FC<RequestFormProps> = ({
                         )}
                         {requestType === 'Audio/Visual' && (
                             <div className="flex flex-col gap-2">
-                                <label>A/V Type</label>
-                                <Select
-                                    selected={AVOption}
-                                    setSelected={setAVOption}
-                                    options={AVOptions}
-                                />
                                 <label>A/V Equipment</label>
                                 <Input
                                     name="avequipment"
@@ -581,17 +552,12 @@ const RequestForm: FC<RequestFormProps> = ({
                                     value={transport.create.otherlocation}
                                     onChange={handleChangedSpecificField}
                                 />
-                                <label>Transport Option:</label>
-                                <Select
-                                    selected={transportOption}
-                                    setSelected={(option) => {
-                                        setTransportOption(option);
-                                        setRequest({
-                                            ...request,
-                                            TransportRequest.transittype: option.value,
-                                        });
-                                    }}
-                                    options={TransitOptions}
+                                <label>Transit Option:</label>
+                                <Input
+                                    name="transittype"
+                                    placeholder="Transit Type"
+                                    value={transport.create.transittype}
+                                    onChange={handleChangedSpecificField}
                                 />
                             </div>
                         )}

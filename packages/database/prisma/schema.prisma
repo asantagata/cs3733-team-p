@@ -71,7 +71,6 @@ model InterpreterRequest {
 
 model AudioVisualRequest {
     request_id  Int            @id
-    avtype      String
     avequipment String
     request     ServiceRequest @relation(fields: [request_id], references: [id], onDelete: Cascade)
 }
