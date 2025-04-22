@@ -6,19 +6,18 @@ import {ZoomState} from './components/Canvas.tsx';
 import { BuildingFloorAbbr } from './routes/Map.tsx';
 
 export const nodeTypes = [
-    {value: 'HALL', label: 'Hallway', unique: false},
-    {value: 'DEST', label: 'Destination', unique: false},
-    {value: 'ELEV', label: 'Elevator', unique: true},
-    {value: 'PKLT', label: 'Parking Lot', unique: false},
-    {value: 'INIT', label: 'Dropoff Point', unique: true},
-    {value: 'EXIT', label: 'Entrance', unique: false},
+    {value: 'HALL', label: 'Hallway', unique: false, color: '#2b7fff', tailwindColor: 'accent-400'},
+    {value: 'DEST', label: 'Destination', unique: false, color: '#05df72', tailwindColor: 'green-400'},
+    {value: 'ELEV', label: 'Elevator', unique: true, color: '#90a1b9', tailwindColor: 'slate-400'},
+    {value: 'PKLT', label: 'Parking Lot', unique: false, color: '#2b7fff', tailwindColor: 'accent-400'},
+    {value: 'INIT', label: 'Dropoff Point', unique: true, color: '#00d5be', tailwindColor: 'cyan-400'},
+    {value: 'EXIT', label: 'Entrance', unique: false, color: '#ff6467', tailwindColor: 'red-400'},
 ]
 
 export const drawingSettings = {
     nodeColor: '#2b7fff',
     edgeColor: '#72a4ed',
     destinationColor: '#2b7fff',
-    animatedNodeColor: '#ffffff',
     nodeRadius: 2,
     edgeWidth: 3
 }

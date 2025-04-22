@@ -87,7 +87,7 @@ const EditorSidebar: FC<Props> = ({
     }
 
     return (
-        <div className="flex p-4 flex-col absolute overflow-auto right-0 top-[57px] max-w-[calc((100vw-591px-2em)/2)] m-2 max-h-[calc(100vh-57px-1em)] bg-white shadow-sm rounded-2xl">
+        <div className="flex p-4 flex-col absolute overflow-auto right-0 top-[57px] max-w-[calc((100vw-591px-2em)/2)] m-4 max-h-[calc(100vh-57px-2em)] bg-white shadow-sm rounded-2xl">
             <div className='flex justify-between items-center'>
                 <H
                     variant={5}
