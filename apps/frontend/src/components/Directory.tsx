@@ -92,7 +92,9 @@ const Directory: FC<Props> = ({
     );
 
     return (
-        <div className={`flex flex-col bg-white shadow-sm rounded-2xl ${className}`}>
+        <div
+            className={`flex flex-col max-h-[calc(100vh-257px)] bg-white shadow-sm rounded-2xl ${className}`}
+        >
             <div className="flex flex-col p-4 gap-2">
                 <H variant={5} text="Directory" />
                 <Input

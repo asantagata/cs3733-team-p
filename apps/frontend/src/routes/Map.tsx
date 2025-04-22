@@ -276,13 +276,7 @@ const Map: FC = () => {
                     </div>
                 </div>
             )}
-            <div className="absolute top-0 left-0 w-80 max-h-[calc(100vh-89px)] flex flex-col m-4 gap-4">
-                <Directory
-                    onSelect={selectLocation}
-                    selectedBuilding={selectedBuilding.value}
-                    selectedDepartment={selectedDepartment}
-                    filter={false}
-                />
+            <div className="absolute top-0 left-0 w-80 flex flex-col m-4 gap-4">
                 <GoogleMapUI
                     userAddress={userAddress}
                     setUserAddress={setUserAddress}
@@ -303,6 +297,12 @@ const Map: FC = () => {
                     travelMode={travelMode}
                     setTravelMode={setTravelMode}
                     travelModeOptions={travelModeOptions}
+                />
+                <Directory
+                    onSelect={selectLocation}
+                    selectedBuilding={selectedBuilding.value}
+                    selectedDepartment={selectedDepartment}
+                    filter={false}
                 />
             </div>
             <MapButton
