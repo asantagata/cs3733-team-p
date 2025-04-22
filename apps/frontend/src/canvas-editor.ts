@@ -144,18 +144,24 @@ export function editorClick(
             let newSelectedNode: Node | null = null;
 
             const unscaledThreshold = drawingSettings.nodeRadius * zoomState.nodeScaling * 10; // increase this number to change the radius of click threshold
-            const threshold = (unscaledThreshold * 2 + unscaledThreshold / zoomState.imageScaling) / 3;
-            const scaledThreshold = threshold / zoomState.imageScaling
+            const threshold =
+                (unscaledThreshold * 2 + unscaledThreshold / zoomState.imageScaling) / 3;
+            const scaledThreshold = threshold / zoomState.imageScaling;
 
             for (const n of nodes) {
-                if (absDiff(x, n.xCoord) < scaledThreshold && absDiff(y, n.yCoord) < scaledThreshold) {
+                if (
+                    absDiff(x, n.xCoord) < scaledThreshold &&
+                    absDiff(y, n.yCoord) < scaledThreshold
+                ) {
                     if (newSelectedNode == null) {
                         newSelectedNode = n;
                     } else {
                         // using manhattan norm for simplicity. worry not.
-                        const oldDist = absDiff(x, newSelectedNode.xCoord) + absDiff(y, newSelectedNode.yCoord);
+                        const oldDist =
+                            absDiff(x, newSelectedNode.xCoord) + absDiff(y, newSelectedNode.yCoord);
                         const newDist = absDiff(x, n.xCoord) + absDiff(y, n.yCoord);
-                        if (newDist < oldDist) { // if new closer than old
+                        if (newDist < oldDist) {
+                            // if new closer than old
                             newSelectedNode = n;
                         }
                     }
@@ -168,20 +174,32 @@ export function editorClick(
             }
 
             if (connectingNode && newSelectedNode && selectedNode) {
-                if (!edges.find((x) =>
-                    [x.startNodeID, x.endNodeID].includes(selectedNode.node_id) &&
-                    [x.startNodeID, x.endNodeID].includes(newSelectedNode.node_id))) {
-
-                    setEdges([...edges, {
-                        edge_id: totalEdges + 1,
-                        floor: floor,
-                        building: building,
-                        startNodeID: selectedNode.node_id,
-                        endNodeID: newSelectedNode.node_id
-                    }])
-                    setTotalEdges(totalEdges + 1)
+                if (newSelectedNode.node_id === selectedNode.node_id) {
+                    alert('Cannot create an edge between a node and itself.');
                     setConnectingNode(false);
+                    return;
                 }
+                if (
+                    !edges.find(
+                        (x) =>
+                            [x.startNodeID, x.endNodeID].includes(selectedNode.node_id) &&
+                            [x.startNodeID, x.endNodeID].includes(newSelectedNode.node_id)
+                    )
+                ) {
+                    setEdges([
+                        ...edges,
+                        {
+                            edge_id: totalEdges + 1,
+                            floor: floor,
+                            building: building,
+                            startNodeID: selectedNode.node_id,
+                            endNodeID: newSelectedNode.node_id,
+                        },
+                    ]);
+                    setTotalEdges(totalEdges + 1);
+                    //setConnectingNode(false);
+                }
+                setConnectingNode(false);
                 return;
             }
 
@@ -193,5 +211,3 @@ export function editorClick(
 export function onMoveClick(setMovingNode: (b: boolean) => void) {
     setMovingNode(true);
 }
-
-
