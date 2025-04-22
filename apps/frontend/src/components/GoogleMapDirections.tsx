@@ -28,12 +28,14 @@ const GoogleMapDirections: FC<Props> = ({ apiClient, origin, destination, routeO
     }, [origin, destination, routeOptions]);
 
     if (!route) return (
-        <p>'Route Not Found!'</p>
+        <p></p>
     );
 
-    const getDirections = (): string => {
-        const directions: string = steps.reduce((str: string, step: any, index: number): string => {
-            return str + (index + 1 + '. ' + step.navigationInstruction.instructions + '\n');
+    const getDirections = (): string[] => {
+        const directions: string[] = steps.map((step: any, index: number) => {
+            return (
+                (index + 1 + '. ' + step.navigationInstruction.instructions)
+            )
         }, '');
         return directions;
     };

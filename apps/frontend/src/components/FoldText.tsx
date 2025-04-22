@@ -2,7 +2,7 @@ import React, { FC, useState } from 'react';
 import Button from './Button.tsx';
 
 interface Props {
-    text: string;
+    text: string[];
     buttonTextClosed: string;
     buttonTextOpen: string;
 }
@@ -14,24 +14,43 @@ const FoldText: FC<Props> = ({ text, buttonTextClosed, buttonTextOpen }) => {
         setExpanded(!expanded);
     }
 
-    const displayText = expanded ? text : ``;
+    const displayText = (
+        <>
+            {text.map((str: string, index: number) => (
+                <div key={index}>{str}</div>
+            ))}
+        </>
+    );
 
     return (
-        <>
-            <div className="text-center">
-                <Button
-                    variant='suggested'
-                    rounded={false}
-                    text={expanded ? buttonTextOpen : buttonTextClosed}
-                    onClick={toggleExpansion}
-                    className=''
-                />
+        !expanded ? (
+            <div className="absolute right-0 top-10 m-4 bg-white shadow-sm rounded-2xl">
+                <div className="text-center">
+                    <Button
+                        variant='suggested'
+                        rounded={false}
+                        text={expanded ? buttonTextOpen : buttonTextClosed}
+                        onClick={toggleExpansion}
+                    />
+                </div>
             </div>
-            <br/>
-            <div className="whitespace-pre-wrap">
-                {expanded && displayText}
-            </div>
-        </>
+            ) : (
+                <>
+                    <div className="absolute right-0 top-10 m-4 p-2 bg-white shadow-sm rounded-2xl">
+                        <div className="text-center">
+                            <Button
+                                variant='suggested'
+                                text={expanded ? buttonTextOpen : buttonTextClosed}
+                                onClick={toggleExpansion}
+                            />
+                        </div>
+                        <br/>
+                        <div className="flex flex-col gap-1">
+                            {expanded && displayText}
+                        </div>
+                    </div>
+                </>
+            )
     )
 }
 
