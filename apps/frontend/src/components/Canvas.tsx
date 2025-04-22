@@ -1,10 +1,5 @@
 import React, { useRef, useState, useEffect } from 'react';
 
-import FloorPlanPP1 from '../assets/svgs/PP-1.svg';
-import FloorPlanPP3 from '../assets/svgs/PP-3.svg';
-import FloorPlanPP4 from '../assets/svgs/PP-4.svg';
-import FloorPlanCH1 from '../assets/svgs/CH-1.svg';
-
 import { Node, Edge } from 'common/src/nodes.ts';
 
 import { drawPathOnCanvas, drawFloorPlanOnly, setPath } from '../canvas-routing.ts';
@@ -15,10 +10,12 @@ import EditorSidebar from './EditorSidebar.tsx';
 import Button from './Button.tsx';
 import { API_ROUTES } from 'common/src/constants.ts';
 
+import { BuildingFloorAbbr, buildingFloors } from '../routes/Map.tsx';
+
 interface Props {
     isEditor: boolean;
     destinationNodeID?: number;
-    floor: 'PP-1' | 'PP-3' | 'PP-4' | 'CH-1';
+    floor: BuildingFloorAbbr;
     children?: React.ReactNode;
 }
 
@@ -56,12 +53,6 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
         y: 0,
     });
 
-    const floorPlans = {
-        'PP-1': FloorPlanPP1,
-        'PP-3': FloorPlanPP3,
-        'PP-4': FloorPlanPP4,
-        'CH-1': FloorPlanCH1,
-    };
 
     // editor things
     const [selectedNode, setSelectedNode] = useState<Node | null>(null);
@@ -92,7 +83,7 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
                 canvas,
                 nodes,
                 edges,
-                floorPlans[floor],
+                buildingFloors.find((x) => x.abbr == floor)!.svg,
                 zoomState,
                 selectedNode == null ? null : selectedNode.node_id
             );
@@ -108,7 +99,7 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
         if (destinationNodeID == -1) {
             const canvas = canvasRef.current;
             if (canvas) {
-                drawFloorPlanOnly(canvas, floorPlans[floor], zoomState);
+                drawFloorPlanOnly(canvas, buildingFloors.find((x) => x.abbr == floor)!.svg, zoomState);
             }
             return;
         }
@@ -123,7 +114,7 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
         }
         const canvas = canvasRef.current;
         if (canvas) {
-            drawPathOnCanvas(canvas, displayedRoute, floorPlans[floor], zoomState);
+            drawPathOnCanvas(canvas, displayedRoute, buildingFloors.find((x) => x.abbr == floor)!.svg, zoomState);
         }
     }, [displayedRoute, zoomState]);
 
@@ -179,7 +170,7 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
 
             const newNode: Node = {
                 node_id: newId,
-                building: floor.includes('PP') ? 'PP' : 'CH',
+                building: buildingFloors.find((x) => x.abbr == floor)!.abbr,
                 floor: floor.substring(3),
                 xCoord: x,
                 yCoord: y,
@@ -196,7 +187,6 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
             setIsDirty(true);
 
             console.log(newNode);
-        } else {
             editorClick(
                 event,
                 nodes,
@@ -212,9 +202,10 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
                 setEdges,
                 totalEdges,
                 setTotalEdges,
-                floor.includes('PP') ? 'PP' : 'CH',
+                buildingFloors.find((x) => x.abbr == floor)!.abbr,
                 floor.substring(3),
             );
+        } else {
             setIsDirty(true);
         }
     };
