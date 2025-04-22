@@ -59,19 +59,21 @@ export interface InterpreterRequestParams {
 
 export interface AudioVisualRequestParams {
     create: {
-        placeholder1: string;
+        avequipment: string;
     };
 }
 
 export interface FacilitiesRequestParams {
     create: {
-        placeholder2: string;
+        repairtype: string;
+        damagelevel: number;
     };
 }
 
 export interface TransportRequestParams {
     create: {
-        placeholder3: string;
+        otherlocation: string;
+        transittype: string;
     };
 }
 

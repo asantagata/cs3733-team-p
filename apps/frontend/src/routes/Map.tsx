@@ -13,52 +13,99 @@ import FloorPlanPP3 from '../assets/svgs/PP-3.svg';
 import FloorPlanPP4 from '../assets/svgs/PP-4.svg';
 import FloorPlanCH1 from '../assets/svgs/CH-1.svg';
 
-export interface BuildingFloor {
-    abbr: BuildingFloorAbbr,
-    long: string,
-    buildingAbbr: BuildingAbbr,
-    buildingLong: string,
-    floor: string,
-    svg: string
-}
-
-export const buildingFloors: BuildingFloor[] = [
-    {abbr: "PP-1", long: "Patriot Place, 1st Floor", buildingAbbr: "PP", buildingLong: "Patriot Place", floor: "1", svg: FloorPlanPP1},
-    {abbr: "PP-3", long: "Patriot Place, 3rd Floor", buildingAbbr: "PP", buildingLong: "Patriot Place", floor: "3", svg: FloorPlanPP3},
-    {abbr: "PP-4", long: "Patriot Place, 4th Floor", buildingAbbr: "PP", buildingLong: "Patriot Place", floor: "4", svg: FloorPlanPP4},
-    {abbr: "CH-1", long: "Chestnut Hill, 1st Floor", buildingAbbr: "CH", buildingLong: "Chestnut Hill", floor: "1", svg: FloorPlanCH1},
-    {abbr: "FK-1", long: "Faulkner Hospital, 1st Floor", buildingAbbr: "FK", buildingLong: "Faulkner Hospital", floor: "1", svg: ""}
-]
+export type BuildingAbbr = 'PP' | 'CH' | 'FK';
+export type BuildingFloorAbbr = 'PP-1' | 'PP-3' | 'PP-4' | 'CH-1' | 'FK-1';
 
 export interface Building {
-    buildingAbbr: BuildingAbbr,
-    buildingLong: string,
-    latLng: google.maps.LatLngLiteral,
-    firstFloor: BuildingFloorAbbr
+    buildingAbbr: BuildingAbbr;
+    buildingLong: string;
+    latLng: google.maps.LatLngLiteral;
+    firstFloor: BuildingFloorAbbr;
 }
 
-export type BuildingAbbr = 'PP' | 'CH' | 'FK';
+export interface BuildingFloor {
+    abbr: BuildingFloorAbbr;
+    long: string;
+    buildingAbbr: BuildingAbbr;
+    buildingLong: string;
+    floor: string;
+    svg: string;
+}
 
 export const buildings: Building[] = [
-    {buildingAbbr: "PP", buildingLong: "Patriot Place", latLng: { lat: 42.0922265, lng: -71.2665491 }, firstFloor: 'PP-1'},
-    {buildingAbbr: "CH", buildingLong: "Chestnut Hill", latLng: { lat: 42.32642698120494, lng: -71.14987068240728 }, firstFloor: 'CH-1'},
-    {buildingAbbr: "FK", buildingLong: "Faulkner Hospital", latLng: {lat: 0, lng: 0}, firstFloor: 'FK-1'}
-]
+    {
+        buildingAbbr: 'PP',
+        buildingLong: 'Patriot Place',
+        latLng: { lat: 42.0922265, lng: -71.2665491 },
+        firstFloor: 'PP-1',
+    },
+    {
+        buildingAbbr: 'CH',
+        buildingLong: 'Chestnut Hill',
+        latLng: { lat: 42.32642698120494, lng: -71.14987068240728 },
+        firstFloor: 'CH-1',
+    },
+    {
+        buildingAbbr: 'FK',
+        buildingLong: 'Faulkner Hospital',
+        latLng: { lat: 42.30105778072755, lng: -71.12759847830593 },
+        firstFloor: 'FK-1',
+    },
+];
+
+export const buildingFloors: BuildingFloor[] = [
+    {
+        abbr: 'PP-1',
+        long: 'Patriot Place, 1st Floor',
+        buildingAbbr: 'PP',
+        buildingLong: 'Patriot Place',
+        floor: '1',
+        svg: FloorPlanPP1,
+    },
+    {
+        abbr: 'PP-3',
+        long: 'Patriot Place, 3rd Floor',
+        buildingAbbr: 'PP',
+        buildingLong: 'Patriot Place',
+        floor: '3',
+        svg: FloorPlanPP3,
+    },
+    {
+        abbr: 'PP-4',
+        long: 'Patriot Place, 4th Floor',
+        buildingAbbr: 'PP',
+        buildingLong: 'Patriot Place',
+        floor: '4',
+        svg: FloorPlanPP4,
+    },
+    {
+        abbr: 'CH-1',
+        long: 'Chestnut Hill, 1st Floor',
+        buildingAbbr: 'CH',
+        buildingLong: 'Chestnut Hill',
+        floor: '1',
+        svg: FloorPlanCH1,
+    },
+    {
+        abbr: 'FK-1',
+        long: 'Faulkner Hospital, 1st Floor',
+        buildingAbbr: 'FK',
+        buildingLong: 'Faulkner Hospital',
+        floor: '1',
+        svg: '',
+    },
+];
 
 export function floorSeparatedToWhole(floor: string, building: string) {
     // assume building is buildingAbbr
-    const foundFloor = buildingFloors
-        .find((x) => x.buildingAbbr == building
-            && x.floor == floor)
+    const foundFloor = buildingFloors.find((x) => x.buildingAbbr == building && x.floor == floor);
     if (foundFloor) {
-        return foundFloor
-    } else { // building is buildingLong
-        return buildingFloors.find((x) => x.buildingLong == building
-        && x.floor == floor)!
+        return foundFloor;
+    } else {
+        // building is buildingLong
+        return buildingFloors.find((x) => x.buildingLong == building && x.floor == floor)!;
     }
 }
-
-export type BuildingFloorAbbr = 'PP-1' | 'PP-3' | 'PP-4' | 'CH-1' | 'FK-1'
 
 const Map: FC = () => {
     const [destinationNodeID, setDestinationNodeID] = useState<number>(-1);
@@ -106,7 +153,7 @@ const Map: FC = () => {
         console.log(h);
         setSelectedDepartment(h);
         setDestinationNodeID(h.node_id);
-        const newFloor = floorSeparatedToWhole(h.floor, h.building)
+        const newFloor = floorSeparatedToWhole(h.floor, h.building);
         setFloor(newFloor.abbr);
         const bottomFloor = floorSeparatedToWhole('1', h.building);
         setCanvasFloor(bottomFloor.abbr);
@@ -119,21 +166,17 @@ const Map: FC = () => {
 
     const [tabState, setTabState] = useState(true);
 
-    const hospitalLocations: { [key: string]: google.maps.LatLngLiteral } = {
-        patriotPlace: { lat: 42.0922265, lng: -71.2665491 },
-        chestnutHill: { lat: 42.32642698120494, lng: -71.14987068240728 },
-    };
     const [hospitalLocation, setHospitalLocation] = useState<google.maps.LatLngLiteral>(
-        hospitalLocations.patriotPlace
+        buildings[0].latLng
     );
 
     const [userLocation, setUserLocation] = useState<google.maps.LatLngLiteral>();
     const [userAddress, setUserAddress] = useState('');
 
-    const buildingOptions: SelectOption<BuildingAbbr>[] =
-        buildings.map((x) =>
-        { return {label: x.buildingLong, value: x.buildingAbbr}});
-    const [selectedBuilding, setSelectedBuilding] = useState<SelectOption<string>>(
+    const buildingOptions: SelectOption<BuildingAbbr>[] = buildings.map((x) => {
+        return { label: x.buildingLong, value: x.buildingAbbr };
+    });
+    const [selectedBuilding, setSelectedBuilding] = useState<SelectOption<BuildingAbbr>>(
         buildingOptions[0]
     );
 
@@ -241,7 +284,9 @@ const Map: FC = () => {
                         getCurrentLocation={getCurrentLocation}
                         selectedBuilding={selectedBuilding}
                         setSelectedBuilding={(option) => {
-                            const newBuilding = buildings.find((x) => x.buildingAbbr == option.value)!
+                            const newBuilding = buildings.find(
+                                (x) => x.buildingAbbr == option.value
+                            )!;
                             setSelectedBuilding(option);
                             setHospitalLocation(newBuilding.latLng);
                             setFloor(newBuilding.firstFloor);

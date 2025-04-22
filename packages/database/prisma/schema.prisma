@@ -70,21 +70,23 @@ model InterpreterRequest {
 }
 
 model AudioVisualRequest {
-    request_id   Int            @id
-    placeholder1 String
-    request      ServiceRequest @relation(fields: [request_id], references: [id], onDelete: Cascade)
+    request_id  Int            @id
+    avequipment String
+    request     ServiceRequest @relation(fields: [request_id], references: [id], onDelete: Cascade)
 }
 
 model FacilitiesRequest {
-    request_id   Int            @id
-    placeholder2 String
-    request      ServiceRequest @relation(fields: [request_id], references: [id], onDelete: Cascade)
+    request_id  Int            @id
+    repairtype  String
+    damagelevel Int
+    request     ServiceRequest @relation(fields: [request_id], references: [id], onDelete: Cascade)
 }
 
 model TransportRequest {
-    request_id   Int            @id
-    placeholder3 String
-    request      ServiceRequest @relation(fields: [request_id], references: [id], onDelete: Cascade)
+    request_id    Int            @id
+    otherlocation String
+    transittype   String
+    request       ServiceRequest @relation(fields: [request_id], references: [id], onDelete: Cascade)
 }
 
 model Node {
