@@ -198,6 +198,10 @@ const Map: FC = () => {
                 <GoogleMap
                     userLocation={userLocation}
                     destinationLocation={hospitalLocation}
+                    routeOptions={{
+                        units: 'IMPERIAL',
+                        travelMode: travelMode.value,
+                    }}
                     travelMode={travelMode.value}
                 >
                     <GoogleMapUI

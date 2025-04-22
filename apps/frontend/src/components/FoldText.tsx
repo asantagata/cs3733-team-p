@@ -5,10 +5,13 @@ interface Props {
     text: string[];
     buttonTextClosed: string;
     buttonTextOpen: string;
+    className: string;
+    defaultStatus: 'OPEN' | 'CLOSED';
 }
 
-const FoldText: FC<Props> = ({ text, buttonTextClosed, buttonTextOpen }) => {
-    const [expanded, setExpanded] = useState(false);
+const FoldText: FC<Props> = ({ text, buttonTextClosed, buttonTextOpen, className, defaultStatus }) => {
+    const def = (defaultStatus === 'OPEN')
+    const [expanded, setExpanded] = useState(def);
 
     const toggleExpansion = () => {
         setExpanded(!expanded);
@@ -24,23 +27,20 @@ const FoldText: FC<Props> = ({ text, buttonTextClosed, buttonTextOpen }) => {
 
     return (
         !expanded ? (
-            <div className="absolute right-0 top-10 m-4 bg-white shadow-sm rounded-2xl">
-                <div className="text-center">
-                    <Button
-                        variant='suggested'
-                        rounded={false}
-                        text={expanded ? buttonTextOpen : buttonTextClosed}
-                        onClick={toggleExpansion}
-                    />
-                </div>
+            <div className={`font-sans bg-white shadow-sm rounded-2xl ${className}`}>
+                <Button
+                    variant='suggested'
+                    text={buttonTextClosed}
+                    onClick={toggleExpansion}
+                />
             </div>
             ) : (
                 <>
-                    <div className="absolute right-0 top-10 m-4 p-2 bg-white shadow-sm rounded-2xl">
+                    <div className={`font-sans p-2 bg-white shadow-sm rounded-2xl ${className}`}>
                         <div className="text-center">
                             <Button
                                 variant='suggested'
-                                text={expanded ? buttonTextOpen : buttonTextClosed}
+                                text={buttonTextOpen}
                                 onClick={toggleExpansion}
                             />
                         </div>
