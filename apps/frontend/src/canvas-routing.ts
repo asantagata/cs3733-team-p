@@ -96,7 +96,7 @@ export function drawPathOnCanvas(canvas: HTMLCanvasElement, displayedRoute: Node
             const animate = () => {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
                 ctx.drawImage(image, 0, 0, 640 * zoomState.imageScaling, 640 * zoomState.imageScaling);
-                animationFrame = requestAnimationFrame(animate);requestAnimationFrame
+                animationFrame = requestAnimationFrame(animate);
                 return drawPath(displayedRoute, ctx, zoomState);
             };
 
