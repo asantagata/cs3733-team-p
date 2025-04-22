@@ -85,7 +85,8 @@ export const setNodesAndEdges = async (
     floor: string,
     setNodes: (n: Node[]) => void,
     setEdges: (e: Edge[]) => void,
-    setTotalNodes: (n: number) => void
+    setTotalNodes: (n: number) => void,
+    setTotalEdges: (n: number) => void
 ) => {
     // In the future, adding floor into the search algo requires changing param '-1'
     console.log('got new floor ' + floor);
@@ -99,19 +100,8 @@ export const setNodesAndEdges = async (
             console.log(response.data);
             setNodes(response.data.nodes);
             setEdges(response.data.edges.filter((e: Edge) => e.floor != undefined));
-        });
-    await axios
-        .get(`${API_ROUTES.DIRECTORYCSV}/export`, {
-            headers: {
-                'Content-Type': 'application/json',
-            },
-        })
-        .then((response) => {
-            const nodeData = response.data;
-            //const edgeData = response.data.edges;
-            const totalNodes = nodeData.length;
-            setTotalNodes(totalNodes);
-            console.log('Total nodes: ' + totalNodes);
+            setTotalNodes(response.data.nNodes);
+            setTotalEdges(response.data.nEdges);
         });
 };
 
@@ -123,7 +113,15 @@ export function editorClick(
     setSelectedNode: (n: Node | null) => void,
     movingNode: boolean,
     setMovingNode: (b: boolean) => void,
-    setNodes: (n: Node[]) => void
+    setNodes: (n: Node[]) => void,
+    connectingNode: boolean,
+    setConnectingNode: (b: boolean) => void,
+    edges: Edge[],
+    setEdges: (e: Edge[]) => void,
+    totalEdges: number,
+    setTotalEdges: (n: number) => void,
+    building: string,
+    floor: string
 ) {
     if (event.target instanceof HTMLElement) {
         const element: HTMLElement = event.target;
@@ -143,7 +141,7 @@ export function editorClick(
         } else {
             const absDiff = (a: number, b: number) => Math.abs(a - b);
 
-            let selectedNode: Node | null = null;
+            let newSelectedNode: Node | null = null;
 
             const unscaledThreshold = drawingSettings.nodeRadius * zoomState.nodeScaling * 10; // increase this number to change the radius of click threshold
             const threshold = (unscaledThreshold * 2 + unscaledThreshold / zoomState.imageScaling) / 3;
@@ -151,20 +149,43 @@ export function editorClick(
 
             for (const n of nodes) {
                 if (absDiff(x, n.xCoord) < scaledThreshold && absDiff(y, n.yCoord) < scaledThreshold) {
-                    if (selectedNode == null) {
-                        selectedNode = n;
+                    if (newSelectedNode == null) {
+                        newSelectedNode = n;
                     } else {
                         // using manhattan norm for simplicity. worry not.
-                        const oldDist = absDiff(x, selectedNode.xCoord) + absDiff(y, selectedNode.yCoord);
+                        const oldDist = absDiff(x, newSelectedNode.xCoord) + absDiff(y, newSelectedNode.yCoord);
                         const newDist = absDiff(x, n.xCoord) + absDiff(y, n.yCoord);
                         if (newDist < oldDist) { // if new closer than old
-                            selectedNode = n;
+                            newSelectedNode = n;
                         }
                     }
                 }
             }
 
-            setSelectedNode(selectedNode);
+            if (connectingNode && newSelectedNode == null) {
+                setConnectingNode(false);
+                return;
+            }
+
+            if (connectingNode && newSelectedNode && selectedNode) {
+                if (!edges.find((x) =>
+                    [x.startNodeID, x.endNodeID].includes(selectedNode.node_id) &&
+                    [x.startNodeID, x.endNodeID].includes(newSelectedNode.node_id))) {
+
+                    setEdges([...edges, {
+                        edge_id: totalEdges + 1,
+                        floor: floor,
+                        building: building,
+                        startNodeID: selectedNode.node_id,
+                        endNodeID: newSelectedNode.node_id
+                    }])
+                    setTotalEdges(totalEdges + 1)
+                    setConnectingNode(false);
+                }
+                return;
+            }
+
+            setSelectedNode(newSelectedNode);
         }
     }
 }

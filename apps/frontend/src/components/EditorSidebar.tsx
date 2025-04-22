@@ -19,6 +19,8 @@ interface Props {
     edges: Edge[];
     setEdges: (e: Edge[]) => void;
     setSelectedNode: (n: Node | null) => void;
+    connectingNode: boolean;
+    setConnectingNode: (b: boolean) => void;
 }
 
 const EditorSidebar: FC<Props> = ({
@@ -31,13 +33,15 @@ const EditorSidebar: FC<Props> = ({
     edges,
     setEdges,
     setSelectedNode,
+    connectingNode,
+    setConnectingNode
 }) => {
     const buildingNames = {
         PP: 'Patriot Place',
         CH: 'Chestnut Hill',
     };
 
-    const directions = ['W', 'SW', 'S', 'SE', 'E', 'NE', 'N', 'NW', 'W'];
+    const directions = ['E', 'SE', 'S', 'SW', 'W', 'NW', 'N', 'NE', 'E'];
 
     function edgeDirection(n1: Node, n2: Node) {
         const xDiff = n1.xCoord - n2.xCoord;
@@ -85,11 +89,33 @@ const EditorSidebar: FC<Props> = ({
     }
 
     return (
-        <div className="flex p-4 flex-col absolute overflow-auto right-0 top-[57px] max-w-[calc((100vw-591px-8em)/2)] m-2 max-h-[calc(100vh-89px)] bg-white shadow-sm rounded-2xl">
-            <H
-                variant={5}
-                text={selectedNode == null ? 'No node selected' : `Node #${selectedNode.node_id}`}
-            />
+        <div className="flex p-4 flex-col absolute overflow-auto right-0 top-[57px] max-w-[calc((100vw-591px-2em)/2)] m-2 max-h-[calc(100vh-57px-1em)] bg-white shadow-sm rounded-2xl">
+            <div className='flex justify-between items-center'>
+                <H
+                    variant={5}
+                    text={selectedNode == null ? 'No node selected' : `Node #${selectedNode.node_id}`}
+                />
+                {selectedNode &&
+                <Button
+                    type="button"
+                    variant="destructive"
+                    text="Delete Node"
+                    icon={<X />}
+                    onClick={() => {
+                        if (window.confirm('Are you sure you want to delete this node?')) {
+                            setEdges(
+                                edges.filter(
+                                    (e) =>
+                                        e.startNodeID !== selectedNode.node_id &&
+                                        e.endNodeID !== selectedNode.node_id
+                                )
+                            );
+                            setNodes(nodes.filter((n) => n.node_id !== selectedNode.node_id));
+                            setSelectedNode(null);
+                        }
+                    }}
+                />}
+            </div>
             {selectedNode != null && (
                 <>
                     <p className="text-gray-400">
@@ -129,7 +155,7 @@ const EditorSidebar: FC<Props> = ({
                             <Button
                                 type="button"
                                 variant="flat"
-                                text="Moving"
+                                text="Moving..."
                                 onClick={() => setMovingNode(false)}
                             />
                         ) : (
@@ -148,6 +174,7 @@ const EditorSidebar: FC<Props> = ({
                         <div className="overflow-auto">
                             <Table
                                 headers={['ID', 'Neighbor', 'Outgoing Direction']}
+                                className='[&_thead]:sticky [&_thead]:top-0 [&_thead]:bg-white'
                                 elements={edges
                                     .filter((e) =>
                                         [e.startNodeID, e.endNodeID].includes(selectedNode.node_id)
@@ -184,37 +211,23 @@ const EditorSidebar: FC<Props> = ({
                         <p className="text-center text-gray-600">This node has no edges.</p>
                     )}
                     <div className="p-2 m-auto">
-                        <Button
+                        {connectingNode
+                        ? <Button
+                                type="button"
+                                variant="flat"
+                                text="Choose other node..."
+                                onClick={onMoveClick}
+                            />
+                        : <Button
                             type="button"
                             variant="regular"
                             text="Add edge"
                             icon={<Plus />}
-                            onClick={() => alert('that button does nothing right now')}
-                        />
-                    </div>
-
-                    <div className='p-2 m-auto'>
-                        <Button
-                            type="button"
-                            variant="destructive"
-                            text="Delete Node"
-                            icon={<X />}
                             onClick={() => {
-                                if (window.confirm('Are you sure you want to delete this node?')) {
-                                    setEdges(
-                                        edges.filter(
-                                            (e) =>
-                                                e.startNodeID !== selectedNode.node_id &&
-                                                e.endNodeID !== selectedNode.node_id
-                                        )
-                                    );
-                                    setNodes(nodes.filter((n) => n.node_id !== selectedNode.node_id));
-                                    setSelectedNode(null);
-                                }
+                                setConnectingNode(true);
                             }}
-                        />
+                        />}
                     </div>
-
                 </>
             )}
         </div>

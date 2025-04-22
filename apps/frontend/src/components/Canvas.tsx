@@ -40,6 +40,7 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
     const [nodes, setNodes] = useState<Node[]>([]);
     const [edges, setEdges] = useState<Edge[]>([]);
     const [totalNodes, setTotalNodes] = useState<number>(0);
+    const [totalEdges, setTotalEdges] = useState<number>(0);
 
     const resolution = 2;
     const nodeScalingDullingFactor = 5;
@@ -66,6 +67,7 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
     const [selectedNode, setSelectedNode] = useState<Node | null>(null);
     const [movingNode, setMovingNode] = useState(false);
     const [addNode, setAddNode] = useState(false);
+    const [connectingNode, setConnectingNode] = useState(false);
     const [isDirty, setIsDirty] = useState(false);
 
     // EDITOR PAGE: when floor is changed, retrieve new nodes and edges
@@ -75,7 +77,7 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
         }
 
         setSelectedNode(null);
-        setNodesAndEdges(floor, setNodes, setEdges, setTotalNodes);
+        setNodesAndEdges(floor, setNodes, setEdges, setTotalNodes, setTotalEdges);
     }, [floor]);
 
     // EDITOR PAGE: when nodes or edges are updated, update canvas
@@ -126,6 +128,7 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
     }, [displayedRoute, zoomState]);
 
     const handleSubmitChanges = async () => {
+        console.log(nodes, edges);
         try {
             const [buildingStr, floorStr] = floor.split('-');
             const encodedBuilding = encodeURIComponent(buildingStr);
@@ -159,7 +162,9 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
     };
 
     const handleCanvasClick = (event: React.MouseEvent<HTMLCanvasElement>) => {
-        if (!canvasRef.current || !isEditor) return;
+        if (!canvasRef.current || !isEditor || blockMouseEvents) return;
+
+        console.log(event)
 
         const rect = canvasRef.current.getBoundingClientRect();
         const scaleX = 650 / rect.width;
@@ -200,11 +205,21 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
                 setSelectedNode,
                 movingNode,
                 setMovingNode,
-                setNodes
+                setNodes,
+                connectingNode,
+                setConnectingNode,
+                edges,
+                setEdges,
+                totalEdges,
+                setTotalEdges,
+                floor.includes('PP') ? 'PP' : 'CH',
+                floor.substring(3),
             );
             setIsDirty(true);
         }
     };
+
+    const [blockMouseEvents, setBlockMouseEvents] = useState(false);
 
     return (
         <>
@@ -237,8 +252,14 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
                             nodeScalingDullingFactor,
                     });
                 }}
+                onPanning={(e) => {
+                    setBlockMouseEvents(true);
+                }}
                 onPanningStop={(e) => {
                     setPanState({ x: e.state.positionX, y: e.state.positionY });
+                    window.setTimeout(() => {
+                        setBlockMouseEvents(false);
+                    }, 50)
                 }}
             >
                 <TransformComponent>
@@ -280,6 +301,8 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
                     edges={edges}
                     setEdges={setEdges}
                     setSelectedNode={setSelectedNode}
+                    connectingNode={connectingNode}
+                    setConnectingNode={setConnectingNode}
                 />
             ) : (
                 children
