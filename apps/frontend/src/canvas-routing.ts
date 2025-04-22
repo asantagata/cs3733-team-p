@@ -24,13 +24,6 @@ export const drawingSettings = {
     gradOffset: 0.00,
 }
 
-const startNodeIDs = {
-    'PP-1': 1,
-    'PP-3': 25,
-    'PP-4': 19,
-    'CH-1': 29,
-}
-
 let animationFrame : number | null = null;
 function drawPath(myRoute: Node[], ctx: CanvasRenderingContext2D, zoomState: ZoomState) {
     drawingSettings.gradOffset += 0.01;
