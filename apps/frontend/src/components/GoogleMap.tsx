@@ -24,11 +24,8 @@ const GoogleMap: FC<Props> = ({ userLocation, destinationLocation, routeOptions,
             api_client.computeRoutes(userLocation, destinationLocation, routeOptions).then((res) => {
                 // we're only interested in the first result for this case
                 const [routeResult] = res.routes;
-                console.log(res);
                 // store in state and trigger rerendering
                 setRoute(routeResult);
-                console.log(routeResult);
-                console.log(route);
                 setSteps(routeResult.legs[0].steps);
             });
         }
