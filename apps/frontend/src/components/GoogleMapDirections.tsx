@@ -20,8 +20,6 @@ const GoogleMapDirections: FC<Props> = ({ apiClient, origin, destination, routeO
         apiClient.computeRoutes(origin, destination, routeOptions).then((res) => {
             // we're only interested in the first result for this case
             const [route] = res.routes;
-
-            console.log(res);
             // store in state and trigger rerendering
             setRoute(route);
             setSteps(route.legs[0].steps);
@@ -37,7 +35,6 @@ const GoogleMapDirections: FC<Props> = ({ apiClient, origin, destination, routeO
         const directions: string = steps.reduce((str: string, step: any, index: number): string => {
             return str + (index + 1 + '. ' + step.navigationInstruction.instructions + '\n');
         }, '');
-        console.log(directions);
         return directions;
     };
 
