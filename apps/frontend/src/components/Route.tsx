@@ -4,45 +4,29 @@ import RoutesApi, { ComputeRoutesOptions } from '../routes-api';
 import Polyline from './Polyline';
 
 interface Props {
-    apiClient: RoutesApi;
+    route: google.maps.DirectionsRoute;
+    routeSteps: google.maps.DirectionsStep[];
     origin: google.maps.LatLngLiteral;
     destination: google.maps.LatLngLiteral;
-    routeOptions?: ComputeRoutesOptions;
 }
 
-const Route: FC<Props> = ({ apiClient, origin, destination, routeOptions }) => {
-    const [route, setRoute] = useState(null);
+const Route: FC<Props> = ({ route, routeSteps, origin, destination }) => {
 
     const map = useMap();
     useEffect(() => {
         if (!map) return;
+        if (!route) return;
+        // fit map to the viewport returned from the API
+        const { high, low } = route.viewport;
+        const bounds: google.maps.LatLngBoundsLiteral = {
+            north: high.latitude,
+            south: low.latitude,
+            east: high.longitude,
+            west: low.longitude,
+        };
 
-        apiClient.computeRoutes(origin, destination, routeOptions).then((res) => {
-            // we're only interested in the first result for this case
-            const [route] = res.routes;
-
-            // store in state and trigger rerendering
-            setRoute(route);
-
-            // fit map to the viewport returned from the API
-            const { high, low } = route.viewport;
-            const bounds: google.maps.LatLngBoundsLiteral = {
-                north: high.latitude,
-                south: low.latitude,
-                east: high.longitude,
-                west: low.longitude,
-            };
-
-            map.fitBounds(bounds);
-        });
-    }, [origin, destination, routeOptions]);
-
-    if (!route) return null;
-
-    //console.log(route.legs[0].steps);
-    // With only two waypoints, our route will have a single leg.
-    // We now want to create a visualization for the steps in that leg.
-    const routeSteps: any[] = route.legs[0].steps;
+        map.fitBounds(bounds);
+    }, []);
 
     // Every step of the route is visualized using a polyline (see ./polyline.tsx);
     // color and weight depend on the travel mode. For public transit lines
