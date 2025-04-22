@@ -3,7 +3,7 @@ import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
 import H from './H.tsx';
 import Input from './Input.tsx';
-import {Node} from '../../../../packages/common/src/nodes.ts';
+import { Node } from '../../../../packages/common/src/nodes.ts';
 
 // export interface Node {
 //     department: string | null;
@@ -18,17 +18,17 @@ interface Props {
     onSelect: (location: Node) => void;
     selectedBuilding: string;
     selectedDepartment: Node | null;
+    className?: string;
 }
 
-const Directory: FC<Props> = ({ onSelect, selectedBuilding, selectedDepartment }) => {
+const Directory: FC<Props> = ({ onSelect, selectedBuilding, selectedDepartment, className }) => {
     const [locations, setLocations] = useState<Node[]>([]);
     const [query, setQuery] = useState('');
     const [displayedLocations, setDisplayedLocations] = useState<Node[]>([]);
 
-
     useEffect(() => {
         axios
-            .get(API_ROUTES.NODEHANDLER+'/directory', {
+            .get(API_ROUTES.NODEHANDLER + '/directory', {
                 headers: {
                     'Content-Type': 'application/json',
                 },
@@ -38,10 +38,7 @@ const Directory: FC<Props> = ({ onSelect, selectedBuilding, selectedDepartment }
                 setLocations(response.data);
                 // sorting alphabetically
                 setDisplayedLocations(
-                    response.data
-                        .sort((a: Node, b: Node) =>
-                        a.name! > b.name! ? 1 : -1
-                    )
+                    response.data.sort((a: Node, b: Node) => (a.name! > b.name! ? 1 : -1))
                 );
             });
     }, []);
@@ -86,10 +83,10 @@ const Directory: FC<Props> = ({ onSelect, selectedBuilding, selectedDepartment }
         <div
             onClick={onClick}
             className={
-                'p-2 rounded-lg transition-colors duration-100 '
-                + (selectedDepartment != null && selectedDepartment == thisDepartment
-                ? 'font-bold bg-accent-400 text-white'
-                : 'hover:bg-gray-100 active:bg-gray-200')
+                'p-2 rounded-lg transition-colors duration-100 ' +
+                (selectedDepartment != null && selectedDepartment == thisDepartment
+                    ? 'font-bold bg-accent-400 text-white'
+                    : 'hover:bg-gray-100 active:bg-gray-200')
             }
         >
             {text}
@@ -97,7 +94,9 @@ const Directory: FC<Props> = ({ onSelect, selectedBuilding, selectedDepartment }
     );
 
     return (
-        <div className="flex flex-col absolute left-0 top-0 m-4 max-h-[calc(100vh-89px)] bg-white shadow-sm rounded-2xl">
+        <div
+            className={`flex flex-col absolute left-0 m-4 w-80 max-h-[calc(100vh-89px)] bg-white shadow-sm rounded-2xl ${className}`}
+        >
             <div className="flex flex-col p-4 gap-2">
                 <H variant={5} text="Directory" />
                 <Input
@@ -112,10 +111,15 @@ const Directory: FC<Props> = ({ onSelect, selectedBuilding, selectedDepartment }
             </div>
             <div className="p-4 pt-0 overflow-y-auto">
                 {displayedLocations.length > 0 ? (
-                    displayedLocations.filter((x) => x.building == selectedBuilding)
+                    displayedLocations
+                        .filter((x) => x.building == selectedBuilding)
                         .map((x) => (
-                        <DirectoryEntry text={x.name!} onClick={() => onSelect(x)} thisDepartment={x} />
-                    ))
+                            <DirectoryEntry
+                                text={x.name!}
+                                onClick={() => onSelect(x)}
+                                thisDepartment={x}
+                            />
+                        ))
                 ) : (
                     <div className="text-gray-400 text-center p-2">No locations found</div>
                 )}
