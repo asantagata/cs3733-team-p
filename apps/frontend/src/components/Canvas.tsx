@@ -168,16 +168,20 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
             // const newId = Math.max(0, ...nodes.map((n) => n.node_id)) + 1;
             const newId = totalNodes + 1;
 
+            const selectedBF = buildingFloors.find((x) => x.abbr == floor)!
+
             const newNode: Node = {
                 node_id: newId,
-                building: buildingFloors.find((x) => x.abbr == floor)!.abbr,
-                floor: floor.substring(3),
+                building: selectedBF.buildingAbbr,
+                floor: selectedBF.floor,
                 xCoord: x,
                 yCoord: y,
                 name: '',
                 type: 'HALL',
                 isDirectory: false,
             };
+
+            console.log(newNode);
 
             setNodes([...nodes, newNode]);
             setTotalNodes(totalNodes + 1);
@@ -215,7 +219,7 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
     return (
         <>
             {isEditor && (
-                <div className="flex justify-end gap-2 items-start p-2 bg-white rounded-2xl m-2 z-10 fixed shadow-sm left-0 top-[calc(4em+56px)]">
+                <div className="flex justify-end gap-2 items-start p-2 bg-white rounded-2xl m-4 z-10 fixed shadow-sm left-0 top-[calc(4em+56px)]">
                     <Button
                         variant={addNode ? 'destructive' : 'regular'}
                         onClick={() => setAddNode(!addNode)}

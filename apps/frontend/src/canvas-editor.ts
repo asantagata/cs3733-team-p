@@ -1,6 +1,6 @@
 import { Edge, Node } from 'common/src/nodes.ts';
 import { ZoomState } from './components/Canvas.tsx';
-import { drawingSettings } from './canvas-routing.ts';
+import { drawingSettings, nodeTypes } from './canvas-routing.ts';
 import { API_ROUTES } from 'common/src/constants.ts';
 import axios from 'axios';
 
@@ -31,10 +31,12 @@ function drawAll(
         ctx.stroke();
     }
 
-    ctx.strokeStyle = drawingSettings.nodeColor;
-    ctx.fillStyle = drawingSettings.nodeColor;
-
     for (const node of nodes) {
+        const color = nodeTypes.find((x) => x.value == node.type)!.color;
+
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+
         ctx.beginPath();
         ctx.arc(
             node.xCoord * zoomState.imageScaling,
@@ -49,6 +51,11 @@ function drawAll(
 
     if (selectedNodeID != null) {
         const selectedNode = nodes.find((x) => x.node_id == selectedNodeID);
+        const color = nodeTypes.find((x) => x.value == selectedNode!.type)!.color;
+
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+
         ctx.beginPath();
         ctx.arc(
             selectedNode!.xCoord * zoomState.imageScaling,
