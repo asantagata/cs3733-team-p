@@ -3,6 +3,15 @@ import {API_ROUTES} from "common/src/constants.ts";
 import axios from 'axios';
 import {ZoomState} from './components/Canvas.tsx';
 
+export const nodeTypes = [
+    {value: 'HALL', label: 'Hallway', unique: false},
+    {value: 'DEST', label: 'Destination', unique: false},
+    {value: 'ELEV', label: 'Elevator', unique: true},
+    {value: 'PKLT', label: 'Parking Lot', unique: false},
+    {value: 'INIT', label: 'Dropoff Point', unique: true},
+    {value: 'EXIT', label: 'Entrance', unique: false},
+]
+
 export const drawingSettings = {
     nodeColor: '#2b7fff',
     edgeColor: '#72a4ed',

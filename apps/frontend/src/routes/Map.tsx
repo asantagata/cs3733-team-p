@@ -1,13 +1,10 @@
 import { FC, useState, useEffect } from 'react';
 import Directory from '../components/Directory';
 import GoogleMap from '../components/GoogleMap.tsx';
+import GoogleMapUI from '../components/GoogleMapUI.tsx';
 import MapButton from '../components/MapButton.tsx';
 import Canvas from '../components/Canvas';
-import Button from '../components/Button.tsx';
-import Input from '../components/Input.tsx';
-import Select from '../components/Select.tsx';
 import { SelectOption } from '../components/Select.tsx';
-import { LocateFixed, Circle, EllipsisVertical, MapPin, SendHorizonal } from 'lucide-react';
 import { ComputeRoutesOptions } from '../routes-api.ts';
 import { Node } from '../../../../packages/common/src/nodes.ts';
 
@@ -50,13 +47,20 @@ const Map: FC = () => {
         patriotPlace: { lat: 42.0922265, lng: -71.2665491 },
         chestnutHill: { lat: 42.32642698120494, lng: -71.14987068240728 },
     };
-
     const [hospitalLocation, setHospitalLocation] = useState<google.maps.LatLngLiteral>(
         hospitalLocations.patriotPlace
     );
 
     const [userLocation, setUserLocation] = useState<google.maps.LatLngLiteral>();
     const [userAddress, setUserAddress] = useState('');
+
+    const buildingOptions: SelectOption<string>[] = [
+        { label: 'Patriot Place', value: 'PP' },
+        { label: 'Chestnut Hill', value: 'CH' },
+    ];
+    const [selectedBuilding, setSelectedBuilding] = useState<SelectOption<string>>(
+        buildingOptions[0]
+    );
 
     const travelModeOptions: SelectOption<ComputeRoutesOptions['travelMode']>[] = [
         { label: 'Driving', value: 'DRIVE' },
@@ -66,14 +70,6 @@ const Map: FC = () => {
     ];
     const [travelMode, setTravelMode] = useState<SelectOption<ComputeRoutesOptions['travelMode']>>(
         travelModeOptions[0]
-    );
-
-    const buildingOptions: SelectOption<string>[] = [
-        { label: 'Patriot Place', value: 'PP' },
-        { label: 'Chestnut Hill', value: 'CH' },
-    ];
-    const [selectedBuilding, setSelectedBuilding] = useState<SelectOption<string>>(
-        buildingOptions[0]
     );
 
     const getCurrentLocation = () => {
@@ -157,6 +153,54 @@ const Map: FC = () => {
 
     return (
         <main className="flex relative">
+            {tabState ? (
+                <GoogleMap
+                    userLocation={userLocation}
+                    destinationLocation={hospitalLocation}
+                    travelMode={travelMode.value}
+                >
+                    <GoogleMapUI
+                        userAddress={userAddress}
+                        setUserAddress={setUserAddress}
+                        handleAddressSubmit={handleAddressSubmit}
+                        getCurrentLocation={getCurrentLocation}
+                        selectedBuilding={selectedBuilding}
+                        setSelectedBuilding={(option) => {
+                            setSelectedBuilding(option);
+                            setHospitalLocation(
+                                option.value == 'PP'
+                                    ? hospitalLocations.patriotPlace
+                                    : hospitalLocations.chestnutHill
+                            );
+                            setFloor(option.value == 'PP' ? 'PP-1' : 'CH-1');
+                            setCanvasFloor(option.value == 'PP' ? 'PP-1' : 'CH-1');
+                            setDestinationNodeID(-1);
+                            setCanvasDestinationNodeID(-1);
+                            setSelectedDepartment(null);
+                        }}
+                        buildingOptions={buildingOptions}
+                        travelMode={travelMode}
+                        setTravelMode={setTravelMode}
+                        travelModeOptions={travelModeOptions}
+                    />
+                </GoogleMap>
+            ) : (
+                <div className="bg-[#C3F1D5] w-full">
+                    <div className="mx-auto my-0 w-fit">
+                        <Canvas
+                            destinationNodeID={canvasDestinationNodeID}
+                            isEditor={false}
+                            floor={canvasFloor}
+                        ></Canvas>
+                    </div>
+                </div>
+            )}
+            <Directory
+                className={tabState ? 'top-42' : 'top-0'}
+                onSelect={selectLocation}
+                selectedBuilding={selectedBuilding.value}
+                selectedDepartment={selectedDepartment}
+            />
             <MapButton
                 text1="Google Map"
                 text2="Hospital Map"
@@ -170,85 +214,6 @@ const Map: FC = () => {
                 className="top-0 right-0"
             />
             {!tabState && destinationNodeID > -1 && floorButton()}
-            {tabState ? (
-                <GoogleMap
-                    userLocation={userLocation}
-                    destinationLocation={hospitalLocation}
-                    travelMode={travelMode.value as ComputeRoutesOptions['travelMode']}
-                >
-                    <div className="absolute left-0 top-0 m-4 p-2 gap-2 flex flex-col bg-white shadow-sm rounded-2xl">
-                        <div className="flex gap-2">
-                            <div className="flex flex-col items-center justify-evenly mt-1.5">
-                                <Circle width={14} height={14} strokeWidth={3} />
-                                <EllipsisVertical width={18} height={18} />
-                                <MapPin width={22} height={22} />
-                            </div>
-                            <div className="flex flex-col gap-2">
-                                <div className="flex items-center">
-                                    <Input
-                                        className="rounded-r-none -outline-offset-2"
-                                        placeholder="Enter your address"
-                                        value={userAddress}
-                                        onChange={(e) => setUserAddress(e.target.value)}
-                                        onKeyDown={(e) => {
-                                            if (e.key === 'Enter') handleAddressSubmit();
-                                        }}
-                                    />
-                                    <Button
-                                        className="rounded-l-none mr-2"
-                                        variant="suggested"
-                                        icon={<SendHorizonal />}
-                                        onClick={handleAddressSubmit}
-                                    />
-                                    <Button
-                                        variant="flat"
-                                        icon={<LocateFixed />}
-                                        onClick={getCurrentLocation}
-                                    />
-                                </div>
-                                <Select
-                                    selected={selectedBuilding}
-                                    setSelected={(option) => {
-                                        setSelectedBuilding(option);
-                                        setHospitalLocation(
-                                            option.value == 'PP'
-                                                ? hospitalLocations.patriotPlace
-                                                : hospitalLocations.chestnutHill
-                                        );
-                                        setFloor(option.value == 'PP' ? 'PP-1' : 'CH-1');
-                                        setCanvasFloor(option.value == 'PP' ? 'PP-1' : 'CH-1');
-                                        setDestinationNodeID(-1);
-                                        setCanvasDestinationNodeID(-1);
-                                        setSelectedDepartment(null);
-                                    }}
-                                    options={buildingOptions}
-                                />
-                            </div>
-                        </div>
-                        <Select
-                            selected={travelMode}
-                            setSelected={setTravelMode}
-                            options={travelModeOptions}
-                        />
-                    </div>
-                </GoogleMap>
-            ) : (
-                <div className="bg-[#C3F1D5] w-full">
-                    <div className="mx-auto my-0 w-fit">
-                        <Canvas
-                            destinationNodeID={canvasDestinationNodeID}
-                            isEditor={false}
-                            floor={canvasFloor}
-                        >
-                            <Directory
-                                onSelect={selectLocation}
-                                selectedBuilding={selectedBuilding.value}
-                                selectedDepartment={selectedDepartment}
-                            />
-                        </Canvas>
-                    </div>
-                </div>
-            )}
         </main>
     );
 };
