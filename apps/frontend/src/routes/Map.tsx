@@ -6,38 +6,80 @@ import MapButton from '../components/MapButton.tsx';
 import Canvas from '../components/Canvas';
 import { SelectOption } from '../components/Select.tsx';
 import { ComputeRoutesOptions } from '../routes-api.ts';
-import { Node } from '../../../../packages/common/src/nodes.ts';
+import { Node } from 'common/src/nodes.ts';
+
+import FloorPlanPP1 from '../assets/svgs/PP-1.svg';
+import FloorPlanPP3 from '../assets/svgs/PP-3.svg';
+import FloorPlanPP4 from '../assets/svgs/PP-4.svg';
+import FloorPlanCH1 from '../assets/svgs/CH-1.svg';
+
+export interface BuildingFloor {
+    abbr: BuildingFloorAbbr,
+    long: string,
+    buildingAbbr: BuildingAbbr,
+    buildingLong: string,
+    floor: string,
+    svg: string
+}
+
+export const buildingFloors: BuildingFloor[] = [
+    {abbr: "PP-1", long: "Patriot Place, 1st Floor", buildingAbbr: "PP", buildingLong: "Patriot Place", floor: "1", svg: FloorPlanPP1},
+    {abbr: "PP-3", long: "Patriot Place, 3rd Floor", buildingAbbr: "PP", buildingLong: "Patriot Place", floor: "3", svg: FloorPlanPP3},
+    {abbr: "PP-4", long: "Patriot Place, 4th Floor", buildingAbbr: "PP", buildingLong: "Patriot Place", floor: "4", svg: FloorPlanPP4},
+    {abbr: "CH-1", long: "Chestnut Hill, 1st Floor", buildingAbbr: "CH", buildingLong: "Chestnut Hill", floor: "1", svg: FloorPlanCH1},
+    {abbr: "FK-1", long: "Faulkner Hospital, 1st Floor", buildingAbbr: "FK", buildingLong: "Faulkner Hospital", floor: "1", svg: ""}
+]
+
+export interface Building {
+    buildingAbbr: BuildingAbbr,
+    buildingLong: string,
+    latLng: google.maps.LatLngLiteral,
+    firstFloor: BuildingFloorAbbr
+}
+
+export type BuildingAbbr = 'PP' | 'CH' | 'FK';
+
+export const buildings: Building[] = [
+    {buildingAbbr: "PP", buildingLong: "Patriot Place", latLng: { lat: 42.0922265, lng: -71.2665491 }, firstFloor: 'PP-1'},
+    {buildingAbbr: "CH", buildingLong: "Chestnut Hill", latLng: { lat: 42.32642698120494, lng: -71.14987068240728 }, firstFloor: 'CH-1'},
+    {buildingAbbr: "FK", buildingLong: "Faulkner Hospital", latLng: {lat: 0, lng: 0}, firstFloor: 'FK-1'}
+]
+
+export function floorSeparatedToWhole(floor: string, building: string) {
+    // assume building is buildingAbbr
+    const foundFloor = buildingFloors
+        .find((x) => x.buildingAbbr == building
+            && x.floor == floor)
+    if (foundFloor) {
+        return foundFloor
+    } else { // building is buildingLong
+        return buildingFloors.find((x) => x.buildingLong == building
+        && x.floor == floor)!
+    }
+}
+
+export type BuildingFloorAbbr = 'PP-1' | 'PP-3' | 'PP-4' | 'CH-1' | 'FK-1'
 
 const Map: FC = () => {
     const [destinationNodeID, setDestinationNodeID] = useState<number>(-1);
-    const [floor, setFloor] = useState<'PP-1' | 'PP-3' | 'PP-4' | 'CH-1'>('PP-1');
-    const [canvasFloor, setCanvasFloor] = useState<'PP-1' | 'PP-3' | 'PP-4' | 'CH-1'>('PP-1');
+    const [floor, setFloor] = useState<BuildingFloorAbbr>('PP-1');
+    const [canvasFloor, setCanvasFloor] = useState<BuildingFloorAbbr>('PP-1');
     const [canvasDestinationNodeID, setCanvasDestinationNodeID] = useState<number>(-1);
-    const elevator20PP1NodeID = 18;
+    const elevator20PP1NodeID = -2;
     const [selectedDepartment, setSelectedDepartment] = useState<Node | null>(null);
 
     function selectLocation(h: Node) {
         console.log(h);
         setSelectedDepartment(h);
         setDestinationNodeID(h.node_id);
-        if (h.building.charAt(0) == 'P') {
-            if (h.floor == '1') {
-                setFloor('PP-1');
-                setCanvasFloor('PP-1');
-                setCanvasDestinationNodeID(h.node_id);
-            } else if (h.floor == '3') {
-                setFloor('PP-3');
-                setCanvasFloor('PP-1');
-                setCanvasDestinationNodeID(elevator20PP1NodeID);
-            } else {
-                setFloor('PP-4');
-                setCanvasFloor('PP-1');
-                setCanvasDestinationNodeID(elevator20PP1NodeID);
-            }
-        } else {
-            setFloor('CH-1');
-            setCanvasFloor('CH-1');
+        const newFloor = floorSeparatedToWhole(h.floor, h.building)
+        setFloor(newFloor.abbr);
+        const bottomFloor = floorSeparatedToWhole('1', h.building);
+        setCanvasFloor(bottomFloor.abbr);
+        if (h.floor == '1') {
             setCanvasDestinationNodeID(h.node_id);
+        } else {
+            setCanvasDestinationNodeID(elevator20PP1NodeID); // CHANGE
         }
     }
 
@@ -54,10 +96,9 @@ const Map: FC = () => {
     const [userLocation, setUserLocation] = useState<google.maps.LatLngLiteral>();
     const [userAddress, setUserAddress] = useState('');
 
-    const buildingOptions: SelectOption<string>[] = [
-        { label: 'Patriot Place', value: 'PP' },
-        { label: 'Chestnut Hill', value: 'CH' },
-    ];
+    const buildingOptions: SelectOption<BuildingAbbr>[] =
+        buildings.map((x) =>
+        { return {label: x.buildingLong, value: x.buildingAbbr}});
     const [selectedBuilding, setSelectedBuilding] = useState<SelectOption<string>>(
         buildingOptions[0]
     );
@@ -109,15 +150,15 @@ const Map: FC = () => {
     }, []);
 
     function floorButton() {
-        switch (floor) {
-            case 'PP-3':
+        switch (buildingFloors.find((x) => x.abbr == floor)!.floor) {
+            case '3':
                 return (
                     <MapButton
                         text1="Floor 1"
                         text2="Floor 3"
                         onClick1={() => {
                             setCanvasFloor('PP-1');
-                            setCanvasDestinationNodeID(elevator20PP1NodeID);
+                            setCanvasDestinationNodeID(elevator20PP1NodeID); // CHANGE
                         }}
                         onClick2={() => {
                             setCanvasFloor('PP-3');
@@ -126,7 +167,7 @@ const Map: FC = () => {
                         className="top-[4em] right-0"
                     />
                 );
-            case 'PP-4':
+            case '4':
                 return (
                     <MapButton
                         text1="Floor 1"
@@ -166,14 +207,11 @@ const Map: FC = () => {
                         getCurrentLocation={getCurrentLocation}
                         selectedBuilding={selectedBuilding}
                         setSelectedBuilding={(option) => {
+                            const newBuilding = buildings.find((x) => x.buildingAbbr == option.value)!
                             setSelectedBuilding(option);
-                            setHospitalLocation(
-                                option.value == 'PP'
-                                    ? hospitalLocations.patriotPlace
-                                    : hospitalLocations.chestnutHill
-                            );
-                            setFloor(option.value == 'PP' ? 'PP-1' : 'CH-1');
-                            setCanvasFloor(option.value == 'PP' ? 'PP-1' : 'CH-1');
+                            setHospitalLocation(newBuilding.latLng);
+                            setFloor(newBuilding.firstFloor);
+                            setCanvasFloor(newBuilding.firstFloor);
                             setDestinationNodeID(-1);
                             setCanvasDestinationNodeID(-1);
                             setSelectedDepartment(null);
