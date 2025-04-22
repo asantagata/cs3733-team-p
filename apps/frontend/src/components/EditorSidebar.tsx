@@ -131,7 +131,13 @@ const EditorSidebar: FC<Props> = ({
                     </div>
                     <div className='flex items-center my-1'>
                         <label>Type:&nbsp;</label>
-                        <Select options={nodeTypes} // use filter for uniqueness constraints later
+                        <Select options={nodeTypes.filter((t) => (
+                            !t.unique
+                            || (!nodes.find((n) => n.floor == selectedNode.floor
+                                && n.building == selectedNode.building
+                                && n.type == t.value))
+                            || selectedNode.type == t.value
+                        ))} // use filter for uniqueness constraints later
                                 selected={nodeType}
                                 setSelected={(s: SelectOption<string>) => {
                                     updateSelectedNode(null, s.value, null);
