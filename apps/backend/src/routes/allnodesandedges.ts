@@ -10,13 +10,16 @@ const AllNodesAndEdges = async (
     const nodes: Node[] = await prismaClient.node.findMany();
     const edges: Edge[] = await prismaClient.edge.findMany();
 
+    const maxIndexNode = Math.max(0, ...nodes.map((n) => n.node_id));
+    const maxIndexEdge = Math.max(0, ...edges.map((n) => n.edge_id));
+
     console.log(nodes, edges);
 
     return [
         nodes.filter((n) => n.floor == floor && n.building == building),
         edges.filter((n) => n.floor == floor && n.building == building),
-        nodes.length,
-        edges.length,
+        maxIndexNode,
+        maxIndexEdge,
     ];
 };
 
