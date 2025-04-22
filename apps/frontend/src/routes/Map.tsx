@@ -246,31 +246,7 @@ const Map: FC = () => {
                         travelMode: travelMode.value,
                     }}
                     travelMode={travelMode.value}
-                >
-                    <GoogleMapUI
-                        userAddress={userAddress}
-                        setUserAddress={setUserAddress}
-                        handleAddressSubmit={handleAddressSubmit}
-                        getCurrentLocation={getCurrentLocation}
-                        selectedBuilding={selectedBuilding}
-                        setSelectedBuilding={(option) => {
-                            const newBuilding = buildings.find(
-                                (x) => x.buildingAbbr == option.value
-                            )!;
-                            setSelectedBuilding(option);
-                            setHospitalLocation(newBuilding.latLng);
-                            setFloor(newBuilding.firstFloor);
-                            setCanvasFloor(newBuilding.firstFloor);
-                            setDestinationNodeID(-1);
-                            setCanvasDestinationNodeID(-1);
-                            setSelectedDepartment(null);
-                        }}
-                        buildingOptions={buildingOptions}
-                        travelMode={travelMode}
-                        setTravelMode={setTravelMode}
-                        travelModeOptions={travelModeOptions}
-                    />
-                </GoogleMap>
+                />
             ) : (
                 <div className="bg-[#C3F1D5] w-full">
                     <div className="mx-auto my-0 w-fit">
@@ -282,12 +258,34 @@ const Map: FC = () => {
                     </div>
                 </div>
             )}
-            <Directory
-                className={tabState ? 'top-42' : 'top-0'}
-                onSelect={selectLocation}
-                selectedBuilding={selectedBuilding.value}
-                selectedDepartment={selectedDepartment}
-            />
+            <div className="absolute top-0 left-0 w-80 max-h-[calc(100vh-89px)] flex flex-col m-4 gap-4">
+                <Directory
+                    onSelect={selectLocation}
+                    selectedBuilding={selectedBuilding.value}
+                    selectedDepartment={selectedDepartment}
+                />
+                <GoogleMapUI
+                    userAddress={userAddress}
+                    setUserAddress={setUserAddress}
+                    handleAddressSubmit={handleAddressSubmit}
+                    getCurrentLocation={getCurrentLocation}
+                    selectedBuilding={selectedBuilding}
+                    setSelectedBuilding={(option) => {
+                        const newBuilding = buildings.find((x) => x.buildingAbbr == option.value)!;
+                        setSelectedBuilding(option);
+                        setHospitalLocation(newBuilding.latLng);
+                        setFloor(newBuilding.firstFloor);
+                        setCanvasFloor(newBuilding.firstFloor);
+                        setDestinationNodeID(-1);
+                        setCanvasDestinationNodeID(-1);
+                        setSelectedDepartment(null);
+                    }}
+                    buildingOptions={buildingOptions}
+                    travelMode={travelMode}
+                    setTravelMode={setTravelMode}
+                    travelModeOptions={travelModeOptions}
+                />
+            </div>
             <MapButton
                 text1="Google Map"
                 text2="Hospital Map"

@@ -5,15 +5,6 @@ import H from './H.tsx';
 import Input from './Input.tsx';
 import { Node } from '../../../../packages/common/src/nodes.ts';
 
-// export interface Node {
-//     department: string | null;
-//     name: string;
-//     floor: number;
-//     building: string;
-//     side: string | null;
-//     node_id: number;
-// }
-
 interface Props {
     onSelect: (location: Node) => void;
     selectedBuilding: string;
@@ -94,9 +85,7 @@ const Directory: FC<Props> = ({ onSelect, selectedBuilding, selectedDepartment, 
     );
 
     return (
-        <div
-            className={`flex flex-col absolute left-0 m-4 w-80 max-h-[calc(100vh-89px)] bg-white shadow-sm rounded-2xl ${className}`}
-        >
+        <div className={`flex flex-col bg-white shadow-sm rounded-2xl ${className}`}>
             <div className="flex flex-col p-4 gap-2">
                 <H variant={5} text="Directory" />
                 <Input
