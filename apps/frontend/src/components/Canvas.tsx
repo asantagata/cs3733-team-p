@@ -207,8 +207,8 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
                 setEdges,
                 totalEdges,
                 setTotalEdges,
-                buildingFloors.find((x) => x.abbr == floor)!.abbr,
-                floor.substring(3),
+                buildingFloors.find((x) => x.abbr == floor)!.buildingAbbr,
+                buildingFloors.find((x) => x.abbr == floor)!.floor,
             );
             setIsDirty(true);
         }
