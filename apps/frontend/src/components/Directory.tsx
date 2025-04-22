@@ -9,10 +9,17 @@ interface Props {
     onSelect: (location: Node) => void;
     selectedBuilding: string;
     selectedDepartment: Node | null;
+    filter: boolean;
     className?: string;
 }
 
-const Directory: FC<Props> = ({ onSelect, selectedBuilding, selectedDepartment, className }) => {
+const Directory: FC<Props> = ({
+    onSelect,
+    selectedBuilding,
+    selectedDepartment,
+    filter,
+    className,
+}) => {
     const [locations, setLocations] = useState<Node[]>([]);
     const [query, setQuery] = useState('');
     const [displayedLocations, setDisplayedLocations] = useState<Node[]>([]);
@@ -101,7 +108,7 @@ const Directory: FC<Props> = ({ onSelect, selectedBuilding, selectedDepartment, 
             <div className="p-4 pt-0 overflow-y-auto">
                 {displayedLocations.length > 0 ? (
                     displayedLocations
-                        .filter((x) => x.building == selectedBuilding)
+                        .filter((x) => !filter || x.building == selectedBuilding)
                         .map((x) => (
                             <DirectoryEntry
                                 text={x.name!}
