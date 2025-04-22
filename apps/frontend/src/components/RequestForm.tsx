@@ -208,7 +208,6 @@ const RequestForm: FC<RequestFormProps> = ({
             | React.ChangeEvent<HTMLSelectElement>
             | React.ChangeEvent<HTMLTextAreaElement>
     ) => {
-        console.log(event.target);
         const { name, value } = event.target;
         if (requestType === 'Interpreter') {
             setInterpreter({
