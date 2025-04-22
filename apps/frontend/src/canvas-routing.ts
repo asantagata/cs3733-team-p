@@ -9,7 +9,8 @@ export const drawingSettings = {
     destinationColor: '#2b7fff',
     animatedNodeColor: '#ffffff',
     nodeRadius: 2,
-    edgeWidth: 3
+    edgeWidth: 3,
+    gradOffset: 0.00,
 }
 
 const startNodeIDs = {
@@ -19,7 +20,14 @@ const startNodeIDs = {
     'CH-1': 29,
 }
 
+let animationFrame : number | null = null;
+
 function drawPath(myRoute: Node[], ctx: CanvasRenderingContext2D, zoomState: ZoomState) {
+    drawingSettings.gradOffset += 0.01;
+
+
+    if (drawingSettings.gradOffset > 0.9) {drawingSettings.gradOffset = 0.00}
+
 
     function drawNode(n: {xCoord: number, yCoord: number}) {
         ctx.beginPath();
@@ -35,15 +43,25 @@ function drawPath(myRoute: Node[], ctx: CanvasRenderingContext2D, zoomState: Zoo
     }
 
     if (myRoute.length > 0) {
-        ctx.lineWidth = drawingSettings.edgeWidth * zoomState.nodeScaling;
-        ctx.strokeStyle = drawingSettings.edgeColor;
-        ctx.beginPath();
-        ctx.moveTo(myRoute[0].xCoord * zoomState.imageScaling, myRoute[0].yCoord * zoomState.imageScaling);
         for (let i = 1; i < myRoute.length; i++) {
             // draw edges
-            ctx.lineTo(myRoute[i].xCoord * zoomState.imageScaling, myRoute[i].yCoord * zoomState.imageScaling);
+            const x1 = myRoute[i-1].xCoord * zoomState.imageScaling
+            const y1 = myRoute[i-1].yCoord * zoomState.imageScaling
+            const x2 = myRoute[i].xCoord * zoomState.imageScaling
+            const y2 = myRoute[i].yCoord * zoomState.imageScaling
+
+            const grad=ctx.createLinearGradient(x1,y1,x2,y2);
+            grad.addColorStop(drawingSettings.gradOffset, drawingSettings.edgeColor);
+            grad.addColorStop( drawingSettings.gradOffset+0.05, "white");
+            grad.addColorStop(drawingSettings.gradOffset+0.1, drawingSettings.edgeColor);
+
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.lineWidth = drawingSettings.edgeWidth * zoomState.nodeScaling;
+            ctx.strokeStyle = grad;
             ctx.stroke();
-            ctx.moveTo(myRoute[i].xCoord * zoomState.imageScaling, myRoute[i].yCoord * zoomState.imageScaling);
+            ctx.moveTo(x2, y2);
         }
         ctx.strokeStyle = drawingSettings.nodeColor;
         ctx.fillStyle = drawingSettings.nodeColor;
@@ -63,6 +81,8 @@ function drawPath(myRoute: Node[], ctx: CanvasRenderingContext2D, zoomState: Zoo
             2 * Math.PI
         )
         ctx.stroke();
+
+
     }
 }
 
@@ -70,12 +90,21 @@ export function drawPathOnCanvas(canvas: HTMLCanvasElement, displayedRoute: Node
 
     const ctx = canvas.getContext('2d');
     if (ctx) {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
         const image = new Image();
         image.src = floorPlan;
         image.onload = () => {
-            ctx.drawImage(image, 0, 0, 640 * zoomState.imageScaling, 640 * zoomState.imageScaling);
-            return drawPath(displayedRoute, ctx, zoomState);
+            const animate = () => {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(image, 0, 0, 640 * zoomState.imageScaling, 640 * zoomState.imageScaling);
+                animationFrame = requestAnimationFrame(animate);requestAnimationFrame
+                return drawPath(displayedRoute, ctx, zoomState);
+            };
+
+            if (animationFrame !== null) {
+                cancelAnimationFrame(animationFrame); // Avoid double animation
+            }
+
+            animationFrame = requestAnimationFrame(animate);
         };
     }
     return []
