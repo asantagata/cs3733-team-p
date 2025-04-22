@@ -3,6 +3,8 @@ import {API_ROUTES} from "common/src/constants.ts";
 import axios from 'axios';
 import {ZoomState} from './components/Canvas.tsx';
 
+import { BuildingFloorAbbr } from './routes/Map.tsx';
+
 export const nodeTypes = [
     {value: 'HALL', label: 'Hallway', unique: false},
     {value: 'DEST', label: 'Destination', unique: false},
@@ -19,13 +21,6 @@ export const drawingSettings = {
     animatedNodeColor: '#ffffff',
     nodeRadius: 2,
     edgeWidth: 3
-}
-
-const startNodeIDs = {
-    'PP-1': 1,
-    'PP-3': 25,
-    'PP-4': 19,
-    'CH-1': 29,
 }
 
 function drawPath(myRoute: Node[], ctx: CanvasRenderingContext2D, zoomState: ZoomState) {
@@ -102,13 +97,13 @@ export function drawFloorPlanOnly(canvas: HTMLCanvasElement, floorPlan: string, 
     }
 }
 
-export const setPath = async (floor: 'PP-1' | 'PP-3' | 'PP-4' | 'CH-1',
+export const setPath = async (floor: BuildingFloorAbbr,
                               destinationNodeID: number,
                               setDisplayedRoute: ((n: Node[]) => void)) => {
 
     await axios
         .get(
-            `${API_ROUTES.NODEHANDLER}/breadthfirst/-1/${startNodeIDs[floor]}/${destinationNodeID}`,
+            `${API_ROUTES.NODEHANDLER}/breadthfirst/-1/-1/${destinationNodeID}`, // CHANGE
             {
                 headers: {
                     'Content-Type': 'application/json',

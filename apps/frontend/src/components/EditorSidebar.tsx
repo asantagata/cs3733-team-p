@@ -8,6 +8,7 @@ import Input from './Input.tsx';
 import Select, { SelectOption } from './Select.tsx';
 import Checkbox from './Checkbox.tsx';
 import { nodeTypes } from '../canvas-routing.ts';
+import { buildings } from '../routes/Map.tsx';
 
 interface Props {
     selectedNode: Node | null;
@@ -36,10 +37,7 @@ const EditorSidebar: FC<Props> = ({
     connectingNode,
     setConnectingNode
 }) => {
-    const buildingNames = {
-        PP: 'Patriot Place',
-        CH: 'Chestnut Hill',
-    };
+
 
     const directions = ['E', 'SE', 'S', 'SW', 'W', 'NW', 'N', 'NE', 'E'];
 
@@ -119,7 +117,7 @@ const EditorSidebar: FC<Props> = ({
             {selectedNode != null && (
                 <>
                     <p className="text-gray-400">
-                        Building: {buildingNames[selectedNode.building as 'PP' | 'CH']}
+                        Building: {buildings.find((x) => x.buildingAbbr == selectedNode.building)!.buildingLong}
                     </p>
                     <p className="text-gray-400">Floor: {selectedNode.floor}</p>
                     <div className='flex items-center my-1'>

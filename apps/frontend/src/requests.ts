@@ -86,6 +86,7 @@ export async function createServiceRequest(
         const data = JSON.stringify({
             ...request,
             additionalParams: undefined,
+            typeParams: undefined,
             expectedTime: request.expectedTime + ':00Z',
             assignedUsername: request.assignedUsername !== '' ? request.assignedUsername : null,
             EquipmentRequest: requestType !== 'Medical Equipment' ? undefined : additionalParams,

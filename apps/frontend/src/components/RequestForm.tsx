@@ -410,10 +410,6 @@ const RequestForm: FC<RequestFormProps> = ({
                             checked={needEmployee}
                             onChange={(checked) => {
                                 setNeedEmployee(checked);
-                                setRequest({
-                                    ...request,
-                                    assignedUsername: checked ? 'UNSET' : '',
-                                });
                             }}
                         />
                         {needEmployee && (
