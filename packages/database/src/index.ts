@@ -600,7 +600,7 @@ async function main() {
         data: [
             {
                 request_id: 11,
-                placeholder1: 'Test',
+                avequipment: 'Xbox'
             },
         ],
     });
@@ -609,7 +609,8 @@ async function main() {
         data: [
             {
                 request_id: 12,
-                placeholder2: 'Test',
+                repairtype: 'Ventilation',
+                damagelevel: 5,
             },
         ],
     });
@@ -618,7 +619,8 @@ async function main() {
         data: [
             {
                 request_id: 13,
-                placeholder3: 'Test',
+                otherlocation: 'Faulkner',
+                transittype: 'Helicopter'
             },
         ],
     });

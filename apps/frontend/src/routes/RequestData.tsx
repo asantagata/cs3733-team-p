@@ -50,17 +50,19 @@ interface InterpreterRequestData {
 }
 
 interface AudioVisualRequestData {
-    placeholder1: string;
+    avequipment: string;
     request: ServiceRequestData;
 }
 
 interface FacilitiesRequestData {
-    placeholder2: string;
+    repairtype: string;
+    damagelevel: number;
     request: ServiceRequestData;
 }
 
 interface TransportRequestData {
-    placeholder3: string;
+    otherlocation: string;
+    transittype: string;
     request: ServiceRequestData;
 }
 
@@ -258,9 +260,9 @@ const RequestData: FC = () => {
         security: [...genericHeader, 'Threat Level', 'Threat Type'],
         sanitation: [...genericHeader, 'Hazard Level', 'Hazard Type'],
         interpreter: [...genericHeader, 'Language'],
-        audiovisual: [...genericHeader, 'Test 1'],
-        facilities: [...genericHeader, 'Test 2'],
-        transport: [...genericHeader, 'Test 3'],
+        audiovisual: [...genericHeader, 'Equipment'],
+        facilities: [...genericHeader, 'Repair Type', 'Damage Level'],
+        transport: [...genericHeader, 'Other Location', 'Transport Type'],
     };
 
     function genericStringify(r: ServiceRequestData) {
@@ -339,7 +341,7 @@ const RequestData: FC = () => {
                         onDelete={deleteServiceRequest}
                         elements={audioVisualRequests.map((r: AudioVisualRequestData) => [
                             ...genericStringify(r.request),
-                            r.placeholder1,
+                            r.avequipment,
                         ])}
                     />
                 );
@@ -350,7 +352,8 @@ const RequestData: FC = () => {
                         onDelete={deleteServiceRequest}
                         elements={facilitiesRequests.map((r: FacilitiesRequestData) => [
                             ...genericStringify(r.request),
-                            r.placeholder2,
+                            r.repairtype,
+                            `${(r.damagelevel)}`,
                         ])}
                     />
                 );
@@ -361,7 +364,8 @@ const RequestData: FC = () => {
                         onDelete={deleteServiceRequest}
                         elements={transportRequests.map((r: TransportRequestData) => [
                             ...genericStringify(r.request),
-                            r.placeholder3,
+                            r.otherlocation,
+                            r.transittype,
                         ])}
                     />
                 );
