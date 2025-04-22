@@ -164,6 +164,8 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
         const x = (event.clientX - rect.left) * scaleX;
         const y = (event.clientY - rect.top) * scaleY;
 
+        console.log("fff")
+
         if (addNode) {
             // const newId = Math.max(0, ...nodes.map((n) => n.node_id)) + 1;
             const newId = totalNodes + 1;
@@ -187,6 +189,8 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
             setIsDirty(true);
 
             console.log(newNode);
+
+        } else {
             editorClick(
                 event,
                 nodes,
@@ -205,7 +209,6 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children 
                 buildingFloors.find((x) => x.abbr == floor)!.abbr,
                 floor.substring(3),
             );
-        } else {
             setIsDirty(true);
         }
     };

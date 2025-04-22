@@ -65,7 +65,7 @@ const Map: FC = () => {
     const [floor, setFloor] = useState<BuildingFloorAbbr>('PP-1');
     const [canvasFloor, setCanvasFloor] = useState<BuildingFloorAbbr>('PP-1');
     const [canvasDestinationNodeID, setCanvasDestinationNodeID] = useState<number>(-1);
-    const elevator20PP1NodeID = 18;
+    const elevator20PP1NodeID = -2;
     const [selectedDepartment, setSelectedDepartment] = useState<Node | null>(null);
 
     function selectLocation(h: Node) {

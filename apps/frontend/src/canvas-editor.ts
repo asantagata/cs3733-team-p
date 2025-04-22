@@ -162,6 +162,8 @@ export function editorClick(
                 }
             }
 
+            console.log(newSelectedNode);
+
             if (connectingNode && newSelectedNode == null) {
                 setConnectingNode(false);
                 return;
