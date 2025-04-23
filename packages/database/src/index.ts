@@ -624,9 +624,15 @@ async function main() {
             },
         ],
     });
+
+    await prisma.algorithm.createMany({
+        data: [
+            { name: 'breadthfirst'}
+        ]
+    })
 }
 
-// main()
-//     .then(() => console.log('✅ Seeded'))
-//     .catch((e) => console.error(e))
-//     .finally(() => prisma.$disconnect());
+main()
+    .then(() => console.log('✅ Seeded'))
+    .catch((e) => console.error(e))
+    .finally(() => prisma.$disconnect());

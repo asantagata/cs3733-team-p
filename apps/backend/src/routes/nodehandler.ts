@@ -4,7 +4,7 @@ import BreadthFirstSearch from 'common/src/breadthfirst.ts';
 import AdjacencyList from './adjacencylist.ts';
 import AllNodesAndEdges from './allnodesandedges.ts';
 import prismaClient from '../bin/prisma-client.ts';
-import DepthFirstSearchStart from "common/src/depthfirst.ts";
+import DepthFirstSearchStart from 'common/src/depthfirst.ts';
 
 const router: Router = express.Router();
 
@@ -67,8 +67,7 @@ router.get('/:method/:floor/:startid/:endid', async function (req: Request, res:
                     nEdges: nEdges,
                 })
             );
-        }
-        else if(method === "depthfirst"){
+        } else if (method === 'depthfirst') {
             const adjList = new AdjacencyList(nodes, edges);
 
             let startNode: Node | null = null;
@@ -107,8 +106,7 @@ router.get('/:method/:floor/:startid/:endid', async function (req: Request, res:
             const path: Node[] = DepthFirstSearchStart(startNode!, endNode!, adjList);
 
             res.status(200).send(JSON.stringify(path));
-        }
-        else {
+        } else {
             res.status(422).send();
         }
     } catch (error) {

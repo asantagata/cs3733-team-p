@@ -6,6 +6,8 @@ import H from '../components/H.tsx';
 import Card from '../components/Card.tsx';
 import Select, {SelectOption} from "../components/Select.tsx";
 import {useState} from 'react';
+import axios from 'axios';
+import {API_ROUTES} from "common/src/constants.ts";
 
 interface Props {
     method: string;
@@ -29,6 +31,20 @@ const User: React.FC<Props> = ({method}) => {
     const [displayedTypeOption, setDisplayedTypeOption] = useState<SelectOption<string>>(
         displayTypeOptions[0]
     );
+
+    const updateAlgorithm = async (option: SelectOption<string>) => {
+        setDisplayedTypeOption(option);
+        try {
+            const res = await axios.put(API_ROUTES.ALGORITHM+'/'+option.value, {
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+            console.log(res.data);
+        } catch (error) {
+            console.error('Error fetching requests:', error);
+        }
+    }
 
     return (
         <main>
@@ -56,7 +72,7 @@ const User: React.FC<Props> = ({method}) => {
                             className="w-70"
                             selected={displayedTypeOption}
                             setSelected={(option) => {
-                                setDisplayedTypeOption(option);
+                                updateAlgorithm(option);
                             }}
                             options={displayTypeOptions}
                         />

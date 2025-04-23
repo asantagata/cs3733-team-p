@@ -113,3 +113,8 @@ model Edge {
     startNode Node @relation("startNode", fields: [startNodeID], references: [node_id], onDelete: Cascade)
     endNode   Node @relation("endNode", fields: [endNodeID], references: [node_id], onDelete: Cascade)
 }
+
+model Algorithm {
+    alg_id Int @id @default(autoincrement())
+    name String
+}

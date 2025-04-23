@@ -1,10 +1,10 @@
-import express, { Router, Request, Response } from "express";
-import { Prisma } from "database";
-import PrismaClient from "../bin/prisma-client";
+import express, { Router, Request, Response } from 'express';
+import { Prisma } from 'database';
+import PrismaClient from '../bin/prisma-client';
 
 const router: Router = express.Router();
 
-router.get("/", async function (req: Request, res: Response) {
+router.get('/', async function (req: Request, res: Response) {
     try {
         const data = await PrismaClient.employee.findMany();
         console.log(data);
@@ -16,7 +16,7 @@ router.get("/", async function (req: Request, res: Response) {
 });
 
 // for login
-router.post("/login", async function (req: Request, res: Response) {
+router.post('/login', async function (req: Request, res: Response) {
     const data: { username: string; password: string } = req.body;
     console.log(data);
 
