@@ -1,6 +1,7 @@
 import { FC, useState, useEffect } from 'react';
 import Directory from '../components/Directory';
 import GoogleMap from '../components/GoogleMap.tsx';
+import FloorPlanDirections from '../components/FloorPlanDirections.tsx';
 import GoogleMapUI from '../components/GoogleMapUI.tsx';
 import MapButton from '../components/MapButton.tsx';
 import Canvas from '../components/Canvas';
@@ -14,8 +15,6 @@ import FloorPlanPP4 from '../assets/svgs/PP-4.svg';
 import FloorPlanCH1 from '../assets/svgs/CH-1.svg';
 
 import FloorPlanFK1 from '../assets/svgs/FK-1.svg';
-
-import FoldText from "../components/FoldText.tsx";
 
 
 export type BuildingAbbr = 'PP' | 'CH' | 'FK';
@@ -142,14 +141,14 @@ const Map: FC = () => {
                 continue;
             }
             if (newPath[i].type == 'DEST') {
-                directions.push("You have arrived at the " + newPath[i].name + ".");
+                directions.push("You have arrived at " + newPath[i].name + ".");
                 break;
             }
             if (newPath[i].type == 'ELEV') {
                 directions.push("Board the elevator and go to floor " + floorNumber + ".");
                 break;
             }
-            directions.push("Proceed to the " + newPath[i].name + ".");
+            directions.push("Proceed to " + newPath[i].name + ".");
         }
 
         setDisplayedPath(directions);
@@ -316,15 +315,7 @@ const Map: FC = () => {
                             getPath={setDirections}
                         ></Canvas>
                     </div>
-                    <div className='fixed inset-0 right-0 top-36'>
-                        <FoldText
-                            text={displayedPath}
-                            buttonTextClosed={'Show Text Directions'}
-                            buttonTextOpen={'Hide Text Directions'}
-                            defaultStatus={'OPEN'}
-                            className="absolute right-0 top-10 m-4"
-                        />
-                    </div>
+                    <FloorPlanDirections steps={displayedPath} />
                 </div>
 
             )}

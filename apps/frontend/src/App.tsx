@@ -12,7 +12,6 @@ import Servicereqs from './routes/Servicereqs.tsx';
 import Assigned from './routes/Assigned.tsx';
 import RequestData from './routes/RequestData.tsx';
 import DirectoryCSV from './routes/DirectoryCSV.tsx';
-import DirectoryView from './routes/DirectoryView.tsx';
 import Editor from './routes/Editor.tsx';
 
 const ProtectedRoute: FC = () => {
@@ -36,8 +35,7 @@ const App: FC = () => (
                         <Route path="/servicereqs" element={<Servicereqs />} />
                         <Route path="/assigned" element={<Assigned />} />
                         <Route path="/requestdata" element={<RequestData />} />
-                        <Route path="/directory/csv" element={<DirectoryCSV />} />
-                        <Route path="/directory/view" element={<DirectoryView />} />
+                        <Route path="/csv" element={<DirectoryCSV />} />
                         <Route path="/editor" element={<Editor />} />
                     </Route>
 

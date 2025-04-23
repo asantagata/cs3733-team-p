@@ -21,11 +21,11 @@ const User: FC = () => {
                 <Card className='mb-4 w-fit mx-auto p-6' children={
                     <div>
                         <H variant={5} text={`Use admin powers`} className='mb-4' />
-                        <Link to="/directory/view" className=''>
+                        <Link to="/csv" className=''>
                             <Button
                                 type="submit"
                                 variant="suggested"
-                                text="View CSV"
+                                text="View and Edit CSV"
                                 className="mr-1 mt-1"
                             />
                         </Link>

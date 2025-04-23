@@ -1,5 +1,6 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import Button from '../components/Button.tsx';
+import MapButton from '../components/MapButton.tsx';
 import Table from '../components/Table.tsx';
 import Card from '../components/Card.tsx';
 import { API_ROUTES } from 'common/src/constants.ts';
@@ -28,6 +29,31 @@ const ImportDisplay: React.FC = () => {
 
     // track if current Tab is displaying Node or Edge
     const [activeTab, setActiveTab] = useState<'nodeState' | 'edgeState'>('nodeState');
+
+    const [initNodes, setInitNodes] = useState<CSVData[]>([]);
+    const [initEdges, setInitEdges] = useState<CSVData[]>([]);
+
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const response = await fetch(`${API_ROUTES.DIRECTORYCSV}/export`);
+                const response_edge = await fetch(`${API_ROUTES.DIRECTORYCSV}/export/edge`);
+                if (!response.ok) throw new Error('Failed to fetch node data.');
+                if (!response_edge.ok) throw new Error('Failed to fetch edge data.');
+                const result = await response.json();
+                const result_edge = await response_edge.json();
+                setInitNodes(result);
+                setInitEdges(result_edge);
+                setHeaders(Object.keys(result[0]))
+                setData(result);
+            } catch (error) {
+                console.error('Error fetching node data:', error);
+            }
+        };
+
+        fetchData();
+    }, []);
+
 
     // ask user for input file when button is clicked
     const handleImportClick = () => {
@@ -142,6 +168,11 @@ const ImportDisplay: React.FC = () => {
                 // if not error
                 setIsError(false);
                 setBackendMessage(result.message); // show success message
+                if (activeTab == 'nodeState') {
+                    setInitNodes(data);
+                } else {
+                    setInitEdges(data);
+                }
             }
 
             // Auto-clear message after 5 seconds
@@ -185,7 +216,7 @@ const ImportDisplay: React.FC = () => {
             link.href = url;
             link.setAttribute(
                 'download',
-                activeTab === 'nodeState' ? 'directory_data.csv' : 'edge_data.csv'
+                activeTab === 'nodeState' ? 'node_data.csv' : 'edge_data.csv'
             );
             document.body.appendChild(link);
             link.click();
@@ -199,38 +230,43 @@ const ImportDisplay: React.FC = () => {
         }
     };
 
+    function nodeState() {
+        if (initNodes.length > 0) {
+            setData(initNodes);
+            setHeaders(Object.keys(initNodes[0]));
+        } else {
+            setData([]);
+            setHeaders([]);
+        }
+    }
+
+    function edgeState() {
+        if (initEdges.length > 0) {
+            setData(initEdges);
+            setHeaders(Object.keys(initEdges[0]));
+        } else {
+            setData([]);
+            setHeaders([]);
+        }
+    }
+
     return (
         <main className="p-10">
-            <div className="p-6">
+            <div>
                 <h1 className="text-2xl font-bold mb-4">Import and Export CSV</h1>
 
                 <div>
-                    <Button
-                        onClick={() => {
-                            setActiveTab('nodeState');
-                            setData([]);
-                            setHeaders([]);
-                        }}
-                        text="Node CSV"
-                        variant="flat"
-                        type="button"
-                        className={`px-4 py-2 rounded ${
-                            activeTab === 'nodeState' ? 'bg-blue-700 text-white' : 'bg-gray-200'
-                        }`}
-                    />
-                    <Button
-                        onClick={() => {
-                            setActiveTab('edgeState');
-                            setData([]);
-                            setHeaders([]);
-                        }}
-                        text="Edge CSV"
-                        variant="flat"
-                        type="button"
-                        className={`px-4 py-2 rounded ${
-                            activeTab === 'edgeState' ? 'bg-blue-700 text-white' : 'bg-gray-200'
-                        }`}
-                    />
+                    <MapButton text1='Nodes CSV'
+                               text2='Edges CSV'
+                               onClick1={() => {
+                                    setActiveTab('nodeState');
+                                    nodeState();
+                                }}
+                                onClick2={() => {
+                                    setActiveTab('edgeState');
+                                    edgeState();
+                                }}
+                                className='static w-fit ml-0'/>
                 </div>
 
                 <div className="mb-4 flex flex-row gap-2">
@@ -274,12 +310,13 @@ const ImportDisplay: React.FC = () => {
                 )}
 
                 {data.length > 0 && (
-                    <Card className="m-auto w-fit z-0 overflow-x-auto">
+                    <Card className="m-auto w-full z-0 overflow-x-auto">
                         <Table
                             headers={headers.map((x) =>
                                 x.replace(/^\w| \w/g, (match) => match.toUpperCase())
                             )}
                             elements={data.map((row) => headers.map((header) => row[header]))}
+                            className='m-auto'
                         />
                     </Card>
                 )}
