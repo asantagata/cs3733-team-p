@@ -42,7 +42,7 @@ const User: React.FC<Props> = ({method}) => {
             });
             console.log(res.data);
         } catch (error) {
-            console.error('Error fetching requests:', error);
+            console.error('Error fetching algorithm:', error);
         }
     }
 
