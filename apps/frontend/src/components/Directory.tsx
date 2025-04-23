@@ -5,23 +5,21 @@ import H from './H.tsx';
 import Input from './Input.tsx';
 import { Node } from '../../../../packages/common/src/nodes.ts';
 
-// export interface Node {
-//     department: string | null;
-//     name: string;
-//     floor: number;
-//     building: string;
-//     side: string | null;
-//     node_id: number;
-// }
-
 interface Props {
     onSelect: (location: Node) => void;
     selectedBuilding: string;
     selectedDepartment: Node | null;
+    filter: boolean;
     className?: string;
 }
 
-const Directory: FC<Props> = ({ onSelect, selectedBuilding, selectedDepartment, className }) => {
+const Directory: FC<Props> = ({
+    onSelect,
+    selectedBuilding,
+    selectedDepartment,
+    filter,
+    className,
+}) => {
     const [locations, setLocations] = useState<Node[]>([]);
     const [query, setQuery] = useState('');
     const [displayedLocations, setDisplayedLocations] = useState<Node[]>([]);
@@ -95,7 +93,7 @@ const Directory: FC<Props> = ({ onSelect, selectedBuilding, selectedDepartment, 
 
     return (
         <div
-            className={`flex flex-col absolute left-0 m-4 w-80 max-h-[calc(100vh-89px)] bg-white shadow-sm rounded-2xl ${className}`}
+            className={`flex flex-col ${!filter ? 'max-h-[calc(100vh-257px)]' : 'max-h-[calc(100vh-57px-2em)]'} bg-white shadow-sm rounded-2xl ${className}`}
         >
             <div className="flex flex-col p-4 gap-2">
                 <H variant={5} text="Directory" />
@@ -112,7 +110,7 @@ const Directory: FC<Props> = ({ onSelect, selectedBuilding, selectedDepartment, 
             <div className="p-4 pt-0 overflow-y-auto">
                 {displayedLocations.length > 0 ? (
                     displayedLocations
-                        .filter((x) => x.building == selectedBuilding)
+                        .filter((x) => !filter || x.building == selectedBuilding)
                         .map((x) => (
                             <DirectoryEntry
                                 text={x.name!}
