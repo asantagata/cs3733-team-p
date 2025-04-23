@@ -175,7 +175,7 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children,
     const handleCanvasClick = (event: React.MouseEvent<HTMLCanvasElement>) => {
         if (!canvasRef.current || !isEditor || blockMouseEvents || !clicksAllowed) return;
         setClicksAllowed(false);
-        window.setTimeout(() => {setClicksAllowed(true)}, 150)
+        window.setTimeout(() => {setClicksAllowed(true)}, 500)
 
         console.log(event)
 

@@ -334,7 +334,7 @@ const Map: FC = () => {
                             onSelect={selectLocation}
                             selectedBuilding={selectedBuilding.value}
                             selectedDepartment={selectedDepartment}
-                            filter={false}
+                            isGoogleMap={true}
                         />
                     </div>
                 </>
@@ -356,7 +356,7 @@ const Map: FC = () => {
                         onSelect={selectLocation}
                         selectedBuilding={selectedBuilding.value}
                         selectedDepartment={selectedDepartment}
-                        filter={true}
+                        isGoogleMap={false}
                     />
                 </div>
                 </>
