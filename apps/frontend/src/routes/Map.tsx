@@ -12,6 +12,7 @@ import FloorPlanPP1 from '../assets/svgs/PP-1.svg';
 import FloorPlanPP3 from '../assets/svgs/PP-3.svg';
 import FloorPlanPP4 from '../assets/svgs/PP-4.svg';
 import FloorPlanCH1 from '../assets/svgs/CH-1.svg';
+import FloorPlanFK1 from '../assets/svgs/FK-1.svg';
 
 export type BuildingAbbr = 'PP' | 'CH' | 'FK';
 export type BuildingFloorAbbr = 'PP-1' | 'PP-3' | 'PP-4' | 'CH-1' | 'FK-1';
@@ -92,7 +93,7 @@ export const buildingFloors: BuildingFloor[] = [
         buildingAbbr: 'FK',
         buildingLong: 'Faulkner Hospital',
         floor: '1',
-        svg: '',
+        svg: FloorPlanFK1,
     },
 ];
 

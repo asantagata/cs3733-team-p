@@ -150,7 +150,7 @@ export function editorClick(
 
             let newSelectedNode: Node | null = null;
 
-            const unscaledThreshold = drawingSettings.nodeRadius * zoomState.nodeScaling * 10; // increase this number to change the radius of click threshold
+            const unscaledThreshold = drawingSettings.nodeRadius * zoomState.nodeScaling * 20; // increase this number to change the radius of click threshold
             const threshold =
                 (unscaledThreshold * 2 + unscaledThreshold / zoomState.imageScaling) / 3;
             const scaledThreshold = threshold / zoomState.imageScaling;
@@ -199,7 +199,7 @@ export function editorClick(
                         ...edges,
                         {
                             edge_id: totalEdges + 1,
-                            floor: floor,
+                            floor: floor.substring(0,2),
                             building: building,
                             startNodeID: selectedNode.node_id,
                             endNodeID: newSelectedNode.node_id,
