@@ -142,7 +142,9 @@ const Map: FC = () => {
         const floorNumber = floor.substring(3,4);
         if (newPath[0].floor == '1') {
             directions.push("Arrive at the parking lot.");
-            directions.push("Enter through the " + newPath.find((n) => n.type == 'EXIT')!.name + ".");
+            const entranceNode = newPath.find((n) => n.type == 'EXIT')
+            if (entranceNode)
+            directions.push("Enter through the " + entranceNode!.name + ".");
         }
         else {
             directions.push("Get off at floor " + floorNumber + ".");
