@@ -21,16 +21,17 @@ const GoogleMap: FC<Props> = ({ userLocation, destinationLocation, routeOptions,
 
     useEffect(() => {
         if (userLocation) {
-            api_client.computeRoutes(userLocation, destinationLocation, routeOptions).then((res) => {
-                // we're only interested in the first result for this case
-                const [routeResult] = res.routes;
-                // store in state and trigger rerendering
-                setRoute(routeResult);
-                setSteps(routeResult.legs[0].steps);
-            });
+            api_client
+                .computeRoutes(userLocation, destinationLocation, routeOptions)
+                .then((res) => {
+                    // we're only interested in the first result for this case
+                    const [routeResult] = res.routes;
+                    // store in state and trigger rerendering
+                    setRoute(routeResult);
+                    setSteps(routeResult.legs[0].steps);
+                });
         }
     }, [userLocation, destinationLocation, routeOptions]);
-
 
     return (
         <APIProvider apiKey={API_KEY}>
@@ -50,11 +51,7 @@ const GoogleMap: FC<Props> = ({ userLocation, destinationLocation, routeOptions,
                             origin={userLocation}
                             destination={destinationLocation}
                         />
-                        <div className='fixed inset-0 mt-20'>
-                            <GoogleMapDirections
-                                steps={steps}
-                            />
-                        </div>
+                        <GoogleMapDirections steps={steps} />
                     </>
                 )}
                 {children}
