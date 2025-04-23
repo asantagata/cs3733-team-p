@@ -223,6 +223,7 @@ const RequestData: FC = () => {
     };
 
     const displayTypeOptions: SelectOption<string>[] = [
+        { label: 'All Service Requests', value: 'all' },
         { label: 'Medical Equipment Requests', value: 'equipment' },
         { label: 'Security Requests', value: 'security' },
         { label: 'Sanitation Requests', value: 'sanitation' },
@@ -283,6 +284,39 @@ const RequestData: FC = () => {
 
     function createTable(type: string) {
         switch (type) {
+
+            case 'all':
+                return (
+                    <Table
+                        headers={['Type', ...genericHeader]}
+                        onDelete={deleteServiceRequest}
+                        elements={
+                            [
+                                ...equipmentRequests.map((r: EquipmentRequestData) => [
+                                    'Equipment', ...genericStringify(r.request),
+                                ]),
+                                ...securityRequests.map((r: SecurityRequestData) => [
+                                    'Security', ...genericStringify(r.request),
+                                ]),
+                                ...sanitationRequests.map((r: SanitationRequestData) => [
+                                    'Sanitation', ...genericStringify(r.request),
+                                ]),
+                                ...interpreterRequests.map((r: InterpreterRequestData) => [
+                                    'Interpreter', ...genericStringify(r.request),
+                                ]),
+                                ...audioVisualRequests.map((r: AudioVisualRequestData) => [
+                                    'Audio/Visual', ...genericStringify(r.request),
+                                ]),
+                                ...facilitiesRequests.map((r: FacilitiesRequestData) => [
+                                    'Facilities', ...genericStringify(r.request),
+                                ]),
+                                ...transportRequests.map((r: TransportRequestData) => [
+                                    'Transport', ...genericStringify(r.request),
+                                ])
+                            ]
+                    }
+                    />
+                );
             case 'equipment':
                 return (
                     <Table
