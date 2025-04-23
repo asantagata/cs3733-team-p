@@ -14,4 +14,5 @@ export const API_ROUTES = {
     HOSPITALLOCATION: '/api/hospitallocation',
     DIRECTORYCSV: '/api/directorycsv',
     NODEHANDLER: '/api/nodehandler',
+    ALGORITHM: '/api/algorithm',
 };

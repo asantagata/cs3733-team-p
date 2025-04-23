@@ -11,6 +11,7 @@ import interpreterRouter from './routes/interpreterrequest.ts';
 import audioVisualRouter from './routes/audiovisualrequest.ts';
 import facilitiesRouter from './routes/facilitiesrequest.ts';
 import transportRouter from './routes/transportrequest.ts';
+import algorithmRouter from './routes/algorithm';
 
 import { API_ROUTES } from 'common/src/constants';
 import servicerequest from './routes/servicerequest.ts';
@@ -48,6 +49,7 @@ app.use(API_ROUTES.SERVICEREQUEST, servicerequest);
 app.use(API_ROUTES.ASSIGNED, assigned);
 app.use(API_ROUTES.DIRECTORYCSV, directorycsv);
 app.use(API_ROUTES.NODEHANDLER, nodehandler);
+app.use(API_ROUTES.ALGORITHM, algorithmRouter);
 /**
  * Catch all 404 errors, and forward them to the error handler
  */

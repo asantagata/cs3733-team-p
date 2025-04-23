@@ -4,8 +4,17 @@ import { useAuth } from '../components/AuthContext.tsx';
 import Button from '../components/Button.tsx';
 import H from '../components/H.tsx';
 import Card from '../components/Card.tsx';
+import Select, {SelectOption} from "../components/Select.tsx";
+import {useState} from 'react';
+import axios from 'axios';
+import {API_ROUTES} from "common/src/constants.ts";
 
-const User: FC = () => {
+interface Props {
+    method: string;
+}
+
+
+const User: React.FC<Props> = ({method}) => {
     const navigate = useNavigate();
 
     const { user, logout } = useAuth();
@@ -13,6 +22,29 @@ const User: FC = () => {
         logout();
         navigate('/');
     };
+
+
+    const displayTypeOptions: SelectOption<string>[] = [
+        { label: 'Breadth-First Search', value: 'breadthfirst' },
+        { label: 'Depth-First Search', value: 'depthfirst' },
+    ];
+    const [displayedTypeOption, setDisplayedTypeOption] = useState<SelectOption<string>>(
+        displayTypeOptions[0]
+    );
+
+    const updateAlgorithm = async (option: SelectOption<string>) => {
+        setDisplayedTypeOption(option);
+        try {
+            const res = await axios.put(API_ROUTES.ALGORITHM+'/'+option.value, {
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+            console.log(res.data);
+        } catch (error) {
+            console.error('Error fetching algorithm:', error);
+        }
+    }
 
     return (
         <main>
@@ -36,6 +68,14 @@ const User: FC = () => {
                                 text='Edit nodes'
                                 className='ml-1 mt-1' />
                         </Link>
+                        <Select
+                            className="w-70 mt-2"
+                            selected={displayedTypeOption}
+                            setSelected={(option) => {
+                                updateAlgorithm(option);
+                            }}
+                            options={displayTypeOptions}
+                        />
                     </div>
                 } />
                 <Button

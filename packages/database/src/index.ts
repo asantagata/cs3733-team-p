@@ -486,6 +486,12 @@ async function main() {
             },
         ],
     });
+
+    await prisma.algorithm.createMany({
+        data: [
+            { name: 'breadthfirst'}
+        ]
+    })
 }
 
 // main()

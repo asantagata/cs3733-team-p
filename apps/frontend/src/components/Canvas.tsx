@@ -40,6 +40,7 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children,
     const [edges, setEdges] = useState<Edge[]>([]);
     const [totalNodes, setTotalNodes] = useState<number>(0);
     const [totalEdges, setTotalEdges] = useState<number>(0);
+    const [useAlg, setUseAlg] = useState<string>("breadthfirst");
 
     const resolution = 2;
     const nodeScalingDullingFactor = 5;
