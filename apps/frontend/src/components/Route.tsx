@@ -17,7 +17,9 @@ const Route: FC<Props> = ({ route, routeSteps, origin, destination }) => {
         if (!map) return;
         if (!route) return;
         // fit map to the viewport returned from the API
-        const { high, low } = route.viewport;
+        console.log(route);
+        const high: google.maps.LatLngLiteral = route.viewport.high;
+        const low: google.maps.LatLngLiteral = route.viewport.low;
         const bounds: google.maps.LatLngBoundsLiteral = {
             north: high.latitude,
             south: low.latitude,
