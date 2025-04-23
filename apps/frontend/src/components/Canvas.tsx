@@ -48,6 +48,7 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children,
     const [notifMessage, setNotifMessage] = useState('');
     const [notifVariant, setNotifVariant] = useState<'success' | 'failure' | 'warning'>('success');
     const [displayNotif, setDisplayNotif] = useState(false);
+    const [clicksAllowed, setClicksAllowed] = useState(true);
 
     function displayNotification(successful: boolean, message: string) {
         console.log(successful, message);
@@ -172,7 +173,9 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children,
     };
 
     const handleCanvasClick = (event: React.MouseEvent<HTMLCanvasElement>) => {
-        if (!canvasRef.current || !isEditor || blockMouseEvents) return;
+        if (!canvasRef.current || !isEditor || blockMouseEvents || !clicksAllowed) return;
+        setClicksAllowed(false);
+        window.setTimeout(() => {setClicksAllowed(true)}, 150)
 
         console.log(event)
 
@@ -277,6 +280,7 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children,
                         setBlockMouseEvents(false);
                     }, 50)
                 }}
+                disabled={!clicksAllowed}
             >
                 <TransformComponent>
                     <canvas
