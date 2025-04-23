@@ -306,6 +306,7 @@ const Map: FC = () => {
                             travelMode: travelMode.value,
                         }}
                         travelMode={travelMode.value}
+                        destinationName={buildingFromAbbr(selectedBuilding.value).buildingLong}
                     />
                     <div className="absolute top-0 left-0 w-80 flex flex-col m-4 gap-4">
                         <GoogleMapUI
@@ -334,7 +335,7 @@ const Map: FC = () => {
                             onSelect={selectLocation}
                             selectedBuilding={selectedBuilding.value}
                             selectedDepartment={selectedDepartment}
-                            filter={false}
+                            isGoogleMap={true}
                         />
                     </div>
                 </>
@@ -356,7 +357,7 @@ const Map: FC = () => {
                         onSelect={selectLocation}
                         selectedBuilding={selectedBuilding.value}
                         selectedDepartment={selectedDepartment}
-                        filter={true}
+                        isGoogleMap={false}
                     />
                 </div>
                 </>

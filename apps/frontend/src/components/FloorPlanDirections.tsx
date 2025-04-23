@@ -1,13 +1,44 @@
-import { FC } from 'react';
+import { FC, useState } from 'react';
 import H from './H.tsx';
 import Button from './Button.tsx';
-import { Volume2 } from 'lucide-react';
+import { Volume2, Square } from 'lucide-react';
 
 interface Props {
     steps: string[];
 }
 
+export const playAllButton = (steps: string[]) => {
+    const allSteps = steps.join(' ');
+    console.log(allSteps);
+    const [playingAll, setPlayingAll] = useState(false)
+    return (playingAll
+        ? <Button
+            variant="regular" icon={<Square />}
+            onClick={() => {
+                setPlayingAll(false)
+                console.log(allSteps);
+                speechSynthesis.cancel();
+            }}
+        />
+        : <Button
+            variant="regular"
+            icon={<Volume2 />}
+            onClick={() => {
+                setPlayingAll(true)
+                console.log(allSteps);
+                const fullText = allSteps;
+                const utterance = new SpeechSynthesisUtterance(fullText);
+                utterance.lang = navigator.language || 'en-US';
+                speechSynthesis.speak(utterance);
+                utterance.onend = () => {
+                    setPlayingAll(false);
+                }
+            }}
+        />);
+}
+
 const FloorPlanDirections: FC<Props> = ({ steps }) => {
+
     const getDirections = () => {
         return steps.map((step: string, index: number) => {
             return (
@@ -29,9 +60,12 @@ const FloorPlanDirections: FC<Props> = ({ steps }) => {
         });
     };
 
-    return (
+    return (steps.length > 0 &&
         <div className="max-h-[calc(100vh-257px)] absolute right-0 bottom-0 m-4 w-80 overflow-y-auto flex flex-col p-4 gap-2 bg-white shadow-sm rounded-2xl">
-            <H variant={5} className="text-center" text="Directions" />
+            <div className='flex gap-2 justify-center items-center'>
+                {playAllButton(steps)}
+                <H variant={5} className="text-center" text="Directions" />
+            </div>
             {getDirections()}
         </div>
     );
