@@ -30,7 +30,7 @@ const GoogleMapUI = ({
     setTravelMode,
     travelModeOptions,
 }: Props) => (
-    <div className="absolute left-0 top-0 m-4 p-2 gap-2 flex flex-col w-80 bg-white shadow-sm rounded-2xl">
+    <div className="p-2 gap-2 flex flex-col bg-white shadow-sm rounded-2xl">
         <div className="flex gap-2">
             <div className="flex flex-col items-center justify-evenly mt-1.5">
                 <Circle width={14} height={14} strokeWidth={3} />

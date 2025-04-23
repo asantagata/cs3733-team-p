@@ -1,34 +1,33 @@
-import { FC, useEffect, useState } from 'react';
-import RoutesApi, { ComputeRoutesOptions } from '../routes-api';
-import FoldText from './FoldText.tsx';
+import { FC } from 'react';
+import H from './H.tsx';
+import Button from './Button.tsx';
+import { Volume2 } from 'lucide-react';
 
 interface Props {
     steps: google.maps.DirectionsStep[];
 }
 
-
-
 const GoogleMapDirections: FC<Props> = ({ steps }) => {
-
-    const getDirections = (): string[] => {
+    const getDirections = () => {
         return steps.map((step: any, index: number) => {
             return (
-                (index + 1 + '. ' + step.navigationInstruction.instructions)
-            )
-        }, '');
+                <div key={index} className="flex gap-2 items-center">
+                    <Button
+                        variant="regular"
+                        icon={<Volume2 />}
+                        onClick={() => console.log(step.navigationInstruction.instructions)}
+                    />
+                    <span>{step.navigationInstruction.instructions}</span>
+                </div>
+            );
+        });
     };
 
     return (
-        <>
-            <FoldText
-                text={getDirections()}
-                buttonTextClosed={'Show Text Directions'}
-                buttonTextOpen={'Hide Text Directions'}
-                defaultStatus={'OPEN'}
-                className="absolute right-0 top-10 m-4"
-            />
-
-        </>
+        <div className="absolute right-0 bottom-0 m-4 w-80 h-100 overflow-y-auto flex flex-col p-4 gap-2 bg-white shadow-sm rounded-2xl">
+            <H variant={5} className="text-center" text="Directions" />
+            {getDirections()}
+        </div>
     );
 };
 
