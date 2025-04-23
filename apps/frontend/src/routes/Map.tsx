@@ -148,13 +148,9 @@ const Map: FC = () => {
             directions.push("Get off at floor " + floorNumber + ".");
         }
 
-        for (let i = 1; i < newPath.length; i++) {
+        for (let i = 1; i < newPath.length - 1; i++) {
             if (newPath[i].type == 'EXIT') {
                 continue;
-            }
-            if (newPath[i].type == 'DEST') {
-                directions.push("You have arrived at " + newPath[i].name + ".");
-                break;
             }
             if (newPath[i].type == 'ELEV') {
                 directions.push("Board the elevator and go to floor " + floorNumber + ".");
@@ -162,6 +158,7 @@ const Map: FC = () => {
             }
             directions.push("Proceed to " + newPath[i].name + ".");
         }
+        directions.push("Arrive at " + newPath[newPath.length - 1].name + ".");
 
         setDisplayedPath(directions);
         console.log(directions);
