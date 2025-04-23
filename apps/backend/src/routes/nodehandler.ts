@@ -5,8 +5,12 @@ import AdjacencyList from './adjacencylist.ts';
 import AllNodesAndEdges from './allnodesandedges.ts';
 import prismaClient from '../bin/prisma-client.ts';
 import DepthFirstSearchStart from 'common/src/depthfirst.ts';
+import Graph from './graph.ts';
+import BreadthFirst from './breadthfirst.ts';
+import DepthFirst from './depthfirst.ts';
 
 const router: Router = express.Router();
+const graph: Graph = new Graph();
 
 router.get('/:method/:floor/:startid/:endid', async function (req: Request, res: Response) {
     const floor: string = String(req.params.floor);
@@ -14,27 +18,28 @@ router.get('/:method/:floor/:startid/:endid', async function (req: Request, res:
     const endID: number = Number(req.params.endid);
     const method: string = String(req.params.method);
 
-    const nodes: Node[] = await prismaClient.node.findMany();
-    const edges: Edge[] = await prismaClient.edge.findMany();
-
     try {
         if (['breadthfirst', 'depthfirst'].includes(method)) {
-            const adjList = new AdjacencyList(nodes, edges);
+            if (method === 'breadthfirst') {
+                graph.setPathMethod(new BreadthFirst());
+            } else if (method === 'depthfirst') {
+                graph.setPathMethod(new DepthFirst());
+            }
 
             let startNode: Node | null = null;
             let endNode: Node | null = null;
 
             if (endID >= 0) {
-                endNode = nodes.find((x) => x.node_id == endID)!;
+                endNode = graph.nodes.find((x) => x.node_id == endID)!;
                 if (endNode.floor == '1') {
-                    startNode = nodes.find(
+                    startNode = graph.nodes.find(
                         (n) =>
                             n.floor == endNode!.floor &&
                             n.building == endNode!.building &&
                             n.type == 'INIT'
                     )!;
                 } else {
-                    startNode = nodes.find(
+                    startNode = graph.nodes.find(
                         (n) =>
                             n.floor == endNode!.floor &&
                             n.building == endNode!.building &&
@@ -42,10 +47,10 @@ router.get('/:method/:floor/:startid/:endid', async function (req: Request, res:
                     )!;
                 }
             } else if (endID == -2) {
-                startNode = nodes.find(
+                startNode = graph.nodes.find(
                     (n) => n.floor == '1' && n.building == 'PP' && n.type == 'INIT'
                 )!;
-                endNode = nodes.find(
+                endNode = graph.nodes.find(
                     (n) => n.floor == '1' && n.building == 'PP' && n.type == 'ELEV'
                 )!;
             }
@@ -54,15 +59,8 @@ router.get('/:method/:floor/:startid/:endid', async function (req: Request, res:
             console.log(endNode);
             //console.log(nodes);
 
-            if (method == 'breadthfirst') {
-                const path: Node[] = BreadthFirstSearch(startNode!, endNode!, adjList);
-
-                res.status(200).send(JSON.stringify(path));
-            } else if (method == 'depthfirst') {
-                const path: Node[] = DepthFirstSearchStart(startNode!, endNode!, adjList);
-
-                res.status(200).send(JSON.stringify(path));
-            }
+            const path: Node[] = graph.performMethod(startNode!, endNode!);
+            res.status(200).send(JSON.stringify(path));
         } else if (method === 'editor') {
             const [nodes, edges, nNodes, nEdges] = await AllNodesAndEdges(floor);
             res.status(200).send(
