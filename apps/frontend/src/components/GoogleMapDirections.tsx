@@ -15,7 +15,13 @@ const GoogleMapDirections: FC<Props> = ({ steps }) => {
                     <Button
                         variant="regular"
                         icon={<Volume2 />}
-                        onClick={() => console.log(step.navigationInstruction.instructions)}
+                        onClick={() => {
+                            console.log(step.navigationInstruction.instructions);
+                            const fullText = step.navigationInstruction.instructions;
+                            const utterance = new SpeechSynthesisUtterance(fullText);
+                            utterance.lang = navigator.language || 'en-US';
+                            speechSynthesis.speak(utterance);
+                        }}
                     />
                     <span>{step.navigationInstruction.instructions}</span>
                 </div>
