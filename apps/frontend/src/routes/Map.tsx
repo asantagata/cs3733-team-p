@@ -100,6 +100,17 @@ export const buildingFloors: BuildingFloor[] = [
     },
 ];
 
+export function buildingFloorFromAbbr(abbr: BuildingFloorAbbr) {
+    return buildingFloors.find((x) => x.abbr == abbr)!;
+}
+
+export function buildingFromAbbr(abbr: string): Building {
+    const foundBuilding = buildings.find((x) => x.buildingAbbr == abbr);
+    if (foundBuilding)
+        return foundBuilding;
+    return buildings[0];
+}
+
 export function floorSeparatedToWhole(floor: string, building: string) {
     // assume building is buildingAbbr
     const foundFloor = buildingFloors.find((x) => x.buildingAbbr == building && x.floor == floor);
@@ -214,23 +225,8 @@ const Map: FC = () => {
     };
 
     function selectLocation(h: Node) {
-        switch (h.building) {
-            case 'PP':
-                setSelectedBuilding(buildingOptions[0]);
-                setHospitalLocation(buildings[0].latLng);
-                break;
-            case 'CH':
-                setSelectedBuilding(buildingOptions[1]);
-                setHospitalLocation(buildings[1].latLng);
-                break;
-            case 'FK':
-                setSelectedBuilding(buildingOptions[2]);
-                setHospitalLocation(buildings[2].latLng);
-                break;
-            default:
-                setSelectedBuilding(buildingOptions[0]);
-                setHospitalLocation(buildings[0].latLng);
-        }
+        setSelectedBuilding(buildingOptions.find((x) => x.value == buildingFromAbbr(h.building).buildingAbbr)!);
+        setHospitalLocation(buildingFromAbbr(h.building).latLng);
 
         console.log(h);
         setSelectedDepartment(h);
@@ -247,7 +243,7 @@ const Map: FC = () => {
     }
 
     function floorButton() {
-        switch (buildingFloors.find((x) => x.abbr == floor)!.floor) {
+        switch (buildingFloorFromAbbr(floor).floor) {
             case '3':
                 return (
                     <MapButton
@@ -296,16 +292,49 @@ const Map: FC = () => {
     return (
         <main className="flex relative">
             {tabState ? (
-                <GoogleMap
-                    userLocation={userLocation}
-                    destinationLocation={hospitalLocation}
-                    routeOptions={{
-                        units: 'IMPERIAL',
-                        travelMode: travelMode.value,
-                    }}
-                    travelMode={travelMode.value}
-                />
+                <>
+                    <GoogleMap
+                        userLocation={userLocation}
+                        destinationLocation={hospitalLocation}
+                        routeOptions={{
+                            units: 'IMPERIAL',
+                            travelMode: travelMode.value,
+                        }}
+                        travelMode={travelMode.value}
+                    />
+                    <div className="absolute top-0 left-0 w-80 flex flex-col m-4 gap-4">
+                        <GoogleMapUI
+                            userAddress={userAddress}
+                            setUserAddress={setUserAddress}
+                            handleAddressSubmit={handleAddressSubmit}
+                            getCurrentLocation={getCurrentLocation}
+                            selectedBuilding={selectedBuilding}
+                            setSelectedBuilding={(option) => {
+                                const newBuilding = buildingFromAbbr(option.value)!;
+                                setSelectedBuilding(option);
+                                setHospitalLocation(newBuilding.latLng);
+                                setFloor(newBuilding.firstFloor);
+                                setCanvasFloor(newBuilding.firstFloor);
+                                setDestinationNodeID(-1);
+                                setCanvasDestinationNodeID(-1);
+                                setSelectedDepartment(null);
+                                setDisplayedPath([]);
+                            }}
+                            buildingOptions={buildingOptions}
+                            travelMode={travelMode}
+                            setTravelMode={setTravelMode}
+                            travelModeOptions={travelModeOptions}
+                        />
+                        <Directory
+                            onSelect={selectLocation}
+                            selectedBuilding={selectedBuilding.value}
+                            selectedDepartment={selectedDepartment}
+                            filter={false}
+                        />
+                    </div>
+                </>
             ) : (
+                <>
                 <div className="bg-[#C3F1D5] w-full">
                     <div className="mx-auto my-0 w-fit">
                         <Canvas
@@ -317,37 +346,17 @@ const Map: FC = () => {
                     </div>
                     <FloorPlanDirections steps={displayedPath} />
                 </div>
+                <div className="absolute top-0 left-0 w-80 flex flex-col m-4 gap-4">
+                    <Directory
+                        onSelect={selectLocation}
+                        selectedBuilding={selectedBuilding.value}
+                        selectedDepartment={selectedDepartment}
+                        filter={true}
+                    />
+                </div>
+                </>
 
             )}
-            <div className="absolute top-0 left-0 w-80 flex flex-col m-4 gap-4">
-                <GoogleMapUI
-                    userAddress={userAddress}
-                    setUserAddress={setUserAddress}
-                    handleAddressSubmit={handleAddressSubmit}
-                    getCurrentLocation={getCurrentLocation}
-                    selectedBuilding={selectedBuilding}
-                    setSelectedBuilding={(option) => {
-                        const newBuilding = buildings.find((x) => x.buildingAbbr == option.value)!;
-                        setSelectedBuilding(option);
-                        setHospitalLocation(newBuilding.latLng);
-                        setFloor(newBuilding.firstFloor);
-                        setCanvasFloor(newBuilding.firstFloor);
-                        setDestinationNodeID(-1);
-                        setCanvasDestinationNodeID(-1);
-                        setSelectedDepartment(null);
-                    }}
-                    buildingOptions={buildingOptions}
-                    travelMode={travelMode}
-                    setTravelMode={setTravelMode}
-                    travelModeOptions={travelModeOptions}
-                />
-                <Directory
-                    onSelect={selectLocation}
-                    selectedBuilding={selectedBuilding.value}
-                    selectedDepartment={selectedDepartment}
-                    filter={false}
-                />
-            </div>
             <MapButton
                 text1="Google Map"
                 text2="Hospital Map"
