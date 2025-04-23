@@ -130,6 +130,7 @@ const Map: FC = () => {
     const elevator20PP1NodeID = -2;
     const [selectedDepartment, setSelectedDepartment] = useState<Node | null>(null);
     const [displayedPath, setDisplayedPath] = useState<string[]>([]);
+    const [reloadFloorButton, setReloadFloorButton] = useState<boolean>(false);
 
     const setDirections = (path: Node[]) => {
         console.log(path)
@@ -227,6 +228,7 @@ const Map: FC = () => {
     function selectLocation(h: Node) {
         setSelectedBuilding(buildingOptions.find((x) => x.value == buildingFromAbbr(h.building).buildingAbbr)!);
         setHospitalLocation(buildingFromAbbr(h.building).latLng);
+        setReloadFloorButton(!reloadFloorButton);
 
         console.log(h);
         setSelectedDepartment(h);
@@ -242,7 +244,7 @@ const Map: FC = () => {
         }
     }
 
-    function floorButton() {
+    function floorButton(key: boolean) {
         switch (buildingFloorFromAbbr(floor).floor) {
             case '3':
                 return (
@@ -258,6 +260,8 @@ const Map: FC = () => {
                             setCanvasDestinationNodeID(destinationNodeID);
                         }}
                         className="top-[4em] right-0"
+                        activeDefault={buildingFloorFromAbbr(canvasFloor).floor == '1'}
+                        key={key ? 0 : 1}
                     />
                 );
             case '4':
@@ -274,6 +278,8 @@ const Map: FC = () => {
                             setCanvasDestinationNodeID(destinationNodeID);
                         }}
                         className="top-[4em] right-0"
+                        activeDefault={buildingFloorFromAbbr(canvasFloor).floor == '1'}
+                        key={key ? 0 : 1}
                     />
                 );
             default:
@@ -366,7 +372,8 @@ const Map: FC = () => {
                 onClick2={() => setTabState(false)}
                 className="top-0 right-0"
             />
-            {!tabState && destinationNodeID > -1 && floorButton()}
+            {!tabState && destinationNodeID > -1 &&
+                (!reloadFloorButton ? floorButton(false) : floorButton(true))}
         </main>
     );
 };
