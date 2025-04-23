@@ -11,13 +11,14 @@ import Button from './Button.tsx';
 import { API_ROUTES } from 'common/src/constants.ts';
 
 import { BuildingFloorAbbr, buildingFloors } from '../routes/Map.tsx';
+import Notification from "./Notification.tsx";
 
 interface Props {
     isEditor: boolean;
     destinationNodeID?: number;
     floor: BuildingFloorAbbr;
     children?: React.ReactNode;
-    getPath: (path: Node[]) => void;
+    getPath?: (path: Node[]) => void;
 }
 
 export interface ZoomState {
@@ -42,6 +43,20 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children,
 
     const resolution = 2;
     const nodeScalingDullingFactor = 5;
+
+    const [notifMessage, setNotifMessage] = useState('');
+    const [notifVariant, setNotifVariant] = useState<'success' | 'failure' | 'warning'>('success');
+    const [displayNotif, setDisplayNotif] = useState(false);
+
+    function displayNotification(successful: boolean, message: string) {
+        console.log(successful, message);
+        setDisplayNotif(true);
+        setNotifVariant(successful ? 'success' : 'failure');
+        setNotifMessage(message);
+        window.setTimeout(() => {
+            setDisplayNotif(false);
+        }, 1500);
+    }
 
     const [zoomState, setZoomState] = useState<ZoomState>({
         resolution: resolution,
@@ -111,7 +126,7 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children,
     // MAP PAGE: when displayedRoute is changed, update canvas
     useEffect(() => {
 
-        if (isEditor) {
+        if (isEditor || !getPath) {
             return;
         }
         getPath(displayedRoute);
@@ -144,14 +159,14 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children,
                 }
             );
             if (res1.ok && res2.ok) {
-                alert('Changes submitted successfully!');
+                displayNotification(true, 'Changes submitted successfully!');
                 setIsDirty(false);
             } else {
-                alert('Error submitting changes.');
+                displayNotification(false, 'Error submitting changes.');
             }
         } catch (err) {
             console.error(err);
-            alert('Failed to connect to the server.');
+            displayNotification(false, 'Failed to connect to the server.');
         }
     };
 
@@ -236,6 +251,8 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children,
                     />
                 </div>
             )}
+
+            {displayNotif && <Notification message={notifMessage} variant={notifVariant} />}
 
             <TransformWrapper
                 onZoomStop={(e) => {
