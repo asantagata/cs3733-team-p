@@ -142,7 +142,9 @@ const Map: FC = () => {
         const floorNumber = floor.substring(3,4);
         if (newPath[0].floor == '1') {
             directions.push("Arrive at the parking lot.");
-            directions.push("Enter through the " + newPath.find((n) => n.type == 'EXIT')!.name + ".");
+            const entranceNode = newPath.find((n) => n.type == 'EXIT')
+            if (entranceNode)
+            directions.push("Enter through the " + entranceNode!.name + ".");
         }
         else {
             directions.push("Get off at floor " + floorNumber + ".");
@@ -304,6 +306,7 @@ const Map: FC = () => {
                             travelMode: travelMode.value,
                         }}
                         travelMode={travelMode.value}
+                        destinationName={buildingFromAbbr(selectedBuilding.value).buildingLong}
                     />
                     <div className="absolute top-0 left-0 w-80 flex flex-col m-4 gap-4">
                         <GoogleMapUI
@@ -332,7 +335,7 @@ const Map: FC = () => {
                             onSelect={selectLocation}
                             selectedBuilding={selectedBuilding.value}
                             selectedDepartment={selectedDepartment}
-                            filter={false}
+                            isGoogleMap={true}
                         />
                     </div>
                 </>
@@ -354,7 +357,7 @@ const Map: FC = () => {
                         onSelect={selectLocation}
                         selectedBuilding={selectedBuilding.value}
                         selectedDepartment={selectedDepartment}
-                        filter={true}
+                        isGoogleMap={false}
                     />
                 </div>
                 </>

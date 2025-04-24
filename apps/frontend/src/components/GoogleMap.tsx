@@ -10,9 +10,10 @@ interface Props {
     routeOptions: ComputeRoutesOptions;
     travelMode: ComputeRoutesOptions['travelMode'];
     children?: ReactNode;
+    destinationName: string;
 }
 
-const GoogleMap: FC<Props> = ({ userLocation, destinationLocation, routeOptions, children }) => {
+const GoogleMap: FC<Props> = ({ userLocation, destinationLocation, routeOptions, children, destinationName }) => {
     const API_KEY: string = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
     const api_client = new RoutesApi(API_KEY);
 
@@ -51,7 +52,7 @@ const GoogleMap: FC<Props> = ({ userLocation, destinationLocation, routeOptions,
                             origin={userLocation}
                             destination={destinationLocation}
                         />
-                        <GoogleMapDirections steps={steps} />
+                        <GoogleMapDirections steps={steps} destinationName={destinationName} />
                     </>
                 )}
                 {children}

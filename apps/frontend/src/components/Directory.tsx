@@ -3,13 +3,15 @@ import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
 import H from './H.tsx';
 import Input from './Input.tsx';
-import { Node } from '../../../../packages/common/src/nodes.ts';
+import { Node } from 'common/src/nodes.ts';
+import { buildings, Building } from '../routes/Map.tsx';
+import { ChevronRight } from 'lucide-react';
 
 interface Props {
     onSelect: (location: Node) => void;
     selectedBuilding: string;
     selectedDepartment: Node | null;
-    filter: boolean;
+    isGoogleMap: boolean;
     className?: string;
 }
 
@@ -17,7 +19,7 @@ const Directory: FC<Props> = ({
     onSelect,
     selectedBuilding,
     selectedDepartment,
-    filter,
+    isGoogleMap,
     className,
 }) => {
     const [locations, setLocations] = useState<Node[]>([]);
@@ -91,9 +93,11 @@ const Directory: FC<Props> = ({
         </div>
     );
 
+    const [directoryOpen, setDirectoryOpen] = useState(buildings.map((x) => false));
+
     return (
         <div
-            className={`flex flex-col ${!filter ? 'max-h-[calc(100vh-257px)]' : 'max-h-[calc(100vh-57px-2em)]'} bg-white shadow-sm rounded-2xl ${className}`}
+            className={`flex flex-col ${isGoogleMap ? 'max-h-[calc(100vh-257px)]' : 'max-h-[calc(100vh-57px-2em)]'} bg-white shadow-sm rounded-2xl ${className}`}
         >
             <div className="flex flex-col p-4 gap-2">
                 <H variant={5} text="Directory" />
@@ -108,19 +112,49 @@ const Directory: FC<Props> = ({
                 />
             </div>
             <div className="p-4 pt-0 overflow-y-auto">
-                {displayedLocations.length > 0 ? (
-                    displayedLocations
-                        .filter((x) => !filter || x.building == selectedBuilding)
-                        .map((x) => (
-                            <DirectoryEntry
-                                text={x.name!}
-                                onClick={() => onSelect(x)}
-                                thisDepartment={x}
-                            />
-                        ))
-                ) : (
-                    <div className="text-gray-400 text-center p-2">No locations found</div>
-                )}
+                {!isGoogleMap ?
+                    (displayedLocations.length > 0 ? (
+                        displayedLocations
+                            .filter((x) => x.building == selectedBuilding)
+                            .map((x) => (
+                                <DirectoryEntry
+                                    text={x.name!}
+                                    onClick={() => onSelect(x)}
+                                    thisDepartment={x}
+                                />
+                            ))
+                    ) : (
+                        <div className="text-gray-400 text-center p-2">No locations found</div>
+                    ))
+                : (buildings.map((building, idx) => (
+                    <div>
+                        <div className='flex select-none sticky top-0 bg-white' onClick={() => {
+                            console.log(idx);
+                            setDirectoryOpen(
+                                [...directoryOpen.map((x, i) => i == idx ? !x : x)]
+                            );}}>
+                            <div className={`transition-all duration-200 ${directoryOpen[idx] ? 'rotate-[90deg]' : 'rotate-none'}`} >
+                                <ChevronRight />
+                            </div>
+                            <H variant={6} text={building.buildingLong} />
+                        </div>
+                        {directoryOpen[idx] && (displayedLocations
+                            .filter((x) => x.building == building.buildingAbbr)
+                            .length > 0 ? (
+                            displayedLocations
+                                .filter((x) => x.building == building.buildingAbbr)
+                                .map((x) => (
+                                    <DirectoryEntry
+                                        text={x.name!}
+                                        onClick={() => onSelect(x)}
+                                        thisDepartment={x}
+                                    />
+                                ))
+                        ) : (
+                            <div className="text-gray-400 text-center p-2">No locations found</div>
+                        ))}
+                    </div>
+                )))}
             </div>
         </div>
     );
