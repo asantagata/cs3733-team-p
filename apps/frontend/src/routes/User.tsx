@@ -35,7 +35,7 @@ const User: React.FC<Props> = ({method}) => {
     const updateAlgorithm = async (option: SelectOption<string>) => {
         setDisplayedTypeOption(option);
         try {
-            const res = await axios.put(API_ROUTES.ALGORITHM+'/'+option.value, {
+            const res = await axios.get(API_ROUTES.NODEHANDLER+'/setalgo/'+option.value, {
                 headers: {
                     'Content-Type': 'application/json',
                 },

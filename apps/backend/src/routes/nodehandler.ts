@@ -1,10 +1,10 @@
 import express, { Router, Request, Response } from 'express';
 import { Node, Edge } from 'common/src/nodes.ts';
-import BreadthFirstSearch from 'common/src/breadthfirst.ts';
+import BreadthFirstSearch from './breadthfirst.ts';
 import AdjacencyList from './adjacencylist.ts';
 import AllNodesAndEdges from './allnodesandedges.ts';
 import prismaClient from '../bin/prisma-client.ts';
-import DepthFirstSearchStart from 'common/src/depthfirst.ts';
+import DepthFirstSearchStart from './depthfirst.ts';
 import Graph from './graph.ts';
 import BreadthFirst from './breadthfirst.ts';
 import DepthFirst from './depthfirst.ts';
@@ -19,12 +19,12 @@ router.get('/:method/:floor/:startid/:endid', async function (req: Request, res:
     const method: string = String(req.params.method);
 
     try {
-        if (['breadthfirst', 'depthfirst'].includes(method)) {
-            if (method === 'breadthfirst') {
-                graph.setPathMethod(new BreadthFirst());
-            } else if (method === 'depthfirst') {
-                graph.setPathMethod(new DepthFirst());
-            }
+        if (method == 'pathfind') {
+            // if (method === 'breadthfirst') {
+            //     graph.setPathMethod(new BreadthFirst());
+            // } else if (method === 'depthfirst') {
+            //     graph.setPathMethod(new DepthFirst());
+            // }
 
             let startNode: Node | null = null;
             let endNode: Node | null = null;
@@ -112,6 +112,21 @@ router.get('/directory', async function (req: Request, res: Response) {
             },
         });
         res.status(200).send(data);
+    } catch (error) {
+        console.log(error);
+        res.status(500);
+    }
+});
+
+router.get('/setalgo/:algo', async function (req: Request, res: Response) {
+    try {
+        const algo: string = String(req.params.algo);
+        if (algo === 'breadthfirst') {
+            graph.setPathMethod(new BreadthFirst());
+        } else if (algo === 'depthfirst') {
+            graph.setPathMethod(new DepthFirst());
+        }
+        res.status(200).send(algo);
     } catch (error) {
         console.log(error);
         res.status(500);
