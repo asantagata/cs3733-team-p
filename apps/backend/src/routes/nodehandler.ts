@@ -19,12 +19,12 @@ router.get('/:method/:floor/:startid/:endid', async function (req: Request, res:
     const method: string = String(req.params.method);
 
     try {
-        if (method == 'pathfind') {
-            // if (method === 'breadthfirst') {
-            //     graph.setPathMethod(new BreadthFirst());
-            // } else if (method === 'depthfirst') {
-            //     graph.setPathMethod(new DepthFirst());
-            // }
+        if (['breadthfirst', 'depthfirst'].includes(method)) {
+            if (method === 'breadthfirst') {
+                graph.setPathMethod(new BreadthFirst());
+            } else if (method === 'depthfirst') {
+                graph.setPathMethod(new DepthFirst());
+            }
 
             let startNode: Node | null = null;
             let endNode: Node | null = null;
@@ -112,21 +112,6 @@ router.get('/directory', async function (req: Request, res: Response) {
             },
         });
         res.status(200).send(data);
-    } catch (error) {
-        console.log(error);
-        res.status(500);
-    }
-});
-
-router.get('/setalgo/:algo', async function (req: Request, res: Response) {
-    try {
-        const algo: string = String(req.params.algo);
-        if (algo === 'breadthfirst') {
-            graph.setPathMethod(new BreadthFirst());
-        } else if (algo === 'depthfirst') {
-            graph.setPathMethod(new DepthFirst());
-        }
-        res.status(200).send(algo);
     } catch (error) {
         console.log(error);
         res.status(500);
