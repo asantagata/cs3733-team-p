@@ -1,10 +1,10 @@
 import express, { Router, Request, Response } from 'express';
 import { Node, Edge } from 'common/src/nodes.ts';
-import BreadthFirstSearch from 'common/src/breadthfirst.ts';
+import BreadthFirstSearch from './breadthfirst.ts';
 import AdjacencyList from './adjacencylist.ts';
 import AllNodesAndEdges from './allnodesandedges.ts';
 import prismaClient from '../bin/prisma-client.ts';
-import DepthFirstSearchStart from 'common/src/depthfirst.ts';
+import DepthFirstSearchStart from './depthfirst.ts';
 import Graph from './graph.ts';
 import BreadthFirst from './breadthfirst.ts';
 import DepthFirst from './depthfirst.ts';

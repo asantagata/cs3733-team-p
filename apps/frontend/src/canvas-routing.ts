@@ -133,7 +133,6 @@ export const setPath = async (floor: BuildingFloorAbbr,
 
     const algoType = await axios.get(`${API_ROUTES.ALGORITHM}`).then((r) => r.data);
     console.log(algoType[0].name);
-
     await axios
         .get(
             `${API_ROUTES.NODEHANDLER}/${algoType[0].name}/-1/-1/${destinationNodeID}`, // CHANGE
