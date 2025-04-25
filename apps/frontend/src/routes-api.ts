@@ -1,22 +1,10 @@
+import { RoutesOptions } from './google-maps';
+
 const fields = ['routes.viewport', 'routes.legs', 'routes.polylineDetails'];
 
 // docs at https://developers.google.com/maps/documentation/routes/reference/rest/v2/TopLevel/computeRoutes
 
 const ROUTES_API_ENDPOINT = 'https://routes.googleapis.com/directions/v2:computeRoutes';
-
-export interface ComputeRoutesOptions {
-    travelMode?: 'DRIVE' | 'BICYCLE' | 'WALK' | 'TRANSIT';
-    routingPreference?: 'TRAFFIC_AWARE' | 'TRAFFIC_AWARE_OPTIMAL' | 'TRAFFIC_UNAWARE';
-    departureTime?: string;
-    computeAlternativeRoutes?: boolean;
-    routeModifiers?: {
-        avoidTolls?: boolean;
-        avoidHighways?: boolean;
-        avoidFerries?: boolean;
-    };
-    languageCode?: string;
-    units?: 'METRIC' | 'IMPERIAL';
-}
 
 export default class RoutesApi {
     private readonly apiKey: string;
@@ -28,7 +16,7 @@ export default class RoutesApi {
     async computeRoutes(
         from: google.maps.LatLngLiteral,
         to: google.maps.LatLngLiteral,
-        options?: ComputeRoutesOptions
+        options?: RoutesOptions
     ) {
         const routeRequest = {
             origin: {

@@ -1,7 +1,8 @@
+import { FC } from 'react';
 import Input from './Input';
 import Button from './Button';
 import Select, { SelectOption } from './Select';
-import { ComputeRoutesOptions } from '../routes-api.ts';
+import { TravelMode } from '../google-maps';
 import { LocateFixed, Circle, EllipsisVertical, MapPin, SendHorizonal } from 'lucide-react';
 import { BuildingAbbr } from '../routes/Map.tsx';
 
@@ -13,12 +14,12 @@ interface Props {
     selectedBuilding: SelectOption<BuildingAbbr>;
     setSelectedBuilding: (option: SelectOption<BuildingAbbr>) => void;
     buildingOptions: SelectOption<BuildingAbbr>[];
-    travelMode: SelectOption<ComputeRoutesOptions['travelMode']>;
-    setTravelMode: (mode: SelectOption<ComputeRoutesOptions['travelMode']>) => void;
-    travelModeOptions: SelectOption<ComputeRoutesOptions['travelMode']>[];
+    travelMode: SelectOption<TravelMode>;
+    setTravelMode: (mode: SelectOption<TravelMode>) => void;
+    travelModeOptions: SelectOption<TravelMode>[];
 }
 
-const GoogleMapUI = ({
+const GoogleMapUI: FC<Props> = ({
     userAddress,
     setUserAddress,
     handleAddressSubmit,
@@ -29,7 +30,7 @@ const GoogleMapUI = ({
     travelMode,
     setTravelMode,
     travelModeOptions,
-}: Props) => (
+}) => (
     <div className="p-2 gap-2 flex flex-col bg-white shadow-sm rounded-2xl">
         <div className="flex gap-2">
             <div className="flex flex-col items-center justify-evenly mt-1.5">
