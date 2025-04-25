@@ -1,25 +1,21 @@
-import { FC, useEffect, useState } from 'react';
+import { FC, useEffect } from 'react';
 import { AdvancedMarker, AdvancedMarkerAnchorPoint, useMap } from '@vis.gl/react-google-maps';
-import RoutesApi, { ComputeRoutesOptions } from '../routes-api';
 import Polyline from './Polyline';
+import { Route as RouteType, RouteStep } from '../google-maps';
 
 interface Props {
-    route: google.maps.DirectionsRoute;
-    routeSteps: google.maps.DirectionsStep[];
+    route?: RouteType;
+    routeSteps: RouteStep[];
     origin: google.maps.LatLngLiteral;
     destination: google.maps.LatLngLiteral;
 }
 
 const Route: FC<Props> = ({ route, routeSteps, origin, destination }) => {
-
     const map = useMap();
     useEffect(() => {
-        if (!map) return;
-        if (!route) return;
+        if (!map || !route) return;
         // fit map to the viewport returned from the API
-        console.log(route);
-        const high: google.maps.LatLngLiteral = route.viewport.high;
-        const low: google.maps.LatLngLiteral = route.viewport.low;
+        const { high, low } = route.viewport;
         const bounds: google.maps.LatLngBoundsLiteral = {
             north: high.latitude,
             south: low.latitude,
@@ -28,7 +24,7 @@ const Route: FC<Props> = ({ route, routeSteps, origin, destination }) => {
         };
 
         map.fitBounds(bounds);
-    }, []);
+    }, [route, origin, destination]);
 
     // Every step of the route is visualized using a polyline (see ./polyline.tsx);
     // color and weight depend on the travel mode. For public transit lines
