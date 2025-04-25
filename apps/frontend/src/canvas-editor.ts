@@ -118,8 +118,6 @@ export function editorClick(
     zoomState: ZoomState,
     selectedNode: Node | null,
     setSelectedNode: (n: Node | null) => void,
-    movingNode: boolean,
-    setMovingNode: (b: boolean) => void,
     setNodes: (n: Node[]) => void,
     connectingNode: boolean,
     setConnectingNode: (b: boolean) => void,
@@ -128,7 +126,9 @@ export function editorClick(
     totalEdges: number,
     setTotalEdges: (n: number) => void,
     building: string,
-    floor: string
+    floor: string,
+    draggingNode: boolean,
+    setDraggingNode: (b: boolean) => void
 ) {
     if (event.target instanceof HTMLElement) {
         const element: HTMLElement = event.target;
@@ -139,13 +139,16 @@ export function editorClick(
         const x = (event.clientX - rect.left) * scaleX;
         const y = (event.clientY - rect.top) * scaleY;
 
-        if (movingNode) {
+        if (draggingNode && selectedNode) {
             setNodes([
                 ...nodes.filter((n) => n.node_id != selectedNode!.node_id),
                 { ...selectedNode!, xCoord: x, yCoord: y },
             ]);
-            setMovingNode(false);
-        } else {
+            setSelectedNode({ ...selectedNode!, xCoord: x, yCoord: y });
+            setDraggingNode(false);
+            return;
+        }
+
             const absDiff = (a: number, b: number) => Math.abs(a - b);
 
             let newSelectedNode: Node | null = null;
@@ -213,10 +216,58 @@ export function editorClick(
             }
 
             setSelectedNode(newSelectedNode);
-        }
+
     }
 }
 
-export function onMoveClick(setMovingNode: (b: boolean) => void) {
-    setMovingNode(true);
+export const handleCanvasMouseDown = (
+    event: React.MouseEvent<HTMLCanvasElement>,
+    selectedNode: Node | null,
+    zoomState: ZoomState,
+    setDraggingNode: (b: boolean) => void
+) => {
+    if (selectedNode == null || !(event.target instanceof HTMLElement)) {return;}
+    const element: HTMLElement = event.target;
+    const rect = element.getBoundingClientRect();
+    const scaleX = 650 / rect.width; // relationship bitmap vs. element for x
+    const scaleY = 640 / rect.height; // relationship bitmap vs. element for y
+
+    const x = (event.clientX - rect.left) * scaleX;
+    const y = (event.clientY - rect.top) * scaleY;
+    console.log(event);
+    const absDiff = (a: number, b: number) => Math.abs(a - b);
+    const unscaledThreshold = drawingSettings.nodeRadius * zoomState.nodeScaling * 10; // increase this number to change the radius of click threshold
+    const threshold =
+        (unscaledThreshold * 2 + unscaledThreshold / zoomState.imageScaling) / 3;
+    const scaledThreshold = threshold / zoomState.imageScaling;
+
+    if (absDiff(x, selectedNode.xCoord) < scaledThreshold
+        && absDiff(y, selectedNode.yCoord) < scaledThreshold) {
+        console.log("HAPPENING");
+        setDraggingNode(true);
+    }
+}
+
+export const updateDraggingNode = (
+    event: React.MouseEvent<HTMLCanvasElement>,
+    nodes: Node[],
+    setNodes: (n: Node[]) => void,
+    selectedNode: Node | null,
+    setSelectedNode: (n: Node) => void
+) => {
+    if (event.target instanceof HTMLElement) {
+        const element: HTMLElement = event.target;
+        const rect = element.getBoundingClientRect();
+        const scaleX = 650 / rect.width; // relationship bitmap vs. element for x
+        const scaleY = 640 / rect.height; // relationship bitmap vs. element for y
+
+        const x = (event.clientX - rect.left) * scaleX;
+        const y = (event.clientY - rect.top) * scaleY;
+
+        setNodes([
+            ...nodes.filter((n) => n.node_id != selectedNode!.node_id),
+            {...selectedNode!, xCoord: x, yCoord: y},
+        ]);
+        setSelectedNode({...selectedNode!, xCoord: x, yCoord: y});
+    }
 }
