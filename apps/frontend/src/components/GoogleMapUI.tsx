@@ -5,6 +5,7 @@ import Select, { SelectOption } from './Select';
 import { TravelMode } from '../google-maps';
 import { LocateFixed, Circle, EllipsisVertical, MapPin, SendHorizonal } from 'lucide-react';
 import { BuildingAbbr } from '../routes/Map.tsx';
+import HelpButton from './HelpButton.tsx';
 
 interface Props {
     userAddress: string;
@@ -56,6 +57,10 @@ const GoogleMapUI: FC<Props> = ({
                         onClick={handleAddressSubmit}
                     />
                     <Button variant="flat" icon={<LocateFixed />} onClick={getCurrentLocation} />
+                    <HelpButton
+                        popupHeader="Navigation Page"
+                        popupBody="On"
+                        buttonVariant="flat"/>
                 </div>
                 <Select
                     selected={selectedBuilding}
