@@ -50,7 +50,6 @@ class Dijkstra implements PathMethod {
             }
             curNode = newCur;
         }
-        console.log(path);
         return path;
     }
 }
