@@ -8,6 +8,7 @@ import DepthFirstSearchStart from './depthfirst.ts';
 import Graph from './graph.ts';
 import BreadthFirst from './breadthfirst.ts';
 import DepthFirst from './depthfirst.ts';
+import Dijkstra from './dijkstra.ts';
 
 const router: Router = express.Router();
 const graph: Graph = new Graph();
@@ -19,11 +20,13 @@ router.get('/:method/:floor/:startid/:endid', async function (req: Request, res:
     const method: string = String(req.params.method);
 
     try {
-        if (['breadthfirst', 'depthfirst'].includes(method)) {
+        if (['breadthfirst', 'depthfirst', 'dijkstra'].includes(method)) {
             if (method === 'breadthfirst') {
                 graph.setPathMethod(new BreadthFirst());
             } else if (method === 'depthfirst') {
                 graph.setPathMethod(new DepthFirst());
+            } else if (method === 'dijkstra') {
+                graph.setPathMethod(new Dijkstra());
             }
 
             let startNode: Node | null = null;

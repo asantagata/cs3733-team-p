@@ -1,9 +1,8 @@
-import Adjacencylist from "./adjacencylist.ts";
-import PathMethod from "./pathmethod.ts";
-import Node from "./node.ts";
+import Adjacencylist from './adjacencylist.ts';
+import PathMethod from './pathmethod.ts';
+import Node from './node.ts';
 
 class Dijkstra implements PathMethod {
-
     searchMethod(startNode: Node, endNode: Node, adjList: Adjacencylist) {
         let unvisited: Node[] = adjList.connections.keys().toArray();
         let distances: Map<Node, number> = new Map();
@@ -27,19 +26,18 @@ class Dijkstra implements PathMethod {
                 break;
             }
 
-            const curAdj: {node: Node, distance: number}[] = adjList.connections.get(curNode)!
+            const curAdj: { node: Node; distance: number }[] = adjList.connections.get(curNode)!;
             for (let i = 0; i < curAdj.length; i++) {
                 if (unvisited.includes(curAdj[i].node)) {
-                    const curDistance = curAdj[i].distance + distances.get(curNode)!
+                    const curDistance = curAdj[i].distance + distances.get(curNode)!;
                     if (curDistance < distances.get(curAdj[i].node)!) {
                         distances.set(curAdj[i].node, curDistance);
-                        previous.set(curAdj[i].node, curNode)
+                        previous.set(curAdj[i].node, curNode);
                     }
                 }
             }
 
-            unvisited = unvisited.filter(x => x !== curNode);
-
+            unvisited = unvisited.filter((x) => x !== curNode);
         }
 
         let path: Node[] = [];
@@ -52,7 +50,7 @@ class Dijkstra implements PathMethod {
             }
             curNode = newCur;
         }
-
+        console.log(path);
         return path;
     }
 }
