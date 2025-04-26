@@ -2,8 +2,8 @@ import React, { useRef, useState, useEffect } from 'react';
 
 import { Node, Edge } from 'common/src/nodes.ts';
 
-import { drawPathOnCanvas, drawFloorPlanOnly, setPath } from '../canvas-routing.ts';
-import { drawAllOnCanvas, setNodesAndEdges, editorClick, onMoveClick } from '../canvas-editor.ts';
+import {drawPathOnCanvas, drawFloorPlanOnly, setPath, drawingSettings} from '../canvas-routing.ts';
+import { drawAllOnCanvas, setNodesAndEdges, editorClick, handleCanvasMouseDown, updateDraggingNode } from '../canvas-editor.ts';
 
 import { TransformWrapper, TransformComponent } from 'react-zoom-pan-pinch';
 import EditorSidebar from './EditorSidebar.tsx';
@@ -49,6 +49,7 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children,
     const [notifVariant, setNotifVariant] = useState<'success' | 'failure' | 'warning'>('success');
     const [displayNotif, setDisplayNotif] = useState(false);
     const [clicksAllowed, setClicksAllowed] = useState(true);
+    const [draggingNode, setDraggingNode] = useState(false);
 
     function displayNotification(successful: boolean, message: string) {
         console.log(successful, message);
@@ -74,7 +75,6 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children,
 
     // editor things
     const [selectedNode, setSelectedNode] = useState<Node | null>(null);
-    const [movingNode, setMovingNode] = useState(false);
     const [addNode, setAddNode] = useState(false);
     const [connectingNode, setConnectingNode] = useState(false);
     const [isDirty, setIsDirty] = useState(false);
@@ -208,7 +208,6 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children,
             setNodes([...nodes, newNode]);
             setTotalNodes(totalNodes + 1);
             setSelectedNode(newNode);
-            setMovingNode(false);
             setAddNode(false);
             setIsDirty(true);
 
@@ -220,8 +219,6 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children,
                 zoomState,
                 selectedNode,
                 setSelectedNode,
-                movingNode,
-                setMovingNode,
                 setNodes,
                 connectingNode,
                 setConnectingNode,
@@ -231,6 +228,8 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children,
                 setTotalEdges,
                 buildingFloors.find((x) => x.abbr == floor)!.buildingAbbr,
                 buildingFloors.find((x) => x.abbr == floor)!.floor,
+                draggingNode,
+                setDraggingNode
             );
             setIsDirty(true);
         }
@@ -280,7 +279,7 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children,
                         setBlockMouseEvents(false);
                     }, 50)
                 }}
-                disabled={!clicksAllowed}
+                disabled={!clicksAllowed || draggingNode}
             >
                 <TransformComponent>
                     <canvas
@@ -288,21 +287,17 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children,
                         height={640 * zoomState.imageScaling}
                         width={650 * zoomState.imageScaling}
                         className="h-[calc(100vh-57px)]"
-                        // onClick={(event) => {
-                        //     if (isEditor) {
-                        //         editorClick(
-                        //             event,
-                        //             nodes,
-                        //             zoomState,
-                        //             selectedNode,
-                        //             setSelectedNode,
-                        //             movingNode,
-                        //             setMovingNode,
-                        //             setNodes
-                        //         );
-                        //     }
-                        // }}
                         onClick={handleCanvasClick}
+                        onMouseDown={(e) => {
+                            if (isEditor) {
+                                handleCanvasMouseDown(e, selectedNode, zoomState, setDraggingNode);
+                            }
+                        }}
+                        onMouseMove={(event) => {
+                            if (draggingNode) {
+                                updateDraggingNode(event, nodes, setNodes, selectedNode, setSelectedNode);
+                            }
+                        }}
                     ></canvas>
                 </TransformComponent>
             </TransformWrapper>
@@ -313,9 +308,6 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children,
                             ? null
                             : nodes.find((x) => x.node_id == selectedNode.node_id)!
                     }
-                    movingNode={movingNode}
-                    onMoveClick={() => onMoveClick(setMovingNode)}
-                    setMovingNode={setMovingNode}
                     nodes={nodes}
                     setNodes={setNodes}
                     edges={edges}
