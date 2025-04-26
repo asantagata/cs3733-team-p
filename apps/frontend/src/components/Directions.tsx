@@ -18,6 +18,7 @@ export const playAllButton = (steps: string[]) => {
                 setPlayingAll(false);
                 speechSynthesis.cancel();
             }}
+            className='directions-play-button'
         />
     ) : (
         <Button
@@ -33,11 +34,12 @@ export const playAllButton = (steps: string[]) => {
                     setPlayingAll(false);
                 };
             }}
+            className='directions-play-button'
         />
     );
 };
 
-const FloorPlanDirections: FC<Props> = ({ steps }) => {
+const Directions: FC<Props> = ({ steps }) => {
     const getDirections = () => {
         return steps.map((step: string, index: number) => {
             return (
@@ -71,4 +73,4 @@ const FloorPlanDirections: FC<Props> = ({ steps }) => {
     );
 };
 
-export default FloorPlanDirections;
+export default Directions;
