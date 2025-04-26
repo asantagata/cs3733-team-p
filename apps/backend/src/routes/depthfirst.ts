@@ -15,7 +15,7 @@ class DepthFirst implements PathMethod {
             if (!visited.includes(curNode)) {
                 visited.push(curNode);
                 for (let i = 0; i < adjList.connections.get(curNode)!.length; i++) {
-                    let newPath = DFS(adjList.connections.get(curNode)![i], endNode, visited, [
+                    let newPath = DFS(adjList.connections.get(curNode)![i].node, endNode, visited, [
                         ...path,
                         curNode,
                     ]);
