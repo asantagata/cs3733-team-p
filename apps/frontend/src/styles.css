@@ -17,25 +17,24 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     -webkit-text-size-adjust: 100%;
+
+    --default-accent-base: #006ca6;
 }
 
 @theme {
     --font-sans: 'Inter', sans-serif;
 
-    --color-accent-50: #e5f0f6;
-    --color-accent-100: #cce1ed;
-    --color-accent-200: #99c4db;
-    --color-accent-300: #66a6c9;
-    --color-accent-400: #3389b7;
-    --color-accent-500: #006ca6;
-    --color-accent-600: #005684;
-    --color-accent-700: #004063;
-    --color-accent-800: #002b42;
-    --color-accent-900: #001521;
-    --color-accent-950: #000a10;
-
-    --color-logo: #33afb7;
-    --color-nav-logo: #a1f9ff;
+    --color-accent-50: unset;
+    --color-accent-100: unset;
+    --color-accent-200: unset;
+    --color-accent-300: unset;
+    --color-accent-400: unset;
+    --color-accent-500: unset;
+    --color-accent-600: unset;
+    --color-accent-700: unset;
+    --color-accent-800: unset;
+    --color-accent-900: unset;
+    --color-accent-950: unset;
 }
 
 body {
