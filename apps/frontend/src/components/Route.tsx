@@ -2,6 +2,7 @@ import { FC, useEffect } from 'react';
 import { AdvancedMarker, AdvancedMarkerAnchorPoint, useMap } from '@vis.gl/react-google-maps';
 import Polyline from './Polyline';
 import { Route as RouteType, RouteStep } from '../google-maps';
+import { getStoredColor } from '../colorUtils';
 
 interface Props {
     route?: RouteType;
@@ -32,7 +33,7 @@ const Route: FC<Props> = ({ route, routeSteps, origin, destination }) => {
     const polylines = routeSteps.map((step, index) => {
         const travelMode = step.travelMode;
         const weight = travelMode === 'BICYCLE' || travelMode === 'WALK' ? 3 : 6;
-        const color = travelMode === 'TRANSIT' ? '#ad46ff' : '#2b7fff';
+        const color = getStoredColor();
 
         return (
             <Polyline
@@ -58,7 +59,7 @@ const Route: FC<Props> = ({ route, routeSteps, origin, destination }) => {
                 anchorPoint={AdvancedMarkerAnchorPoint.CENTER}
                 position={position}
             >
-                <div className="w-2 h-2 rounded-full bg-white border-1 border-blue-500" />
+                <div className="w-2 h-2 rounded-full bg-white border-1 border-accent-500" />
             </AdvancedMarker>
         );
     });
@@ -68,7 +69,7 @@ const Route: FC<Props> = ({ route, routeSteps, origin, destination }) => {
             {polylines}
             {stepMarkers}
             <AdvancedMarker position={origin} anchorPoint={AdvancedMarkerAnchorPoint.CENTER}>
-                <div className="w-4 h-4 rounded-full bg-blue-500 border-2 border-white" />
+                <div className="w-4 h-4 rounded-full bg-accent-500 border-2 border-white" />
             </AdvancedMarker>
             <AdvancedMarker position={destination} />
         </>
