@@ -7,7 +7,7 @@ import {
     buildingFromAbbr,
     buildings,
     floorSeparatedToWhole,
-} from './routes/Map.tsx';
+} from './buildings.ts';
 
 interface ParsedCommand {
     action:
@@ -16,7 +16,8 @@ interface ParsedCommand {
         | 'setTravelMode'
         | 'setCanvasFloor'
         | 'setDestinationBuilding'
-        | 'toggleDirections';
+        | 'toggleDirections'
+        | 'setSource';
     parameter: string | number | boolean;
 }
 
@@ -25,6 +26,9 @@ export function parseCommand(
     nodes: Node[],
     travelModeOptions: SelectOption<TravelMode>[]
 ): ParsedCommand[] {
+
+    const addressRegex = /(?<=\W|^)(connecticut|rhode island|new york|new hampshire|vermont|maine|boston|cambridge,? ma|(?:\d+? [\w -]+? (?:road|street|lane|avenue|boulevard|place|circle|rd|st|ln|ave|blvd)(?:[, ]+\w+[, ]+(?:massachusetts|mass|connecticut|rhode island|new york|new hampshire|vermont|maine|ct|ma|ri|ny|nyc|nh|vt|me))?))(?=\W|$)/
+
     function parseRest(
         command: string,
         parsedCommandSoFar: ParsedCommand[],
@@ -103,12 +107,22 @@ export function parseCommand(
                 });
             }
         }
-        for (const p of ['play', 'directions', 'cancel', 'stop', 'shut up']) {
+        for (const p of ['play', 'directions', 'cancel', 'stop', 'shut up', 'stfu', 'shut the fuck up']) {
             if (commandContains(command, p)) {
                 return parseRest(command, parsedCommandSoFar, p, {
                     action: 'toggleDirections',
                     parameter: '',
                 });
+            }
+        }
+        if (addressRegex.test(command)) {
+            const match = command.match(addressRegex);
+            if (match) {
+                return parseCommandRecursive(
+                    command.replace(addressRegex, ' '),
+                    [...parsedCommandSoFar,
+                        {action: 'setSource', parameter: match[0]}]
+                )
             }
         }
         return parsedCommandSoFar;
@@ -139,7 +153,9 @@ export function handleCommands(
     setDisplayedPath: (s: string[]) => void,
     setSelectedDepartment: (n: Node | null) => void,
     setHospitalLocation: (g: google.maps.LatLngLiteral) => void,
-    tabState: boolean
+    tabState: boolean,
+    setUserAddress: (s: string) => void,
+    handleAddressSubmit: (s: string) => void
 ) {
     let alreadyToggledDirections = false;
     for (const c of commands) {
@@ -206,6 +222,10 @@ export function handleCommands(
                 if (buttonAsElement instanceof HTMLElement) {
                     buttonAsElement.click();
                 }
+                break;
+            case 'setSource':
+                setUserAddress(c.parameter.toString());
+                handleAddressSubmit(c.parameter.toString());
                 break;
             default:
                 break;
