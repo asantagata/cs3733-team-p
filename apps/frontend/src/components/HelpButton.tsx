@@ -1,4 +1,4 @@
-import { FC, useEffect, useId, useState } from 'react';
+import { FC, useId, useState } from 'react';
 import Button from './Button.tsx';
 import HelpPopup from './HelpPopup.tsx';
 import { CircleHelp } from 'lucide-react';

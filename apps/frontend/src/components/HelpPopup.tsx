@@ -1,4 +1,4 @@
-import { FC, RefObject } from 'react';
+import { FC, Dispatch, SetStateAction } from 'react';
 import Button from './Button.tsx';
 import Card from './Card.tsx';
 import H from './H.tsx';
@@ -8,7 +8,7 @@ import { X } from 'lucide-react';
 interface HelpPopupProps {
     headerText: string;
     bodyText: string;
-    visible: [boolean, React.Dispatch<React.SetStateAction<boolean>>];
+    visible: [boolean, Dispatch<SetStateAction<boolean>>];
     id: string;
 }
 
