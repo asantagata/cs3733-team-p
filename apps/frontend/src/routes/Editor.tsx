@@ -2,7 +2,7 @@ import { FC, useState } from 'react';
 import Canvas from '../components/Canvas.tsx';
 import H from '../components/H.tsx';
 import Select, { SelectOption } from '../components/Select.tsx';
-import { BuildingFloorAbbr, buildingFloors } from './Map.tsx';
+import { BuildingFloorAbbr, buildingFloors } from '../buildings.ts';
 import { nodeTypes } from '../canvas-routing.ts';
 
 const Editor: FC = () => {

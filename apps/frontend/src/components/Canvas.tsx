@@ -10,7 +10,7 @@ import EditorSidebar from './EditorSidebar.tsx';
 import Button from './Button.tsx';
 import { API_ROUTES } from 'common/src/constants.ts';
 
-import { BuildingFloorAbbr, buildingFloors } from '../routes/Map.tsx';
+import { BuildingFloorAbbr, buildingFloors } from '../buildings.ts';
 import Notification from "./Notification.tsx";
 
 interface Props {
