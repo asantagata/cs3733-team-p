@@ -352,12 +352,6 @@ const Map: FC = () => {
     return (
         <main className="flex relative">
             <div className='absolute flex top-0 z-10 bg-white p-2 rounded-2xl shadow-sm m-4 left-[50vw] translate-x-[-50%]'>
-                <HelpButton
-                    popupHeader="Command Navigation"
-                    popupBody="Navigate using text commands by entering your desired navigation in the text box."
-                    buttonVariant="flat"
-                    rounded={true}
-                />
                 <Input value={command}
                        className='rounded-r-none -outline-offset-2'
                        placeholder='Enter command...'
