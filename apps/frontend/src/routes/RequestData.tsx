@@ -492,63 +492,53 @@ const RequestData: FC = () => {
     return (
         <main className="p-10 flex flex-col w-full gap-4">
             <Card className="flex gap-2 gap-x-2 p-2">
-                <Checkbox
-                    label="Filters"
-                    checked={showFilterOptions}
-                    onChange={(checked) => {
-                        setShowFilterOptions(checked);
-                    }}
-                />
-
-                {showFilterOptions && (
-                    <div className="flex gap-2">
-                        <Select
-                            className="min-w-30"
-                            selected={displayedTypeOption}
-                            setSelected={(option) => {
-                                setDisplayedTypeOption(option);
-                            }}
-                            options={displayTypeOptions}
-                        />
-                        <Select
-                            className="min-w-30"
-                            selected={desiredLocation}
-                            setSelected={(option) => {
-                                setDesiredLocation(option);
-                            }}
-                            options={displayLocationOptions}
-                        />
-                        <Select
-                            className="min-w-30"
-                            selected={desiredPriority}
-                            setSelected={(option) => {
-                                setDesiredPriority(option);
-                            }}
-                            options={displayPriorityOptions}
-                        />
-                        <Select
-                            className="min-w-30"
-                            selected={desiredStatus}
-                            setSelected={(option) => {
-                                setDesiredStatus(option);
-                            }}
-                            options={displayStatusOptions}
-                        />
-                        <Select
-                            className="min-w-30"
-                            selected={desireEmployee}
-                            setSelected={(option) => {
-                                setDesireEmployee(option);
-                            }}
-                            options={displayEmployeeOptions}
-                        />
-                    </div>
-                )}
+                <div className="flex gap-2 ">
+                    <Select
+                        className="min-w-30"
+                        selected={displayedTypeOption}
+                        setSelected={(option) => {
+                            setDisplayedTypeOption(option);
+                        }}
+                        options={displayTypeOptions}
+                    />
+                    <Select
+                        className="min-w-30"
+                        selected={desiredLocation}
+                        setSelected={(option) => {
+                            setDesiredLocation(option);
+                        }}
+                        options={displayLocationOptions}
+                    />
+                    <Select
+                        className="min-w-30"
+                        selected={desiredPriority}
+                        setSelected={(option) => {
+                            setDesiredPriority(option);
+                        }}
+                        options={displayPriorityOptions}
+                    />
+                    <Select
+                        className="min-w-30"
+                        selected={desiredStatus}
+                        setSelected={(option) => {
+                            setDesiredStatus(option);
+                        }}
+                        options={displayStatusOptions}
+                    />
+                    <Select
+                        className="min-w-30"
+                        selected={desireEmployee}
+                        setSelected={(option) => {
+                            setDesireEmployee(option);
+                        }}
+                        options={displayEmployeeOptions}
+                    />
+                </div>
 
                 <Button
                     type="button"
                     variant={'suggested'}
-                    text={'Make New Request'}
+                    text={'New Request'}
                     icon={<Plus />}
                     onClick={() => {
                         setShowingForm(true);
