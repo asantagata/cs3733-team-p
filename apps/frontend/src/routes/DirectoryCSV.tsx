@@ -4,6 +4,7 @@ import MapButton from '../components/MapButton.tsx';
 import Table from '../components/Table.tsx';
 import Card from '../components/Card.tsx';
 import { API_ROUTES } from 'common/src/constants.ts';
+import HelpButton from '../components/HelpButton.tsx';
 
 // define interface for a CSV row
 interface CSVData {
@@ -254,8 +255,7 @@ const ImportDisplay: React.FC = () => {
         <main className="p-10">
             <div>
                 <h1 className="text-2xl font-bold mb-4">Import and Export CSV</h1>
-
-                <div>
+                <div className="flex items-center">
                     <MapButton text1='Nodes CSV'
                                text2='Edges CSV'
                                onClick1={() => {
@@ -267,6 +267,8 @@ const ImportDisplay: React.FC = () => {
                                     edgeState();
                                 }}
                                 className='static w-fit ml-0'/>
+
+                    <HelpButton popupHeader="" popupBody="" buttonVariant="suggested" />
                 </div>
 
                 <div className="mb-4 flex flex-row gap-2">

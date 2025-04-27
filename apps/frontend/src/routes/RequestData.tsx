@@ -14,6 +14,7 @@ import RequestForm from '../components/RequestForm.tsx';
 import { Plus } from 'lucide-react';
 import Notification from '../components/Notification.tsx';
 import Select, { SelectOption } from '../components/Select.tsx';
+import HelpButton from '../components/HelpButton.tsx';
 
 interface ServiceRequestData {
     id: string;
@@ -419,15 +420,18 @@ const RequestData: FC = () => {
                     }}
                     options={displayTypeOptions}
                 />
-                <Button
-                    type="button"
-                    variant={'suggested'}
-                    text={'Make New Request'}
-                    icon={<Plus />}
-                    onClick={() => {
-                        setShowingForm(true);
-                    }}
-                />
+                <div className="flex gap-4 items-center">
+                    <Button
+                        type="button"
+                        variant={'suggested'}
+                        text={'Make New Request'}
+                        icon={<Plus />}
+                        onClick={() => {
+                            setShowingForm(true);
+                        }}
+                    />
+                    <HelpButton popupHeader="Service Requests" popupBody="text" buttonVariant="suggested" />
+                </div>
             </div>
             <Card className="overflow-x-scroll" children={createTable(displayedTypeOption.value)} />
             <RequestForm

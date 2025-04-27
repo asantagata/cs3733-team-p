@@ -20,7 +20,7 @@ const HelpPopup: FC<HelpPopupProps> = ({
     return (
         <Dialog isOpen={showingPopup} setIsOpen={setShowingPopup}>
             <Card className="w-100 max-h-[calc(100vh-64px)] overflow-y-auto">
-                <div className="flex flex-col items-end p-2">
+                <div className="flex flex-col items-end p-2 pb-0">
                     <Button
                         type="button"
                         icon={<X/>}
@@ -31,11 +31,12 @@ const HelpPopup: FC<HelpPopupProps> = ({
                         className="w-10 sticky"
                     />
                 </div>
-                <div className="">
-                    <div className="text-center pb-5">
+                <div>
+                    <div className="text-center pb-4">
                         <H variant={4} text={headerText} />
                     </div>
-                    <p className="font-sans whitespace-pre-line text-lg pl-12 pr-12 pb-8">{bodyText}</p>
+                    <hr/>
+                    <p className="font-sans whitespace-pre-line text-lg pt-7 pl-12 pr-12 pb-8">{bodyText}</p>
                 </div>
             </Card>
         </Dialog>

@@ -19,6 +19,7 @@ import FloorPlanCH1 from '../assets/svgs/CH-1.svg';
 import FloorPlanFK1 from '../assets/svgs/FK-1.svg';
 import Button from "../components/Button.tsx";
 import {API_ROUTES} from "common/src/constants.ts";
+import HelpButton from "../components/HelpButton.tsx";
 
 export type BuildingAbbr = 'PP' | 'CH' | 'FK';
 export type BuildingFloorAbbr = 'PP-1' | 'PP-3' | 'PP-4' | 'CH-1' | 'FK-1';
@@ -350,7 +351,8 @@ const Map: FC = () => {
 
     return (
         <main className="flex relative">
-            <div className='absolute flex top-0 z-10 bg-white p-2 rounded-2xl shadow-sm m-4 left-[50vw] translate-x-[-50%]'>
+            <div className='absolute flex gap-1 top-0 z-10 bg-white p-2 rounded-2xl shadow-sm m-4 left-[50vw] translate-x-[-50%]'>
+                <HelpButton popupHeader="Command Navigation" popupBody="Navigate using text commands by entering your desired navigation in the text box." buttonVariant="flat" />
                 <Input value={command}
                        className='rounded-r-none -outline-offset-2'
                        placeholder='Enter command...'

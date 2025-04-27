@@ -1,7 +1,7 @@
 import { FC, useEffect, useState } from 'react';
 import Button from './Button.tsx';
 import HelpPopup from './HelpPopup.tsx';
-import { Info } from 'lucide-react';
+import { CircleHelp } from 'lucide-react';
 
 interface HelpButtonProps {
     popupHeader: string;
@@ -21,11 +21,13 @@ const HelpButton: FC<HelpButtonProps> = ({
             <Button
                 type="button"
                 variant={buttonVariant}
-                icon={<Info />}
+                icon={<CircleHelp />}
                 rounded={true}
                 onClick={() => {
                     setShowingPopup(true);
                 }}
+                className="w-10 h-10 hover:cursor-pointer"
+                title="Click for Help"
             />
             <HelpPopup
                 headerText={popupHeader}
