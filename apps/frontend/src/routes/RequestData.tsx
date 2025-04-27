@@ -14,6 +14,7 @@ import RequestForm from '../components/RequestForm.tsx';
 import { Plus } from 'lucide-react';
 import Notification from '../components/Notification.tsx';
 import Select, { SelectOption } from '../components/Select.tsx';
+import Checkbox from "../components/Checkbox.tsx";
 
 interface ServiceRequestData {
     id: string;
@@ -100,6 +101,19 @@ const RequestData: FC = () => {
     const [notifMessage, setNotifMessage] = useState('');
     const [notifVariant, setNotifVariant] = useState<'success' | 'failure' | 'warning'>('success');
     const [displayNotif, setDisplayNotif] = useState(false);
+    const [showFilterOptions, setShowFilterOptions] = useState(false);
+
+    const displayPriorityOptions: SelectOption<string>[] = [
+        { label: 'All Priorities', value: 'All' },
+        { label: 'Low', value: 'Low' },
+        { label: 'Medium', value: 'Medium' },
+        { label: 'High', value: 'High' },
+        { label: 'Emergency', value: 'Emergency' },
+       ];
+
+    const [desiredPriority, setDesiredPriority] = useState<SelectOption<string>>(
+        displayPriorityOptions[0]
+    );
 
     function displayNotification(successful: boolean, message: string) {
         console.log(successful, message);
@@ -109,6 +123,14 @@ const RequestData: FC = () => {
         window.setTimeout(() => {
             setDisplayNotif(false);
         }, 1500);
+    }
+
+    function checkFilter(sr: ServiceRequestData ) {
+        if (desiredPriority.value == sr.priority || desiredPriority.value == 'All') {
+            return true;
+        } else{
+            return false;
+        }
     }
 
     async function submitServiceRequest(event: React.FormEvent<HTMLFormElement>) {
@@ -267,6 +289,9 @@ const RequestData: FC = () => {
     };
 
     function genericStringify(r: ServiceRequestData) {
+        if(!checkFilter(r)){
+            return [];
+        }
         return [
             r.id,
             r.locationName,
@@ -294,25 +319,25 @@ const RequestData: FC = () => {
                             [
                                 ...equipmentRequests.map((r: EquipmentRequestData) => [
                                     'Equipment', ...genericStringify(r.request),
-                                ]),
+                                ]).filter((x) => x.length > 1),
                                 ...securityRequests.map((r: SecurityRequestData) => [
                                     'Security', ...genericStringify(r.request),
-                                ]),
+                                ]).filter((x) => x.length > 1),
                                 ...sanitationRequests.map((r: SanitationRequestData) => [
                                     'Sanitation', ...genericStringify(r.request),
-                                ]),
+                                ]).filter((x) => x.length > 1),
                                 ...interpreterRequests.map((r: InterpreterRequestData) => [
                                     'Interpreter', ...genericStringify(r.request),
-                                ]),
+                                ]).filter((x) => x.length > 1),
                                 ...audioVisualRequests.map((r: AudioVisualRequestData) => [
                                     'Audio/Visual', ...genericStringify(r.request),
-                                ]),
+                                ]).filter((x) => x.length > 1),
                                 ...facilitiesRequests.map((r: FacilitiesRequestData) => [
                                     'Facilities', ...genericStringify(r.request),
-                                ]),
+                                ]).filter((x) => x.length > 1),
                                 ...transportRequests.map((r: TransportRequestData) => [
                                     'Transport', ...genericStringify(r.request),
-                                ])
+                                ]).filter((x) => x.length > 1)
                             ]
                     }
                     />
@@ -322,7 +347,7 @@ const RequestData: FC = () => {
                     <Table
                         headers={headers.equipment}
                         onDelete={deleteServiceRequest}
-                        elements={equipmentRequests.map((r: EquipmentRequestData) => [
+                        elements={equipmentRequests.filter((x)=> checkFilter(x.request)).map((r: EquipmentRequestData) => [
                             ...genericStringify(r.request),
                             r.equipment,
                             r.reservationDuration > 60 && r.reservationDuration % 60 != 0
@@ -338,7 +363,7 @@ const RequestData: FC = () => {
                     <Table
                         headers={headers.security}
                         onDelete={deleteServiceRequest}
-                        elements={securityRequests.map((r: SecurityRequestData) => [
+                        elements={securityRequests.filter((x)=> checkFilter(x.request)).map((r: SecurityRequestData) => [
                             ...genericStringify(r.request),
                             r.threatLevel,
                             r.threatType,
@@ -350,7 +375,7 @@ const RequestData: FC = () => {
                     <Table
                         headers={headers.sanitation}
                         onDelete={deleteServiceRequest}
-                        elements={sanitationRequests.map((r: SanitationRequestData) => [
+                        elements={sanitationRequests.filter((x)=> checkFilter(x.request)).map((r: SanitationRequestData) => [
                             ...genericStringify(r.request),
                             r.hazardLevel,
                             r.hazardType,
@@ -362,7 +387,7 @@ const RequestData: FC = () => {
                     <Table
                         headers={headers.interpreter}
                         onDelete={deleteServiceRequest}
-                        elements={interpreterRequests.map((r: InterpreterRequestData) => [
+                        elements={interpreterRequests.filter((x)=> checkFilter(x.request)).map((r: InterpreterRequestData) => [
                             ...genericStringify(r.request),
                             r.languageFrom,
                         ])}
@@ -373,7 +398,7 @@ const RequestData: FC = () => {
                     <Table
                         headers={headers.audiovisual}
                         onDelete={deleteServiceRequest}
-                        elements={audioVisualRequests.map((r: AudioVisualRequestData) => [
+                        elements={audioVisualRequests.filter((x)=> checkFilter(x.request)).map((r: AudioVisualRequestData) => [
                             ...genericStringify(r.request),
                             r.avequipment,
                         ])}
@@ -384,7 +409,7 @@ const RequestData: FC = () => {
                     <Table
                         headers={headers.facilities}
                         onDelete={deleteServiceRequest}
-                        elements={facilitiesRequests.map((r: FacilitiesRequestData) => [
+                        elements={facilitiesRequests.filter((x)=> checkFilter(x.request)).map((r: FacilitiesRequestData) => [
                             ...genericStringify(r.request),
                             r.repairtype,
                             `${(r.damagelevel)}`,
@@ -396,7 +421,7 @@ const RequestData: FC = () => {
                     <Table
                         headers={headers.transport}
                         onDelete={deleteServiceRequest}
-                        elements={transportRequests.map((r: TransportRequestData) => [
+                        elements={transportRequests.filter((x)=> checkFilter(x.request)).map((r: TransportRequestData) => [
                             ...genericStringify(r.request),
                             r.otherlocation,
                             r.transittype,
@@ -410,15 +435,36 @@ const RequestData: FC = () => {
 
     return (
         <main className="p-10 flex flex-col w-full gap-4">
-            <div className="flex justify-between items-center">
-                <Select
-                    className="w-70"
-                    selected={displayedTypeOption}
-                    setSelected={(option) => {
-                        setDisplayedTypeOption(option);
+            <Card className="flex gap-2 p-2">
+                <Checkbox
+                    label="Filters"
+                    checked={showFilterOptions}
+                    onChange={(checked) => {
+                        setShowFilterOptions(checked);
                     }}
-                    options={displayTypeOptions}
                 />
+
+                {showFilterOptions && (
+                    <div className="flex gap-2">
+                        <Select
+                            className="min-w-30"
+                            selected={displayedTypeOption}
+                            setSelected={(option) => {
+                                setDisplayedTypeOption(option);
+                            }}
+                            options={displayTypeOptions}
+                        />
+                        <Select
+                            className="min-w-30"
+                            selected={desiredPriority}
+                            setSelected={(option) => {
+                                setDesiredPriority(option);
+                            }}
+                            options={displayPriorityOptions}
+                        />
+                    </div>
+                )}
+
                 <Button
                     type="button"
                     variant={'suggested'}
@@ -427,8 +473,9 @@ const RequestData: FC = () => {
                     onClick={() => {
                         setShowingForm(true);
                     }}
+                    className='ml-auto'
                 />
-            </div>
+            </Card>
             <Card className="overflow-x-scroll" children={createTable(displayedTypeOption.value)} />
             <RequestForm
                 request={request}

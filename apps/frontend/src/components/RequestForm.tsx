@@ -20,7 +20,6 @@ import {
     FacilitiesRequestParams,
     TransportRequestParams,
 } from '../requests.ts';
-import {ComputeRoutesOptions} from "../routes-api.ts";
 
 interface Node {
     node_id: number;
