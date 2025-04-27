@@ -1,21 +1,24 @@
 import { FC, useState, useEffect } from 'react';
 import Directory from '../components/Directory';
 import GoogleMap from '../components/GoogleMap.tsx';
-import FloorPlanDirections from '../components/FloorPlanDirections.tsx';
+import Directions from '../components/Directions.tsx';
 import GoogleMapUI from '../components/GoogleMapUI.tsx';
 import MapButton from '../components/MapButton.tsx';
 import Canvas from '../components/Canvas';
+import Input from '../components/Input.tsx';
 import { SelectOption } from '../components/Select.tsx';
-import { ComputeRoutesOptions } from '../routes-api.ts';
+import { TravelMode } from '../google-maps';
 import { Node } from 'common/src/nodes.ts';
-
+import { ChevronRight } from 'lucide-react';
+import { parseCommand, handleCommands } from '../commands.ts';
+import axios from 'axios';
 import FloorPlanPP1 from '../assets/svgs/PP-1.svg';
 import FloorPlanPP3 from '../assets/svgs/PP-3.svg';
 import FloorPlanPP4 from '../assets/svgs/PP-4.svg';
 import FloorPlanCH1 from '../assets/svgs/CH-1.svg';
-
 import FloorPlanFK1 from '../assets/svgs/FK-1.svg';
-
+import Button from "../components/Button.tsx";
+import {API_ROUTES} from "common/src/constants.ts";
 
 export type BuildingAbbr = 'PP' | 'CH' | 'FK';
 export type BuildingFloorAbbr = 'PP-1' | 'PP-3' | 'PP-4' | 'CH-1' | 'FK-1';
@@ -100,14 +103,13 @@ export const buildingFloors: BuildingFloor[] = [
     },
 ];
 
-export function buildingFloorFromAbbr(abbr: BuildingFloorAbbr) {
+export function buildingFloorFromAbbr(abbr: BuildingFloorAbbr): BuildingFloor {
     return buildingFloors.find((x) => x.abbr == abbr)!;
 }
 
 export function buildingFromAbbr(abbr: string): Building {
     const foundBuilding = buildings.find((x) => x.buildingAbbr == abbr);
-    if (foundBuilding)
-        return foundBuilding;
+    if (foundBuilding) return foundBuilding;
     return buildings[0];
 }
 
@@ -133,21 +135,18 @@ const Map: FC = () => {
     const [reloadFloorButton, setReloadFloorButton] = useState<boolean>(false);
 
     const setDirections = (path: Node[]) => {
-        console.log(path)
         if (path.length == 0) {
             return;
         }
-        const newPath: Node[] = path.filter((x) => x.name != "");
+        const newPath: Node[] = path.filter((x) => x.name != '');
         const directions: string[] = [];
-        const floorNumber = floor.substring(3,4);
+        const floorNumber = floor.substring(3, 4);
         if (newPath[0].floor == '1') {
-            directions.push("Arrive at the parking lot.");
-            const entranceNode = newPath.find((n) => n.type == 'EXIT')
-            if (entranceNode)
-            directions.push("Enter through the " + entranceNode!.name + ".");
-        }
-        else {
-            directions.push("Get off at floor " + floorNumber + ".");
+            directions.push('Arrive at the parking lot.');
+            const entranceNode = newPath.find((n) => n.type == 'EXIT');
+            if (entranceNode) directions.push('Enter through the ' + entranceNode!.name + '.');
+        } else {
+            directions.push('Get off at floor ' + floorNumber + '.');
         }
 
         for (let i = 1; i < newPath.length - 1; i++) {
@@ -155,16 +154,15 @@ const Map: FC = () => {
                 continue;
             }
             if (newPath[i].type == 'ELEV') {
-                directions.push("Board the elevator and go to floor " + floorNumber + ".");
+                directions.push('Board the elevator and go to floor ' + floorNumber + '.');
                 break;
             }
-            directions.push("Proceed to " + newPath[i].name + ".");
+            directions.push('Proceed to ' + newPath[i].name + '.');
         }
-        directions.push("Arrive at " + newPath[newPath.length - 1].name + ".");
+        directions.push('Arrive at ' + newPath[newPath.length - 1].name + '.');
 
         setDisplayedPath(directions);
-        console.log(directions);
-    }
+    };
 
     const [tabState, setTabState] = useState(true);
 
@@ -182,15 +180,13 @@ const Map: FC = () => {
         buildingOptions[0]
     );
 
-    const travelModeOptions: SelectOption<ComputeRoutesOptions['travelMode']>[] = [
+    const travelModeOptions: SelectOption<TravelMode>[] = [
         { label: 'Driving', value: 'DRIVE' },
         { label: 'Bicycling', value: 'BICYCLE' },
         { label: 'Walking', value: 'WALK' },
         { label: 'Transit', value: 'TRANSIT' },
     ];
-    const [travelMode, setTravelMode] = useState<SelectOption<ComputeRoutesOptions['travelMode']>>(
-        travelModeOptions[0]
-    );
+    const [travelMode, setTravelMode] = useState<SelectOption<TravelMode>>(travelModeOptions[0]);
 
     const getCurrentLocation = () => {
         if (navigator.geolocation) {
@@ -225,11 +221,12 @@ const Map: FC = () => {
     };
 
     function selectLocation(h: Node) {
-        setSelectedBuilding(buildingOptions.find((x) => x.value == buildingFromAbbr(h.building).buildingAbbr)!);
+        setSelectedBuilding(
+            buildingOptions.find((x) => x.value == buildingFromAbbr(h.building).buildingAbbr)!
+        );
         setHospitalLocation(buildingFromAbbr(h.building).latLng);
         setReloadFloorButton(!reloadFloorButton);
 
-        console.log(h);
         setSelectedDepartment(h);
         setDestinationNodeID(h.node_id);
         const newFloor = floorSeparatedToWhole(h.floor, h.building);
@@ -260,7 +257,7 @@ const Map: FC = () => {
                         }}
                         className="top-[4em] right-0"
                         activeDefault={buildingFloorFromAbbr(canvasFloor).floor == '1'}
-                        key={key ? 0 : 1}
+                        key={key ? -3 : -2}
                     />
                 );
             case '4':
@@ -278,7 +275,7 @@ const Map: FC = () => {
                         }}
                         className="top-[4em] right-0"
                         activeDefault={buildingFloorFromAbbr(canvasFloor).floor == '1'}
-                        key={key ? 0 : 1}
+                        key={key ? -10 : -11}
                     />
                 );
             default:
@@ -291,21 +288,93 @@ const Map: FC = () => {
     }
 
     useEffect(() => {
+        axios
+            .get(API_ROUTES.NODEHANDLER + '/directory', {
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            })
+            .then((response) => {
+                console.log(response.data);
+                setLocations(response.data);
+            });
+    }, []);
+
+    useEffect(() => {
         getCurrentLocation();
     }, []);
 
+    const [directoryOpen, setDirectoryOpen] = useState(buildings.map(() => false));
+    const [command, setCommand] = useState('');
+    const [locations, setLocations] = useState<Node[]>([])
+
+    function handleCommandInput() {
+        const parsedCommand = parseCommand(command,
+            locations,
+            [...travelModeOptions,
+                {label: 'Bike', value: 'BICYCLE'},
+                {label: 'Biking', value: 'BICYCLE'},
+                {label: 'Bicycle', value: 'BICYCLE'},
+                {label: 'Walk', value: 'WALK'},
+                {label: 'Run', value: 'WALK'},
+                {label: 'Drive', value: 'DRIVE'},
+                {label: 'Train', value: 'TRANSIT'},
+                {label: 'Trolley', value: 'TRANSIT'}]);
+        if (parsedCommand.length != 0) {
+            handleCommands(parsedCommand,
+                locations,
+                selectLocation,
+                setTabState,
+                travelModeOptions,
+                setTravelMode,
+                directoryOpen,
+                setDirectoryOpen,
+                destinationNodeID,
+                setCanvasFloor,
+                setCanvasDestinationNodeID,
+                elevator20PP1NodeID,
+                setReloadFloorButton,
+                reloadFloorButton,
+                setSelectedBuilding,
+                setFloor,
+                setDestinationNodeID,
+                setDisplayedPath,
+                setSelectedDepartment,
+                setHospitalLocation,
+                tabState);
+            setCommand('');
+        } else {
+            console.log('bad');
+        }
+    }
+
     return (
         <main className="flex relative">
+            <div className='absolute flex top-0 z-10 bg-white p-2 rounded-2xl shadow-sm m-4 left-[50vw] translate-x-[-50%]'>
+                <Input value={command}
+                       className='rounded-r-none -outline-offset-2'
+                       placeholder='Enter command...'
+                       onChange={(e) => { setCommand(e.target.value)}}
+                       onKeyDown={(e) => {
+                           if (e.key === 'Enter') handleCommandInput();
+                       }}
+                />
+                <Button
+                    className="rounded-l-none"
+                    variant="suggested"
+                    icon={<ChevronRight />}
+                    onClick={() => handleCommandInput()}
+                />
+            </div>
             {tabState ? (
                 <>
                     <GoogleMap
                         userLocation={userLocation}
                         destinationLocation={hospitalLocation}
-                        routeOptions={{
+                        routesOptions={{
                             units: 'IMPERIAL',
                             travelMode: travelMode.value,
                         }}
-                        travelMode={travelMode.value}
                         destinationName={buildingFromAbbr(selectedBuilding.value).buildingLong}
                     />
                     <div className="absolute top-0 left-0 w-80 flex flex-col m-4 gap-4">
@@ -336,32 +405,37 @@ const Map: FC = () => {
                             selectedBuilding={selectedBuilding.value}
                             selectedDepartment={selectedDepartment}
                             isGoogleMap={true}
+                            locations={locations}
+                            key={locations[0] ? locations[0].node_id : -1}
+                            directoryOpen={directoryOpen}
+                            setDirectoryOpen={setDirectoryOpen}
                         />
                     </div>
                 </>
             ) : (
                 <>
-                <div className="bg-[#C3F1D5] w-full">
-                    <div className="mx-auto my-0 w-fit">
-                        <Canvas
-                            destinationNodeID={canvasDestinationNodeID}
-                            isEditor={false}
-                            floor={canvasFloor}
-                            getPath={setDirections}
-                        ></Canvas>
+                    <div className="bg-[#C3F1D5] w-full">
+                        <div className="mx-auto my-0 w-fit">
+                            <Canvas
+                                destinationNodeID={canvasDestinationNodeID}
+                                isEditor={false}
+                                floor={canvasFloor}
+                                getPath={setDirections}
+                            ></Canvas>
+                        </div>
+                        <Directions steps={displayedPath} />
                     </div>
-                    <FloorPlanDirections steps={displayedPath} />
-                </div>
-                <div className="absolute top-0 left-0 w-80 flex flex-col m-4 gap-4">
-                    <Directory
-                        onSelect={selectLocation}
-                        selectedBuilding={selectedBuilding.value}
-                        selectedDepartment={selectedDepartment}
-                        isGoogleMap={false}
-                    />
-                </div>
+                    <div className="absolute top-0 left-0 w-80 flex flex-col m-4 gap-4">
+                        <Directory
+                            onSelect={selectLocation}
+                            selectedBuilding={selectedBuilding.value}
+                            selectedDepartment={selectedDepartment}
+                            isGoogleMap={false}
+                            locations={locations}
+                            key={locations[0] ? locations[0].node_id : -1}
+                        />
+                    </div>
                 </>
-
             )}
             <MapButton
                 text1="Google Map"
@@ -371,8 +445,11 @@ const Map: FC = () => {
                 }}
                 onClick2={() => setTabState(false)}
                 className="top-0 right-0"
+                activeDefault={tabState}
+                key={tabState ? -2 : -6}
             />
-            {!tabState && destinationNodeID > -1 &&
+            {!tabState &&
+                destinationNodeID > -1 &&
                 (!reloadFloorButton ? floorButton(false) : floorButton(true))}
         </main>
     );

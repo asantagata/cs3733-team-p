@@ -1,20 +1,24 @@
-import { FC } from 'react';
+import { FC, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../components/AuthContext.tsx';
 import Button from '../components/Button.tsx';
 import H from '../components/H.tsx';
 import Card from '../components/Card.tsx';
-import Select, {SelectOption} from "../components/Select.tsx";
-import {useState} from 'react';
+import Select, { SelectOption } from '../components/Select.tsx';
+import { useState } from 'react';
 import axios from 'axios';
-import {API_ROUTES} from "common/src/constants.ts";
+import { API_ROUTES } from 'common/src/constants.ts';
+import { CircleUser, ChevronRight, RotateCcw } from 'lucide-react';
+import {
+    getStoredColor,
+    storeColor,
+    generatePalette,
+    applyPalette,
+    storePalette,
+    resetToDefaultTheme,
+} from '../colorUtils';
 
-interface Props {
-    method: string;
-}
-
-
-const User: React.FC<Props> = ({method}) => {
+const User: FC = () => {
     const navigate = useNavigate();
 
     const { user, logout } = useAuth();
@@ -22,7 +26,6 @@ const User: React.FC<Props> = ({method}) => {
         logout();
         navigate('/');
     };
-
 
     const displayTypeOptions: SelectOption<string>[] = [
         { label: 'Breadth-First Search', value: 'breadthfirst' },
@@ -34,9 +37,8 @@ const User: React.FC<Props> = ({method}) => {
     );
 
     const updateAlgorithm = async (option: SelectOption<string>) => {
-        setDisplayedTypeOption(option);
         try {
-            const res = await axios.put(API_ROUTES.ALGORITHM+'/'+option.value, {
+            const res = await axios.put(API_ROUTES.ALGORITHM + '/' + option.value, {
                 headers: {
                     'Content-Type': 'application/json',
                 },
@@ -45,48 +47,91 @@ const User: React.FC<Props> = ({method}) => {
         } catch (error) {
             console.error('Error fetching algorithm:', error);
         }
-    }
+    };
+
+    const [currentColor, setCurrentColor] = useState(getStoredColor() || '');
+
+    const handleColorChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const newColor = e.target.value;
+        setCurrentColor(newColor);
+
+        const newPalette = generatePalette(newColor);
+        applyPalette(newPalette);
+
+        storeColor(newColor);
+        storePalette(newPalette);
+    };
+
+    const handleResetTheme = () => {
+        resetToDefaultTheme();
+        const color = getStoredColor();
+        if (color) setCurrentColor(color);
+    };
+
+    useEffect(() => {
+        const color = getStoredColor();
+        if (color) setCurrentColor(color);
+    }, []);
 
     return (
-        <main>
-            <div className="p-10 text-center">
-                <H variant={3} text={`Hi, ${user?.firstName}.`} className='mb-4' />
-                <Card className='mb-4 w-fit mx-auto p-6' children={
-                    <div>
-                        <H variant={5} text={`Use admin powers`} className='mb-4' />
-                        <Link to="/csv" className=''>
-                            <Button
-                                type="submit"
-                                variant="suggested"
-                                text="View and Edit CSV"
-                                className="mr-1 mt-1"
-                            />
-                        </Link>
-                        <Link to='/editor'>
-                            <Button
-                                type='submit'
-                                variant='suggested'
-                                text='Edit nodes'
-                                className='ml-1 mt-1' />
-                        </Link>
+        <main className="flex flex-col p-10 gap-5">
+            <div className="flex gap-4 items-center mx-auto">
+                <CircleUser className="w-20 h-20" />
+                <H variant={3} text={`Hi, ${user?.firstName}.`} />
+            </div>
+            <div className="flex flex-col gap-2 w-150 mx-auto">
+                <H className="ml-4" variant={5} text="Admin" />
+                <div className="flex flex-col gap-1">
+                    <Link to="/csv">
+                        <Card className="flex justify-between p-4 gap-2 hover:bg-gray-100 transition-colors duration-300 rounded-b-md">
+                            <span>View and Edit CSV</span>
+                            <ChevronRight />
+                        </Card>
+                    </Link>
+                    <Link to="/editor">
+                        <Card className="flex justify-between p-4 gap-2 hover:bg-gray-100 transition-colors duration-300 rounded-md">
+                            <span>View and Edit Nodes</span>
+                            <ChevronRight />
+                        </Card>
+                    </Link>
+                    <Card className="flex justify-between items-center gap-2 rounded-t-md">
+                        <span className="p-4">Path Finding Algorithm</span>
                         <Select
-                            className="w-70 mt-2"
+                            className="w-60 pr-2"
                             selected={displayedTypeOption}
                             setSelected={(option) => {
                                 updateAlgorithm(option);
+                                setDisplayedTypeOption(option);
                             }}
                             options={displayTypeOptions}
                         />
-                    </div>
-                } />
-                <Button
-                    type="submit"
-                    variant="suggested"
-                    text="Logout"
-                    className="m-auto"
-                    onClick={handleLogout}
-                />
+                    </Card>
+                </div>
             </div>
+            <div className="flex flex-col gap-2 w-150 mx-auto">
+                <H className="ml-4" variant={5} text="Theme" />
+                <Card className="flex justify-between p-2 gap-2">
+                    <input
+                        className="w-8 h-8 m-1 rounded-full"
+                        type="color"
+                        value={currentColor}
+                        onChange={handleColorChange}
+                    />
+                    <Button
+                        className="flex items-center gap-1"
+                        variant="flat"
+                        icon={<RotateCcw />}
+                        onClick={handleResetTheme}
+                    />
+                </Card>
+            </div>
+            <Button
+                className="mx-auto w-30"
+                variant="suggested"
+                rounded
+                text="Logout"
+                onClick={handleLogout}
+            />
         </main>
     );
 };

@@ -12,9 +12,6 @@ import { buildingFromAbbr } from '../routes/Map.tsx';
 
 interface Props {
     selectedNode: Node | null;
-    onMoveClick: () => void;
-    movingNode: boolean;
-    setMovingNode: (b: boolean) => void;
     nodes: Node[];
     setNodes: (n: Node[]) => void;
     edges: Edge[];
@@ -26,9 +23,6 @@ interface Props {
 
 const EditorSidebar: FC<Props> = ({
     selectedNode,
-    onMoveClick,
-    movingNode,
-    setMovingNode,
     nodes,
     setNodes,
     edges,
@@ -150,27 +144,6 @@ const EditorSidebar: FC<Props> = ({
                         }} />
                         <label>&nbsp;Add to directory</label>
                     </div>
-                    <div className="flex gap-4 items-center">
-                        <p>
-                            Position: ({Math.floor(selectedNode.xCoord)},{' '}
-                            {Math.floor(selectedNode.yCoord)})
-                        </p>
-                        {movingNode ? (
-                            <Button
-                                type="button"
-                                variant="flat"
-                                text="Moving..."
-                                onClick={() => setMovingNode(false)}
-                            />
-                        ) : (
-                            <Button
-                                type="button"
-                                variant="regular"
-                                text="Move"
-                                onClick={onMoveClick}
-                            />
-                        )}
-                    </div>
                     <H variant={6} text="Edges" />
                     {edges.some((e) =>
                         [e.startNodeID, e.endNodeID].includes(selectedNode.node_id)
@@ -220,7 +193,9 @@ const EditorSidebar: FC<Props> = ({
                                 type="button"
                                 variant="flat"
                                 text="Choose other node..."
-                                onClick={onMoveClick}
+                                onClick={() => {
+                                    setConnectingNode(false);
+                                }}
                             />
                         : <Button
                             type="button"

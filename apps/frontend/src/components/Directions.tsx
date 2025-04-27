@@ -9,36 +9,37 @@ interface Props {
 
 export const playAllButton = (steps: string[]) => {
     const allSteps = steps.join(' ');
-    console.log(allSteps);
-    const [playingAll, setPlayingAll] = useState(false)
-    return (playingAll
-        ? <Button
-            variant="regular" icon={<Square />}
+    const [playingAll, setPlayingAll] = useState(false);
+    return playingAll ? (
+        <Button
+            variant="regular"
+            icon={<Square />}
             onClick={() => {
-                setPlayingAll(false)
-                console.log(allSteps);
+                setPlayingAll(false);
                 speechSynthesis.cancel();
             }}
+            className='directions-play-button'
         />
-        : <Button
+    ) : (
+        <Button
             variant="regular"
             icon={<Volume2 />}
             onClick={() => {
-                setPlayingAll(true)
-                console.log(allSteps);
+                setPlayingAll(true);
                 const fullText = allSteps;
                 const utterance = new SpeechSynthesisUtterance(fullText);
                 utterance.lang = navigator.language || 'en-US';
                 speechSynthesis.speak(utterance);
                 utterance.onend = () => {
                     setPlayingAll(false);
-                }
+                };
             }}
-        />);
-}
+            className='directions-play-button'
+        />
+    );
+};
 
-const FloorPlanDirections: FC<Props> = ({ steps }) => {
-
+const Directions: FC<Props> = ({ steps }) => {
     const getDirections = () => {
         return steps.map((step: string, index: number) => {
             return (
@@ -47,7 +48,6 @@ const FloorPlanDirections: FC<Props> = ({ steps }) => {
                         variant="regular"
                         icon={<Volume2 />}
                         onClick={() => {
-                            console.log(step);
                             const fullText = step;
                             const utterance = new SpeechSynthesisUtterance(fullText);
                             utterance.lang = navigator.language || 'en-US';
@@ -60,15 +60,17 @@ const FloorPlanDirections: FC<Props> = ({ steps }) => {
         });
     };
 
-    return (steps.length > 0 &&
-        <div className="max-h-[calc(100vh-257px)] absolute right-0 bottom-0 m-4 w-80 overflow-y-auto flex flex-col p-4 gap-2 bg-white shadow-sm rounded-2xl">
-            <div className='flex gap-2 justify-center items-center'>
-                {playAllButton(steps)}
-                <H variant={5} className="text-center" text="Directions" />
+    return (
+        steps.length > 0 && (
+            <div className="max-h-[calc(100vh-257px)] absolute right-0 bottom-0 m-4 w-80 overflow-y-auto flex flex-col p-4 gap-2 bg-white shadow-sm rounded-2xl">
+                <div className="flex gap-2 justify-center items-center">
+                    {playAllButton(steps)}
+                    <H variant={5} className="text-center" text="Directions" />
+                </div>
+                {getDirections()}
             </div>
-            {getDirections()}
-        </div>
+        )
     );
 };
 
-export default FloorPlanDirections;
+export default Directions;

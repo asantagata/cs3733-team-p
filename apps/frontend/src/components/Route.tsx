@@ -1,25 +1,22 @@
-import { FC, useEffect, useState } from 'react';
+import { FC, useEffect } from 'react';
 import { AdvancedMarker, AdvancedMarkerAnchorPoint, useMap } from '@vis.gl/react-google-maps';
-import RoutesApi, { ComputeRoutesOptions } from '../routes-api';
 import Polyline from './Polyline';
+import { Route as RouteType, RouteStep } from '../google-maps';
+import { getStoredColor } from '../colorUtils';
 
 interface Props {
-    route: google.maps.DirectionsRoute;
-    routeSteps: google.maps.DirectionsStep[];
+    route?: RouteType;
+    routeSteps: RouteStep[];
     origin: google.maps.LatLngLiteral;
     destination: google.maps.LatLngLiteral;
 }
 
 const Route: FC<Props> = ({ route, routeSteps, origin, destination }) => {
-
     const map = useMap();
     useEffect(() => {
-        if (!map) return;
-        if (!route) return;
+        if (!map || !route) return;
         // fit map to the viewport returned from the API
-        console.log(route);
-        const high: google.maps.LatLngLiteral = route.viewport.high;
-        const low: google.maps.LatLngLiteral = route.viewport.low;
+        const { high, low } = route.viewport;
         const bounds: google.maps.LatLngBoundsLiteral = {
             north: high.latitude,
             south: low.latitude,
@@ -28,7 +25,7 @@ const Route: FC<Props> = ({ route, routeSteps, origin, destination }) => {
         };
 
         map.fitBounds(bounds);
-    }, []);
+    }, [route, origin, destination]);
 
     // Every step of the route is visualized using a polyline (see ./polyline.tsx);
     // color and weight depend on the travel mode. For public transit lines
@@ -36,7 +33,7 @@ const Route: FC<Props> = ({ route, routeSteps, origin, destination }) => {
     const polylines = routeSteps.map((step, index) => {
         const travelMode = step.travelMode;
         const weight = travelMode === 'BICYCLE' || travelMode === 'WALK' ? 3 : 6;
-        const color = travelMode === 'TRANSIT' ? '#ad46ff' : '#2b7fff';
+        const color = getStoredColor();
 
         return (
             <Polyline
@@ -62,7 +59,7 @@ const Route: FC<Props> = ({ route, routeSteps, origin, destination }) => {
                 anchorPoint={AdvancedMarkerAnchorPoint.CENTER}
                 position={position}
             >
-                <div className="w-2 h-2 rounded-full bg-white border-1 border-blue-500" />
+                <div className="w-2 h-2 rounded-full bg-white border-1 border-accent-500" />
             </AdvancedMarker>
         );
     });
@@ -72,7 +69,7 @@ const Route: FC<Props> = ({ route, routeSteps, origin, destination }) => {
             {polylines}
             {stepMarkers}
             <AdvancedMarker position={origin} anchorPoint={AdvancedMarkerAnchorPoint.CENTER}>
-                <div className="w-4 h-4 rounded-full bg-blue-500 border-2 border-white" />
+                <div className="w-4 h-4 rounded-full bg-accent-500 border-2 border-white" />
             </AdvancedMarker>
             <AdvancedMarker position={destination} />
         </>

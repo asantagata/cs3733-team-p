@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { FC, useEffect } from 'react';
 import { Routes, Route, BrowserRouter, Outlet } from 'react-router-dom';
 import { AuthProvider, useAuth } from './components/AuthContext.tsx';
 import LoginForm, { LoginFormProvider } from './components/LoginForm.tsx';
@@ -13,37 +13,44 @@ import Assigned from './routes/Assigned.tsx';
 import RequestData from './routes/RequestData.tsx';
 import DirectoryCSV from './routes/DirectoryCSV.tsx';
 import Editor from './routes/Editor.tsx';
+import { initializeTheme } from './colorUtils.ts';
 
 const ProtectedRoute: FC = () => {
     const { isAuthenticated } = useAuth();
     return isAuthenticated ? <Outlet /> : <NotFound />;
 };
 
-const App: FC = () => (
-    <AuthProvider>
-        <LoginFormProvider>
-            <BrowserRouter>
-                <Nav />
-                <LoginForm />
-                <Routes>
-                    <Route path="/" element={<Index />} />
-                    <Route path="/map" element={<Map />} />
+const App: FC = () => {
+    useEffect(() => {
+        initializeTheme();
+    }, []);
 
-                    <Route element={<ProtectedRoute />}>
-                        <Route path="/user" element={<User />} />
-                        <Route path="/employee" element={<Employee />} />
-                        <Route path="/servicereqs" element={<Servicereqs />} />
-                        <Route path="/assigned" element={<Assigned />} />
-                        <Route path="/requestdata" element={<RequestData />} />
-                        <Route path="/csv" element={<DirectoryCSV />} />
-                        <Route path="/editor" element={<Editor />} />
-                    </Route>
+    return (
+        <AuthProvider>
+            <LoginFormProvider>
+                <BrowserRouter>
+                    <Nav />
+                    <LoginForm />
+                    <Routes>
+                        <Route path="/" element={<Index />} />
+                        <Route path="/map" element={<Map />} />
 
-                    <Route path="*" element={<NotFound />} />
-                </Routes>
-            </BrowserRouter>
-        </LoginFormProvider>
-    </AuthProvider>
-);
+                        <Route element={<ProtectedRoute />}>
+                            <Route path="/user" element={<User />} />
+                            <Route path="/employee" element={<Employee />} />
+                            <Route path="/servicereqs" element={<Servicereqs />} />
+                            <Route path="/assigned" element={<Assigned />} />
+                            <Route path="/requestdata" element={<RequestData />} />
+                            <Route path="/csv" element={<DirectoryCSV />} />
+                            <Route path="/editor" element={<Editor />} />
+                        </Route>
+
+                        <Route path="*" element={<NotFound />} />
+                    </Routes>
+                </BrowserRouter>
+            </LoginFormProvider>
+        </AuthProvider>
+    );
+};
 
 export default App;

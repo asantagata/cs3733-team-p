@@ -18,7 +18,7 @@ const Nav: FC = () => {
             className={`grid ${isAuthenticated ? 'grid-cols-[3fr_1fr]' : 'grid-cols-[2fr_1fr]'} p-1 gap-1 sticky top-0 z-10 font-bold text-white bg-accent-500 sm:grid-cols-[1fr_3fr_1fr] sm:p-2 sm:gap-2`}
         >
             <Link to="/" className="hidden justify-self-start sm:block">
-                <Logo width={40} height={40} className="fill-nav-logo" />
+                <Logo width={40} height={40} className="fill-white" />
             </Link>
             <div className="flex gap-1 sm:gap-2 sm:mx-auto">
                 <Link to="/" className={centerA}>
