@@ -49,13 +49,13 @@ const HelpPopup: FC<HelpPopupProps> = ({
                             left: rightButton! - 5
                         } : !buttonOnLeft && buttonOnTop ? {
                             top: bottomButton! - 5,
-                            right: (width - leftButton! - 5)
+                            right: width - leftButton! - 5
                         } : buttonOnLeft && !buttonOnTop ? {
-                            bottom: topButton! - 5,
+                            bottom: height - topButton! - 5,
                             left: rightButton! - 5
                         } : {
-                            bottom: topButton! - 5,
-                            right: leftButton! - 5
+                            bottom: height - topButton! - 5,
+                            right: width - leftButton! - 5
                         }
                     }
                 >
