@@ -35,8 +35,24 @@
     --color-accent-800: unset;
     --color-accent-900: unset;
     --color-accent-950: unset;
-}
 
-body {
-    background: var(--color-accent-50);
+    @keyframes zoom-out {
+        from {
+            transform: scale(1.4);
+        }
+        to {
+            transform: scale(1);
+        }
+    }
+
+    @keyframes slide-up-fade-in {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
 }
