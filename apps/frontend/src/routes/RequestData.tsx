@@ -430,7 +430,7 @@ const RequestData: FC = () => {
                             setShowingForm(true);
                         }}
                     />
-                    <HelpButton popupHeader="Service Requests" popupBody="text" buttonVariant="suggested" />
+                    <HelpButton popupHeader="Service Requests" popupBody="text" buttonVariant="suggested" rounded={false} />
                 </div>
             </div>
             <Card className="overflow-x-scroll" children={createTable(displayedTypeOption.value)} />

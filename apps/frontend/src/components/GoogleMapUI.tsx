@@ -56,11 +56,13 @@ const GoogleMapUI: FC<Props> = ({
                         icon={<SendHorizonal />}
                         onClick={handleAddressSubmit}
                     />
-                    <Button variant="flat" icon={<LocateFixed />} onClick={getCurrentLocation} />
+                    <Button variant="flat" icon={<LocateFixed />} onClick={getCurrentLocation}/>
                     <HelpButton
                         popupHeader="Navigation Page"
                         popupBody="On"
-                        buttonVariant="flat"/>
+                        buttonVariant="flat"
+                        rounded={false}
+                    />
                 </div>
                 <Select
                     selected={selectedBuilding}

@@ -67,7 +67,12 @@ const Directions: FC<Props> = ({ steps }) => {
                 <div className="flex gap-2 justify-center items-center">
                     {playAllButton(steps)}
                     <H variant={5} className="text-center" text="Directions" />
-                    <HelpButton popupHeader="Audio Directions" popupBody={"Press the audio button at the top of the Directions section to play all audio directions." + "\n\n" + "Each individual audio direction may be played using the audio button next to that direction."} buttonVariant="flat" />
+                    <HelpButton
+                        popupHeader="Audio Directions"
+                        popupBody={"Press the audio button at the top of the Directions section to play all audio directions." + "\n\n" + "Each individual audio direction may be played using the audio button next to that direction."}
+                        buttonVariant="flat"
+                        rounded={true}
+                    />
                 </div>
                 {getDirections()}
             </div>
