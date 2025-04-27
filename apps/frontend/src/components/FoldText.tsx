@@ -16,6 +16,12 @@ const FoldText: FC<Props> = ({ text, buttonTextClosed, buttonTextOpen, className
     const toggleExpansion = () => {
         setExpanded(!expanded);
     }
+    const handlePlayAudio = () => {
+        const fullText = text.join('. ');
+        const utterance = new SpeechSynthesisUtterance(fullText);
+        utterance.lang = navigator.language || 'en-US';
+        speechSynthesis.speak(utterance);
+    };
 
     const displayText = (
         <>
@@ -42,6 +48,11 @@ const FoldText: FC<Props> = ({ text, buttonTextClosed, buttonTextOpen, className
                                 variant='suggested'
                                 text={buttonTextOpen}
                                 onClick={toggleExpansion}
+                            />
+                            <Button
+                                variant='regular'
+                                text="🔊 Play Audio"
+                                onClick={handlePlayAudio}
                             />
                         </div>
                         <br/>

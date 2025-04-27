@@ -89,6 +89,8 @@ model TransportRequest {
     request       ServiceRequest @relation(fields: [request_id], references: [id], onDelete: Cascade)
 }
 
+
+
 model Node {
     node_id     Int     @id @default(autoincrement())
     xCoord      Float
