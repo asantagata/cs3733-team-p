@@ -135,6 +135,19 @@ const RequestData: FC = () => {
         { label: 'Emergency', value: 'Emergency' },
        ];
 
+    const displayEmployeeOptions: SelectOption<string>[] = [
+        { label: 'All Employee', value: 'All'},
+        { label: 'Jack Burke', value:'jjburke'},
+        { label: 'Caleb Corpuz', value: 'ccorpuz1'},
+        { label: 'Matt Dunn', value: 'madunn'},
+        { label: 'Ryan Griffin', value: 'rmgriffin'},
+        { label: 'Mai Do', value: 'pdo'},
+        { label: 'Michael Nicolas', value:'menicolas'},
+        { label: 'Jack Perveiler', value: 'jrperveiler'},
+        { label: 'Alex Santagata', value:'ajsantagata'},
+        { label: 'Ethan Shanbaum', value: 'esshanbaum'},
+        { label: 'Zhongyi Tong', value:'ztong'},
+    ]
     const [desiredStatus, setDesiredStatus] = useState<SelectOption<string>>(
         displayPriorityOptions[0]
     );
@@ -151,6 +164,10 @@ const RequestData: FC = () => {
         displayPriorityOptions[0]
     );
 
+    const [desireEmployee, setDesireEmployee] = useState<SelectOption<string>>(
+        displayEmployeeOptions[0]
+    );
+
     function displayNotification(successful: boolean, message: string) {
         console.log(successful, message);
         setDisplayNotif(true);
@@ -164,7 +181,8 @@ const RequestData: FC = () => {
     function checkFilter(sr: ServiceRequestData ) {
         if ((desiredLocation.value.trim() == sr.locationName.trim() || desiredLocation.value == 'All')
             && (desiredPriority.value == sr.priority || desiredPriority.value == 'All')
-            && (desiredStatus.value == sr.status || desiredStatus.value == 'All'))
+            && (desiredStatus.value == sr.status || desiredStatus.value == 'All')
+            &&(desireEmployee.value == sr.assignedUsername||desireEmployee.value == 'All'))
         {
             return true;
         } else{
@@ -499,6 +517,14 @@ const RequestData: FC = () => {
                                 setDesiredPriority(option);
                             }}
                             options={displayPriorityOptions}
+                        />
+                        <Select
+                            className="min-w-30"
+                            selected={desireEmployee}
+                            setSelected={(option) => {
+                                setDesireEmployee(option);
+                            }}
+                            options={displayEmployeeOptions}
                         />
                         <Select
                             className="min-w-30"
