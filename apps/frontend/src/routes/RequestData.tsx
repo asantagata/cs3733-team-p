@@ -15,6 +15,8 @@ import { Plus } from 'lucide-react';
 import Notification from '../components/Notification.tsx';
 import Select, { SelectOption } from '../components/Select.tsx';
 import Checkbox from "../components/Checkbox.tsx";
+import axios from "axios";
+import { Node } from "common/src/nodes.ts"
 
 interface ServiceRequestData {
     id: string;
@@ -103,6 +105,28 @@ const RequestData: FC = () => {
     const [displayNotif, setDisplayNotif] = useState(false);
     const [showFilterOptions, setShowFilterOptions] = useState(false);
 
+    const [displayLocationOptions, setDisplayLocationOptions] = useState<SelectOption<string>[]>([{value : 'All', label : 'All Locations'}]);
+
+    useEffect(() => {
+        axios
+            .get(API_ROUTES.NODEHANDLER + '/directory', {
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            })
+            .then((response) => {
+                console.log(response.data);
+                setDisplayLocationOptions([{value : 'All', label : 'All Locations'}, ...response.data.sort((a: Node, b: Node) => (a.name! > b.name! ? 1 : -1)).map((l: Node) => { return {
+                    value: l.name,
+                    label: l.name
+                }})]);
+            });
+    }, []);
+
+    const [desiredLocation, setDesiredLocation] = useState<SelectOption<string>>(
+        displayLocationOptions[0]
+    );
+
     const displayPriorityOptions: SelectOption<string>[] = [
         { label: 'All Priorities', value: 'All' },
         { label: 'Low', value: 'Low' },
@@ -126,7 +150,9 @@ const RequestData: FC = () => {
     }
 
     function checkFilter(sr: ServiceRequestData ) {
-        if (desiredPriority.value == sr.priority || desiredPriority.value == 'All') {
+        if (
+            (desiredLocation.value.trim() == sr.locationName.trim() || desiredLocation.value == 'All')
+            && (desiredPriority.value == sr.priority || desiredPriority.value == 'All')){
             return true;
         } else{
             return false;
@@ -309,7 +335,6 @@ const RequestData: FC = () => {
 
     function createTable(type: string) {
         switch (type) {
-
             case 'all':
                 return (
                     <Table
@@ -461,6 +486,14 @@ const RequestData: FC = () => {
                                 setDesiredPriority(option);
                             }}
                             options={displayPriorityOptions}
+                        />
+                        <Select
+                            className="min-w-30"
+                            selected={desiredLocation}
+                            setSelected={(option) => {
+                                setDesiredLocation(option);
+                            }}
+                            options={displayLocationOptions}
                         />
                     </div>
                 )}
