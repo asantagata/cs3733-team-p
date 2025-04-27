@@ -9,7 +9,7 @@ import Input from '../components/Input.tsx';
 import { SelectOption } from '../components/Select.tsx';
 import { TravelMode } from '../google-maps';
 import { Node } from 'common/src/nodes.ts';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, Mic } from 'lucide-react';
 import { parseCommand, handleCommands } from '../commands.ts';
 import axios from 'axios';
 import FloorPlanPP1 from '../assets/svgs/PP-1.svg';
@@ -19,6 +19,7 @@ import FloorPlanCH1 from '../assets/svgs/CH-1.svg';
 import FloorPlanFK1 from '../assets/svgs/FK-1.svg';
 import Button from "../components/Button.tsx";
 import {API_ROUTES} from "common/src/constants.ts";
+import SpeechRecognition, { useSpeechRecognition } from "react-speech-recognition";
 
 export type BuildingAbbr = 'PP' | 'CH' | 'FK';
 export type BuildingFloorAbbr = 'PP-1' | 'PP-3' | 'PP-4' | 'CH-1' | 'FK-1';
@@ -348,11 +349,42 @@ const Map: FC = () => {
         }
     }
 
+    const {
+        transcript,
+        listening,
+        resetTranscript,
+        browserSupportsSpeechRecognition
+    } = useSpeechRecognition();
+
+    useEffect(() => {
+        setCommand(transcript);
+    }, [transcript]);
+
+    function changeListening() {
+        if (listening) {
+            SpeechRecognition.stopListening();
+            console.log('Stopped listening')
+            console.log(transcript)
+        }
+        else {
+            console.log('Listening')
+            SpeechRecognition.startListening();
+        }
+
+    }
+
     return (
         <main className="flex relative">
+
             <div className='absolute flex top-0 z-10 bg-white p-2 rounded-2xl shadow-sm m-4 left-[50vw] translate-x-[-50%]'>
+                <Button
+                    className="rounded-r-none"
+                    variant="regular"
+                    icon={<Mic />}
+                    onClick={() => changeListening()}
+                />
                 <Input value={command}
-                       className='rounded-r-none -outline-offset-2'
+                       className='rounded-none outline-offset-2'
                        placeholder='Enter command...'
                        onChange={(e) => { setCommand(e.target.value)}}
                        onKeyDown={(e) => {
