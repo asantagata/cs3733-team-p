@@ -2,7 +2,7 @@ import { FC, useState, MouseEvent } from 'react';
 import H from './H.tsx';
 import Input from './Input.tsx';
 import { Node } from 'common/src/nodes.ts';
-import { buildings } from '../routes/Map.tsx';
+import { buildings } from '../buildings.ts';
 import { ChevronRight } from 'lucide-react';
 
 interface Props {
