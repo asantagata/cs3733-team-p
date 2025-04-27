@@ -135,6 +135,18 @@ const RequestData: FC = () => {
         { label: 'Emergency', value: 'Emergency' },
        ];
 
+    const [desiredStatus, setDesiredStatus] = useState<SelectOption<string>>(
+        displayPriorityOptions[0]
+    );
+
+    const displayStatusOptions: SelectOption<string>[] = [
+        { label: 'Any Status', value: 'All' },
+        { label: 'Unassigned', value: 'Unassigned' },
+        { label: 'Assigned', value: 'Assigned' },
+        { label: 'Working', value: 'Working' },
+        { label: 'Done', value: 'Done' },
+    ];
+
     const [desiredPriority, setDesiredPriority] = useState<SelectOption<string>>(
         displayPriorityOptions[0]
     );
@@ -150,9 +162,10 @@ const RequestData: FC = () => {
     }
 
     function checkFilter(sr: ServiceRequestData ) {
-        if (
-            (desiredLocation.value.trim() == sr.locationName.trim() || desiredLocation.value == 'All')
-            && (desiredPriority.value == sr.priority || desiredPriority.value == 'All')){
+        if ((desiredLocation.value.trim() == sr.locationName.trim() || desiredLocation.value == 'All')
+            && (desiredPriority.value == sr.priority || desiredPriority.value == 'All')
+            && (desiredStatus.value == sr.status || desiredStatus.value == 'All'))
+        {
             return true;
         } else{
             return false;
@@ -494,6 +507,14 @@ const RequestData: FC = () => {
                                 setDesiredLocation(option);
                             }}
                             options={displayLocationOptions}
+                        />
+                        <Select
+                            className="min-w-30"
+                            selected={desiredStatus}
+                            setSelected={(option) => {
+                                setDesiredStatus(option);
+                            }}
+                            options={displayStatusOptions}
                         />
                     </div>
                 )}
