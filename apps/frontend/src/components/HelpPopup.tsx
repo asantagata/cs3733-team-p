@@ -59,7 +59,7 @@ const HelpPopup: FC<HelpPopupProps> = ({
                         } : {}
                     }
                 >
-                    <Card className="w-150 max-h-[calc(100vh-64px)] overflow-y-auto">
+                    <Card className="w-175 max-h-[calc(100vh-64px)] overflow-y-auto">
                         <div className="flex flex-col items-end p-2 pb-0">
                             <Button
                                 type="button"
