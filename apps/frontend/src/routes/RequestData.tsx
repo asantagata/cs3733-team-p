@@ -15,6 +15,9 @@ import { Plus } from 'lucide-react';
 import Notification from '../components/Notification.tsx';
 import Select, { SelectOption } from '../components/Select.tsx';
 import HelpButton from '../components/HelpButton.tsx';
+import Checkbox from "../components/Checkbox.tsx";
+import axios from "axios";
+import { Node } from "common/src/nodes.ts"
 
 interface ServiceRequestData {
     id: string;
@@ -101,6 +104,70 @@ const RequestData: FC = () => {
     const [notifMessage, setNotifMessage] = useState('');
     const [notifVariant, setNotifVariant] = useState<'success' | 'failure' | 'warning'>('success');
     const [displayNotif, setDisplayNotif] = useState(false);
+    const [showFilterOptions, setShowFilterOptions] = useState(false);
+
+    const [displayLocationOptions, setDisplayLocationOptions] = useState<SelectOption<string>[]>([{value : 'All', label : 'All Locations'}]);
+
+    useEffect(() => {
+        axios
+            .get(API_ROUTES.NODEHANDLER + '/directory', {
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            })
+            .then((response) => {
+                console.log(response.data);
+                setDisplayLocationOptions([{value : 'All', label : 'All Locations'}, ...response.data.sort((a: Node, b: Node) => (a.name! > b.name! ? 1 : -1)).map((l: Node) => { return {
+                    value: l.name,
+                    label: l.name
+                }})]);
+            });
+    }, []);
+
+    const [desiredLocation, setDesiredLocation] = useState<SelectOption<string>>(
+        displayLocationOptions[0]
+    );
+
+    const displayPriorityOptions: SelectOption<string>[] = [
+        { label: 'All Priorities', value: 'All' },
+        { label: 'Low', value: 'Low' },
+        { label: 'Medium', value: 'Medium' },
+        { label: 'High', value: 'High' },
+        { label: 'Emergency', value: 'Emergency' },
+       ];
+
+    const displayEmployeeOptions: SelectOption<string>[] = [
+        { label: 'All Employee', value: 'All'},
+        { label: 'Jack Burke', value:'jjburke'},
+        { label: 'Caleb Corpuz', value: 'ccorpuz1'},
+        { label: 'Matt Dunn', value: 'madunn'},
+        { label: 'Ryan Griffin', value: 'rmgriffin'},
+        { label: 'Mai Do', value: 'pdo'},
+        { label: 'Michael Nicolas', value:'menicolas'},
+        { label: 'Jack Perveiler', value: 'jrperveiler'},
+        { label: 'Alex Santagata', value:'ajsantagata'},
+        { label: 'Ethan Shanbaum', value: 'esshanbaum'},
+        { label: 'Zhongyi Tong', value:'ztong'},
+    ]
+    const [desiredStatus, setDesiredStatus] = useState<SelectOption<string>>(
+        displayPriorityOptions[0]
+    );
+
+    const displayStatusOptions: SelectOption<string>[] = [
+        { label: 'Any Status', value: 'All' },
+        { label: 'Unassigned', value: 'Unassigned' },
+        { label: 'Assigned', value: 'Assigned' },
+        { label: 'Working', value: 'Working' },
+        { label: 'Done', value: 'Done' },
+    ];
+
+    const [desiredPriority, setDesiredPriority] = useState<SelectOption<string>>(
+        displayPriorityOptions[0]
+    );
+
+    const [desireEmployee, setDesireEmployee] = useState<SelectOption<string>>(
+        displayEmployeeOptions[0]
+    );
 
     function displayNotification(successful: boolean, message: string) {
         console.log(successful, message);
@@ -110,6 +177,18 @@ const RequestData: FC = () => {
         window.setTimeout(() => {
             setDisplayNotif(false);
         }, 1500);
+    }
+
+    function checkFilter(sr: ServiceRequestData ) {
+        if ((desiredLocation.value.trim() == sr.locationName.trim() || desiredLocation.value == 'All')
+            && (desiredPriority.value == sr.priority || desiredPriority.value == 'All')
+            && (desiredStatus.value == sr.status || desiredStatus.value == 'All')
+            &&(desireEmployee.value == sr.assignedUsername||desireEmployee.value == 'All'))
+        {
+            return true;
+        } else{
+            return false;
+        }
     }
 
     async function submitServiceRequest(event: React.FormEvent<HTMLFormElement>) {
@@ -268,6 +347,9 @@ const RequestData: FC = () => {
     };
 
     function genericStringify(r: ServiceRequestData) {
+        if(!checkFilter(r)){
+            return [];
+        }
         return [
             r.id,
             r.locationName,
@@ -285,7 +367,6 @@ const RequestData: FC = () => {
 
     function createTable(type: string) {
         switch (type) {
-
             case 'all':
                 return (
                     <Table
@@ -295,27 +376,28 @@ const RequestData: FC = () => {
                             [
                                 ...equipmentRequests.map((r: EquipmentRequestData) => [
                                     'Equipment', ...genericStringify(r.request),
-                                ]),
+                                ]).filter((x) => x.length > 1),
                                 ...securityRequests.map((r: SecurityRequestData) => [
                                     'Security', ...genericStringify(r.request),
-                                ]),
+                                ]).filter((x) => x.length > 1),
                                 ...sanitationRequests.map((r: SanitationRequestData) => [
                                     'Sanitation', ...genericStringify(r.request),
-                                ]),
+                                ]).filter((x) => x.length > 1),
                                 ...interpreterRequests.map((r: InterpreterRequestData) => [
                                     'Interpreter', ...genericStringify(r.request),
-                                ]),
+                                ]).filter((x) => x.length > 1),
                                 ...audioVisualRequests.map((r: AudioVisualRequestData) => [
                                     'Audio/Visual', ...genericStringify(r.request),
-                                ]),
+                                ]).filter((x) => x.length > 1),
                                 ...facilitiesRequests.map((r: FacilitiesRequestData) => [
                                     'Facilities', ...genericStringify(r.request),
-                                ]),
+                                ]).filter((x) => x.length > 1),
                                 ...transportRequests.map((r: TransportRequestData) => [
                                     'Transport', ...genericStringify(r.request),
-                                ])
+                                ]).filter((x) => x.length > 1)
                             ]
                     }
+                        key={equipmentRequests.length + securityRequests.length + sanitationRequests.length + interpreterRequests.length + audioVisualRequests.length + facilitiesRequests.length + transportRequests.length}
                     />
                 );
             case 'equipment':
@@ -323,7 +405,7 @@ const RequestData: FC = () => {
                     <Table
                         headers={headers.equipment}
                         onDelete={deleteServiceRequest}
-                        elements={equipmentRequests.map((r: EquipmentRequestData) => [
+                        elements={equipmentRequests.filter((x)=> checkFilter(x.request)).map((r: EquipmentRequestData) => [
                             ...genericStringify(r.request),
                             r.equipment,
                             r.reservationDuration > 60 && r.reservationDuration % 60 != 0
@@ -332,6 +414,7 @@ const RequestData: FC = () => {
                                   ? `${Math.floor(r.reservationDuration / 60)}h`
                                   : `${r.reservationDuration}m`,
                         ])}
+                        key={equipmentRequests.length}
                     />
                 );
             case 'security':
@@ -339,11 +422,12 @@ const RequestData: FC = () => {
                     <Table
                         headers={headers.security}
                         onDelete={deleteServiceRequest}
-                        elements={securityRequests.map((r: SecurityRequestData) => [
+                        elements={securityRequests.filter((x)=> checkFilter(x.request)).map((r: SecurityRequestData) => [
                             ...genericStringify(r.request),
                             r.threatLevel,
                             r.threatType,
                         ])}
+                        key={securityRequests.length}
                     />
                 );
             case 'sanitation':
@@ -351,11 +435,12 @@ const RequestData: FC = () => {
                     <Table
                         headers={headers.sanitation}
                         onDelete={deleteServiceRequest}
-                        elements={sanitationRequests.map((r: SanitationRequestData) => [
+                        elements={sanitationRequests.filter((x)=> checkFilter(x.request)).map((r: SanitationRequestData) => [
                             ...genericStringify(r.request),
                             r.hazardLevel,
                             r.hazardType,
                         ])}
+                        key={sanitationRequests.length}
                     />
                 );
             case 'interpreter':
@@ -363,10 +448,11 @@ const RequestData: FC = () => {
                     <Table
                         headers={headers.interpreter}
                         onDelete={deleteServiceRequest}
-                        elements={interpreterRequests.map((r: InterpreterRequestData) => [
+                        elements={interpreterRequests.filter((x)=> checkFilter(x.request)).map((r: InterpreterRequestData) => [
                             ...genericStringify(r.request),
                             r.languageFrom,
                         ])}
+                        key={interpreterRequests.length}
                     />
                 );
             case 'audiovisual':
@@ -374,10 +460,11 @@ const RequestData: FC = () => {
                     <Table
                         headers={headers.audiovisual}
                         onDelete={deleteServiceRequest}
-                        elements={audioVisualRequests.map((r: AudioVisualRequestData) => [
+                        elements={audioVisualRequests.filter((x)=> checkFilter(x.request)).map((r: AudioVisualRequestData) => [
                             ...genericStringify(r.request),
                             r.avequipment,
                         ])}
+                        key={audioVisualRequests.length}
                     />
                 );
             case 'facilities':
@@ -385,11 +472,12 @@ const RequestData: FC = () => {
                     <Table
                         headers={headers.facilities}
                         onDelete={deleteServiceRequest}
-                        elements={facilitiesRequests.map((r: FacilitiesRequestData) => [
+                        elements={facilitiesRequests.filter((x)=> checkFilter(x.request)).map((r: FacilitiesRequestData) => [
                             ...genericStringify(r.request),
                             r.repairtype,
                             `${(r.damagelevel)}`,
                         ])}
+                        key={facilitiesRequests.length}
                     />
                 );
             case 'transport':
@@ -397,11 +485,12 @@ const RequestData: FC = () => {
                     <Table
                         headers={headers.transport}
                         onDelete={deleteServiceRequest}
-                        elements={transportRequests.map((r: TransportRequestData) => [
+                        elements={transportRequests.filter((x)=> checkFilter(x.request)).map((r: TransportRequestData) => [
                             ...genericStringify(r.request),
                             r.otherlocation,
                             r.transittype,
                         ])}
+                        key={transportRequests.length}
                     />
                 );
             default:
@@ -411,28 +500,61 @@ const RequestData: FC = () => {
 
     return (
         <main className="p-10 flex flex-col w-full gap-4">
-            <div className="flex justify-between items-center">
-                <Select
-                    className="w-70"
-                    selected={displayedTypeOption}
-                    setSelected={(option) => {
-                        setDisplayedTypeOption(option);
-                    }}
-                    options={displayTypeOptions}
-                />
-                <div className="flex gap-4 items-center">
-                    <Button
-                        type="button"
-                        variant={'suggested'}
-                        text={'Make New Request'}
-                        icon={<Plus />}
-                        onClick={() => {
-                            setShowingForm(true);
+            <Card className="flex gap-2 gap-x-2 p-2">
+                <div className="flex gap-2 ">
+                    <Select
+                        className="min-w-30"
+                        selected={displayedTypeOption}
+                        setSelected={(option) => {
+                            setDisplayedTypeOption(option);
                         }}
+                        options={displayTypeOptions}
                     />
-                    <HelpButton popupHeader="Service Requests" popupBody="text" buttonVariant="suggested" rounded={false} />
+                    <Select
+                        className="min-w-30"
+                        selected={desiredLocation}
+                        setSelected={(option) => {
+                            setDesiredLocation(option);
+                        }}
+                        options={displayLocationOptions}
+                    />
+                    <Select
+                        className="min-w-30"
+                        selected={desiredPriority}
+                        setSelected={(option) => {
+                            setDesiredPriority(option);
+                        }}
+                        options={displayPriorityOptions}
+                    />
+                    <Select
+                        className="min-w-30"
+                        selected={desiredStatus}
+                        setSelected={(option) => {
+                            setDesiredStatus(option);
+                        }}
+                        options={displayStatusOptions}
+                    />
+                    <Select
+                        className="min-w-30"
+                        selected={desireEmployee}
+                        setSelected={(option) => {
+                            setDesireEmployee(option);
+                        }}
+                        options={displayEmployeeOptions}
+                    />
                 </div>
-            </div>
+
+                <Button
+                    type="button"
+                    variant={'suggested'}
+                    text={'New Request'}
+                    icon={<Plus />}
+                    onClick={() => {
+                        setShowingForm(true);
+                    }}
+                    className='ml-auto'
+                />
+            </Card>
             <Card className="overflow-x-scroll" children={createTable(displayedTypeOption.value)} />
             <RequestForm
                 request={request}

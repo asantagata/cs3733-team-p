@@ -3,7 +3,7 @@ import {API_ROUTES} from "common/src/constants.ts";
 import axios from 'axios';
 import {ZoomState} from './components/Canvas.tsx';
 
-import { BuildingFloorAbbr } from './routes/Map.tsx';
+import { BuildingFloorAbbr } from './buildings.ts';
 
 export const nodeTypes = [
     {value: 'HALL', label: 'Hallway', unique: false, color: '#2b7fff', tailwindColor: 'accent-400'},

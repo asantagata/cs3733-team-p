@@ -16,7 +16,7 @@ class BreadthFirst implements PathMethod {
             curNode = queue.shift() as Node;
 
             for (let i = 0; i < adjList.connections.get(curNode)!.length; i++) {
-                const curNeighbor = adjList.connections.get(curNode)![i];
+                const curNeighbor: Node = adjList.connections.get(curNode)![i].node;
                 if (!visited.includes(curNeighbor)) {
                     queue.push(curNeighbor);
                     visited.push(curNeighbor);

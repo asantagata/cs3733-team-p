@@ -30,6 +30,7 @@ const User: FC = () => {
     const displayTypeOptions: SelectOption<string>[] = [
         { label: 'Breadth-First Search', value: 'breadthfirst' },
         { label: 'Depth-First Search', value: 'depthfirst' },
+        { label: "Dijkstra's Algorithm Search", value: 'dijkstra' },
     ];
     const [displayedTypeOption, setDisplayedTypeOption] = useState<SelectOption<string>>(
         displayTypeOptions[0]
