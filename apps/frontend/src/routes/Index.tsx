@@ -11,17 +11,17 @@ const Index: FC = () => {
     const { setLoginFormVisible } = useLoginForm();
 
     return (
-        <main className="text-center">
+        <main className="text-center relative overflow-hidden h-[calc(100vh-56px)]">
             <div
                 className="absolute inset-0 bg-cover bg-center bg-no-repeat animate-[zoom-out_10s_ease-out]"
                 style={{
                     backgroundImage: `url(${Splash})`,
                 }}
             />
-            <div className="absolute top-14 w-full h-32 bg-gradient-to-b from-black/60 to-transparent" />
+            <div className="absolute w-full h-32 bg-gradient-to-b from-black/60 to-transparent" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent" />
             <H
-                className="absolute top-12 w-full mt-6 text-accent-50"
+                className="absolute w-full mt-6 text-accent-50"
                 variant={5}
                 text="This website is a term project exercise for WPI CS 3733 Software Engineering (Prof. Wong) and is not to be confused with the actual Brigham & Women’s Hospital website."
             />
