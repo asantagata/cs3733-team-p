@@ -160,6 +160,8 @@ const RequestData: FC = () => {
         { label: 'Done', value: 'Done' },
     ];
 
+    const [reloadTable, setReloadTable] = useState(false);
+
     const [desiredPriority, setDesiredPriority] = useState<SelectOption<string>>(
         displayPriorityOptions[0]
     );
@@ -396,7 +398,7 @@ const RequestData: FC = () => {
                                 ]).filter((x) => x.length > 1)
                             ]
                     }
-                        key={equipmentRequests.length + securityRequests.length + sanitationRequests.length + interpreterRequests.length + audioVisualRequests.length + facilitiesRequests.length + transportRequests.length}
+                        key={(reloadTable ? 0 : 1) + equipmentRequests.length + securityRequests.length + sanitationRequests.length + interpreterRequests.length + audioVisualRequests.length + facilitiesRequests.length + transportRequests.length}
                     />
                 );
             case 'equipment':
@@ -413,7 +415,7 @@ const RequestData: FC = () => {
                                   ? `${Math.floor(r.reservationDuration / 60)}h`
                                   : `${r.reservationDuration}m`,
                         ])}
-                        key={equipmentRequests.length}
+                        key={(reloadTable ? 0 : 1) + equipmentRequests.length}
                     />
                 );
             case 'security':
@@ -426,7 +428,7 @@ const RequestData: FC = () => {
                             r.threatLevel,
                             r.threatType,
                         ])}
-                        key={securityRequests.length}
+                        key={(reloadTable ? 0 : 1) + securityRequests.length}
                     />
                 );
             case 'sanitation':
@@ -439,7 +441,7 @@ const RequestData: FC = () => {
                             r.hazardLevel,
                             r.hazardType,
                         ])}
-                        key={sanitationRequests.length}
+                        key={(reloadTable ? 0 : 1) + sanitationRequests.length}
                     />
                 );
             case 'interpreter':
@@ -451,7 +453,7 @@ const RequestData: FC = () => {
                             ...genericStringify(r.request),
                             r.languageFrom,
                         ])}
-                        key={interpreterRequests.length}
+                        key={(reloadTable ? 0 : 1) + interpreterRequests.length}
                     />
                 );
             case 'audiovisual':
@@ -463,7 +465,7 @@ const RequestData: FC = () => {
                             ...genericStringify(r.request),
                             r.avequipment,
                         ])}
-                        key={audioVisualRequests.length}
+                        key={(reloadTable ? 0 : 1) + audioVisualRequests.length}
                     />
                 );
             case 'facilities':
@@ -476,7 +478,7 @@ const RequestData: FC = () => {
                             r.repairtype,
                             `${(r.damagelevel)}`,
                         ])}
-                        key={facilitiesRequests.length}
+                        key={(reloadTable ? 0 : 1) + facilitiesRequests.length}
                     />
                 );
             case 'transport':
@@ -489,7 +491,7 @@ const RequestData: FC = () => {
                             r.otherlocation,
                             r.transittype,
                         ])}
-                        key={transportRequests.length}
+                        key={(reloadTable ? 0 : 1) + transportRequests.length}
                     />
                 );
             default:
@@ -505,6 +507,7 @@ const RequestData: FC = () => {
                         className="min-w-30"
                         selected={displayedTypeOption}
                         setSelected={(option) => {
+
                             setDisplayedTypeOption(option);
                         }}
                         options={displayTypeOptions}
@@ -514,6 +517,7 @@ const RequestData: FC = () => {
                         selected={desiredLocation}
                         setSelected={(option) => {
                             setDesiredLocation(option);
+                            setReloadTable(!reloadTable);
                         }}
                         options={displayLocationOptions}
                     />
@@ -522,6 +526,7 @@ const RequestData: FC = () => {
                         selected={desiredPriority}
                         setSelected={(option) => {
                             setDesiredPriority(option);
+                            setReloadTable(!reloadTable);
                         }}
                         options={displayPriorityOptions}
                     />
@@ -530,6 +535,7 @@ const RequestData: FC = () => {
                         selected={desiredStatus}
                         setSelected={(option) => {
                             setDesiredStatus(option);
+                            setReloadTable(!reloadTable);
                         }}
                         options={displayStatusOptions}
                     />
@@ -538,6 +544,7 @@ const RequestData: FC = () => {
                         selected={desireEmployee}
                         setSelected={(option) => {
                             setDesireEmployee(option);
+                            setReloadTable(!reloadTable);
                         }}
                         options={displayEmployeeOptions}
                     />
