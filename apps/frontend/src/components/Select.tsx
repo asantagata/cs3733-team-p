@@ -24,13 +24,13 @@ const Select = <T,>({
     return (
         <Listbox value={selected} onChange={setSelected} disabled={disabled}>
             <div className={`relative ${className}`}>
-                <ListboxButton className="flex p-2 gap-2 w-full justify-between rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors duration-200">
+                <ListboxButton className="flex p-2 gap-2 w-full justify-between rounded-lg bg-gray-200 hover:bg-gray-300 hover:cursor-pointer transition-colors duration-200">
                     <span className={selected.value ? '' : 'text-gray-400'}>{selected.label}</span>
                     <ChevronsUpDown className="stroke-gray-400" />
                 </ListboxButton>
                 <ListboxOptions
                     transition
-                    className="absolute z-10 w-full flex flex-col p-1 mt-1 rounded-xl bg-white shadow focus:outline-hidden duration-200 ease-out data-[closed]:transform-[scale(95%)] data-[closed]:opacity-0"
+                    className="absolute z-10 w-full flex flex-col p-1 mt-1 rounded-xl bg-white shadow hover:cursor-pointer focus:outline-hidden duration-200 ease-out data-[closed]:transform-[scale(95%)] data-[closed]:opacity-0"
                 >
                     {options.map((option, idx) => (
                         <ListboxOption

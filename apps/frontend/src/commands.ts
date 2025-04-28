@@ -36,7 +36,7 @@ export function parseCommand(
         newParsedCommand: ParsedCommand
     ) {
         const newCommand = command
-            .replace(new RegExp(` ?${parsedSection}`), '')
+            .replace(new RegExp(`(\\W|^)${parsedSection}`), '')
             .replace(/ +/g, ' ');
         return parseCommandRecursive(newCommand, [...parsedCommandSoFar, newParsedCommand]);
     }

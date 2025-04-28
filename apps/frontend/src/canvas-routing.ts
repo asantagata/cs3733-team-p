@@ -6,12 +6,12 @@ import {ZoomState} from './components/Canvas.tsx';
 import { BuildingFloorAbbr } from './buildings.ts';
 
 export const nodeTypes = [
-    {value: 'HALL', label: 'Hallway', unique: false, color: '#2b7fff', tailwindColor: 'accent-400'},
-    {value: 'DEST', label: 'Destination', unique: false, color: '#05df72', tailwindColor: 'green-400'},
-    {value: 'ELEV', label: 'Elevator', unique: true, color: '#90a1b9', tailwindColor: 'slate-400'},
-    {value: 'PKLT', label: 'Parking Lot', unique: false, color: '#2b7fff', tailwindColor: 'accent-400'},
-    {value: 'INIT', label: 'Dropoff Point', unique: true, color: '#00d5be', tailwindColor: 'cyan-400'},
-    {value: 'EXIT', label: 'Entrance', unique: false, color: '#ff6467', tailwindColor: 'red-400'},
+    {value: 'HALL', label: 'Hallway', unique: false, color: '#2b7fff'},
+    {value: 'DEST', label: 'Destination', unique: false, color: '#05df72'},
+    {value: 'ELEV', label: 'Elevator', unique: true, color: '#90a1b9'},
+    {value: 'PKLT', label: 'Parking Lot', unique: false, color: '#f3dd5b'},
+    {value: 'INIT', label: 'Dropoff Point', unique: true, color: '#00d5be'},
+    {value: 'EXIT', label: 'Entrance', unique: false, color: '#ff6467'},
 ]
 
 export const drawingSettings = {
