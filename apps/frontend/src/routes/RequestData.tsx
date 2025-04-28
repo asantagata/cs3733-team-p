@@ -561,7 +561,7 @@ const RequestData: FC = () => {
                     onClick={() => {
                         setShowingForm(true);
                     }}
-                    className='ml-auto'
+                    className='ml-auto hover:cursor-pointer'
                 />
             </Card>
             <Card className="overflow-x-scroll" children={createTable(displayedTypeOption.value)} />
