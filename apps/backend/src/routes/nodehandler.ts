@@ -172,4 +172,10 @@ router.post('/editor/:floor/:building/edges', async (req: Request, res: Response
     }
 });
 
+router.get('/graph', async (req: Request, res: Response) => {
+    await graph.genAdjList();
+    console.log('Graph generated successfully');
+    res.status(200).send({ message: 'Graph updated successfully' });
+});
+
 export default router;
