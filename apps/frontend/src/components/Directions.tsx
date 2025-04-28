@@ -19,7 +19,8 @@ export const playAllButton = (steps: string[]) => {
                 setPlayingAll(false);
                 speechSynthesis.cancel();
             }}
-            className='directions-play-button'
+            className='directions-play-button hover:cursor-pointer'
+            title="Stop Listening"
         />
     ) : (
         <Button
@@ -35,7 +36,8 @@ export const playAllButton = (steps: string[]) => {
                     setPlayingAll(false);
                 };
             }}
-            className='directions-play-button'
+            className='directions-play-button hover:cursor-pointer'
+            title="Listen to All Directions"
         />
     );
 };
@@ -54,6 +56,8 @@ const Directions: FC<Props> = ({ steps }) => {
                             utterance.lang = navigator.language || 'en-US';
                             speechSynthesis.speak(utterance);
                         }}
+                        className="hover:cursor-pointer"
+                        title="Listen to this Direction"
                     />
                     <span>{step}</span>
                 </div>

@@ -51,12 +51,18 @@ const GoogleMapUI: FC<Props> = ({
                         }}
                     />
                     <Button
-                        className="rounded-l-none mr-2"
+                        className="rounded-l-none mr-2 hover:cursor-pointer"
                         variant="suggested"
                         icon={<SendHorizonal />}
                         onClick={handleAddressSubmit}
                     />
-                    <Button variant="flat" icon={<LocateFixed />} onClick={getCurrentLocation}/>
+                    <Button
+                        variant="flat"
+                        icon={<LocateFixed />}
+                        onClick={getCurrentLocation}
+                        className="hover:cursor-pointer"
+                        title="Use Your Location"
+                    />
                     <HelpButton
                         popupHeader="Navigation Page"
                         popupBody="On"

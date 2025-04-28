@@ -293,7 +293,7 @@ const ImportDisplay: React.FC = () => {
                         text="Import CSV"
                         variant="flat"
                         type="button"
-                        className="bg-gray-50"
+                        className="bg-gray-50 hover:cursor-pointer"
                     />
                     <input
                         type="file"
@@ -308,7 +308,7 @@ const ImportDisplay: React.FC = () => {
                         text="Export CSV"
                         variant="flat"
                         type="button"
-                        className="bg-gray-50"
+                        className="bg-gray-50 hover:cursor-pointer"
                     />
 
                     {data.length > 0 && (

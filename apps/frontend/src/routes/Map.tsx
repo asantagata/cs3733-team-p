@@ -255,7 +255,7 @@ const Map: FC = () => {
                        }}
                 />
                 <Button
-                    className="rounded-l-none"
+                    className="rounded-l-none hover:cursor-pointer"
                     variant="suggested"
                     icon={<ChevronRight />}
                     onClick={() => handleCommandInput()}

@@ -117,10 +117,10 @@ const Directory: FC<Props> = ({
                             setDirectoryOpen!(
                                 [...directoryOpen!.map((x, i) => i == idx ? !x : x)]
                             );}}>
-                            <div className={`transition-all duration-200 ${directoryOpen![idx] ? 'rotate-[90deg]' : 'rotate-none'}`} >
+                            <div className={`transition-all duration-200 hover:cursor-pointer ${directoryOpen![idx] ? 'rotate-[90deg]' : 'rotate-none'}`} >
                                 <ChevronRight />
                             </div>
-                            <H variant={6} text={building.buildingLong} />
+                            <H variant={6} text={building.buildingLong} className="hover:cursor-pointer"/>
                         </div>
                         {directoryOpen![idx] && (displayedLocations
                             .filter((x) => x.building == building.buildingAbbr)
