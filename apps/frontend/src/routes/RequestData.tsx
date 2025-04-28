@@ -504,15 +504,13 @@ const RequestData: FC = () => {
         <main className="p-10 flex flex-col w-full gap-4">
             <Card className="flex gap-2 gap-x-2 p-2">
                 <div className="flex gap-2 items-center">
-                    <HelpButton
-                        popupHeader="Service Requests"
-                        popupBody={
-                            'The table below shows service requests that have been created.\n\n' +
-                            'Use the dropdowns to sort by request type, location, priority level, assignment status, and employee.\n\n' +
-                            'The New Request button will bring up a form to fill out to create a new request.'
-                        }
-                        buttonVariant="suggested"
-                    />
+                    <HelpButton popupHeader="Service Requests" buttonVariant="suggested">
+                        <>
+                            <p>The table below shows service requests that have been created.</p><br/>
+                            <p>Use the dropdowns to sort by request type, location, priority level, assignment status, and employee.</p><br/>
+                            <p>The New Request button will bring up a form to fill out to create a new request.</p>
+                        </>
+                    </HelpButton>
                     <Select
                         className="min-w-30"
                         selected={displayedTypeOption}

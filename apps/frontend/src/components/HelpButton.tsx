@@ -1,11 +1,11 @@
-import { FC, useId, useState } from 'react';
+import { FC, useId, useState, ReactNode } from 'react';
 import Button from './Button.tsx';
 import HelpPopup from './HelpPopup.tsx';
 import { CircleHelp } from 'lucide-react';
 
 interface HelpButtonProps {
     popupHeader: string;
-    popupBody: string;
+    children: JSX.Element
     buttonVariant: 'suggested' | 'regular' | 'flat' | 'destructive';
     rounded?: boolean;
     className?: string;
@@ -13,7 +13,7 @@ interface HelpButtonProps {
 
 const HelpButton: FC<HelpButtonProps> = ({
         popupHeader,
-        popupBody,
+        children,
         buttonVariant,
         rounded,
         className,
@@ -37,10 +37,11 @@ const HelpButton: FC<HelpButtonProps> = ({
             </div>
             <HelpPopup
                 headerText={popupHeader}
-                bodyText={popupBody}
                 visible={[showingPopup, setShowingPopup]}
                 id={id}
-            />
+            >
+                {children}
+            </HelpPopup>
 
         </>
     );

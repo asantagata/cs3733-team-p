@@ -73,13 +73,14 @@ const Directions: FC<Props> = ({ steps }) => {
                     <H variant={5} className="text-center" text="Directions" />
                     <HelpButton
                         popupHeader="Audio Directions"
-                        popupBody={
-                            "Press the audio button at the top of the Directions section to play all audio directions sequentially.\n\n" +
-                            "Each individual audio direction may be played using the audio button next to that direction."
-                        }
                         buttonVariant="flat"
                         rounded={true}
-                    />
+                    >
+                        <>
+                            <p>Press the audio button at the top of the Directions section to play all audio directions sequentially.</p><br/>
+                            <p>Each individual audio direction may be played using the audio button next to that direction.</p>
+                        </>
+                    </HelpButton>
                 </div>
                 {getDirections()}
             </div>

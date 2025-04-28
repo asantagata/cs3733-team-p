@@ -7,14 +7,14 @@ import { X } from 'lucide-react';
 
 interface HelpPopupProps {
     headerText: string;
-    bodyText: string;
+    children: JSX.Element;
     visible: [boolean, Dispatch<SetStateAction<boolean>>];
     id: string;
 }
 
 const HelpPopup: FC<HelpPopupProps> = ({
         headerText,
-        bodyText,
+        children,
         visible: [showingPopup, setShowingPopup],
         id,
     }) => {
@@ -76,7 +76,9 @@ const HelpPopup: FC<HelpPopupProps> = ({
                                 <H variant={4} text={headerText} />
                             </div>
                             <hr/>
-                            <p className="font-sans whitespace-pre-line text-lg pt-7 pl-12 pr-12 pb-8">{bodyText}</p>
+                            <div className="font-sans text-lg pt-7 pl-12 pr-12 pb-8">
+                                {children}
+                            </div>
                         </div>
                     </Card>
                 </DialogPanel>
