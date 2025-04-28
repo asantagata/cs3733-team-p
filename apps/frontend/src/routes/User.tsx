@@ -1,6 +1,6 @@
 import { FC, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { useAuth } from '../components/AuthContext.tsx';
+//import { useAuth } from '../components/AuthContext.tsx';
 import Button from '../components/Button.tsx';
 import H from '../components/H.tsx';
 import Card from '../components/Card.tsx';

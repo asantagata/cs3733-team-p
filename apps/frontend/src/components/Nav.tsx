@@ -1,11 +1,10 @@
 import { FC } from 'react';
 import { Link } from 'react-router-dom';
-import { useAuth } from './AuthContext';
+//import { useAuth } from './AuthContext';
 import Logo from '../assets/logo.svg?react';
 import { Home, Map, SquareMenu, CircleUser } from 'lucide-react';
 // import { useLoginForm } from './LoginForm';
 import { useAuth0 } from '@auth0/auth0-react';
-import Button from './Button.tsx';
 
 const Nav: FC = () => {
     const { isAuthenticated, loginWithRedirect, isLoading, getAccessTokenSilently, user } =

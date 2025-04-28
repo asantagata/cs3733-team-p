@@ -2,7 +2,7 @@ import { FC } from 'react';
 import Splash from '../assets/splash2.jpg';
 import H from '../components/H';
 import Button from '../components/Button.tsx';
-import { useAuth } from '../components/AuthContext.tsx';
+// import { useAuth } from '../components/AuthContext.tsx';
 // import { useLoginForm } from '../components/LoginForm.tsx';
 import Logo from '../assets/logo.svg?react';
 import { useAuth0 } from '@auth0/auth0-react';

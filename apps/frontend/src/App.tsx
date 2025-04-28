@@ -1,6 +1,7 @@
-import { FC, useEffect } from 'react';
-import { Routes, Route, BrowserRouter, Outlet, useNavigate } from 'react-router-dom';
-
+//import { FC, useEffect } from 'react';
+import { useEffect } from 'react';
+//import { Routes, Route, BrowserRouter, Outlet, useNavigate } from 'react-router-dom';
+import { Outlet, useNavigate } from 'react-router-dom';
 // import { AuthProvider, useAuth } from './components/AuthContext.tsx';
 // import LoginForm, { LoginFormProvider } from './components/LoginForm.tsx';
 import Nav from './components/Nav.tsx';
