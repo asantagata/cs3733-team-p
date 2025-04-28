@@ -16,7 +16,7 @@ const FoldText: FC<Props> = ({ text, buttonTextClosed, buttonTextOpen, className
     const toggleExpansion = () => {
         setExpanded(!expanded);
     }
-   
+
     const displayText = (
         <>
             {text.map((str: string, index: number) => (
