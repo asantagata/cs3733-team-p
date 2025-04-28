@@ -315,6 +315,7 @@ const RequestData: FC = () => {
                                 ])
                             ]
                     }
+                        key={equipmentRequests.length + securityRequests.length + sanitationRequests.length + interpreterRequests.length + audioVisualRequests.length + facilitiesRequests.length + transportRequests.length}
                     />
                 );
             case 'equipment':
@@ -331,6 +332,7 @@ const RequestData: FC = () => {
                                   ? `${Math.floor(r.reservationDuration / 60)}h`
                                   : `${r.reservationDuration}m`,
                         ])}
+                        key={equipmentRequests.length}
                     />
                 );
             case 'security':
@@ -343,6 +345,7 @@ const RequestData: FC = () => {
                             r.threatLevel,
                             r.threatType,
                         ])}
+                        key={securityRequests.length}
                     />
                 );
             case 'sanitation':
@@ -355,6 +358,7 @@ const RequestData: FC = () => {
                             r.hazardLevel,
                             r.hazardType,
                         ])}
+                        key={sanitationRequests.length}
                     />
                 );
             case 'interpreter':
@@ -366,6 +370,7 @@ const RequestData: FC = () => {
                             ...genericStringify(r.request),
                             r.languageFrom,
                         ])}
+                        key={interpreterRequests.length}
                     />
                 );
             case 'audiovisual':
@@ -377,6 +382,7 @@ const RequestData: FC = () => {
                             ...genericStringify(r.request),
                             r.avequipment,
                         ])}
+                        key={audioVisualRequests.length}
                     />
                 );
             case 'facilities':
@@ -389,6 +395,7 @@ const RequestData: FC = () => {
                             r.repairtype,
                             `${(r.damagelevel)}`,
                         ])}
+                        key={facilitiesRequests.length}
                     />
                 );
             case 'transport':
@@ -401,6 +408,7 @@ const RequestData: FC = () => {
                             r.otherlocation,
                             r.transittype,
                         ])}
+                        key={transportRequests.length}
                     />
                 );
             default:
