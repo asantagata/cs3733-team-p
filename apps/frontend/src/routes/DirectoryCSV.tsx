@@ -278,11 +278,10 @@ const ImportDisplay: React.FC = () => {
                     <HelpButton
                         popupHeader="CSV Import/Export"
                         popupBody={
-                            'Use the buttons to left to switch between displaying the list of Nodes and the list of Edges from the database.'
-                            + '\n\n' +
-                            'Use the Import button to import a Node or Edge CSV file to populate the database.'
-                            + '\n\n' +
-                            'Use the Export button to export the current Node or Edge table to a CSV file'
+                            'Use the buttons to the left to switch between displaying the table of Nodes and the table of Edges from the database.\n\n' +
+                            'Use the Import button to import a Node or Edge CSV file into the table below.\n\n' +
+                            'Use the Export button to export the current Node or Edge table to a CSV file.\n\n' +
+                            'Use the Submit Data button to send imported data to the backend'
                         }
                         buttonVariant="suggested"
                     />
@@ -315,9 +314,10 @@ const ImportDisplay: React.FC = () => {
                     {data.length > 0 && (
                         <Button
                             onClick={() => sendDataToBackend(data)}
-                            text="Submit data"
+                            text="Submit Data"
                             variant="suggested"
                             type="button"
+                            className="hover:cursor-pointer"
                         />
                     )}
                 </div>
