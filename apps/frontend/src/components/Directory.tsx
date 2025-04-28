@@ -25,10 +25,12 @@ const Directory: FC<Props> = ({
     className,
     locations,
     setDirectoryOpen,
-    directoryOpen
+    directoryOpen,
 }) => {
     const [query, setQuery] = useState('');
-    const [displayedLocations, setDisplayedLocations] = useState<Node[]>(locations.sort((a: Node, b: Node) => (a.name! > b.name! ? 1 : -1)));
+    const [displayedLocations, setDisplayedLocations] = useState<Node[]>(
+        locations.sort((a: Node, b: Node) => (a.name! > b.name! ? 1 : -1))
+    );
 
     function searchMatches(candidate: string, query: string) {
         const queryWords = query
@@ -64,13 +66,14 @@ const Directory: FC<Props> = ({
         text: string;
         onClick?: (event: MouseEvent<HTMLDivElement>) => void;
         thisDepartment: Node;
+        isGoogleMap: boolean;
     }
 
-    const DirectoryEntry: FC<EntryProps> = ({ text, onClick, thisDepartment }) => (
+    const DirectoryEntry: FC<EntryProps> = ({ text, onClick, thisDepartment, isGoogleMap }) => (
         <div
             onClick={onClick}
             className={
-                'p-2 rounded-lg transition-colors duration-100 ' +
+                `p-2 ${isGoogleMap && 'pl-[24px]'} rounded-lg select-none transition-colors duration-100 ` +
                 (selectedDepartment != null && selectedDepartment == thisDepartment
                     ? 'font-bold bg-accent-400 text-white selected-directory-entry'
                     : 'hover:bg-gray-100 active:bg-gray-200')
@@ -84,21 +87,19 @@ const Directory: FC<Props> = ({
         <div
             className={`flex flex-col ${isGoogleMap ? 'max-h-[calc(100vh-257px)]' : 'max-h-[calc(100vh-57px-2em)]'} bg-white shadow-sm rounded-2xl ${className}`}
         >
-            <div className="flex flex-col p-4 gap-2">
-                <H variant={5} text="Directory" />
-                <Input
-                    type="search"
-                    placeholder="Search"
-                    value={query}
-                    onChange={(e) => {
-                        setQuery(e.target.value);
-                        search(e.target.value);
-                    }}
-                />
-            </div>
-            <div className="p-4 pt-0 overflow-y-auto">
-                {!isGoogleMap ?
-                    (displayedLocations.length > 0 ? (
+            <Input
+                className="m-2"
+                type="search"
+                placeholder="Search Directory"
+                value={query}
+                onChange={(e) => {
+                    setQuery(e.target.value);
+                    search(e.target.value);
+                }}
+            />
+            <div className="p-2 pt-0 overflow-y-auto">
+                {!isGoogleMap ? (
+                    displayedLocations.length > 0 ? (
                         displayedLocations
                             .filter((x) => x.building == selectedBuilding)
                             .map((x) => (
@@ -106,39 +107,50 @@ const Directory: FC<Props> = ({
                                     text={x.name!}
                                     onClick={() => onSelect(x)}
                                     thisDepartment={x}
+                                    isGoogleMap={isGoogleMap}
                                 />
                             ))
                     ) : (
                         <div className="text-gray-400 text-center p-2">No locations found</div>
-                    ))
-                : (buildings.map((building, idx) => (
-                    <div>
-                        <div className='flex select-none sticky top-0 bg-white hover:cursor-pointer' onClick={() => {
-                            setDirectoryOpen!(
-                                [...directoryOpen!.map((x, i) => i == idx ? !x : x)]
-                            );}}>
-                            <div className={`transition-all duration-200 ${directoryOpen![idx] ? 'rotate-[90deg]' : 'rotate-none'}`} >
-                                <ChevronRight />
+                    )
+                ) : (
+                    buildings.map((building, idx) => (
+                        <div>
+                            <div
+                                className="flex py-1 select-none sticky top-0 bg-white hover:cursor-pointer"
+                                onClick={() => {
+                                    setDirectoryOpen!([
+                                        ...directoryOpen!.map((x, i) => (i == idx ? !x : x)),
+                                    ]);
+                                }}
+                            >
+                                <ChevronRight
+                                    className={`transition-all duration-200 ${directoryOpen![idx] ? 'rotate-[90deg]' : 'rotate-none'}`}
+                                />
+                                <H variant={6} text={building.buildingLong} />
                             </div>
-                            <H variant={6} text={building.buildingLong} />
+                            {directoryOpen![idx] &&
+                                (displayedLocations.filter(
+                                    (x) => x.building == building.buildingAbbr
+                                ).length > 0 ? (
+                                    displayedLocations
+                                        .filter((x) => x.building == building.buildingAbbr)
+                                        .map((x) => (
+                                            <DirectoryEntry
+                                                text={x.name!}
+                                                onClick={() => onSelect(x)}
+                                                thisDepartment={x}
+                                                isGoogleMap={isGoogleMap}
+                                            />
+                                        ))
+                                ) : (
+                                    <div className="text-gray-400 text-center p-2">
+                                        No locations found
+                                    </div>
+                                ))}
                         </div>
-                        {directoryOpen![idx] && (displayedLocations
-                            .filter((x) => x.building == building.buildingAbbr)
-                            .length > 0 ? (
-                            displayedLocations
-                                .filter((x) => x.building == building.buildingAbbr)
-                                .map((x) => (
-                                    <DirectoryEntry
-                                        text={x.name!}
-                                        onClick={() => onSelect(x)}
-                                        thisDepartment={x}
-                                    />
-                                ))
-                        ) : (
-                            <div className="text-gray-400 text-center p-2">No locations found</div>
-                        ))}
-                    </div>
-                )))}
+                    ))
+                )}
             </div>
         </div>
     );
