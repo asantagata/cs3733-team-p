@@ -17,11 +17,12 @@ import {
     storePalette,
     resetToDefaultTheme,
 } from '../colorUtils';
+import { useAuth0 } from '@auth0/auth0-react';
 
 const User: FC = () => {
     const navigate = useNavigate();
 
-    const { user, logout } = useAuth();
+    const { user, logout } = useAuth0();
     const handleLogout = () => {
         logout();
         navigate('/');
