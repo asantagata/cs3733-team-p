@@ -113,14 +113,14 @@ const Directory: FC<Props> = ({
                     ))
                 : (buildings.map((building, idx) => (
                     <div>
-                        <div className='flex select-none sticky top-0 bg-white' onClick={() => {
+                        <div className='flex select-none sticky top-0 bg-white hover:cursor-pointer' onClick={() => {
                             setDirectoryOpen!(
                                 [...directoryOpen!.map((x, i) => i == idx ? !x : x)]
                             );}}>
-                            <div className={`transition-all duration-200 hover:cursor-pointer ${directoryOpen![idx] ? 'rotate-[90deg]' : 'rotate-none'}`} >
+                            <div className={`transition-all duration-200 ${directoryOpen![idx] ? 'rotate-[90deg]' : 'rotate-none'}`} >
                                 <ChevronRight />
                             </div>
-                            <H variant={6} text={building.buildingLong} className="hover:cursor-pointer"/>
+                            <H variant={6} text={building.buildingLong} />
                         </div>
                         {directoryOpen![idx] && (displayedLocations
                             .filter((x) => x.building == building.buildingAbbr)

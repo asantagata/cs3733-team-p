@@ -68,7 +68,7 @@ const HelpPopup: FC<HelpPopupProps> = ({
                                 onClick={() => {
                                     setShowingPopup(false);
                                 }}
-                                className="w-7 h-7 sticky"
+                                className="w-7 h-7 sticky hover:cursor-pointer"
                             />
                         </div>
                         <div>
@@ -84,9 +84,5 @@ const HelpPopup: FC<HelpPopupProps> = ({
         </HeadlessDialog>
     )
 }
-
-
-
-
 
 export default HelpPopup;
