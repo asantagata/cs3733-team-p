@@ -33,6 +33,7 @@ const ImportDisplay: React.FC = () => {
 
     const [initNodes, setInitNodes] = useState<CSVData[]>([]);
     const [initEdges, setInitEdges] = useState<CSVData[]>([]);
+    const [justImported, setJustImported] = useState(false);
 
     useEffect(() => {
         const fetchData = async () => {
@@ -46,7 +47,7 @@ const ImportDisplay: React.FC = () => {
                 setInitNodes(result);
                 setInitEdges(result_edge);
                 setHeaders(Object.keys(result[0]))
-                setData(fixNodes(result));
+                setData(result);
             } catch (error) {
                 console.error('Error fetching node data:', error);
             }
@@ -54,12 +55,6 @@ const ImportDisplay: React.FC = () => {
 
         fetchData();
     }, []);
-
-    function fixNodes(nodes: CSVData[]) {
-        return nodes.map((x) => x.isDirectory
-            ? {...x, isDirectory: 'true'}
-            : {...x, isDirectory: 'false'})
-    }
 
     // ask user for input file when button is clicked
     const handleImportClick = () => {
@@ -116,7 +111,8 @@ const ImportDisplay: React.FC = () => {
     const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
         if (file) {
-            ParseCSVtoJSON(file).then((data) => {
+            ParseCSVtoJSON(file).then((newData) => {
+                console.log(newData);
                 //const parsedJsonData = [];
                 //
                 // for (let i = 0; i < data.length; i++) {
@@ -132,16 +128,17 @@ const ImportDisplay: React.FC = () => {
                 //     });
                 // }
                 // extract headers from first row
-                if (data.length > 0) {
-                    const extractedHeaders = Object.keys(data[0]);
+                if (newData.length > 0) {
+                    const extractedHeaders = Object.keys(newData[0]);
                     setHeaders(extractedHeaders);
                 }
 
                 //console.log(parsedJsonData); // show parsed in console
                 if (activeTab == 'nodeState')
-                    setData(fixNodes(data)); // update state to trigger re-display of table
+                    setData(newData); // update state to trigger re-display of table
                 else
-                    setData(data);
+                    setData(newData);
+                setJustImported(!justImported);
             });
         }
     };
@@ -241,7 +238,7 @@ const ImportDisplay: React.FC = () => {
 
     function nodeState() {
         if (initNodes.length > 0) {
-            setData(fixNodes(initNodes));
+            setData(initNodes);
             setHeaders(Object.keys(initNodes[0]));
         } else {
             setData([]);
@@ -337,7 +334,7 @@ const ImportDisplay: React.FC = () => {
                             )}
                             elements={data.map((row) => headers.map((header) => row[header]))}
                             className='m-auto'
-                            key={headers.length}
+                            key={headers.length + (justImported ? 20 : 30)}
                         />
                     </Card>
                 )}
