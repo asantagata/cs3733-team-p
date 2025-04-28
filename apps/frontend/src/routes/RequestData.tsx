@@ -502,6 +502,7 @@ const RequestData: FC = () => {
         <main className="p-10 flex flex-col w-full gap-4">
             <Card className="flex gap-2 gap-x-2 p-2">
                 <div className="flex gap-2 ">
+                    <HelpButton popupHeader="Service Requests" popupBody="text" buttonVariant="suggested"/>
                     <Select
                         className="min-w-30"
                         selected={displayedTypeOption}
