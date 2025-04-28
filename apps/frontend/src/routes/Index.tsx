@@ -23,7 +23,7 @@ const Index: FC = () => {
             <H
                 className="absolute top-12 w-full mt-6 text-accent-50"
                 variant={5}
-                text="This web application is strictly a CS3733-D25 Software Engineering class project for Prof. Wilson Wong at WPI"
+                text="This website is a term project exercise for WPI CS 3733 Software Engineering (Prof. Wong) and is not to be confused with the actual Brigham & Women’s Hospital website."
             />
             <div className="absolute inset-0 flex flex-col items-center justify-end pb-[10%]">
                 <Logo

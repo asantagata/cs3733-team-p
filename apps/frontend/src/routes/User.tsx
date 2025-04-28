@@ -112,13 +112,13 @@ const User: FC = () => {
                 <H className="ml-4" variant={5} text="Theme" />
                 <Card className="flex justify-between p-2 gap-2">
                     <input
-                        className="w-8 h-8 m-1 rounded-full"
+                        className="w-8 h-8 m-1 rounded-full hover:cursor-pointer"
                         type="color"
                         value={currentColor}
                         onChange={handleColorChange}
                     />
                     <Button
-                        className="flex items-center gap-1"
+                        className="flex items-center gap-1 hover:cursor-pointer"
                         variant="flat"
                         icon={<RotateCcw />}
                         onClick={handleResetTheme}
@@ -126,7 +126,7 @@ const User: FC = () => {
                 </Card>
             </div>
             <Button
-                className="mx-auto w-30"
+                className="mx-auto w-30 hover:cursor-pointer"
                 variant="suggested"
                 rounded
                 text="Logout"

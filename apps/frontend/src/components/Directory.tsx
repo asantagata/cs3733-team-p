@@ -113,7 +113,7 @@ const Directory: FC<Props> = ({
                     ))
                 : (buildings.map((building, idx) => (
                     <div>
-                        <div className='flex select-none sticky top-0 bg-white' onClick={() => {
+                        <div className='flex select-none sticky top-0 bg-white hover:cursor-pointer' onClick={() => {
                             setDirectoryOpen!(
                                 [...directoryOpen!.map((x, i) => i == idx ? !x : x)]
                             );}}>

@@ -4,6 +4,7 @@ import MapButton from '../components/MapButton.tsx';
 import Table from '../components/Table.tsx';
 import Card from '../components/Card.tsx';
 import { API_ROUTES } from 'common/src/constants.ts';
+import HelpButton from '../components/HelpButton.tsx';
 
 // define interface for a CSV row
 interface CSVData {
@@ -262,8 +263,7 @@ const ImportDisplay: React.FC = () => {
         <main className="p-10">
             <div>
                 <h1 className="text-2xl font-bold mb-4">Import and Export CSV</h1>
-
-                <div>
+                <div className="flex items-center">
                     <MapButton text1='Nodes CSV'
                                text2='Edges CSV'
                                onClick1={() => {
@@ -275,6 +275,17 @@ const ImportDisplay: React.FC = () => {
                                     edgeState();
                                 }}
                                 className='static w-fit ml-0'/>
+                    <HelpButton
+                        popupHeader="CSV Import/Export"
+                        buttonVariant="suggested"
+                    >
+                        <>
+                            <p>Use the buttons to the left to switch between displaying the table of Nodes and the table of Edges from the database.</p><br/>
+                            <p>Use the Import button to import a Node or Edge CSV file into the table below.</p><br/>
+                            <p>Use the Export button to export the current Node or Edge table to a CSV file.</p><br/>
+                            <p>Use the Submit Data button to send imported data to the backend.</p>
+                        </>
+                    </HelpButton>
                 </div>
 
                 <div className="mb-4 flex flex-row gap-2">
@@ -283,7 +294,7 @@ const ImportDisplay: React.FC = () => {
                         text="Import CSV"
                         variant="flat"
                         type="button"
-                        className="bg-gray-50"
+                        className="bg-gray-50 hover:cursor-pointer"
                     />
                     <input
                         type="file"
@@ -298,15 +309,16 @@ const ImportDisplay: React.FC = () => {
                         text="Export CSV"
                         variant="flat"
                         type="button"
-                        className="bg-gray-50"
+                        className="bg-gray-50 hover:cursor-pointer"
                     />
 
                     {data.length > 0 && (
                         <Button
                             onClick={() => sendDataToBackend(data)}
-                            text="Submit data"
+                            text="Submit Data"
                             variant="suggested"
                             type="button"
+                            className="hover:cursor-pointer"
                         />
                     )}
                 </div>
