@@ -59,7 +59,7 @@ async function main() {
             { node_id: 95, xCoord: 285.3510336, yCoord: 259.8975311, floor: '1', building: 'FK', name: '', type: 'HALL', isDirectory: false },
             { node_id: 96, xCoord: 300.3625148, yCoord: 274.9260609, floor: '1', building: 'FK', name: '', type: 'HALL', isDirectory: false },
             { node_id: 93, xCoord: 283.629997, yCoord: 275.3831333, floor: '1', building: 'FK', name: 'Blood Draw Lab', type: 'DEST', isDirectory: true },
-            { node_id: 92, xCoord: 317.3567138, yCoord: 275.8772818, floor: '1', building: 'FK', name: 'Cardiac Reahab', type: 'DEST', isDirectory: true },
+            { node_id: 92, xCoord: 317.3567138, yCoord: 275.8772818, floor: '1', building: 'FK', name: 'Cardiac Rehab', type: 'DEST', isDirectory: true },
             { node_id: 100, xCoord: 358.2160089, yCoord: 304.7020198, floor: '1', building: 'FK', name: '', type: 'HALL', isDirectory: false },
             { node_id: 101, xCoord: 445.536204, yCoord: 304.86678, floor: '1', building: 'FK', name: '', type: 'HALL', isDirectory: false },
             { node_id: 102, xCoord: 357.1862896, yCoord: 379.3521052, floor: '1', building: 'FK', name: '', type: 'HALL', isDirectory: false },
