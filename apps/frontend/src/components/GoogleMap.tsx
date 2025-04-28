@@ -3,7 +3,7 @@ import { APIProvider, Map } from '@vis.gl/react-google-maps';
 import Route from './Route';
 import RoutesApi from '../routes-api';
 import { RoutesOptions, Route as RouteType, RoutesApiResponse, RouteStep } from '../google-maps';
-import GoogleMapDirections from './GoogleMapDirections.tsx';
+import Directions from './Directions.tsx';
 
 interface Props {
     userLocation?: google.maps.LatLngLiteral;
@@ -61,7 +61,14 @@ const GoogleMap: FC<Props> = ({
                             origin={userLocation}
                             destination={destinationLocation}
                         />
-                        <GoogleMapDirections steps={steps} destinationName={destinationName} />
+                        <Directions steps={[
+                            ...steps.map((x) =>
+                                x.navigationInstruction
+                                    ? x.navigationInstruction.instructions + '. '
+                                    : 'Continue to the next point. '
+                            ),
+                            `Arrive at ${destinationName}.`,
+                        ]} />
                     </>
                 )}
                 {children}

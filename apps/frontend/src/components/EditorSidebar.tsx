@@ -8,7 +8,7 @@ import Input from './Input.tsx';
 import Select, { SelectOption } from './Select.tsx';
 import Checkbox from './Checkbox.tsx';
 import { nodeTypes } from '../canvas-routing.ts';
-import { buildingFromAbbr } from '../routes/Map.tsx';
+import { buildingFromAbbr } from '../buildings.ts';
 
 interface Props {
     selectedNode: Node | null;

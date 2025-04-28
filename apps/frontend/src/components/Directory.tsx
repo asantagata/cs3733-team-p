@@ -1,10 +1,8 @@
-import { FC, useEffect, useState, MouseEvent } from 'react';
-import axios from 'axios';
-import { API_ROUTES } from 'common/src/constants.ts';
+import { FC, useState, MouseEvent } from 'react';
 import H from './H.tsx';
 import Input from './Input.tsx';
 import { Node } from 'common/src/nodes.ts';
-import { buildings, Building } from '../routes/Map.tsx';
+import { buildings } from '../buildings.ts';
 import { ChevronRight } from 'lucide-react';
 
 interface Props {
@@ -13,6 +11,10 @@ interface Props {
     selectedDepartment: Node | null;
     isGoogleMap: boolean;
     className?: string;
+    locations: Node[];
+    key: number;
+    setDirectoryOpen?: (b: boolean[]) => void;
+    directoryOpen?: boolean[];
 }
 
 const Directory: FC<Props> = ({
@@ -21,27 +23,12 @@ const Directory: FC<Props> = ({
     selectedDepartment,
     isGoogleMap,
     className,
+    locations,
+    setDirectoryOpen,
+    directoryOpen
 }) => {
-    const [locations, setLocations] = useState<Node[]>([]);
     const [query, setQuery] = useState('');
-    const [displayedLocations, setDisplayedLocations] = useState<Node[]>([]);
-
-    useEffect(() => {
-        axios
-            .get(API_ROUTES.NODEHANDLER + '/directory', {
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-            })
-            .then((response) => {
-                console.log(response.data);
-                setLocations(response.data);
-                // sorting alphabetically
-                setDisplayedLocations(
-                    response.data.sort((a: Node, b: Node) => (a.name! > b.name! ? 1 : -1))
-                );
-            });
-    }, []);
+    const [displayedLocations, setDisplayedLocations] = useState<Node[]>(locations.sort((a: Node, b: Node) => (a.name! > b.name! ? 1 : -1)));
 
     function searchMatches(candidate: string, query: string) {
         const queryWords = query
@@ -85,15 +72,13 @@ const Directory: FC<Props> = ({
             className={
                 'p-2 rounded-lg transition-colors duration-100 ' +
                 (selectedDepartment != null && selectedDepartment == thisDepartment
-                    ? 'font-bold bg-accent-400 text-white'
+                    ? 'font-bold bg-accent-400 text-white selected-directory-entry'
                     : 'hover:bg-gray-100 active:bg-gray-200')
             }
         >
             {text}
         </div>
     );
-
-    const [directoryOpen, setDirectoryOpen] = useState(buildings.map((x) => false));
 
     return (
         <div
@@ -129,16 +114,15 @@ const Directory: FC<Props> = ({
                 : (buildings.map((building, idx) => (
                     <div>
                         <div className='flex select-none sticky top-0 bg-white' onClick={() => {
-                            console.log(idx);
-                            setDirectoryOpen(
-                                [...directoryOpen.map((x, i) => i == idx ? !x : x)]
+                            setDirectoryOpen!(
+                                [...directoryOpen!.map((x, i) => i == idx ? !x : x)]
                             );}}>
-                            <div className={`transition-all duration-200 ${directoryOpen[idx] ? 'rotate-[90deg]' : 'rotate-none'}`} >
+                            <div className={`transition-all duration-200 ${directoryOpen![idx] ? 'rotate-[90deg]' : 'rotate-none'}`} >
                                 <ChevronRight />
                             </div>
                             <H variant={6} text={building.buildingLong} />
                         </div>
-                        {directoryOpen[idx] && (displayedLocations
+                        {directoryOpen![idx] && (displayedLocations
                             .filter((x) => x.building == building.buildingAbbr)
                             .length > 0 ? (
                             displayedLocations
