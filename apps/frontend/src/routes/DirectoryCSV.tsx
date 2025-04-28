@@ -267,8 +267,17 @@ const ImportDisplay: React.FC = () => {
                                     edgeState();
                                 }}
                                 className='static w-fit ml-0'/>
-
-                    <HelpButton popupHeader="" popupBody="" buttonVariant="suggested" />
+                    <HelpButton
+                        popupHeader="CSV Import/Export"
+                        popupBody={
+                            'Use the buttons to left to switch between displaying the list of Nodes and the list of Edges from the database.'
+                            + '\n\n' +
+                            'Use the Import button to import a Node or Edge CSV file to populate the database.'
+                            + '\n\n' +
+                            'Use the Export button to export the current Node or Edge table to a CSV file'
+                        }
+                        buttonVariant="suggested"
+                    />
                 </div>
 
                 <div className="mb-4 flex flex-row gap-2">

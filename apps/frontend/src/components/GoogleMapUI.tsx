@@ -61,7 +61,6 @@ const GoogleMapUI: FC<Props> = ({
                         popupHeader="Navigation Page"
                         popupBody="On"
                         buttonVariant="flat"
-                        rounded={false}
                     />
                 </div>
                 <Select

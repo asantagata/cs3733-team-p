@@ -38,7 +38,7 @@ const HelpPopup: FC<HelpPopupProps> = ({
         <HeadlessDialog open={showingPopup} onClose={setShowingPopup}>
             <DialogBackdrop
                 transition
-                className="fixed left-0 top-0 z-20 w-full h-fullbg-black/20 backdrop-blur-xs duration-300 ease-out data-[closed]:opacity-0"
+                className="fixed left-0 top-0 z-20 w-full h-full bg-black/20 duration-300 ease-out data-[closed]:opacity-0"
             >
                 <DialogPanel
                     transition
@@ -53,10 +53,10 @@ const HelpPopup: FC<HelpPopupProps> = ({
                         } : buttonOnLeft && !buttonOnTop ? {
                             bottom: height - topButton! - 5,
                             left: rightButton! - 5
-                        } : {
+                        } : !buttonOnLeft && !buttonOnTop ?{
                             bottom: height - topButton! - 5,
                             right: width - leftButton! - 5
-                        }
+                        } : {}
                     }
                 >
                     <Card className="w-100 max-h-[calc(100vh-64px)] overflow-y-auto">
