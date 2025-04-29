@@ -261,16 +261,16 @@ const Map: FC = () => {
 
 
     function startListening() {
-        resetTranscript();
-        if (!listening) {
+        if (listening) {
+            SpeechRecognition.abortListening();
+        }
+        else {
             SpeechRecognition.startListening();
         }
     }
 
     function stopListening() {
-        if (listening) {
-            SpeechRecognition.stopListening();
-        }
+        SpeechRecognition.abortListening();
         handleCommandInput();
     }
 
