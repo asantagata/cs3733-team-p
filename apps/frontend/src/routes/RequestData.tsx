@@ -17,6 +17,7 @@ import Select, { SelectOption } from '../components/Select.tsx';
 import HelpButton from '../components/HelpButton.tsx';
 import axios from 'axios';
 import { Node } from 'common/src/nodes.ts';
+import Chart from '../components/Chart.tsx'
 
 interface ServiceRequestData {
     id: string;
@@ -628,7 +629,7 @@ const RequestData: FC = () => {
                     }}
                 />
             </Card>
-            <Card className="overflow-x-scroll" children={createTable(displayedTypeOption.value)} />
+            <Card className="overflow-x-scroll" children={createTable(displayedTypeOption.value)}/>
             <RequestForm
                 request={request}
                 setRequest={setRequest}

@@ -14,6 +14,7 @@ import RequestData from './routes/RequestData.tsx';
 import DirectoryCSV from './routes/DirectoryCSV.tsx';
 import Editor from './routes/Editor.tsx';
 import { initializeTheme } from './colorUtils.ts';
+import Chart from './components/Chart.tsx';
 
 const ProtectedRoute: FC = () => {
     const { isAuthenticated } = useAuth();
@@ -43,6 +44,7 @@ const App: FC = () => {
                             <Route path="/requestdata" element={<RequestData />} />
                             <Route path="/csv" element={<DirectoryCSV />} />
                             <Route path="/editor" element={<Editor />} />
+                            <Route path="/chart" element={<Chart />}/>
                         </Route>
 
                         <Route path="*" element={<NotFound />} />
