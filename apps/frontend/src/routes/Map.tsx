@@ -326,6 +326,7 @@ const Map: FC = () => {
                                 floor={canvasFloor}
                                 getPath={setDirections}
                                 setDisplayedPath={setDisplayedPath}
+                                totalFinalNode={selectedDepartment == null ? undefined : selectedDepartment}
                             ></Canvas>
                         </div>
                         <Directions steps={displayedPath} />
