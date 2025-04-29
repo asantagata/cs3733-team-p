@@ -15,9 +15,9 @@ import { Plus } from 'lucide-react';
 import Notification from '../components/Notification.tsx';
 import Select, { SelectOption } from '../components/Select.tsx';
 import HelpButton from '../components/HelpButton.tsx';
-import Checkbox from "../components/Checkbox.tsx";
-import axios from "axios";
-import { Node } from "common/src/nodes.ts"
+import Checkbox from '../components/Checkbox.tsx';
+import axios from 'axios';
+import { Node } from 'common/src/nodes.ts';
 
 interface ServiceRequestData {
     id: string;
@@ -106,7 +106,9 @@ const RequestData: FC = () => {
     const [displayNotif, setDisplayNotif] = useState(false);
     const [showFilterOptions, setShowFilterOptions] = useState(false);
 
-    const [displayLocationOptions, setDisplayLocationOptions] = useState<SelectOption<string>[]>([{value : 'All', label : 'All Locations'}]);
+    const [displayLocationOptions, setDisplayLocationOptions] = useState<SelectOption<string>[]>([
+        { value: 'All', label: 'All Locations' },
+    ]);
 
     useEffect(() => {
         axios
@@ -117,10 +119,17 @@ const RequestData: FC = () => {
             })
             .then((response) => {
                 console.log(response.data);
-                setDisplayLocationOptions([{value : 'All', label : 'All Locations'}, ...response.data.sort((a: Node, b: Node) => (a.name! > b.name! ? 1 : -1)).map((l: Node) => { return {
-                    value: l.name,
-                    label: l.name
-                }})]);
+                setDisplayLocationOptions([
+                    { value: 'All', label: 'All Locations' },
+                    ...response.data
+                        .sort((a: Node, b: Node) => (a.name! > b.name! ? 1 : -1))
+                        .map((l: Node) => {
+                            return {
+                                value: l.name,
+                                label: l.name,
+                            };
+                        }),
+                ]);
             });
     }, []);
 
@@ -134,21 +143,21 @@ const RequestData: FC = () => {
         { label: 'Medium', value: 'Medium' },
         { label: 'High', value: 'High' },
         { label: 'Emergency', value: 'Emergency' },
-       ];
+    ];
 
     const displayEmployeeOptions: SelectOption<string>[] = [
-        { label: 'All Employee', value: 'All'},
-        { label: 'Jack Burke', value:'jjburke'},
-        { label: 'Caleb Corpuz', value: 'ccorpuz1'},
-        { label: 'Matt Dunn', value: 'madunn'},
-        { label: 'Ryan Griffin', value: 'rmgriffin'},
-        { label: 'Mai Do', value: 'pdo'},
-        { label: 'Michael Nicolas', value:'menicolas'},
-        { label: 'Jack Perveiler', value: 'jrperveiler'},
-        { label: 'Alex Santagata', value:'ajsantagata'},
-        { label: 'Ethan Shanbaum', value: 'esshanbaum'},
-        { label: 'Zhongyi Tong', value:'ztong'},
-    ]
+        { label: 'All Employees', value: 'All' },
+        { label: 'Jack Burke', value: 'jjburke' },
+        { label: 'Caleb Corpuz', value: 'ccorpuz1' },
+        { label: 'Matt Dunn', value: 'madunn' },
+        { label: 'Ryan Griffin', value: 'rmgriffin' },
+        { label: 'Mai Do', value: 'pdo' },
+        { label: 'Michael Nicolas', value: 'menicolas' },
+        { label: 'Jack Perveiler', value: 'jrperveiler' },
+        { label: 'Alex Santagata', value: 'ajsantagata' },
+        { label: 'Ethan Shanbaum', value: 'esshanbaum' },
+        { label: 'Zhongyi Tong', value: 'ztong' },
+    ];
     const [desiredStatus, setDesiredStatus] = useState<SelectOption<string>>(
         displayPriorityOptions[0]
     );
@@ -181,14 +190,16 @@ const RequestData: FC = () => {
         }, 1500);
     }
 
-    function checkFilter(sr: ServiceRequestData ) {
-        if ((desiredLocation.value.trim() == sr.locationName.trim() || desiredLocation.value == 'All')
-            && (desiredPriority.value == sr.priority || desiredPriority.value == 'All')
-            && (desiredStatus.value == sr.status || desiredStatus.value == 'All')
-            &&(desireEmployee.value == sr.assignedUsername||desireEmployee.value == 'All'))
-        {
+    function checkFilter(sr: ServiceRequestData) {
+        if (
+            (desiredLocation.value.trim() == sr.locationName.trim() ||
+                desiredLocation.value == 'All') &&
+            (desiredPriority.value == sr.priority || desiredPriority.value == 'All') &&
+            (desiredStatus.value == sr.status || desiredStatus.value == 'All') &&
+            (desireEmployee.value == sr.assignedUsername || desireEmployee.value == 'All')
+        ) {
             return true;
-        } else{
+        } else {
             return false;
         }
     }
@@ -349,7 +360,7 @@ const RequestData: FC = () => {
     };
 
     function genericStringify(r: ServiceRequestData) {
-        if(!checkFilter(r)){
+        if (!checkFilter(r)) {
             return [];
         }
         return [
@@ -375,32 +386,114 @@ const RequestData: FC = () => {
                         headers={['Type', ...genericHeader]}
                         onDelete={deleteServiceRequest}
                         customIDCol={1} // needed because id is in SECOND col
-                        elements={
-                            [
-                                ...equipmentRequests.map((r: EquipmentRequestData) => [
-                                    'Equipment', ...genericStringify(r.request),
-                                ]).filter((x) => x.length > 1),
-                                ...securityRequests.map((r: SecurityRequestData) => [
-                                    'Security', ...genericStringify(r.request),
-                                ]).filter((x) => x.length > 1),
-                                ...sanitationRequests.map((r: SanitationRequestData) => [
-                                    'Sanitation', ...genericStringify(r.request),
-                                ]).filter((x) => x.length > 1),
-                                ...interpreterRequests.map((r: InterpreterRequestData) => [
-                                    'Interpreter', ...genericStringify(r.request),
-                                ]).filter((x) => x.length > 1),
-                                ...audioVisualRequests.map((r: AudioVisualRequestData) => [
-                                    'Audio/Visual', ...genericStringify(r.request),
-                                ]).filter((x) => x.length > 1),
-                                ...facilitiesRequests.map((r: FacilitiesRequestData) => [
-                                    'Facilities', ...genericStringify(r.request),
-                                ]).filter((x) => x.length > 1),
-                                ...transportRequests.map((r: TransportRequestData) => [
-                                    'Transport', ...genericStringify(r.request),
-                                ]).filter((x) => x.length > 1)
-                            ]
-                    }
-                        key={(reloadTable ? 0 : 1) + equipmentRequests.length + securityRequests.length + sanitationRequests.length + interpreterRequests.length + audioVisualRequests.length + facilitiesRequests.length + transportRequests.length}
+                        elements={[
+                            ...equipmentRequests
+                                .map((r: EquipmentRequestData) => [
+                                    'Equipment',
+                                    ...genericStringify(r.request),
+                                ])
+                                .filter((x) => x.length > 1),
+                            ...securityRequests
+                                .map((r: SecurityRequestData) => [
+                                    'Security',
+                                    ...genericStringify(r.request),
+                                ])
+                                .filter((x) => x.length > 1),
+                            ...sanitationRequests
+                                .map((r: SanitationRequestData) => [
+                                    'Sanitation',
+                                    ...genericStringify(r.request),
+                                ])
+                                .filter((x) => x.length > 1),
+                            ...interpreterRequests
+                                .map((r: InterpreterRequestData) => [
+                                    'Interpreter',
+                                    ...genericStringify(r.request),
+                                ])
+                                .filter((x) => x.length > 1),
+                            ...audioVisualRequests
+                                .map((r: AudioVisualRequestData) => [
+                                    'Audio/Visual',
+                                    ...genericStringify(r.request),
+                                ])
+                                .filter((x) => x.length > 1),
+                            ...facilitiesRequests
+                                .map((r: FacilitiesRequestData) => [
+                                    'Facilities',
+                                    ...genericStringify(r.request),
+                                ])
+                                .filter((x) => x.length > 1),
+                            ...transportRequests
+                                .map((r: TransportRequestData) => [
+                                    'Transport',
+                                    ...genericStringify(r.request),
+                                ])
+                                .filter((x) => x.length > 1),
+                        ]}
+                        key={
+                            (reloadTable ? 0 : 1) +
+                            equipmentRequests.length +
+                            securityRequests.length +
+                            sanitationRequests.length +
+                            interpreterRequests.length +
+                            audioVisualRequests.length +
+                            facilitiesRequests.length +
+                            transportRequests.length
+                        }
+                        elements={[
+                            ...equipmentRequests
+                                .map((r: EquipmentRequestData) => [
+                                    'Equipment',
+                                    ...genericStringify(r.request),
+                                ])
+                                .filter((x) => x.length > 1),
+                            ...securityRequests
+                                .map((r: SecurityRequestData) => [
+                                    'Security',
+                                    ...genericStringify(r.request),
+                                ])
+                                .filter((x) => x.length > 1),
+                            ...sanitationRequests
+                                .map((r: SanitationRequestData) => [
+                                    'Sanitation',
+                                    ...genericStringify(r.request),
+                                ])
+                                .filter((x) => x.length > 1),
+                            ...interpreterRequests
+                                .map((r: InterpreterRequestData) => [
+                                    'Interpreter',
+                                    ...genericStringify(r.request),
+                                ])
+                                .filter((x) => x.length > 1),
+                            ...audioVisualRequests
+                                .map((r: AudioVisualRequestData) => [
+                                    'Audio/Visual',
+                                    ...genericStringify(r.request),
+                                ])
+                                .filter((x) => x.length > 1),
+                            ...facilitiesRequests
+                                .map((r: FacilitiesRequestData) => [
+                                    'Facilities',
+                                    ...genericStringify(r.request),
+                                ])
+                                .filter((x) => x.length > 1),
+                            ...transportRequests
+                                .map((r: TransportRequestData) => [
+                                    'Transport',
+                                    ...genericStringify(r.request),
+                                ])
+                                .filter((x) => x.length > 1),
+                        ]}
+                        key={
+                            (reloadTable ? 0 : 1) +
+                            equipmentRequests.length +
+                            securityRequests.length +
+                            sanitationRequests.length +
+                            interpreterRequests.length +
+                            audioVisualRequests.length +
+                            facilitiesRequests.length +
+                            transportRequests.length
+                        }
                     />
                 );
             case 'equipment':
@@ -408,15 +501,17 @@ const RequestData: FC = () => {
                     <Table
                         headers={headers.equipment}
                         onDelete={deleteServiceRequest}
-                        elements={equipmentRequests.filter((x)=> checkFilter(x.request)).map((r: EquipmentRequestData) => [
-                            ...genericStringify(r.request),
-                            r.equipment,
-                            r.reservationDuration > 60 && r.reservationDuration % 60 != 0
-                                ? `${Math.floor(r.reservationDuration / 60)}h${r.reservationDuration % 60}m`
-                                : r.reservationDuration > 60
-                                  ? `${Math.floor(r.reservationDuration / 60)}h`
-                                  : `${r.reservationDuration}m`,
-                        ])}
+                        elements={equipmentRequests
+                            .filter((x) => checkFilter(x.request))
+                            .map((r: EquipmentRequestData) => [
+                                ...genericStringify(r.request),
+                                r.equipment,
+                                r.reservationDuration > 60 && r.reservationDuration % 60 != 0
+                                    ? `${Math.floor(r.reservationDuration / 60)}h${r.reservationDuration % 60}m`
+                                    : r.reservationDuration > 60
+                                      ? `${Math.floor(r.reservationDuration / 60)}h`
+                                      : `${r.reservationDuration}m`,
+                            ])}
                         key={(reloadTable ? 0 : 1) + equipmentRequests.length}
                     />
                 );
@@ -425,11 +520,13 @@ const RequestData: FC = () => {
                     <Table
                         headers={headers.security}
                         onDelete={deleteServiceRequest}
-                        elements={securityRequests.filter((x)=> checkFilter(x.request)).map((r: SecurityRequestData) => [
-                            ...genericStringify(r.request),
-                            r.threatLevel,
-                            r.threatType,
-                        ])}
+                        elements={securityRequests
+                            .filter((x) => checkFilter(x.request))
+                            .map((r: SecurityRequestData) => [
+                                ...genericStringify(r.request),
+                                r.threatLevel,
+                                r.threatType,
+                            ])}
                         key={(reloadTable ? 0 : 1) + securityRequests.length}
                     />
                 );
@@ -438,11 +535,13 @@ const RequestData: FC = () => {
                     <Table
                         headers={headers.sanitation}
                         onDelete={deleteServiceRequest}
-                        elements={sanitationRequests.filter((x)=> checkFilter(x.request)).map((r: SanitationRequestData) => [
-                            ...genericStringify(r.request),
-                            r.hazardLevel,
-                            r.hazardType,
-                        ])}
+                        elements={sanitationRequests
+                            .filter((x) => checkFilter(x.request))
+                            .map((r: SanitationRequestData) => [
+                                ...genericStringify(r.request),
+                                r.hazardLevel,
+                                r.hazardType,
+                            ])}
                         key={(reloadTable ? 0 : 1) + sanitationRequests.length}
                     />
                 );
@@ -451,10 +550,12 @@ const RequestData: FC = () => {
                     <Table
                         headers={headers.interpreter}
                         onDelete={deleteServiceRequest}
-                        elements={interpreterRequests.filter((x)=> checkFilter(x.request)).map((r: InterpreterRequestData) => [
-                            ...genericStringify(r.request),
-                            r.languageFrom,
-                        ])}
+                        elements={interpreterRequests
+                            .filter((x) => checkFilter(x.request))
+                            .map((r: InterpreterRequestData) => [
+                                ...genericStringify(r.request),
+                                r.languageFrom,
+                            ])}
                         key={(reloadTable ? 0 : 1) + interpreterRequests.length}
                     />
                 );
@@ -463,10 +564,12 @@ const RequestData: FC = () => {
                     <Table
                         headers={headers.audiovisual}
                         onDelete={deleteServiceRequest}
-                        elements={audioVisualRequests.filter((x)=> checkFilter(x.request)).map((r: AudioVisualRequestData) => [
-                            ...genericStringify(r.request),
-                            r.avequipment,
-                        ])}
+                        elements={audioVisualRequests
+                            .filter((x) => checkFilter(x.request))
+                            .map((r: AudioVisualRequestData) => [
+                                ...genericStringify(r.request),
+                                r.avequipment,
+                            ])}
                         key={(reloadTable ? 0 : 1) + audioVisualRequests.length}
                     />
                 );
@@ -475,11 +578,13 @@ const RequestData: FC = () => {
                     <Table
                         headers={headers.facilities}
                         onDelete={deleteServiceRequest}
-                        elements={facilitiesRequests.filter((x)=> checkFilter(x.request)).map((r: FacilitiesRequestData) => [
-                            ...genericStringify(r.request),
-                            r.repairtype,
-                            `${(r.damagelevel)}`,
-                        ])}
+                        elements={facilitiesRequests
+                            .filter((x) => checkFilter(x.request))
+                            .map((r: FacilitiesRequestData) => [
+                                ...genericStringify(r.request),
+                                r.repairtype,
+                                `${r.damagelevel}`,
+                            ])}
                         key={(reloadTable ? 0 : 1) + facilitiesRequests.length}
                     />
                 );
@@ -488,11 +593,13 @@ const RequestData: FC = () => {
                     <Table
                         headers={headers.transport}
                         onDelete={deleteServiceRequest}
-                        elements={transportRequests.filter((x)=> checkFilter(x.request)).map((r: TransportRequestData) => [
-                            ...genericStringify(r.request),
-                            r.otherlocation,
-                            r.transittype,
-                        ])}
+                        elements={transportRequests
+                            .filter((x) => checkFilter(x.request))
+                            .map((r: TransportRequestData) => [
+                                ...genericStringify(r.request),
+                                r.otherlocation,
+                                r.transittype,
+                            ])}
                         key={(reloadTable ? 0 : 1) + transportRequests.length}
                     />
                 );
@@ -503,62 +610,66 @@ const RequestData: FC = () => {
 
     return (
         <main className="p-10 flex flex-col w-full gap-4">
-            <Card className="flex gap-2 gap-x-2 p-2">
-                <div className="flex gap-2 items-center">
-                    <HelpButton popupHeader="Service Requests" buttonVariant="suggested">
-                        <>
-                            <p>The table below shows service requests that have been created.</p><br/>
-                            <p>Use the dropdowns to sort by request type, location, priority level, assignment status, and employee.</p><br/>
-                            <p>The New Request button will bring up a form to fill out to create a new request.</p>
-                        </>
-                    </HelpButton>
-                    <Select
-                        className="min-w-30"
-                        selected={displayedTypeOption}
-                        setSelected={(option) => {
-
-                            setDisplayedTypeOption(option);
-                        }}
-                        options={displayTypeOptions}
-                    />
-                    <Select
-                        className="min-w-30"
-                        selected={desiredLocation}
-                        setSelected={(option) => {
-                            setDesiredLocation(option);
-                            setReloadTable(!reloadTable);
-                        }}
-                        options={displayLocationOptions}
-                    />
-                    <Select
-                        className="min-w-30"
-                        selected={desiredPriority}
-                        setSelected={(option) => {
-                            setDesiredPriority(option);
-                            setReloadTable(!reloadTable);
-                        }}
-                        options={displayPriorityOptions}
-                    />
-                    <Select
-                        className="min-w-30"
-                        selected={desiredStatus}
-                        setSelected={(option) => {
-                            setDesiredStatus(option);
-                            setReloadTable(!reloadTable);
-                        }}
-                        options={displayStatusOptions}
-                    />
-                    <Select
-                        className="min-w-30"
-                        selected={desireEmployee}
-                        setSelected={(option) => {
-                            setDesireEmployee(option);
-                            setReloadTable(!reloadTable);
-                        }}
-                        options={displayEmployeeOptions}
-                    />
-                </div>
-
+            <Card className="flex p-2 gap-2 items-center">
+                <HelpButton popupHeader="Service Requests" buttonVariant="flat">
+                    <>
+                        <p>The table below shows service requests that have been created.</p>
+                        <br />
+                        <p>
+                            Use the dropdowns to sort by request type, location, priority level,
+                            assignment status, and employee.
+                        </p>
+                        <br />
+                        <p>
+                            The New Request button will bring up a form to fill out to create a new
+                            request.
+                        </p>
+                    </>
+                </HelpButton>
+                <Select
+                    className="grow"
+                    selected={displayedTypeOption}
+                    setSelected={(option) => {
+                        setDisplayedTypeOption(option);
+                    }}
+                    options={displayTypeOptions}
+                />
+                <Select
+                    className="grow"
+                    selected={desiredLocation}
+                    setSelected={(option) => {
+                        setDesiredLocation(option);
+                        setReloadTable(!reloadTable);
+                    }}
+                    options={displayLocationOptions}
+                />
+                <Select
+                    className="grow"
+                    selected={desiredPriority}
+                    setSelected={(option) => {
+                        setDesiredPriority(option);
+                        setReloadTable(!reloadTable);
+                    }}
+                    options={displayPriorityOptions}
+                />
+                <Select
+                    className="grow"
+                    selected={desiredStatus}
+                    setSelected={(option) => {
+                        setDesiredStatus(option);
+                        setReloadTable(!reloadTable);
+                    }}
+                    options={displayStatusOptions}
+                />
+                <Select
+                    className="grow"
+                    selected={desireEmployee}
+                    setSelected={(option) => {
+                        setDesireEmployee(option);
+                        setReloadTable(!reloadTable);
+                    }}
+                    options={displayEmployeeOptions}
+                />
                 <Button
                     type="button"
                     variant={'suggested'}
@@ -567,7 +678,6 @@ const RequestData: FC = () => {
                     onClick={() => {
                         setShowingForm(true);
                     }}
-                    className='ml-auto hover:cursor-pointer'
                 />
             </Card>
             <Card className="overflow-x-scroll" children={createTable(displayedTypeOption.value)} />
