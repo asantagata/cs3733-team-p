@@ -4,6 +4,7 @@ import Route from './Route';
 import RoutesApi from '../routes-api';
 import { RoutesOptions, Route as RouteType, RoutesApiResponse, RouteStep } from '../google-maps';
 import Directions from './Directions.tsx';
+import { standardizeGoogleDirections } from '../directions.ts';
 
 interface Props {
     userLocation?: google.maps.LatLngLiteral;
@@ -61,14 +62,7 @@ const GoogleMap: FC<Props> = ({
                             origin={userLocation}
                             destination={destinationLocation}
                         />
-                        <Directions steps={[
-                            ...steps.map((x) =>
-                                x.navigationInstruction
-                                    ? x.navigationInstruction.instructions + '. '
-                                    : 'Continue to the next point. '
-                            ),
-                            `Arrive at ${destinationName}.`,
-                        ]} />
+                        <Directions steps={standardizeGoogleDirections(steps, destinationName)} />
                     </>
                 )}
                 {children}

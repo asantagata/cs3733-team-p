@@ -150,6 +150,7 @@ const EditorSidebar: FC<Props> = ({
                     ) ? (
                         <div className="overflow-auto">
                             <Table
+                                key={selectedNode.node_id + edges.length}
                                 headers={['ID', 'Neighbor', 'Outgoing Direction']}
                                 className='[&_thead]:sticky [&_thead]:top-0 [&_thead]:bg-white'
                                 elements={edges
