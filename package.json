@@ -37,6 +37,7 @@
     "dotenv": "^16.4.7",
     "dotenv-cli": "^7.4.4",
     "react-router-dom": "^7.5.2",
+    "react-speech-recognition": "^4.0.1",
     "speech-into-text": "^4.0.2"
   },
   "resolutions": {
