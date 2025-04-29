@@ -36,7 +36,7 @@ const Map: FC = () => {
     );
 
     const [userLocation, setUserLocation] = useState<google.maps.LatLngLiteral>();
-    const [userAddress, setUserAddress] = useState('');
+    const [userAddress, setUserAddress] = useState<string>('');
 
     const buildingOptions: SelectOption<BuildingAbbr>[] = buildings.map((x) => {
         return { label: x.buildingLong, value: x.buildingAbbr };
@@ -72,8 +72,9 @@ const Map: FC = () => {
         }
     };
 
-    const handleAddressSubmit = (givenAddress: string = '') => {
-        const address = givenAddress ?? userAddress;
+    const handleAddressSubmit = (givenAddress?: string) => {
+        const untrimmedAddress = givenAddress ?? userAddress;
+        const address = untrimmedAddress.trim();
         if (address.trim()) {
             const geocoder = new google.maps.Geocoder();
             geocoder.geocode({ address: address }, (results, status) => {
@@ -326,6 +327,7 @@ const Map: FC = () => {
                                 floor={canvasFloor}
                                 getPath={setDirections}
                                 setDisplayedPath={setDisplayedPath}
+                                totalFinalNode={selectedDepartment == null ? undefined : selectedDepartment}
                             ></Canvas>
                         </div>
                         <Directions steps={displayedPath} />

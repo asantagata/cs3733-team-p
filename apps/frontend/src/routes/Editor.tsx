@@ -25,7 +25,7 @@ const Editor: FC = () => {
                     <Canvas floor={locationOption.value} isEditor={true} />
                 </div>
             </div>
-            <div className='max-w-[calc((100vw-591px-6em)/2)] bg-white p-2 fixed m-4 rounded-2xl shadow-sm z-20 left-0 bottom-0 flex flex-col gap-2'>
+            <div className='max-w-[calc((100vw-591px-6em)/2)] bg-white p-2 fixed m-4 rounded-2xl shadow-sm z-10 left-0 bottom-0 flex flex-col gap-2'>
                 <H variant={6} text='Instructions' className='text-center' />
                 <div>
                     <ul className='list-disc ml-4'>
