@@ -179,6 +179,13 @@ const ImportDisplay: React.FC = () => {
                 } else {
                     setInitEdges(data);
                 }
+
+                await fetch(
+                    (API_ROUTES.NODEHANDLER + '/graph'),
+                    {
+                        method: 'GET',
+                        headers: {'Content-Type': 'application/json',},
+                    });
             }
 
             // Auto-clear message after 5 seconds

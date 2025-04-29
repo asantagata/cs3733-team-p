@@ -9,11 +9,12 @@ import Input from '../components/Input.tsx';
 import { SelectOption } from '../components/Select.tsx';
 import { TravelMode } from '../google-maps';
 import { Node } from 'common/src/nodes.ts';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, Mic } from 'lucide-react';
 import { parseCommand, handleCommands } from '../commands.ts';
 import axios from 'axios';
 import Button from "../components/Button.tsx";
 import {API_ROUTES} from "common/src/constants.ts";
+import SpeechRecognition, { useSpeechRecognition } from 'react-speech-recognition';
 import { BuildingAbbr, BuildingFloorAbbr, buildings, buildingFloorFromAbbr, buildingFromAbbr, floorSeparatedToWhole } from '../buildings.ts';
 
 const Map: FC = () => {
@@ -243,11 +244,47 @@ const Map: FC = () => {
         }
     }
 
+    const {
+        transcript,
+        listening,
+        resetTranscript,
+        browserSupportsSpeechRecognition
+    } = useSpeechRecognition();
+
+    useEffect(() => {
+        setCommand(transcript);
+        if (!listening) {
+            handleCommandInput();
+        }
+    }, [transcript, listening]);
+
+
+
+    function startListening() {
+        resetTranscript();
+        if (!listening) {
+            SpeechRecognition.startListening();
+        }
+    }
+
+    function stopListening() {
+        if (listening) {
+            SpeechRecognition.stopListening();
+        }
+        handleCommandInput();
+    }
+
     return (
         <main className="flex relative">
             <div className='absolute flex top-0 z-10 bg-white p-2 rounded-2xl shadow-sm m-4 left-[50vw] translate-x-[-50%]'>
+                <Button
+                    className="rounded-r-none"
+                    variant="regular"
+                    icon={<Mic className={listening ? 'stroke-red-500' : ''} />}
+                    onClick={() => startListening()}
+                />
                 <Input value={command}
-                       className='rounded-r-none -outline-offset-2'
+                       className='rounded-none -outline-offset-2'
                        placeholder='Enter command...'
                        onChange={(e) => { setCommand(e.target.value)}}
                        onKeyDown={(e) => {
@@ -258,7 +295,7 @@ const Map: FC = () => {
                     className="rounded-l-none hover:cursor-pointer"
                     variant="suggested"
                     icon={<ChevronRight />}
-                    onClick={() => handleCommandInput()}
+                    onClick={() => stopListening()}
                 />
             </div>
             {tabState ? (
