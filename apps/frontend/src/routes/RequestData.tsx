@@ -15,7 +15,6 @@ import { Plus } from 'lucide-react';
 import Notification from '../components/Notification.tsx';
 import Select, { SelectOption } from '../components/Select.tsx';
 import HelpButton from '../components/HelpButton.tsx';
-import Checkbox from '../components/Checkbox.tsx';
 import axios from 'axios';
 import { Node } from 'common/src/nodes.ts';
 
@@ -381,60 +380,6 @@ const RequestData: FC = () => {
                         headers={['Type', ...genericHeader]}
                         onDelete={deleteServiceRequest}
                         customIDCol={1} // needed because id is in SECOND col
-                        elements={[
-                            ...equipmentRequests
-                                .map((r: EquipmentRequestData) => [
-                                    'Equipment',
-                                    ...genericStringify(r.request),
-                                ])
-                                .filter((x) => x.length > 1),
-                            ...securityRequests
-                                .map((r: SecurityRequestData) => [
-                                    'Security',
-                                    ...genericStringify(r.request),
-                                ])
-                                .filter((x) => x.length > 1),
-                            ...sanitationRequests
-                                .map((r: SanitationRequestData) => [
-                                    'Sanitation',
-                                    ...genericStringify(r.request),
-                                ])
-                                .filter((x) => x.length > 1),
-                            ...interpreterRequests
-                                .map((r: InterpreterRequestData) => [
-                                    'Interpreter',
-                                    ...genericStringify(r.request),
-                                ])
-                                .filter((x) => x.length > 1),
-                            ...audioVisualRequests
-                                .map((r: AudioVisualRequestData) => [
-                                    'Audio/Visual',
-                                    ...genericStringify(r.request),
-                                ])
-                                .filter((x) => x.length > 1),
-                            ...facilitiesRequests
-                                .map((r: FacilitiesRequestData) => [
-                                    'Facilities',
-                                    ...genericStringify(r.request),
-                                ])
-                                .filter((x) => x.length > 1),
-                            ...transportRequests
-                                .map((r: TransportRequestData) => [
-                                    'Transport',
-                                    ...genericStringify(r.request),
-                                ])
-                                .filter((x) => x.length > 1),
-                        ]}
-                        key={
-                            (reloadTable ? 0 : 1) +
-                            equipmentRequests.length +
-                            securityRequests.length +
-                            sanitationRequests.length +
-                            interpreterRequests.length +
-                            audioVisualRequests.length +
-                            facilitiesRequests.length +
-                            transportRequests.length
-                        }
                         elements={[
                             ...equipmentRequests
                                 .map((r: EquipmentRequestData) => [
