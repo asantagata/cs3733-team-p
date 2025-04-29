@@ -36,20 +36,6 @@ app.use(express.json()); // This processes requests as JSON
 app.use(express.urlencoded({ extended: false })); // URL parser
 app.use(cookieParser()); // Cookie parser
 
-// Setup routers. ALL ROUTERS MUST use /api as a start point, or they
-// won't be reached by the default proxy and prod setup
-app.use(API_ROUTES.HEALTHCHECK, healthcheckRouter);
-// If we're not in test mode, enable the auth0 enforcement
-if (!process.env['VITETEST']) {
-    app.use(
-        auth({
-            audience: '/api',
-            issuerBaseURL: 'dev-6sg6nqxqhfittb6l.us.auth0.com',
-            tokenSigningAlg: 'RS256',
-        })
-    );
-}
-
 app.use(API_ROUTES.SANITATIONREQUEST, sanitationRouter);
 app.use(API_ROUTES.SECURITYREQUEST, securityRouter);
 app.use(API_ROUTES.INTERPRETERREQUEST, interpreterRouter);
@@ -63,6 +49,20 @@ app.use(API_ROUTES.ASSIGNED, assigned);
 app.use(API_ROUTES.DIRECTORYCSV, directorycsv);
 app.use(API_ROUTES.NODEHANDLER, nodehandler);
 app.use(API_ROUTES.ALGORITHM, algorithmRouter);
+
+// Setup routers. ALL ROUTERS MUST use /api as a start point, or they
+// won't be reached by the default proxy and prod setup
+app.use(API_ROUTES.HEALTHCHECK, healthcheckRouter);
+// If we're not in test mode, enable the auth0 enforcement
+if (!process.env['VITETEST']) {
+    app.use(
+        auth({
+            audience: '/api',
+            issuerBaseURL: 'dev-6sg6nqxqhfittb6l.us.auth0.com',
+            tokenSigningAlg: 'RS256',
+        })
+    );
+}
 /**
  * Catch all 404 errors, and forward them to the error handler
  */
