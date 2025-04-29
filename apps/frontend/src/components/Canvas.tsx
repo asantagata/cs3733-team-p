@@ -18,7 +18,8 @@ interface Props {
     destinationNodeID?: number;
     floor: BuildingFloorAbbr;
     children?: React.ReactNode;
-    getPath?: (path: Node[]) => void;
+    getPath?: (path: Node[], setPath: (path: string[]) => void) => void;
+    setDisplayedPath?: (path: string[]) => void;
 }
 
 export interface ZoomState {
@@ -32,7 +33,7 @@ interface PanState {
     y: number;
 }
 
-const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children, getPath }) => {
+const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children, getPath, setDisplayedPath }) => {
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
     const canvasCtxRef = React.useRef<CanvasRenderingContext2D | null>(null);
     const [displayedRoute, setDisplayedRoute] = useState<Node[]>([]);
@@ -40,7 +41,6 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children,
     const [edges, setEdges] = useState<Edge[]>([]);
     const [totalNodes, setTotalNodes] = useState<number>(0);
     const [totalEdges, setTotalEdges] = useState<number>(0);
-    const [useAlg, setUseAlg] = useState<string>("breadthfirst");
 
     const resolution = 2;
     const nodeScalingDullingFactor = 5;
@@ -131,7 +131,7 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children,
         if (isEditor || !getPath) {
             return;
         }
-        getPath(displayedRoute);
+        getPath(displayedRoute, setDisplayedPath!);
         const canvas = canvasRef.current;
         if (canvas) {
             drawPathOnCanvas(canvas, displayedRoute, buildingFloors.find((x) => x.abbr == floor)!.svg, zoomState);
