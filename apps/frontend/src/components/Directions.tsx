@@ -3,13 +3,26 @@ import H from './H.tsx';
 import Button from './Button.tsx';
 import { Volume2, Square } from 'lucide-react';
 import HelpButton from './HelpButton.tsx';
+import { Step, IconType } from '../directions.ts';
+import { CornerUpLeft as TurnLeft, CornerUpRight as TurnRight,
+    ArrowUp as Straight, ChevronUpSquare as Elevator,
+    CircleSmall as Source, MapPin as Destination } from 'lucide-react';
 
 interface Props {
-    steps: string[];
+    steps: Step[];
 }
 
-export const playAllButton = (steps: string[]) => {
-    const allSteps = steps.join(' ');
+const icons: Map<IconType, React.JSX.Element> = new Map([
+    ['left', <TurnLeft />],
+    ['right', <TurnRight />],
+    ['straight', <Straight />],
+    ['elevator', <Elevator />],
+    ['source', <Source />],
+    ['destination', <Destination />]
+])
+
+export const playAllButton = (steps: Step[]) => {
+    const allSteps = steps.map((x) => x.text).join(' ');
     const [playingAll, setPlayingAll] = useState(false);
     return playingAll ? (
         <Button
@@ -44,22 +57,13 @@ export const playAllButton = (steps: string[]) => {
 
 const Directions: FC<Props> = ({ steps }) => {
     const getDirections = () => {
-        return steps.map((step: string, index: number) => {
+        return steps.map((step: Step, index: number) => {
             return (
                 <div key={index} className="flex gap-2 items-center">
-                    <Button
-                        variant="regular"
-                        icon={<Volume2 />}
-                        onClick={() => {
-                            const fullText = step;
-                            const utterance = new SpeechSynthesisUtterance(fullText);
-                            utterance.lang = navigator.language || 'en-US';
-                            speechSynthesis.speak(utterance);
-                        }}
-                        className="hover:cursor-pointer"
-                        title="Listen to this Direction"
-                    />
-                    <span>{step}</span>
+                    <div className='p-1'>
+                        {icons.get(step.icon)}
+                    </div>
+                    <span>{step.text}</span>
                 </div>
             );
         });

@@ -16,7 +16,7 @@ import Button from "../components/Button.tsx";
 import {API_ROUTES} from "common/src/constants.ts";
 import SpeechRecognition, { useSpeechRecognition } from 'react-speech-recognition';
 import { BuildingAbbr, BuildingFloorAbbr, buildings, buildingFloorFromAbbr, buildingFromAbbr, floorSeparatedToWhole } from '../buildings.ts';
-import {setDirections} from '../directions.ts'
+import {setDirections, Step} from '../directions.ts'
 
 const Map: FC = () => {
     const [destinationNodeID, setDestinationNodeID] = useState<number>(-1);
@@ -25,7 +25,7 @@ const Map: FC = () => {
     const [canvasDestinationNodeID, setCanvasDestinationNodeID] = useState<number>(-1);
     const elevator20PP1NodeID = -2;
     const [selectedDepartment, setSelectedDepartment] = useState<Node | null>(null);
-    const [displayedPath, setDisplayedPath] = useState<string[]>([]);
+    const [displayedPath, setDisplayedPath] = useState<Step[]>([]);
     const [reloadFloorButton, setReloadFloorButton] = useState<boolean>(false);
 
 

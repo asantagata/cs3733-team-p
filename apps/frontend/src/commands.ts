@@ -8,6 +8,7 @@ import {
     buildings,
     floorSeparatedToWhole,
 } from './buildings.ts';
+import { Step } from './directions.ts';
 
 interface ParsedCommand {
     action:
@@ -150,7 +151,7 @@ export function handleCommands(
     setSelectedBuilding: (s: SelectOption<BuildingAbbr>) => void,
     setFloor: (b: BuildingFloorAbbr) => void,
     setDestinationNodeID: (n: number) => void,
-    setDisplayedPath: (s: string[]) => void,
+    setDisplayedPath: (s: Step[]) => void,
     setSelectedDepartment: (n: Node | null) => void,
     setHospitalLocation: (g: google.maps.LatLngLiteral) => void,
     tabState: boolean,
