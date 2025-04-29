@@ -15,6 +15,7 @@ import axios from 'axios';
 import Button from "../components/Button.tsx";
 import {API_ROUTES} from "common/src/constants.ts";
 import { BuildingAbbr, BuildingFloorAbbr, buildings, buildingFloorFromAbbr, buildingFromAbbr, floorSeparatedToWhole } from '../buildings.ts';
+import {setDirections} from '../directions.ts'
 
 const Map: FC = () => {
     const [destinationNodeID, setDestinationNodeID] = useState<number>(-1);
@@ -26,35 +27,6 @@ const Map: FC = () => {
     const [displayedPath, setDisplayedPath] = useState<string[]>([]);
     const [reloadFloorButton, setReloadFloorButton] = useState<boolean>(false);
 
-    const setDirections = (path: Node[]) => {
-        if (path.length == 0) {
-            return;
-        }
-        const newPath: Node[] = path.filter((x) => x.name != '');
-        const directions: string[] = [];
-        const floorNumber = floor.substring(3, 4);
-        if (newPath[0].floor == '1') {
-            directions.push('Arrive at the parking lot.');
-            const entranceNode = newPath.find((n) => n.type == 'EXIT');
-            if (entranceNode) directions.push('Enter through the ' + entranceNode!.name + '.');
-        } else {
-            directions.push('Get off at floor ' + floorNumber + '.');
-        }
-
-        for (let i = 1; i < newPath.length - 1; i++) {
-            if (newPath[i].type == 'EXIT') {
-                continue;
-            }
-            if (newPath[i].type == 'ELEV') {
-                directions.push('Board the elevator and go to floor ' + floorNumber + '.');
-                break;
-            }
-            directions.push('Proceed to ' + newPath[i].name + '.');
-        }
-        directions.push('Arrive at ' + newPath[newPath.length - 1].name + '.');
-
-        setDisplayedPath(directions);
-    };
 
     const [tabState, setTabState] = useState(true);
 
@@ -316,6 +288,7 @@ const Map: FC = () => {
                                 isEditor={false}
                                 floor={canvasFloor}
                                 getPath={setDirections}
+                                setDisplayedPath={setDisplayedPath}
                             ></Canvas>
                         </div>
                         <Directions steps={displayedPath} />
