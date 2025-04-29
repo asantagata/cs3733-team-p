@@ -17,6 +17,7 @@ import Select, { SelectOption } from '../components/Select.tsx';
 import HelpButton from '../components/HelpButton.tsx';
 import axios from 'axios';
 import { Node } from 'common/src/nodes.ts';
+import {useNavigate} from "react-router-dom";
 import Chart from '../components/Chart.tsx'
 
 interface ServiceRequestData {
@@ -109,7 +110,7 @@ const RequestData: FC = () => {
     const [displayLocationOptions, setDisplayLocationOptions] = useState<SelectOption<string>[]>([
         { value: 'All', label: 'All Locations' },
     ]);
-
+    const navigate = useNavigate();
     useEffect(() => {
         axios
             .get(API_ROUTES.NODEHANDLER + '/directory', {
@@ -618,6 +619,14 @@ const RequestData: FC = () => {
                         setReloadTable(!reloadTable);
                     }}
                     options={displayEmployeeOptions}
+                />
+                <Button
+                    type="button"
+                    variant={'suggested'}
+                    text={'Show Charts'}
+                    onClick={() => {
+                        navigate('/chart')
+                    }}
                 />
                 <Button
                     type="button"
