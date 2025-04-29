@@ -10,9 +10,10 @@ interface Props {
     className?: string;
     placeholder?: string;
     customIDCol?: number;
+    alignments?: boolean[];
 }
 
-const Table: FC<Props> = ({ elements, headers, caption, onDelete, className, placeholder, customIDCol }) => {
+const Table: FC<Props> = ({ elements, headers, caption, onDelete, className, placeholder, customIDCol, alignments }) => {
 
     function unnullifyElements(e: string[][]) {
         return [...e.map((r) => r.map((c) => (c == null) ? '' : c))];
@@ -69,7 +70,8 @@ const Table: FC<Props> = ({ elements, headers, caption, onDelete, className, pla
             {myElements.map((row, rowIndex) => (
                 <tr key={`row-${row[0]}-${rowIndex}`} className="odd:bg-gray-50 [&>td]:p-3">
                     {row.map((cell, cellIndex) => (
-                        <td key={`cell-${rowIndex}-${cellIndex}`}>{cell.toString()}</td>
+                        <td key={`cell-${rowIndex}-${cellIndex}`}
+                            className={alignments == undefined ? '' : alignments[cellIndex] ? 'text-left' : 'text-center'}>{cell.toString()}</td>
                     ))}
                     <td>
                         {onDelete && (
