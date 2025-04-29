@@ -6197,11 +6197,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-speech-recognition@npm:^4.0.1":
-  version: 4.0.1
-  resolution: "react-speech-recognition@npm:4.0.1"
-  dependencies:
-    lodash.debounce: "npm:^4.0.8"
 "react-router@npm:7.5.2":
   version: 7.5.2
   resolution: "react-router@npm:7.5.2"
@@ -6766,8 +6761,8 @@ __metadata:
     husky: "npm:^9.1.7"
     prettier: "npm:^3.5.3"
     prettier-config-custom: "workspace:*"
-    react-speech-recognition: "npm:^4.0.1"
     react-router-dom: "npm:^7.5.2"
+    react-speech-recognition: "npm:^4.0.1"
     speech-into-text: "npm:^4.0.2"
     ts-config-custom: "workspace:*"
     turbo: "npm:*"
