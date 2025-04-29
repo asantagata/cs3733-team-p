@@ -4,7 +4,7 @@ import Button from './Button';
 import Select, { SelectOption } from './Select';
 import { TravelMode } from '../google-maps';
 import { LocateFixed, Circle, EllipsisVertical, MapPin, SendHorizonal } from 'lucide-react';
-import { BuildingAbbr } from '../routes/Map.tsx';
+import { BuildingAbbr } from '../buildings.ts';
 import HelpButton from './HelpButton.tsx';
 
 interface Props {
@@ -54,7 +54,7 @@ const GoogleMapUI: FC<Props> = ({
                         className="rounded-l-none mr-2 hover:cursor-pointer"
                         variant="suggested"
                         icon={<SendHorizonal />}
-                        onClick={handleAddressSubmit}
+                        onClick={() => handleAddressSubmit()}
                     />
                     <Button
                         variant="flat"
