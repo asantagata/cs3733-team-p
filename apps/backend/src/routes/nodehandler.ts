@@ -142,7 +142,6 @@ router.post('/editor/:floor/:building/nodes', async (req: Request, res: Response
             },
         });
         await prismaClient.node.createMany({ data: nodes });
-
         res.status(200).send({ message: 'Nodes updated successfully' });
     } catch (error) {
         console.error('Error updating nodes:', error);
@@ -164,12 +163,19 @@ router.post('/editor/:floor/:building/edges', async (req: Request, res: Response
             },
         });
         await prismaClient.edge.createMany({ data: edges });
+        graph.genAdjList();
 
         res.status(200).send({ message: 'Edges updated successfully' });
     } catch (error) {
         console.error('Error updating edges:', error);
         res.status(500).json({ error: 'Failed to update edges' });
     }
+});
+
+router.get('/graph', async (req: Request, res: Response) => {
+    await graph.genAdjList();
+    console.log('Graph generated successfully');
+    res.status(200).send({ message: 'Graph updated successfully' });
 });
 
 export default router;

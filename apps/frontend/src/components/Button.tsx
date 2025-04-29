@@ -9,6 +9,7 @@ interface Props {
     disabled?: boolean;
     onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
     className?: string;
+    title?: string;
 }
 
 const Button: FC<Props> = ({
@@ -20,6 +21,7 @@ const Button: FC<Props> = ({
     disabled,
     onClick,
     className,
+    title,
 }) => {
     const variantStyles = {
         regular: 'bg-gray-200 hover:bg-gray-300 active:bg-gray-400',
@@ -43,6 +45,7 @@ const Button: FC<Props> = ({
             type={type}
             disabled={disabled}
             onClick={onClick}
+            title={title}
         >
             {icon && <span>{icon}</span>}
             {text && <span>{text}</span>}

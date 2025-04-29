@@ -2,6 +2,7 @@ import { FC, useState } from 'react';
 import H from './H.tsx';
 import Button from './Button.tsx';
 import { Volume2, Square } from 'lucide-react';
+import HelpButton from './HelpButton.tsx';
 
 interface Props {
     steps: string[];
@@ -18,7 +19,8 @@ export const playAllButton = (steps: string[]) => {
                 setPlayingAll(false);
                 speechSynthesis.cancel();
             }}
-            className='directions-play-button'
+            className='directions-play-button hover:cursor-pointer'
+            title="Stop Listening"
         />
     ) : (
         <Button
@@ -34,7 +36,8 @@ export const playAllButton = (steps: string[]) => {
                     setPlayingAll(false);
                 };
             }}
-            className='directions-play-button'
+            className='directions-play-button hover:cursor-pointer'
+            title="Listen to All Directions"
         />
     );
 };
@@ -53,6 +56,8 @@ const Directions: FC<Props> = ({ steps }) => {
                             utterance.lang = navigator.language || 'en-US';
                             speechSynthesis.speak(utterance);
                         }}
+                        className="hover:cursor-pointer"
+                        title="Listen to this Direction"
                     />
                     <span>{step}</span>
                 </div>
@@ -66,6 +71,16 @@ const Directions: FC<Props> = ({ steps }) => {
                 <div className="flex gap-2 justify-center items-center">
                     {playAllButton(steps)}
                     <H variant={5} className="text-center" text="Directions" />
+                    <HelpButton
+                        popupHeader="Audio Directions"
+                        buttonVariant="flat"
+                        rounded={true}
+                    >
+                        <>
+                            <p>Press the audio button at the top of the Directions section to play all audio directions sequentially.</p><br/>
+                            <p>Each individual audio direction may be played using the audio button next to that direction.</p>
+                        </>
+                    </HelpButton>
                 </div>
                 {getDirections()}
             </div>

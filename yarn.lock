@@ -4113,6 +4113,7 @@ __metadata:
     react-dom: "npm:^18.2.0"
     react-router-bootstrap: "npm:^0.26.2"
     react-router-dom: "npm:^6.11.2"
+    react-speech-recognition: "npm:^4.0.0"
     react-zoom-pan-pinch: "npm:^3.7.0"
     serve: "npm:^14.2.0"
     tailwindcss: "npm:^4.0.17"
@@ -6189,6 +6190,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"react-speech-recognition@npm:^4.0.0":
+  version: 4.0.0
+  resolution: "react-speech-recognition@npm:4.0.0"
+  peerDependencies:
+    react: ">=16.8.0"
+  checksum: 10c0/25261044669980daeae6e2d93ad236473844abb04302446fc8fcc3070b04d02031a47fbc190db562cdf339072f326df3f0e45a3015a035638f7ecdb617e697c7
+  languageName: node
+  linkType: hard
+
 "react-router@npm:7.5.2":
   version: 7.5.2
   resolution: "react-router@npm:7.5.2"
@@ -6742,6 +6752,7 @@ __metadata:
     husky: "npm:^9.1.7"
     prettier: "npm:^3.5.3"
     prettier-config-custom: "workspace:*"
+    speech-into-text: "npm:^4.0.2"
     react-router-dom: "npm:^7.5.2"
     ts-config-custom: "workspace:*"
     turbo: "npm:*"
@@ -6754,6 +6765,24 @@ __metadata:
   version: 1.2.1
   resolution: "source-map-js@npm:1.2.1"
   checksum: 10c0/7bda1fc4c197e3c6ff17de1b8b2c20e60af81b63a52cb32ec5a5d67a20a7d42651e2cb34ebe93833c5a2a084377e17455854fee3e21e7925c64a51b6a52b0faf
+  languageName: node
+  linkType: hard
+
+"speech-into-text@npm:^1.0.0":
+  version: 1.5.1
+  resolution: "speech-into-text@npm:1.5.1"
+  dependencies:
+    speech-into-text: "npm:^1.0.0"
+  checksum: 10c0/151507d13b56e63a95d85b4421d3c334f1f88affd4ddb1d448b593a873376eb46e7d07ff7f50c97df29d7bfccf3c08cc3585d11582eb90403083da76d731095f
+  languageName: node
+  linkType: hard
+
+"speech-into-text@npm:^4.0.2":
+  version: 4.0.2
+  resolution: "speech-into-text@npm:4.0.2"
+  dependencies:
+    speech-into-text: "npm:^1.0.0"
+  checksum: 10c0/0e68178655f747dacb886248ffbf28eac0d1b2aea994c6c84764935d4d6fd5c4120f37f98d8e3730425a0f0de1ecd12a043542d36af6de94e2725cbc3a666c65
   languageName: node
   linkType: hard
 

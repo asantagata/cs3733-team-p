@@ -14,6 +14,7 @@ import RequestForm from '../components/RequestForm.tsx';
 import { Plus } from 'lucide-react';
 import Notification from '../components/Notification.tsx';
 import Select, { SelectOption } from '../components/Select.tsx';
+import HelpButton from '../components/HelpButton.tsx';
 import Checkbox from "../components/Checkbox.tsx";
 import axios from "axios";
 import { Node } from "common/src/nodes.ts"
@@ -502,7 +503,14 @@ const RequestData: FC = () => {
     return (
         <main className="p-10 flex flex-col w-full gap-4">
             <Card className="flex gap-2 gap-x-2 p-2">
-                <div className="flex gap-2 ">
+                <div className="flex gap-2 items-center">
+                    <HelpButton popupHeader="Service Requests" buttonVariant="suggested">
+                        <>
+                            <p>The table below shows service requests that have been created.</p><br/>
+                            <p>Use the dropdowns to sort by request type, location, priority level, assignment status, and employee.</p><br/>
+                            <p>The New Request button will bring up a form to fill out to create a new request.</p>
+                        </>
+                    </HelpButton>
                     <Select
                         className="min-w-30"
                         selected={displayedTypeOption}
@@ -558,7 +566,7 @@ const RequestData: FC = () => {
                     onClick={() => {
                         setShowingForm(true);
                     }}
-                    className='ml-auto'
+                    className='ml-auto hover:cursor-pointer'
                 />
             </Card>
             <Card className="overflow-x-scroll" children={createTable(displayedTypeOption.value)} />
