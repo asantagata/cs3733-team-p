@@ -1,8 +1,33 @@
 import {Node} from "common/src/nodes.ts";
 import {buildingFromAbbr} from "./buildings.ts";
+import { RouteStep } from './google-maps';
 
+export type IconType = 'source' | 'straight' | 'left' | 'right' | 'destination' | 'elevator';
 
-export const setDirections = (path: Node[], setDisplayedPath: (s: string[]) => void, totalFinalNode: Node) => {
+export interface Step {
+    icon: IconType;
+    text: string;
+}
+
+export function standardizeGoogleDirections(route: RouteStep[], destinationName: string): Step[] {
+    return [...route.map((x, i) => {
+        const maneuver = x.navigationInstruction ? x.navigationInstruction.maneuver : '';
+        const mapInstruction = x.navigationInstruction ? x.navigationInstruction.instructions : '';
+        const distance = x.localizedValues.distance.text;
+
+        const icon: IconType = /right/i.test(maneuver) ? 'right'
+            : /left/i.test(maneuver) ? 'left' : 'straight';
+        const instruction = mapInstruction == ''
+            ? `Continue for ${distance}.`
+            : i == 0
+            ? `${mapInstruction}.`
+            : `In ${distance}, ${mapInstruction.charAt(0).toLowerCase()}${mapInstruction.substring(1)}.`
+
+        return {icon: icon, text: instruction}
+    }), {icon: 'destination', text: `Arrive at ${destinationName}.`}]
+}
+
+export const setDirections = (path: Node[], setDisplayedPath: (s: Step[]) => void, totalFinalNode: Node) => {
     function edgeDirection(n1: Node, n2: Node) {
         const xDiff = n1.xCoord - n2.xCoord;
         const yDiff = n1.yCoord - n2.yCoord;
@@ -22,14 +47,12 @@ export const setDirections = (path: Node[], setDisplayedPath: (s: string[]) => v
         return;
     }
     const newPath: Node[] = path;
-    const directions: string[] = [];
+    const directions: Step[] = [];
     const floorNumber = path[0].floor;
     if (newPath[0].floor == '1') {
-        directions.push('Arrive at the parking lot.');
-        //const entranceNode = newPath.find((n) => n.type == 'EXIT');
-        //if (entranceNode) directions.push('Enter through the ' + entranceNode!.name + '.');
+        directions.push({icon: "source", text: "Arrive at the parking lot."});
     } else {
-        directions.push('Get off at floor ' + floorNumber + '.');
+        directions.push({icon: "elevator", text: 'Get off at floor ' + floorNumber + '.'});
     }
 
 
@@ -48,17 +71,22 @@ export const setDirections = (path: Node[], setDisplayedPath: (s: string[]) => v
     }
 
     for (let i = 0; i < newPath.length - 1; i++) {
-        directions.push(`${distanceHelper[i].direction == 'L'
-            ? 'Turn left and proceed'
-            : distanceHelper[i].direction == 'R'
-            ? 'Turn right and proceed'
-            :'Proceed'} ${distanceHelper[i].distance} feet${distanceHelper[i].name.length > 0? ` to ${distanceHelper[i].name}` : ''}.`);
+        directions.push({icon: distanceHelper[i].direction == 'L' ? 'left'
+                : distanceHelper[i].direction == 'R' ? 'right'
+                : 'straight',
+            text: `${distanceHelper[i].direction == 'L'
+                ? 'Turn left and proceed'
+                : distanceHelper[i].direction == 'R'
+                ? 'Turn right and proceed'
+                :'Proceed'} ${distanceHelper[i].distance} feet${distanceHelper[i].name.length > 0? ` to ${distanceHelper[i].name}` : ''}.`});
     }
-    directions.push('Arrive at ' + newPath[newPath.length - 1].name + '.');
+
 
     // say to go to top floor if elevator
     if (newPath[newPath.length - 1].type == 'ELEV') {
-        directions.push(`Go to floor ${totalFinalNode.floor}.`)
+        directions.push({icon: 'elevator', text: `Arrive at ${newPath[newPath.length - 1].name} to floor ${totalFinalNode.floor}.`})
+    } else {
+        directions.push({icon: 'destination', text: 'Arrive at ' + newPath[newPath.length - 1].name + '.'});
     }
 
     setDisplayedPath(directions);

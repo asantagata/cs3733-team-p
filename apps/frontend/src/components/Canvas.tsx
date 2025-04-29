@@ -12,14 +12,15 @@ import { API_ROUTES } from 'common/src/constants.ts';
 
 import { BuildingFloorAbbr, buildingFloors } from '../buildings.ts';
 import Notification from "./Notification.tsx";
+import { Step } from '../directions.ts';
 
 interface Props {
     isEditor: boolean;
     destinationNodeID?: number;
     floor: BuildingFloorAbbr;
     children?: React.ReactNode;
-    getPath?: (path: Node[], setPath: (path: string[]) => void, finalNode: Node) => void;
-    setDisplayedPath?: (path: string[]) => void;
+    getPath?: (path: Node[], setPath: (path: Step[]) => void, finalNode: Node) => void;
+    setDisplayedPath?: (path: Step[]) => void;
     totalFinalNode?: Node;
 }
 
