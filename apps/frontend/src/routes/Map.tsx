@@ -18,7 +18,6 @@ import SpeechRecognition, { useSpeechRecognition } from 'react-speech-recognitio
 import { BuildingAbbr, BuildingFloorAbbr, buildings, buildingFloorFromAbbr, buildingFromAbbr, floorSeparatedToWhole } from '../buildings.ts';
 import {setDirections} from '../directions.ts'
 import HelpButton from "../components/HelpButton.tsx";
-import Card from "../components/Card.tsx";
 
 const Map: FC = () => {
     const [destinationNodeID, setDestinationNodeID] = useState<number>(-1);
