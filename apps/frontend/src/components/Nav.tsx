@@ -50,7 +50,7 @@ const Nav: FC = () => {
             {isAuthenticated && !isLoading ? (
                 <Link to="/user" className={`${a} sm:justify-self-end`}>
                     <CircleUser />
-                    <span>{user?.firstName}</span>
+                    <span>{user?.nickname}</span>
                 </Link>
             ) : (
                 <div

@@ -78,7 +78,7 @@ const User: FC = () => {
         <main className="flex flex-col p-10 gap-5">
             <div className="flex gap-4 items-center mx-auto">
                 <CircleUser className="w-20 h-20" />
-                <H variant={3} text={`Hi, ${user?.firstName}.`} />
+                <H variant={3} text={`Hi, ${user?.nickname}.`} />
             </div>
             <div className="flex flex-col gap-2 w-150 mx-auto">
                 <H className="ml-4" variant={5} text="Admin" />
