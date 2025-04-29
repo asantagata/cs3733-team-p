@@ -17,6 +17,8 @@ import {API_ROUTES} from "common/src/constants.ts";
 import SpeechRecognition, { useSpeechRecognition } from 'react-speech-recognition';
 import { BuildingAbbr, BuildingFloorAbbr, buildings, buildingFloorFromAbbr, buildingFromAbbr, floorSeparatedToWhole } from '../buildings.ts';
 import {setDirections} from '../directions.ts'
+import HelpButton from "../components/HelpButton.tsx";
+import Card from "../components/Card.tsx";
 
 const Map: FC = () => {
     const [destinationNodeID, setDestinationNodeID] = useState<number>(-1);
@@ -246,6 +248,23 @@ const Map: FC = () => {
         handleCommandInput();
     }
 
+    const googleMapHelp: JSX.Element = (
+        <>
+            <p>Use the textbox to input the address you wish to navigate from. You can also use the target button to use your current location with your permission.</p><br/>
+            <p>Use the destination dropdown to select which hospital location you would like to navigate to. You can also select a department from the Directory below to automatically navigate to the hospital with that department.</p><br/>
+            <p>Use the method of travel dropdown to select which mode of transportation you would like to navigate by.</p><br/>
+            <p>You can also use the textbox at the top of the page to input commands to use the navigation page. Try typing "Navigate from Boston to Faulkner Hospital by biking" to test it out!</p><br/>
+            <p>You can also press the microphone button and say your command out loud to use voice commands.</p><br/>
+            <p>When you've arrived at the hospital, use the button at the top right of the page to switch to the hospital floor map.</p>
+        </>
+    )
+
+    const hospitalMapHelp: JSX.Element = (
+        <>
+            <p>Now that you have arrived at the hospital, choose a department from the directory and follow the animated path to your chosen destination!</p>
+        </>
+    )
+
     return (
         <main className="flex relative">
             <div className='absolute flex top-0 z-10 bg-white p-2 rounded-2xl shadow-sm m-4 left-[50vw] translate-x-[-50%]'>
@@ -342,17 +361,26 @@ const Map: FC = () => {
                     </div>
                 </>
             )}
-            <MapButton
-                text1="Google Map"
-                text2="Hospital Map"
-                onClick1={() => {
-                    setTabState(true);
-                }}
-                onClick2={() => setTabState(false)}
-                className="top-0 right-0"
-                activeDefault={tabState}
-                key={tabState ? -2 : -6}
-            />
+            <div className="absolute top-0 right-0 flex gap-0 items-center z-10">
+                <MapButton
+                    text1="Google Map"
+                    text2="Hospital Map"
+                    onClick1={() => {
+                        setTabState(true);
+                    }}
+                    onClick2={() => setTabState(false)}
+                    activeDefault={tabState}
+                    key={tabState ? -2 : -6}
+                />
+                <HelpButton
+                    popupHeader="Navigation Page"
+                    buttonVariant="flat"
+                    className="mr-4 bg-white"
+                    rounded={true}
+                >
+                    {tabState ? googleMapHelp : hospitalMapHelp}
+                </HelpButton>
+            </div>
             {!tabState &&
                 destinationNodeID > -1 &&
                 (!reloadFloorButton ? floorButton(false) : floorButton(true))}
