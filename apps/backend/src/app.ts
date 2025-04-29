@@ -18,6 +18,8 @@ import servicerequest from './routes/servicerequest.ts';
 import assigned from './routes/assigned';
 import directorycsv from './routes/directorycsv.ts';
 import nodehandler from './routes/nodehandler.ts';
+import * as process from 'node:process';
+import { auth } from 'express-oauth2-jwt-bearer';
 const app: Express = express(); // Setup the backend
 
 // Setup generic middlewear
@@ -37,6 +39,17 @@ app.use(cookieParser()); // Cookie parser
 // Setup routers. ALL ROUTERS MUST use /api as a start point, or they
 // won't be reached by the default proxy and prod setup
 app.use(API_ROUTES.HEALTHCHECK, healthcheckRouter);
+// If we're not in test mode, enable the auth0 enforcement
+if (!process.env['VITETEST']) {
+    app.use(
+        auth({
+            audience: '/api',
+            issuerBaseURL: 'dev-6sg6nqxqhfittb6l.us.auth0.com',
+            tokenSigningAlg: 'RS256',
+        })
+    );
+}
+
 app.use(API_ROUTES.SANITATIONREQUEST, sanitationRouter);
 app.use(API_ROUTES.SECURITYREQUEST, securityRouter);
 app.use(API_ROUTES.INTERPRETERREQUEST, interpreterRouter);

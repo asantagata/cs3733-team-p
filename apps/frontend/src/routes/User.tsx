@@ -1,6 +1,6 @@
 import { FC, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { useAuth } from '../components/AuthContext.tsx';
+//import { useAuth } from '../components/AuthContext.tsx';
 import Button from '../components/Button.tsx';
 import H from '../components/H.tsx';
 import Card from '../components/Card.tsx';
@@ -17,11 +17,12 @@ import {
     storePalette,
     resetToDefaultTheme,
 } from '../colorUtils';
+import { useAuth0 } from '@auth0/auth0-react';
 
 const User: FC = () => {
     const navigate = useNavigate();
 
-    const { user, logout } = useAuth();
+    const { user, logout } = useAuth0();
     const handleLogout = () => {
         logout();
         navigate('/');
