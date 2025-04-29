@@ -118,7 +118,6 @@ const RequestData: FC = () => {
                 },
             })
             .then((response) => {
-                console.log(response.data);
                 setDisplayLocationOptions([
                     { value: 'All', label: 'All Locations' },
                     ...response.data
@@ -181,7 +180,6 @@ const RequestData: FC = () => {
     );
 
     function displayNotification(successful: boolean, message: string) {
-        console.log(successful, message);
         setDisplayNotif(true);
         setNotifVariant(successful ? 'success' : 'failure');
         setNotifMessage(message);
@@ -206,7 +204,6 @@ const RequestData: FC = () => {
 
     async function submitServiceRequest(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
-        console.log(request);
         if (request.locationName == '') {
             displayNotification(false, 'Invalid location!');
             return;
@@ -235,7 +232,6 @@ const RequestData: FC = () => {
                 throw result.error;
             }
 
-            console.log('Created Service Request:', result.data);
             setRequest(defaultRequest);
 
             switch (requestType) {
@@ -304,7 +300,6 @@ const RequestData: FC = () => {
     const deleteServiceRequest = async (id: string) => {
         const result = await deleteRequest(id);
         if (result.success) {
-            console.log('Deleted Service Request:', result.data);
             getServiceRequests(API_ROUTES.MEDICALEQUIPMENTREQUEST, setEquipmentRequests);
             getServiceRequests(API_ROUTES.SANITATIONREQUEST, setSanitationRequests);
             getServiceRequests(API_ROUTES.INTERPRETERREQUEST, setInterpreterRequests);

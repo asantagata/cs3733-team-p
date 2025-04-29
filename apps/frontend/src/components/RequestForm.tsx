@@ -60,7 +60,6 @@ const RequestForm: FC<RequestFormProps> = ({
     justSubmittedSuccessfully,
     setJustSubmittedSuccessfully,
 }) => {
-
     const requestTypes: ServiceRequestType[] = [
         'Interpreter',
         'Sanitation',
@@ -293,7 +292,6 @@ const RequestForm: FC<RequestFormProps> = ({
                 .then((response) => setHospitalLocations(response.data));
         };
         getHospitalLocations();
-        console.log('test');
     }, []);
 
     useEffect(() => {
@@ -332,7 +330,6 @@ const RequestForm: FC<RequestFormProps> = ({
                             {requestType == 'Audio/Visual' && <p className={nameSubheading}></p>}
                             {requestType == 'Facilities' && <p className={nameSubheading}></p>}
                             {requestType == 'Transport' && <p className={nameSubheading}></p>}
-
                         </div>
                         <div className="flex flex-col gap-2">
                             <label>Select Location: </label>
