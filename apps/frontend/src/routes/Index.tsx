@@ -44,7 +44,8 @@ const Index: FC = () => {
                 <H
                     className="text-accent-100 opacity-0 animate-[slide-up-fade-in_0.8s_ease-out_0.2s_forwards]"
                     variant={1}
-                    text={`Welcome${isAuthenticated ? ', ' + user?.firstName : ''}!`}
+                    // text={`Welcome${isAuthenticated ? ', ' + user?.firstName : ''}!`}
+                    text={`Welcome!`}
                 ></H>
                 <H
                     className="text-accent-50 mt-6 opacity-0 animate-[slide-up-fade-in_0.8s_ease-out_0.4s_forwards]"
