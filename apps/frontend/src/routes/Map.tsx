@@ -253,19 +253,25 @@ const Map: FC = () => {
 
     useEffect(() => {
         setCommand(transcript);
-    }, [transcript]);
-
-    function changeListening() {
-        if (listening) {
-            SpeechRecognition.stopListening();
-            console.log('Stopped listening')
-            console.log(transcript)
+        if (!listening) {
+            handleCommandInput();
         }
-        else {
-            console.log('Listening')
+    }, [transcript, listening]);
+
+
+
+    function startListening() {
+        resetTranscript();
+        if (!listening) {
             SpeechRecognition.startListening();
         }
+    }
 
+    function stopListening() {
+        if (listening) {
+            SpeechRecognition.stopListening();
+        }
+        handleCommandInput();
     }
 
     return (
@@ -274,8 +280,8 @@ const Map: FC = () => {
                 <Button
                     className="rounded-r-none"
                     variant="regular"
-                    icon={<Mic />}
-                    onClick={() => changeListening()}
+                    icon={<Mic className={listening ? 'stroke-red-500' : ''} />}
+                    onClick={() => startListening()}
                 />
                 <Input value={command}
                        className='rounded-none -outline-offset-2'
@@ -289,7 +295,7 @@ const Map: FC = () => {
                     className="rounded-l-none hover:cursor-pointer"
                     variant="suggested"
                     icon={<ChevronRight />}
-                    onClick={() => handleCommandInput()}
+                    onClick={() => stopListening()}
                 />
             </div>
             {tabState ? (
