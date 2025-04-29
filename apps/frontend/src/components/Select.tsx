@@ -15,7 +15,13 @@ interface Props<T> {
     className?: string;
 }
 
-const Select = <T,>({ selected, setSelected, options, disabled, className }: Props<T>): FC => {
+const Select = <T,>({
+    selected,
+    setSelected,
+    options,
+    disabled,
+    className,
+}: Props<T>): JSX.Element => {
     const [positionAbove, setPositionAbove] = useState(false);
     const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -36,8 +42,8 @@ const Select = <T,>({ selected, setSelected, options, disabled, className }: Pro
     }, [options.length]);
 
     return (
-        <Listbox value={selected} onChange={setSelected} disabled={disabled} className={className}>
-            <div className="relative">
+        <Listbox value={selected} onChange={setSelected} disabled={disabled}>
+            <div className={`relative ${className}`}>
                 <ListboxButton
                     ref={buttonRef}
                     className="flex p-2 gap-2 w-full justify-between rounded-lg bg-gray-200 hover:bg-gray-300 cursor-pointer transition-colors duration-200"
