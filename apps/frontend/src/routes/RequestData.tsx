@@ -434,6 +434,7 @@ const RequestData: FC = () => {
                             facilitiesRequests.length +
                             transportRequests.length
                         }
+                        alignments={[true, false, true, false, false, false, true, false]}
                     />
                 );
             case 'equipment':
@@ -453,6 +454,7 @@ const RequestData: FC = () => {
                                       : `${r.reservationDuration}m`,
                             ])}
                         key={(reloadTable ? 0 : 1) + equipmentRequests.length}
+                        alignments={[false, true, false, false, false, true, false]}
                     />
                 );
             case 'security':
@@ -468,6 +470,7 @@ const RequestData: FC = () => {
                                 r.threatType,
                             ])}
                         key={(reloadTable ? 0 : 1) + securityRequests.length}
+                        alignments={[false, true, false, false, false, true, false]}
                     />
                 );
             case 'sanitation':
@@ -483,6 +486,7 @@ const RequestData: FC = () => {
                                 r.hazardType,
                             ])}
                         key={(reloadTable ? 0 : 1) + sanitationRequests.length}
+                        alignments={[false, true, false, false, false, true, false]}
                     />
                 );
             case 'interpreter':
@@ -497,6 +501,7 @@ const RequestData: FC = () => {
                                 r.languageFrom,
                             ])}
                         key={(reloadTable ? 0 : 1) + interpreterRequests.length}
+                        alignments={[false, true, false, false, false, true, false]}
                     />
                 );
             case 'audiovisual':
@@ -511,6 +516,7 @@ const RequestData: FC = () => {
                                 r.avequipment,
                             ])}
                         key={(reloadTable ? 0 : 1) + audioVisualRequests.length}
+                        alignments={[false, true, false, false, false, true, false]}
                     />
                 );
             case 'facilities':
@@ -526,6 +532,7 @@ const RequestData: FC = () => {
                                 `${r.damagelevel}`,
                             ])}
                         key={(reloadTable ? 0 : 1) + facilitiesRequests.length}
+                        alignments={[false, true, false, false, false, true, false]}
                     />
                 );
             case 'transport':
@@ -541,6 +548,7 @@ const RequestData: FC = () => {
                                 r.transittype,
                             ])}
                         key={(reloadTable ? 0 : 1) + transportRequests.length}
+                        alignments={[false, true, false, false, false, true, false]}
                     />
                 );
             default:
