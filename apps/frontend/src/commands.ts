@@ -18,14 +18,17 @@ interface ParsedCommand {
         | 'setCanvasFloor'
         | 'setDestinationBuilding'
         | 'toggleDirections'
-        | 'setSource';
+        | 'setSource'
+        | 'noOp';
     parameter: string | number | boolean;
 }
 
 export function parseCommand(
     badCommand: string,
     nodes: Node[],
-    travelModeOptions: SelectOption<TravelMode>[]
+    travelModeOptions: SelectOption<TravelMode>[],
+    tabState: boolean, // true = googlemap
+    selectedBuilding: BuildingAbbr
 ): ParsedCommand[] {
 
     const addressRegex = /(?<=\W|^)(connecticut|rhode island|new york|new hampshire|vermont|maine|boston|cambridge,? ma|(?:\d+? [\w -]+? (?:road|street|lane|avenue|boulevard|place|circle|rd|st|ln|ave|blvd)(?:[, ]+\w+[, ]+(?:massachusetts|mass|connecticut|rhode island|new york|new hampshire|vermont|maine|ct|ma|ri|ny|nyc|nh|vt|me))?))(?=\W|$)/
@@ -37,13 +40,13 @@ export function parseCommand(
         newParsedCommand: ParsedCommand
     ) {
         const newCommand = command
-            .replace(new RegExp(`(\\W|^)${parsedSection}`), '')
+            .replace(new RegExp(`(\\W|^)${parsedSection.replace(/[- ]/g, '[- ]?')}`), '')
             .replace(/ +/g, ' ');
         return parseCommandRecursive(newCommand, [...parsedCommandSoFar, newParsedCommand]);
     }
 
     function commandContains(command: string, text: string) {
-        const regex = new RegExp(`.*(\\W|^)${text}(\\W|$).*`);
+        const regex = new RegExp(`.*(\\W|^)${text.replace(/[- ]/g, '[- ]?')}(\\W|$).*`);
         return regex.test(command);
     }
 
@@ -53,10 +56,53 @@ export function parseCommand(
     ): ParsedCommand[] {
         for (const n of nodes) {
             if (commandContains(command, n.name!.toLowerCase())) {
-                // select location
+
+                let nodeOfChoice: Node | null = n; // BIG DIFFERENCE!
+
+                if (tabState) {
+                    const desiredBuildings: BuildingAbbr[] = []
+                    for (const b of buildings) {
+                        if (commandContains(command, b.buildingLong.toLowerCase().split(' ')[0])
+                            || commandContains(command, b.buildingAbbr.toLowerCase())) {
+                            desiredBuildings.push(b.buildingAbbr);
+                        }
+                    }
+                    if (desiredBuildings.length > 0) {
+                        nodeOfChoice = nodes.find((x) =>
+                            desiredBuildings.includes(buildingFromAbbr(x.building).buildingAbbr)
+                            && x.name!.toLowerCase().trim().replace(/[- ]/g, '')
+                            == n.name!.toLowerCase().trim().replace(/[- ]/g, '')) ?? null;
+                        if (nodeOfChoice == null) { // "there is no phlebotomy in chestnut hill...!"
+                            return parseRest(command, parsedCommandSoFar, n.name!.toLowerCase(), {
+                                action: 'noOp',
+                                parameter: '',
+                            });
+                        } else {
+                            return parseRest(command, parsedCommandSoFar, n.name!.toLowerCase(), {
+                                action: 'setDestinationNode',
+                                parameter: nodeOfChoice.node_id,
+                            });
+                        }
+                    }
+                }
+
+                // not deferring to command. check selectedbuilding instead
+                const nodeInSelectedBuilding: Node | null =
+                    nodes.find((x) =>
+                        selectedBuilding == buildingFromAbbr(x.building).buildingAbbr
+                        && x.name!.toLowerCase().trim().replace(/[- ]/g, '')
+                        == n.name!.toLowerCase().trim().replace(/[- ]/g, '')) ?? null
+
+                if (nodeInSelectedBuilding) {
+                    return parseRest(command, parsedCommandSoFar, nodeInSelectedBuilding.name!.toLowerCase(), {
+                        action: 'setDestinationNode',
+                        parameter: nodeInSelectedBuilding.node_id,
+                    });
+                }
+
                 return parseRest(command, parsedCommandSoFar, n.name!.toLowerCase(), {
-                    action: 'setDestinationNode',
-                    parameter: n.node_id,
+                    action: 'noOp',
+                    parameter: '',
                 });
             }
         }
@@ -129,8 +175,9 @@ export function parseCommand(
         return parsedCommandSoFar;
     }
 
-    const command = ' ' + badCommand.toLowerCase().trim() + ' ';
-    return parseCommandRecursive(command, []);
+    const wholeCommand = badCommand.toLowerCase().trim()
+    const command = ' ' + wholeCommand + ' ';
+    return parseCommandRecursive(command, []).filter((x) => x.action != 'noOp');
 }
 
 export function handleCommands(
@@ -164,18 +211,21 @@ export function handleCommands(
         switch (c.action) {
             case 'setDestinationNode':
                 const selectedNode = nodes.find((n) => n.node_id == c.parameter)!;
-                selectLocation(selectedNode);
-                setDirectoryOpen([
-                    ...directoryOpen.map((x, i) =>
-                        i == buildings.findIndex((x) => x.buildingAbbr == selectedNode.building)
-                            ? true
-                            : directoryOpen[i]
-                    ),
-                ]);
+                console.log(selectedNode);
                 window.setTimeout(function () {
-                    document
-                        .getElementsByClassName('selected-directory-entry')[0]
-                        .scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    selectLocation(selectedNode);
+                    setDirectoryOpen([
+                        ...directoryOpen.map((x, i) =>
+                            i == buildings.findIndex((x) => x.buildingAbbr == selectedNode.building)
+                                ? true
+                                : directoryOpen[i]
+                        ),
+                    ]);
+                    window.setTimeout(function() {
+                        document
+                            .getElementsByClassName('selected-directory-entry')[0]
+                            .scrollIntoView({behavior: 'smooth', block: 'center'});
+                    }, 20);
                 }, 20);
                 break;
             case 'setTabState':

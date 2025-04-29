@@ -186,7 +186,9 @@ const Map: FC = () => {
                 {label: 'Run', value: 'WALK'},
                 {label: 'Drive', value: 'DRIVE'},
                 {label: 'Train', value: 'TRANSIT'},
-                {label: 'Trolley', value: 'TRANSIT'}]);
+                {label: 'Trolley', value: 'TRANSIT'}],
+            tabState,
+            selectedBuilding.value);
         if (parsedCommand.length != 0) {
             handleCommands(parsedCommand,
                 locations,
