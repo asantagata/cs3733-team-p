@@ -9,9 +9,10 @@ interface Props {
     caption?: string;
     className?: string;
     placeholder?: string;
+    customIDCol?: number;
 }
 
-const Table: FC<Props> = ({ elements, headers, caption, onDelete, className, placeholder }) => {
+const Table: FC<Props> = ({ elements, headers, caption, onDelete, className, placeholder, customIDCol }) => {
 
     function unnullifyElements(e: string[][]) {
         return [...e.map((r) => r.map((c) => (c == null) ? '' : c))];
@@ -25,17 +26,17 @@ const Table: FC<Props> = ({ elements, headers, caption, onDelete, className, pla
         if (sortingCol != idx) {
             setSortingCol(idx);
             setAscending(true);
-            if (isNaN(+elements[0][idx]))
-                setMyElements([...myElements.sort((a, b) => +a[idx].localeCompare(b[idx]))]);
+            if (elements[0][idx] == '' || isNaN(+elements[0][idx]))
+                myElements.sort((a, b) => +a[idx].localeCompare(b[idx]));
             else
-                setMyElements([...myElements.sort((a, b) => +(+a[idx] - +b[idx]))])
+                myElements.sort((a, b) => +(+a[idx] - +b[idx]));
         } else {
             if (ascending) {
                 setAscending(false);
-                if (isNaN(+elements[0][idx]))
-                    setMyElements([...myElements.sort((a, b) => -a[idx].localeCompare(b[idx]))]);
+                if (elements[0][idx] == '' || isNaN(+elements[0][idx]))
+                    myElements.sort((a, b) => -a[idx].localeCompare(b[idx]));
                 else
-                    setMyElements([...myElements.sort((a, b) => -(+a[idx] - +b[idx]))])
+                    myElements.sort((a, b) => -(+a[idx] - +b[idx]));
             } else {
                 setSortingCol(-1);
                 setAscending(true);
@@ -76,7 +77,7 @@ const Table: FC<Props> = ({ elements, headers, caption, onDelete, className, pla
                                 className="m-auto"
                                 variant={'destructive'}
                                 icon={<X/>}
-                                onClick={() => onDelete(row[0])}
+                                onClick={() => onDelete(row[customIDCol ?? 0])}
                             />
                         )}
                     </td>

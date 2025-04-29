@@ -374,6 +374,7 @@ const RequestData: FC = () => {
                     <Table
                         headers={['Type', ...genericHeader]}
                         onDelete={deleteServiceRequest}
+                        customIDCol={1} // needed because id is in SECOND col
                         elements={
                             [
                                 ...equipmentRequests.map((r: EquipmentRequestData) => [
