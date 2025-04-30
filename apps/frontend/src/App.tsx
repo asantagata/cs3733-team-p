@@ -8,6 +8,8 @@ import Nav from './components/Nav.tsx';
 import Index from './routes/Index.tsx';
 import Map from './routes/Map.tsx';
 import User from './routes/User.tsx';
+import About from './routes/About.tsx';
+import Credits from './routes/Credits.tsx';
 import NotFound from './routes/NotFound.tsx';
 import Employee from './routes/Employee.tsx';
 import Servicereqs from './routes/Servicereqs.tsx';
@@ -77,6 +79,16 @@ function App() {
                     path: '/map',
                     errorElement: <NotFound />,
                     element: <Map />,
+                },
+                {
+                    path: '/about',
+                    errorElement: <NotFound />,
+                    element: <About />,
+                },
+                {
+                    path: '/credits',
+                    errorElement: <NotFound />,
+                    element: <Credits />,
                 },
 
                 {
