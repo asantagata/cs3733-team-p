@@ -156,9 +156,6 @@ const Requests: FC = () => {
         { label: 'Ethan Shanbaum', value: 'esshanbaum' },
         { label: 'Zhongyi Tong', value: 'ztong' },
     ];
-    const [desiredStatus, setDesiredStatus] = useState<SelectOption<string>>(
-        displayPriorityOptions[0]
-    );
 
     const displayStatusOptions: SelectOption<string>[] = [
         { label: 'Any Status', value: 'All' },
@@ -167,6 +164,10 @@ const Requests: FC = () => {
         { label: 'Working', value: 'Working' },
         { label: 'Done', value: 'Done' },
     ];
+
+    const [desiredStatus, setDesiredStatus] = useState<SelectOption<string>>(
+        displayStatusOptions[0]
+    );
 
     const [reloadTable, setReloadTable] = useState(false);
 
