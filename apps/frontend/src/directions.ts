@@ -1,6 +1,7 @@
 import {Node} from "common/src/nodes.ts";
 import {buildingFromAbbr} from "./buildings.ts";
 import { RouteStep } from './google-maps';
+import {useState} from "react";
 
 export type IconType = 'source' | 'straight' | 'left' | 'right' | 'destination' | 'elevator';
 
@@ -8,6 +9,8 @@ export interface Step {
     icon: IconType;
     text: string;
 }
+
+const [useMeters, setUseMeters] = useState<boolean>(false);
 
 export function standardizeGoogleDirections(route: RouteStep[], destinationName: string): Step[] {
     return [...route.map((x, i) => {
@@ -60,7 +63,7 @@ export const setDirections = (path: Node[], setDisplayedPath: (s: Step[]) => voi
 
 
     let pxMultiplier = buildingFromAbbr(newPath[0].building).feetPerPx;
-    if(false) { //replace with variable checking if we want to display in METERS
+    if(useMeters) {
         pxMultiplier *= 0.3048;
     }
 
@@ -83,7 +86,7 @@ export const setDirections = (path: Node[], setDisplayedPath: (s: Step[]) => voi
                 ? 'Turn left and proceed'
                 : distanceHelper[i].direction == 'R'
                 ? 'Turn right and proceed'
-                :'Proceed'} ${distanceHelper[i].distance} feet${distanceHelper[i].name.length > 0? ` to ${distanceHelper[i].name}` : ''}.`});
+                :'Proceed'} ${distanceHelper[i].distance}${useMeters?' meters' :' feet'}${distanceHelper[i].name.length > 0? ` to ${distanceHelper[i].name}` : ''}.`});
     }
 
 
