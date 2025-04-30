@@ -2,7 +2,7 @@ import { Node } from 'common/src/nodes.ts';
 import { API_ROUTES } from 'common/src/constants.ts';
 import axios from 'axios';
 import { ZoomState } from './components/Canvas.tsx';
-import { getStoredColor } from './colorUtils.ts';
+import { getStoredColor, getStoredPalette } from './colorUtils.ts';
 
 import { BuildingFloorAbbr } from './buildings.ts';
 
@@ -16,10 +16,10 @@ export const nodeTypes = [
 ];
 
 export const drawingSettings = {
-    nodeColor: '#2b7fff',
+    nodeColor: getStoredPalette() ? getStoredPalette()['200'] : '#2b7fff',
     edgeColor: getStoredColor() || '#72a4ed',
-    destinationColor: '#2b7fff',
-    animatedNodeColor: '#ffffff',
+    destinationColor: getStoredPalette() ? getStoredPalette()['200'] : '#2b7fff',
+    animatedNodeColor: getStoredPalette() ? getStoredPalette()['100'] : '#ffffff',
     nodeRadius: 2,
     edgeWidth: 3,
     gradOffset: 0.0,
@@ -63,7 +63,7 @@ function drawPath(myRoute: Node[], ctx: CanvasRenderingContext2D, zoomState: Zoo
 
             const grad = ctx.createLinearGradient(x1, y1, x2, y2);
             grad.addColorStop(drawingSettings.gradOffset, drawingSettings.edgeColor);
-            grad.addColorStop(drawingSettings.gradOffset + 0.05, 'white');
+            grad.addColorStop(drawingSettings.gradOffset + 0.05, drawingSettings.animatedNodeColor);
             grad.addColorStop(drawingSettings.gradOffset + 0.1, drawingSettings.edgeColor);
 
             ctx.beginPath();
