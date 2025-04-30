@@ -59,8 +59,6 @@ export const setDirections = (path: Node[], setDisplayedPath: (s: Step[]) => voi
 
     const distanceHelper: {direction:string, distance:number, name:string }[] = [];
 
-    console.log(useMeters);
-
     let pxMultiplier = buildingFromAbbr(newPath[0].building).feetPerPx;
     if(useMeters) {
         pxMultiplier *= 0.3048;
