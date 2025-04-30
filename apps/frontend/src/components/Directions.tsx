@@ -8,8 +8,11 @@ import { CornerUpLeft as TurnLeft, CornerUpRight as TurnRight,
     ArrowUp as Straight, ChevronUpSquare as Elevator,
     CircleSmall as Source, MapPin as Destination, Ruler } from 'lucide-react';
 
+
 interface Props {
     steps: Step[];
+    useMeters: boolean;
+    setUseMeters: (b: boolean) => void;
 }
 
 const icons: Map<IconType, React.JSX.Element> = new Map([
@@ -55,7 +58,7 @@ export const playAllButton = (steps: Step[]) => {
     );
 };
 
-const Directions: FC<Props> = ({ steps }) => {
+const Directions: FC<Props> = ({ steps, useMeters, setUseMeters }) => {
     const getDirections = () => {
         return steps.map((step: Step, index: number) => {
             return (
@@ -91,6 +94,9 @@ const Directions: FC<Props> = ({ steps }) => {
                         <Button
                             icon={<Ruler />}
                             variant='regular'
+                            onClick={() => {
+                                setUseMeters(!useMeters);
+                            }}
                         />
                     </div>
                 </div>

@@ -12,6 +12,8 @@ interface Props {
     routesOptions: RoutesOptions;
     children?: ReactNode;
     destinationName: string;
+    useMeters: boolean;
+    setUseMeters: (b: boolean) => void;
 }
 
 const GoogleMap: FC<Props> = ({
@@ -20,6 +22,8 @@ const GoogleMap: FC<Props> = ({
     routesOptions,
     children,
     destinationName,
+    useMeters,
+    setUseMeters
 }) => {
     const MAP_ID = import.meta.env.VITE_GOOGLE_MAPS_ID;
     const API_KEY: string = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
@@ -62,7 +66,7 @@ const GoogleMap: FC<Props> = ({
                             origin={userLocation}
                             destination={destinationLocation}
                         />
-                        <Directions steps={standardizeGoogleDirections(steps, destinationName)} />
+                        <Directions steps={standardizeGoogleDirections(steps, destinationName)} useMeters={useMeters} setUseMeters={setUseMeters} />
                     </>
                 )}
                 {children}

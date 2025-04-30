@@ -10,8 +10,6 @@ export interface Step {
     text: string;
 }
 
-const [useMeters, setUseMeters] = useState<boolean>(false);
-
 export function standardizeGoogleDirections(route: RouteStep[], destinationName: string): Step[] {
     return [...route.map((x, i) => {
         const maneuver = x.navigationInstruction ? x.navigationInstruction.maneuver : '';
@@ -30,7 +28,7 @@ export function standardizeGoogleDirections(route: RouteStep[], destinationName:
     }), {icon: 'destination', text: `Arrive at ${destinationName}.`}]
 }
 
-export const setDirections = (path: Node[], setDisplayedPath: (s: Step[]) => void, totalFinalNode: Node) => {
+export const setDirections = (path: Node[], setDisplayedPath: (s: Step[]) => void, totalFinalNode: Node, useMeters:boolean) => {
     function edgeDirection(n1: Node, n2: Node) {
         const xDiff = n1.xCoord - n2.xCoord;
         const yDiff = n1.yCoord - n2.yCoord;
@@ -61,6 +59,7 @@ export const setDirections = (path: Node[], setDisplayedPath: (s: Step[]) => voi
 
     const distanceHelper: {direction:string, distance:number, name:string }[] = [];
 
+    console.log(useMeters);
 
     let pxMultiplier = buildingFromAbbr(newPath[0].building).feetPerPx;
     if(useMeters) {
