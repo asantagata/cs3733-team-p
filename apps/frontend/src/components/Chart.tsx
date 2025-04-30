@@ -1,78 +1,103 @@
-import React, { PureComponent } from 'react';
-import { BarChart, Bar, Rectangle, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import React, { FC, PureComponent } from 'react';
+import { PieChart, Pie, Sector, ResponsiveContainer } from 'recharts';
+// import {getStoredColor} from 'apps/frontend/src/colorUtils.ts'
+import {ActiveShape} from "recharts/types/util/types";
+import {PieSectorDataItem} from "recharts/types/polar/Pie";
 
-const data = [
+
+interface renderProps {
+    fill: string;
+    value: number;
+    payload: {name : string, value: number}[];
+    percent: number;
+}
+
+const renderActiveShape = (
     {
-        name: 'Page A',
-        uv: 4000,
-        pv: 2400,
-        amt: 2400,
-    },
-    {
-        name: 'Page B',
-        uv: 3000,
-        pv: 1398,
-        amt: 2210,
-    },
-    {
-        name: 'Page C',
-        uv: 2000,
-        pv: 9800,
-        amt: 2290,
-    },
-    {
-        name: 'Page D',
-        uv: 2780,
-        pv: 3908,
-        amt: 2000,
-    },
-    {
-        name: 'Page E',
-        uv: 1890,
-        pv: 4800,
-        amt: 2181,
-    },
-    {
-        name: 'Page F',
-        uv: 2390,
-        pv: 3800,
-        amt: 2500,
-    },
-    {
-        name: 'Page G',
-        uv: 3490,
-        pv: 4300,
-        amt: 2100,
-    },
-];
+        fill,
+        value,
+        payload,
+        percent,
+    }: renderProps) => {
+    const RADIAN = Math.PI / 180;
+    const sin = Math.sin(-RADIAN * 90);
+    const cos = Math.cos(-RADIAN * 90);
+    const sx = (1/2) + (120 + 10) * cos;
+    const sy = (1/2) + (120 + 10) * sin;
+    const mx = (1/2) + (120 + 30) * cos;
+    const my = (1/2) + (120 + 30) * sin;
+    const ex = mx + (cos >= 0 ? 1 : -1) * 22;
+    const ey = my;
+    const textAnchor = cos >= 0 ? 'start' : 'end';
+
+    return (
+        <g>
+            {payload.map((x) => (<text x={(1/2)} y={(1/2)} dy={8} textAnchor="middle" fill={fill}>{x.name}</text>))}
+
+            <Sector
+                cx={(1/2)}
+                cy={(1/2)}
+                innerRadius={80}
+                outerRadius={120}
+                startAngle={0}
+                endAngle={0}
+                fill={fill}
+            />
+            <Sector
+                cx={(1/2)}
+                cy={(1/2)}
+                startAngle={0}
+                endAngle={0}
+                innerRadius={120 + 6}
+                outerRadius={120 + 10}
+                fill={fill}
+            />
+            <path d={`M${sx},${sy}L${mx},${my}L${ex},${ey}`} stroke={fill} fill="none" />
+            <circle cx={ex} cy={ey} r={2} fill={fill} stroke="none" />
+            <text x={ex + (cos >= 0 ? 1 : -1) * 12} y={ey} textAnchor={textAnchor} fill="#333">{`${value} Requests`}</text>
+            <text x={ex + (cos >= 0 ? 1 : -1) * 12} y={ey} dy={18} textAnchor={textAnchor} fill="#999">
+                {`(Rate ${(percent * 100).toFixed(2)}%)`}
+            </text>
+        </g>
+    );
+};
+
+// interface Props {
+//     fill: string;
+//     value: number;
+//     payload: {name : string, value: number}[];
+//     percent: number;
+// }
 
 export default class Example extends PureComponent {
-    static demoUrl = 'https://codesandbox.io/p/sandbox/simple-bar-chart-72d7y5';
+    static demoUrl = 'https://codesandbox.io/s/pie-chart-with-customized-active-shape-y93si';
+
+    state = {
+        activeIndex: 0,
+    };
+
+    onPieEnter = (_, index) => {
+        this.setState({
+            activeIndex: index,
+        });
+    };
 
     render() {
         return (
-            // <ResponsiveContainer width="100%" height="100%">
-                <BarChart
-                    className="m-auto"
-                    width={500}
-                    height={300}
-                    data={data}
-                    margin={{
-                        top: 5,
-                        right: 30,
-                        left: 20,
-                        bottom: 5,
-                    }}
-                >
-                    <CartesianGrid strokeDasharray="3 3" />
-                    <XAxis dataKey="name" />
-                    <YAxis />
-                    <Tooltip />
-                    <Legend />
-                    <Bar dataKey="pv" fill="#8884d8" activeBar={<Rectangle fill="pink" stroke="blue" />} />
-                    <Bar dataKey="uv" fill="#82ca9d" activeBar={<Rectangle fill="gold" stroke="purple" />} />
-                </BarChart>
-            // </ResponsiveContainer>
+                <PieChart width={600} height={600}>
+                    <Pie
+                        activeIndex={this.state.activeIndex}
+                        activeShape={renderActiveShape as ActiveShape<PieSectorDataItem>}
+                        data={payload}
+                        cx="50%"
+                        cy="50%"
+                        innerRadius={80}
+                        outerRadius={120}
+                        fill="#006ca6"
+                        dataKey="value"
+                        onMouseEnter={this.onPieEnter}
+                    />
+                </PieChart>
         );
     }
 }

@@ -99,6 +99,7 @@ const Requests: FC = () => {
 
     const [request, setRequest] = useState<ServiceRequest>(defaultRequest);
 
+    const [showingChart, setShowingChart] = useState(false);
     const [showingForm, setShowingForm] = useState(false);
     const [justSubmittedSuccessfully, setJustSubmittedSuccessfully] = useState(false);
 
@@ -626,7 +627,8 @@ const Requests: FC = () => {
                     variant={'suggested'}
                     text={'Show Charts'}
                     onClick={() => {
-                        navigate('/chart')
+                        if(showingChart == false) {setShowingChart(true);}
+                        else {setShowingChart(false);}
                     }}
                 />
                 <Button
@@ -640,6 +642,18 @@ const Requests: FC = () => {
                 />
             </Card>
             <Card className="overflow-x-scroll" children={createTable(displayedTypeOption.value)}/>
+
+            {showingChart && (
+                <Card className="flex p-2 gap-2 items-center">
+                    <label>Service Request Types</label>
+                    <Chart />
+                    <label>Service Request Priorities</label>
+                    <Chart/>
+                    <label> Service Request Status </label>
+                    <Chart/>
+                </Card>
+            )}
+
             <RequestForm
                 request={request}
                 setRequest={setRequest}
