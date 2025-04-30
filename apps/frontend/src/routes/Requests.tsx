@@ -71,7 +71,7 @@ interface TransportRequestData {
     request: ServiceRequestData;
 }
 
-const RequestData: FC = () => {
+const Requests: FC = () => {
     const [equipmentRequests, setEquipmentRequests] = useState<EquipmentRequestData[]>([]);
     const [sanitationRequests, setSanitationRequests] = useState<SanitationRequestData[]>([]);
     const [interpreterRequests, setInterpreterRequests] = useState<InterpreterRequestData[]>([]);
@@ -99,6 +99,7 @@ const RequestData: FC = () => {
 
     const [request, setRequest] = useState<ServiceRequest>(defaultRequest);
 
+    const [showingChart, setShowingChart] = useState(false);
     const [showingForm, setShowingForm] = useState(false);
     const [justSubmittedSuccessfully, setJustSubmittedSuccessfully] = useState(false);
 
@@ -158,9 +159,6 @@ const RequestData: FC = () => {
         { label: 'Ethan Shanbaum', value: 'esshanbaum' },
         { label: 'Zhongyi Tong', value: 'ztong' },
     ];
-    const [desiredStatus, setDesiredStatus] = useState<SelectOption<string>>(
-        displayPriorityOptions[0]
-    );
 
     const displayStatusOptions: SelectOption<string>[] = [
         { label: 'Any Status', value: 'All' },
@@ -169,6 +167,10 @@ const RequestData: FC = () => {
         { label: 'Working', value: 'Working' },
         { label: 'Done', value: 'Done' },
     ];
+
+    const [desiredStatus, setDesiredStatus] = useState<SelectOption<string>>(
+        displayStatusOptions[0]
+    );
 
     const [reloadTable, setReloadTable] = useState(false);
 
@@ -317,9 +319,9 @@ const RequestData: FC = () => {
         { label: 'Security Requests', value: 'security' },
         { label: 'Sanitation Requests', value: 'sanitation' },
         { label: 'Language Interpreter Requests', value: 'interpreter' },
-        { label: 'Audio/Visual', value: 'audiovisual' },
-        { label: 'Facilities', value: 'facilities' },
-        { label: 'External Patient Transport', value: 'transport' },
+        { label: 'Audio/Visual Requests', value: 'audiovisual' },
+        { label: 'Facilities Requests', value: 'facilities' },
+        { label: 'External Patient Transport Requests', value: 'transport' },
     ];
     const [displayedTypeOption, setDisplayedTypeOption] = useState<SelectOption<string>>(
         displayTypeOptions[0]
@@ -625,7 +627,8 @@ const RequestData: FC = () => {
                     variant={'suggested'}
                     text={'Show Charts'}
                     onClick={() => {
-                        navigate('/chart')
+                        if(showingChart == false) {setShowingChart(true);}
+                        else {setShowingChart(false);}
                     }}
                 />
                 <Button
@@ -639,6 +642,18 @@ const RequestData: FC = () => {
                 />
             </Card>
             <Card className="overflow-x-scroll" children={createTable(displayedTypeOption.value)}/>
+
+            {showingChart && (
+                <Card className="flex p-2 gap-2 items-center">
+                    <label>Service Request Types</label>
+                    <Chart />
+                    <label>Service Request Priorities</label>
+                    <Chart/>
+                    <label> Service Request Status </label>
+                    <Chart/>
+                </Card>
+            )}
+
             <RequestForm
                 request={request}
                 setRequest={setRequest}
@@ -654,4 +669,4 @@ const RequestData: FC = () => {
     );
 };
 
-export default RequestData;
+export default Requests;
