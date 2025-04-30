@@ -155,7 +155,7 @@ const Map: FC = () => {
             default:
                 return (
                     <div className="absolute right-0 top-[4em] z-10 flex m-4 px-4 py-3 gap-1 rounded-xl bg-white shadow-sm">
-                        <b>Floor 1</b>
+                        <b>Floor {selectedBuilding.value == 'BW' ? '2' : '1'}</b>
                     </div>
                 );
         }
