@@ -22,6 +22,7 @@ import Docker from '../assets/credits-icons/docker.png';
 import Prettier from '../assets/credits-icons/prettier.png';
 import Traefik from '../assets/credits-icons/traefik.png';
 import Googlemap from '../assets/credits-icons/Googlemap.png';
+import Tailwind from '../assets/credits-icons/tailwind.png';
 
 
 
@@ -33,49 +34,40 @@ const Credits: FC = () => {
                 <H className="mt-4" variant={3} text="Credits" />
             </div>
 
-            <div className="mt-10 px-50 grid grid-cols-2 gap-10">
+            <div className="mt-10 px-50 grid grid-cols-2 gap-50">
                 <div>
-                    <div>
-                        <H className="m-4" variant={4} text="Communications" />
-                        <div className="grid grid-cols-2 gap-5">
-                            <Card className="flex flex-col items-center pt-5">
-                                <img src={Slack} className="rounded h-24" alt={"Slack logo"}/>
-                                <H className="mt-4 p-4" variant={5} text="Slack" />
-                            </Card>
-                            <Card className="flex flex-col items-center pt-5">
-                                <img src={Discord} className="rounded h-24" alt={"Discord logo"}/>
-                                <H className="mt-4 p-4" variant={5} text="Discord" />
-                            </Card>
-                        </div>
-                    </div>
-
-                    <div>
-                        <H className="m-4" variant={4} text="Software" />
-                        <div className="grid grid-cols-2 gap-10">
-                            <Card className="flex flex-col items-center pt-5">
-                                <img src={Webstorm} className="rounded h-24" alt={"Webstorm logo"}/>
-                                <H className="mt-4 p-4" variant={5} text="Webstorm 2024.3.5" />
-                            </Card>
-                            <Card className="flex flex-col items-center pt-5">
-                                <img src={Docker} className="rounded h-24" alt={"Docker logo"}/>
-                                <H className="mt-4 p-4"  variant={5} text="Docker 28.0.2, 4.38.0 and 4.39.0"/>
-                            </Card>
-                            <Card className="flex flex-col items-center pt-5">
-                                <img src={Bruno} className="rounded h-24" alt={"Bruno logo"}/>
-                                <H className="mt-4 p-4" variant={5} text="Bruno 1.39.1 and 1.40.0" />
-                            </Card>
-                            <Card className="flex flex-col items-center pt-5">
-                                <img src={Ibis} className="rounded h-24" alt={"Ibis Paint logo"}/>
-                                <H className="mt-4 p-4" variant={5} text="Ibis Paint" />
-                            </Card>
-                            <Card className="flex flex-col items-center pt-5">
-                                <img src={Blender} className="rounded h-24" alt={"Blender logo"}/>
-                                <H className="mt-4 p-4" variant={5} text="Blender" />
-                            </Card>
-                        </div>
+                    <H className="m-4" variant={4} text="Software" />
+                    <div className="grid grid-cols-2 gap-10">
+                        <Card className="flex flex-col items-center pt-5">
+                            <img src={Webstorm} className="rounded h-24" alt={"Webstorm logo"}/>
+                            <H className="mt-4 p-4" variant={5} text="Webstorm 2024.3.5" />
+                        </Card>
+                        <Card className="flex flex-col items-center pt-5">
+                            <img src={Docker} className="rounded h-24" alt={"Docker logo"}/>
+                            <H className="mt-4 p-4"  variant={5} text="Docker"/>
+                        </Card>
+                        <Card className="flex flex-col items-center pt-5">
+                            <img src={Bruno} className="rounded h-24" alt={"Bruno logo"}/>
+                            <H className="mt-4 p-4" variant={5} text="Bruno 1.39.1 and 1.40.0" />
+                        </Card>
+                        <Card className="flex flex-col items-center pt-5">
+                            <img src={Ibis} className="rounded h-24" alt={"Ibis Paint logo"}/>
+                            <H className="mt-4 p-4" variant={5} text="Ibis Paint" />
+                        </Card>
+                        <Card className="flex flex-col items-center pt-5">
+                            <img src={Blender} className="rounded h-24" alt={"Blender logo"}/>
+                            <H className="mt-4 p-4" variant={5} text="Blender" />
+                        </Card>
+                        <Card className="flex flex-col items-center pt-5">
+                            <img src={Slack} className="rounded h-24" alt={"Slack logo"}/>
+                            <H className="mt-4 p-4" variant={5} text="Slack" />
+                        </Card>
+                        <Card className="flex flex-col items-center pt-5">
+                            <img src={Discord} className="rounded h-24" alt={"Discord logo"}/>
+                            <H className="mt-4 p-4" variant={5} text="Discord" />
+                        </Card>
                     </div>
                 </div>
-
 
                 <div>
                     <H className="m-4" variant={4} text="Project" />
@@ -116,7 +108,7 @@ const Credits: FC = () => {
                 </div>
             </div>
 
-            <div className="m-4">
+            <div className="mt-30 m-4">
                 <H className="m-4" variant={4} text="Libraries" />
                 <div className="mt-10 px-50 grid grid-cols-3 gap-10">
                     <Card className="flex flex-col items-center pt-5">
@@ -136,12 +128,12 @@ const Credits: FC = () => {
                         <H className="mt-4 p-4" variant={5} text="ESLint" />
                     </Card>
                     <Card className="flex flex-col items-center pt-5">
-                        <img src={Prettier} className="rounded h-24" alt={"Discord logo"}/>
+                        <img src={Prettier} className="rounded h-24" alt={"Prettier logo"}/>
                         <H className="mt-4 p-4" variant={5} text="Prettier" />
                     </Card>
                     <Card className="flex flex-col items-center pt-5">
-                        <img src={Docker} className="rounded h-24" alt={"Docker logo"}/>
-                        <H className="mt-4 p-4" variant={5} text="Docker" />
+                        <img src={Tailwind} className="rounded h-24" alt={"Tailwind logo"}/>
+                        <H className="mt-4 p-4" variant={5} text="Tailwind" />
                     </Card>
                     <Card className="flex flex-col items-center pt-5">
                         <img src={Postgres} className="rounded h-24" alt={"Postgresql logo"}/>
