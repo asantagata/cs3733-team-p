@@ -106,7 +106,7 @@ const Requests: FC = () => {
     const [showFilterOptions, setShowFilterOptions] = useState(false);
 
     const [displayLocationOptions, setDisplayLocationOptions] = useState<SelectOption<string>[]>([
-        { value: 'All', label: 'All Locations' },
+        { value: 'All', label: 'Any Location' },
     ]);
 
     useEffect(() => {
@@ -118,7 +118,7 @@ const Requests: FC = () => {
             })
             .then((response) => {
                 setDisplayLocationOptions([
-                    { value: 'All', label: 'All Locations' },
+                    { value: 'All', label: 'Any Location' },
                     ...response.data
                         .sort((a: Node, b: Node) => (a.name! > b.name! ? 1 : -1))
                         .map((l: Node) => {
@@ -136,7 +136,7 @@ const Requests: FC = () => {
     );
 
     const displayPriorityOptions: SelectOption<string>[] = [
-        { label: 'All Priorities', value: 'All' },
+        { label: 'Any Priority', value: 'All' },
         { label: 'Low', value: 'Low' },
         { label: 'Medium', value: 'Medium' },
         { label: 'High', value: 'High' },
@@ -144,7 +144,7 @@ const Requests: FC = () => {
     ];
 
     const displayEmployeeOptions: SelectOption<string>[] = [
-        { label: 'All Employees', value: 'All' },
+        { label: 'Any Employee', value: 'All' },
         { label: 'Jack Burke', value: 'jjburke' },
         { label: 'Caleb Corpuz', value: 'ccorpuz1' },
         { label: 'Matt Dunn', value: 'madunn' },
@@ -311,7 +311,7 @@ const Requests: FC = () => {
     };
 
     const displayTypeOptions: SelectOption<string>[] = [
-        { label: 'All Service Requests', value: 'all' },
+        { label: 'Any Service Request', value: 'all' },
         { label: 'Medical Equipment Requests', value: 'equipment' },
         { label: 'Security Requests', value: 'security' },
         { label: 'Sanitation Requests', value: 'sanitation' },
