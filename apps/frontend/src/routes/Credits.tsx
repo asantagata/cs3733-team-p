@@ -21,6 +21,7 @@ import ESLint from '../assets/credits-icons/eslint.png';
 import Docker from '../assets/credits-icons/docker.png';
 import Prettier from '../assets/credits-icons/prettier.png';
 import Traefik from '../assets/credits-icons/traefik.png';
+import Googlemap from '../assets/credits-icons/Googlemap.png';
 
 
 
@@ -151,19 +152,11 @@ const Credits: FC = () => {
                         <H className="mt-4 p-4" variant={5} text="Traefik" />
                     </Card>
                     <Card className="flex flex-col items-center pt-5">
-                        <img src={Turbo} className="rounded h-24" alt={"Turbo logo"}/>
-                        <H className="mt-4 p-4" variant={5} text=".turbo" />
-                    </Card>
-                    <Card className="flex flex-col items-center pt-5">
-                        <img src={Node} className="rounded h-24" alt={"Node logo"}/>
-                        <H className="mt-4 p-4" variant={5} text="node_modules" />
-                    </Card>
-                    <Card className="flex flex-col items-center pt-5">
                         <img src={Re} className="rounded h-24" alt={"React logo"}/>
                         <H className="mt-4 p-4" variant={5} text="React Zoom-Pan-Pinch" />
                     </Card>
                     <Card className="flex flex-col items-center pt-5">
-                        <img src={Re} className="rounded h-24" alt={"React logo"}/>
+                        <img src={Googlemap} className="rounded h-24" alt={"React logo"}/>
                         <H className="mt-4 p-4" variant={5} text="React Google Maps" />
                     </Card>
                 </div>
