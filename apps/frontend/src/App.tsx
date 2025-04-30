@@ -13,6 +13,7 @@ import Assigned from './routes/Assigned.tsx';
 import RequestData from './routes/RequestData.tsx';
 import DirectoryCSV from './routes/DirectoryCSV.tsx';
 import Editor from './routes/Editor.tsx';
+import TowerDefense from './routes/TowerDefense.tsx';
 import { initializeTheme } from './colorUtils.ts';
 
 const ProtectedRoute: FC = () => {
@@ -43,6 +44,7 @@ const App: FC = () => {
                             <Route path="/requestdata" element={<RequestData />} />
                             <Route path="/csv" element={<DirectoryCSV />} />
                             <Route path="/editor" element={<Editor />} />
+                            <Route path="/game" element={<TowerDefense />} />
                         </Route>
 
                         <Route path="*" element={<NotFound />} />
