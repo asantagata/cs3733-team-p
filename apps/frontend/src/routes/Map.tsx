@@ -232,28 +232,41 @@ const Map: FC = () => {
         }
     }
 
-    const { transcript, listening, resetTranscript, browserSupportsSpeechRecognition } =
-        useSpeechRecognition();
+    const {
+        transcript,
+        listening,
+        resetTranscript,
+        interimTranscript,
+        finalTranscript,
+        browserSupportsSpeechRecognition
+    } = useSpeechRecognition();
 
-    useEffect(() => {
-        setCommand(transcript);
-        if (!listening) {
-            handleCommandInput();
-        }
-    }, [transcript, listening]);
+    const [isStart, setIsStart] = useState(false);
 
-    function startListening() {
-        resetTranscript();
-        if (!listening) {
-            SpeechRecognition.startListening();
-        }
+    if (browserSupportsSpeechRecognition) {
+        SpeechRecognition.startListening({ continuous: true });
     }
 
-    function stopListening() {
-        if (listening) {
-            SpeechRecognition.stopListening();
+    useEffect(() => {
+        if (!isStart && (transcript.includes("wilson")) || (transcript.includes("listen"))) {
+            console.log("STARTED");
+            resetTranscript();
+            setIsStart(true);
         }
+        if (isStart) {
+            setCommand(transcript);
+            if (transcript.includes("stop") || transcript.includes("enter") || (interimTranscript === '' && transcript != '')) {
+                submitCommand();
+            }
+        }
+    }, [transcript]);
+
+    function submitCommand() {
+        console.log("STOPPED");
+        setIsStart(false);
         handleCommandInput();
+        setCommand('');
+        resetTranscript();
     }
 
     const googleMapHelp: JSX.Element = (
@@ -307,8 +320,8 @@ const Map: FC = () => {
                 <Button
                     className="rounded-r-none"
                     variant="regular"
-                    icon={<Mic className={listening ? 'stroke-red-500' : ''} />}
-                    onClick={() => startListening()}
+                    icon={<Mic className={isStart ? 'stroke-red-500' : ''} />}
+                    onClick={() => setIsStart(!isStart)}
                 />
                 <Input
                     value={command}
@@ -325,7 +338,7 @@ const Map: FC = () => {
                     className="rounded-l-none hover:cursor-pointer"
                     variant="suggested"
                     icon={<ChevronRight />}
-                    onClick={() => stopListening()}
+                    onClick={() => submitCommand()}
                 />
             </div>
             {tabState ? (
