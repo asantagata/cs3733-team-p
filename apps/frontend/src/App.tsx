@@ -14,7 +14,7 @@ import NotFound from './routes/NotFound.tsx';
 import Employee from './routes/Employee.tsx';
 import Servicereqs from './routes/Servicereqs.tsx';
 import Assigned from './routes/Assigned.tsx';
-import RequestData from './routes/RequestData.tsx';
+import Requests from './routes/Requests.tsx';
 import DirectoryCSV from './routes/DirectoryCSV.tsx';
 import Editor from './routes/Editor.tsx';
 import { initializeTheme } from './colorUtils.ts';
@@ -47,7 +47,7 @@ import { Auth0Provider } from '@auth0/auth0-react';
 //                             <Route path="/employee" element={<Employee />} />
 //                             <Route path="/servicereqs" element={<Servicereqs />} />
 //                             <Route path="/assigned" element={<Assigned />} />
-//                             <Route path="/requestdata" element={<RequestData />} />
+//                             <Route path="/requestdata" element={<Requests />} />
 //                             <Route path="/csv" element={<DirectoryCSV />} />
 //                             <Route path="/editor" element={<Editor />} />
 //                         </Route>
@@ -114,7 +114,7 @@ function App() {
                 {
                     path: '/requestdata',
                     errorElement: <NotFound />,
-                    element: <ProtectedPage Page={RequestData} />,
+                    element: <ProtectedPage Page={Requests} />,
                 },
                 {
                     path: '/csv',
