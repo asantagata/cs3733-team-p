@@ -63,10 +63,10 @@ const Index: FC = () => {
                 )}
             </div>
 
-            <footer className="absolute inset-x-0 bottom-0  rounded-lg shadow-sm m-4 dark:bg-gray-800">
+            <footer className="absolute inset-x-0 bottom-0  rounded-lg shadow-sm m-4">
                 <div className="w-full mx-auto max-w-screen-xl p-4 md:flex md:items-center md:justify-between">
-                    <span className="text-sm text-white sm:text-center dark:text-gray-400">The Brigham & Women’s Hospital maps and data used in this application are copyrighted and provided for the sole use of educational purposes.</span>
-                    <ul className="flex flex-wrap items-center mt-3 text-sm font-medium text-gray-100 dark:text-gray-200 sm:mt-0">
+                    <span className="text-sm text-white sm:text-center">The Brigham & Women’s Hospital maps and data used in this application are copyrighted and provided for the sole use of educational purposes.</span>
+                    <ul className="flex flex-wrap items-center mt-3 text-sm font-medium text-gray-100 sm:mt-0">
                         <li>
                             <a href="/about" className="hover:underline me-4 md:me-6">About</a>
                         </li>
