@@ -2,8 +2,6 @@ import { Node } from 'common/src/nodes.ts';
 import { API_ROUTES } from 'common/src/constants.ts';
 import axios from 'axios';
 import { ZoomState } from './components/Canvas.tsx';
-import { getStoredColor, getStoredPalette } from './colorUtils.ts';
-
 import { BuildingFloorAbbr } from './buildings.ts';
 
 export const nodeTypes = [
@@ -16,10 +14,10 @@ export const nodeTypes = [
 ];
 
 export const drawingSettings = {
-    nodeColor: getStoredPalette() ? getStoredPalette()['200'] : '#2b7fff',
-    edgeColor: getStoredColor() || '#72a4ed',
-    destinationColor: getStoredPalette() ? getStoredPalette()['200'] : '#2b7fff',
-    animatedNodeColor: getStoredPalette() ? getStoredPalette()['100'] : '#ffffff',
+    nodeColor: '#2b7fff',
+    edgeColor: '#72a4ed',
+    destinationColor: '#2b7fff',
+    animatedNodeColor: '#ffffff',
     nodeRadius: 2,
     edgeWidth: 3,
     gradOffset: 0.0,
