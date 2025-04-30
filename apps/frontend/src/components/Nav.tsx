@@ -1,17 +1,28 @@
 import { FC } from 'react';
 import { Link } from 'react-router-dom';
-import { useAuth } from './AuthContext';
+//import { useAuth } from './AuthContext';
 import Logo from '../assets/logo.svg?react';
 import { Home, Map, SquareMenu, CircleUser } from 'lucide-react';
-import { useLoginForm } from './LoginForm';
+// import { useLoginForm } from './LoginForm';
+import { useAuth0 } from '@auth0/auth0-react';
 
 const Nav: FC = () => {
-    const { isAuthenticated, user } = useAuth();
-    const { setLoginFormVisible } = useLoginForm();
+    const { isAuthenticated, loginWithRedirect, isLoading, getAccessTokenSilently, user } =
+        useAuth0();
+    // const { setLoginFormVisible } = useLoginForm();
 
     const a: string =
         'flex flex-col p-1 gap-0 rounded-lg items-center text-xs hover:bg-accent-600 active:bg-accent-700 transition-colors duration-200 sm:flex-row sm:p-2 sm:gap-1 sm:text-base';
     const centerA: string = a + ' grow basis-1/3 sm:grow-0';
+
+    const handleLogin = async () => {
+        try {
+            await loginWithRedirect();
+            const token = await getAccessTokenSilently();
+        } catch (error) {
+            console.log(error);
+        }
+    };
 
     return (
         <nav
@@ -36,15 +47,15 @@ const Nav: FC = () => {
                     </Link>
                 )}
             </div>
-            {isAuthenticated ? (
+            {isAuthenticated && !isLoading ? (
                 <Link to="/user" className={`${a} sm:justify-self-end`}>
                     <CircleUser />
-                    <span>{user?.firstName}</span>
+                    <span>{user?.nickname}</span>
                 </Link>
             ) : (
                 <div
                     className={`${a} sm:justify-self-end cursor-default`}
-                    onClick={() => setLoginFormVisible(true)}
+                    onClick={() => handleLogin()}
                 >
                     <CircleUser />
                     <span>Login</span>

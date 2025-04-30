@@ -12,7 +12,7 @@
         "docker:run": "yarn build && serve ./build -s -p $PORT"
     },
     "dependencies": {
-        "@auth0/auth0-react": "^2.1.1",
+        "@auth0/auth0-react": "^2.3.0",
         "@headlessui/react": "^2.2.2",
         "@tailwindcss/vite": "^4.0.17",
         "@vis.gl/react-google-maps": "^1.5.2",
