@@ -248,7 +248,7 @@ const Map: FC = () => {
     }
 
     useEffect(() => {
-        if (!isStart && transcript.includes("listen")) {
+        if (!isStart && (transcript.includes("wilson")) || (transcript.includes("listen"))) {
             console.log("STARTED");
             resetTranscript();
             setIsStart(true);
