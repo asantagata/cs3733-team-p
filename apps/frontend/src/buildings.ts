@@ -3,9 +3,9 @@ import FloorPlanPP3 from "./assets/svgs/PP-3.svg";
 import FloorPlanPP4 from "./assets/svgs/PP-4.svg";
 import FloorPlanCH1 from "./assets/svgs/CH-1.svg";
 import FloorPlanFK1 from "./assets/svgs/FK-1.svg";
-
-export type BuildingAbbr = 'PP' | 'CH' | 'FK';
-export type BuildingFloorAbbr = 'PP-1' | 'PP-3' | 'PP-4' | 'CH-1' | 'FK-1';
+import FloorPlanBW1 from './assets/svgs/BW-1.svg';
+export type BuildingAbbr = 'PP' | 'CH' | 'FK' | 'BW';
+export type BuildingFloorAbbr = 'PP-1' | 'PP-3' | 'PP-4' | 'CH-1' | 'FK-1' | 'BW-1';
 
 export interface Building {
     buildingAbbr: BuildingAbbr;
@@ -45,6 +45,13 @@ export const buildings: Building[] = [
         latLng: { lat: 42.30105778072755, lng: -71.12759847830593 },
         firstFloor: 'FK-1',
         feetPerPx: 1.334065934065934
+    },
+    {
+        buildingAbbr: 'BW',
+        buildingLong: 'Brigham & Women\'s Hospital',
+        latLng: { lat: 42.335331, lng: -71.106007 },
+        firstFloor: 'BW-1',
+        feetPerPx: 1.1538461538461537
     },
 ];
 
@@ -88,6 +95,14 @@ export const buildingFloors: BuildingFloor[] = [
         buildingLong: 'Faulkner Hospital',
         floor: '1',
         svg: FloorPlanFK1,
+    },
+    {
+        abbr: 'BW-1',
+        long: 'Brigham & Women\'s Hospital, 2nd Floor',
+        buildingAbbr: 'BW',
+        buildingLong: 'Brigham & Women\'s Hospital',
+        floor: '1',
+        svg: FloorPlanBW1,
     },
 ];
 
