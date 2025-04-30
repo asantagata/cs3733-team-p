@@ -24,8 +24,7 @@ const User: FC = () => {
 
     const { user, logout } = useAuth0();
     const handleLogout = () => {
-        logout();
-        navigate('/');
+        logout({logoutParams: {returnTo: window.location.origin}});
     };
 
     const displayTypeOptions: SelectOption<string>[] = [
