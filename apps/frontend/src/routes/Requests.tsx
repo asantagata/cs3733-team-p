@@ -69,7 +69,7 @@ interface TransportRequestData {
     request: ServiceRequestData;
 }
 
-const RequestData: FC = () => {
+const Requests: FC = () => {
     const [equipmentRequests, setEquipmentRequests] = useState<EquipmentRequestData[]>([]);
     const [sanitationRequests, setSanitationRequests] = useState<SanitationRequestData[]>([]);
     const [interpreterRequests, setInterpreterRequests] = useState<InterpreterRequestData[]>([]);
@@ -315,9 +315,9 @@ const RequestData: FC = () => {
         { label: 'Security Requests', value: 'security' },
         { label: 'Sanitation Requests', value: 'sanitation' },
         { label: 'Language Interpreter Requests', value: 'interpreter' },
-        { label: 'Audio/Visual', value: 'audiovisual' },
-        { label: 'Facilities', value: 'facilities' },
-        { label: 'External Patient Transport', value: 'transport' },
+        { label: 'Audio/Visual Requests', value: 'audiovisual' },
+        { label: 'Facilities Requests', value: 'facilities' },
+        { label: 'External Patient Transport Requests', value: 'transport' },
     ];
     const [displayedTypeOption, setDisplayedTypeOption] = useState<SelectOption<string>>(
         displayTypeOptions[0]
@@ -644,4 +644,4 @@ const RequestData: FC = () => {
     );
 };
 
-export default RequestData;
+export default Requests;
