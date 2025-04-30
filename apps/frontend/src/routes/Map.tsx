@@ -12,13 +12,19 @@ import { Node } from 'common/src/nodes.ts';
 import { ChevronRight, Mic } from 'lucide-react';
 import { parseCommand, handleCommands } from '../commands.ts';
 import axios from 'axios';
-import Button from "../components/Button.tsx";
-import {API_ROUTES} from "common/src/constants.ts";
+import Button from '../components/Button.tsx';
+import { API_ROUTES } from 'common/src/constants.ts';
 import SpeechRecognition, { useSpeechRecognition } from 'react-speech-recognition';
-import { BuildingAbbr, BuildingFloorAbbr, buildings, buildingFloorFromAbbr, buildingFromAbbr, floorSeparatedToWhole } from '../buildings.ts';
-import {setDirections, Step} from '../directions.ts'
-import HelpButton from "../components/HelpButton.tsx";
-
+import {
+    BuildingAbbr,
+    BuildingFloorAbbr,
+    buildings,
+    buildingFloorFromAbbr,
+    buildingFromAbbr,
+    floorSeparatedToWhole,
+} from '../buildings.ts';
+import { setDirections, Step } from '../directions.ts';
+import HelpButton from '../components/HelpButton.tsx';
 
 const Map: FC = () => {
     const [destinationNodeID, setDestinationNodeID] = useState<number>(-1);
@@ -29,7 +35,6 @@ const Map: FC = () => {
     const [selectedDepartment, setSelectedDepartment] = useState<Node | null>(null);
     const [displayedPath, setDisplayedPath] = useState<Step[]>([]);
     const [reloadFloorButton, setReloadFloorButton] = useState<boolean>(false);
-
 
     const [tabState, setTabState] = useState(true);
 
@@ -124,7 +129,7 @@ const Map: FC = () => {
                             setCanvasFloor('PP-3');
                             setCanvasDestinationNodeID(destinationNodeID);
                         }}
-                        className="top-[4em] right-0"
+                        className="top-[4em] right-0 absolute"
                         activeDefault={buildingFloorFromAbbr(canvasFloor).floor == '1'}
                         key={key ? -3 : -2}
                     />
@@ -142,7 +147,7 @@ const Map: FC = () => {
                             setCanvasFloor('PP-4');
                             setCanvasDestinationNodeID(destinationNodeID);
                         }}
-                        className="top-[4em] right-0"
+                        className="top-[4em] right-0 absolute"
                         activeDefault={buildingFloorFromAbbr(canvasFloor).floor == '1'}
                         key={key ? -10 : -11}
                     />
@@ -175,24 +180,29 @@ const Map: FC = () => {
 
     const [directoryOpen, setDirectoryOpen] = useState(buildings.map(() => false));
     const [command, setCommand] = useState('');
-    const [locations, setLocations] = useState<Node[]>([])
+    const [locations, setLocations] = useState<Node[]>([]);
 
     function handleCommandInput() {
-        const parsedCommand = parseCommand(command,
+        const parsedCommand = parseCommand(
+            command,
             locations,
-            [...travelModeOptions,
-                {label: 'Bike', value: 'BICYCLE'},
-                {label: 'Biking', value: 'BICYCLE'},
-                {label: 'Bicycle', value: 'BICYCLE'},
-                {label: 'Walk', value: 'WALK'},
-                {label: 'Run', value: 'WALK'},
-                {label: 'Drive', value: 'DRIVE'},
-                {label: 'Train', value: 'TRANSIT'},
-                {label: 'Trolley', value: 'TRANSIT'}],
+            [
+                ...travelModeOptions,
+                { label: 'Bike', value: 'BICYCLE' },
+                { label: 'Biking', value: 'BICYCLE' },
+                { label: 'Bicycle', value: 'BICYCLE' },
+                { label: 'Walk', value: 'WALK' },
+                { label: 'Run', value: 'WALK' },
+                { label: 'Drive', value: 'DRIVE' },
+                { label: 'Train', value: 'TRANSIT' },
+                { label: 'Trolley', value: 'TRANSIT' },
+            ],
             tabState,
-            selectedBuilding.value);
+            selectedBuilding.value
+        );
         if (parsedCommand.length != 0) {
-            handleCommands(parsedCommand,
+            handleCommands(
+                parsedCommand,
                 locations,
                 selectLocation,
                 setTabState,
@@ -214,19 +224,16 @@ const Map: FC = () => {
                 setHospitalLocation,
                 tabState,
                 setUserAddress,
-                handleAddressSubmit);
+                handleAddressSubmit
+            );
             setCommand('');
         } else {
             console.log('bad');
         }
     }
 
-    const {
-        transcript,
-        listening,
-        resetTranscript,
-        browserSupportsSpeechRecognition
-    } = useSpeechRecognition();
+    const { transcript, listening, resetTranscript, browserSupportsSpeechRecognition } =
+        useSpeechRecognition();
 
     useEffect(() => {
         setCommand(transcript);
@@ -234,8 +241,6 @@ const Map: FC = () => {
             handleCommandInput();
         }
     }, [transcript, listening]);
-
-
 
     function startListening() {
         resetTranscript();
@@ -253,37 +258,68 @@ const Map: FC = () => {
 
     const googleMapHelp: JSX.Element = (
         <>
-            <p>Use the textbox to input the address you wish to navigate from. You can also use the target button to use your current location with your permission.</p><br/>
-            <p>Use the destination dropdown to select which hospital location you would like to navigate to. You can also select a department from the Directory below to automatically navigate to the hospital with that department.</p><br/>
-            <p>Use the method of travel dropdown to select which mode of transportation you would like to navigate by.</p><br/>
-            <p>You can also use the textbox at the top of the page to input commands to use the navigation page. Try typing "Navigate from Boston to Faulkner Hospital by biking" to test it out!</p><br/>
-            <p>You can also press the microphone button and say your command out loud to use voice commands.</p><br/>
-            <p>When you've arrived at the hospital, use the button at the top right of the page to switch to the hospital floor map.</p>
+            <p>
+                Use the textbox to input the address you wish to navigate from. You can also use the
+                target button to use your current location with your permission.
+            </p>
+            <br />
+            <p>
+                Use the destination dropdown to select which hospital location you would like to
+                navigate to. You can also select a department from the Directory below to
+                automatically navigate to the hospital with that department.
+            </p>
+            <br />
+            <p>
+                Use the method of travel dropdown to select which mode of transportation you would
+                like to navigate by.
+            </p>
+            <br />
+            <p>
+                You can also use the textbox at the top of the page to input commands to use the
+                navigation page. Try typing "Navigate from Boston to Faulkner Hospital by biking" to
+                test it out!
+            </p>
+            <br />
+            <p>
+                You can also press the microphone button and say your command out loud to use voice
+                commands.
+            </p>
+            <br />
+            <p>
+                When you've arrived at the hospital, use the button at the top right of the page to
+                switch to the hospital floor map.
+            </p>
         </>
-    )
+    );
 
     const hospitalMapHelp: JSX.Element = (
         <>
-            <p>Now that you have arrived at the hospital, choose a department from the directory and follow the animated path to your chosen destination!</p>
+            <p>
+                Now that you have arrived at the hospital, choose a department from the directory
+                and follow the animated path to your chosen destination!
+            </p>
         </>
-    )
+    );
 
     return (
         <main className="flex relative">
-            <div className='absolute flex top-0 z-10 bg-white p-2 rounded-2xl shadow-sm m-4 left-[50vw] translate-x-[-50%]'>
+            <div className="absolute flex top-0 z-10 bg-white p-2 rounded-2xl shadow-sm m-4 left-[50vw] translate-x-[-50%]">
                 <Button
                     className="rounded-r-none"
                     variant="regular"
                     icon={<Mic className={listening ? 'stroke-red-500' : ''} />}
                     onClick={() => startListening()}
                 />
-                <Input value={command}
-                       className='rounded-none -outline-offset-2'
-                       placeholder='Enter command...'
-                       onChange={(e) => { setCommand(e.target.value)}}
-                       onKeyDown={(e) => {
-                           if (e.key === 'Enter') handleCommandInput();
-                       }}
+                <Input
+                    value={command}
+                    className="rounded-none -outline-offset-2"
+                    placeholder="Enter command..."
+                    onChange={(e) => {
+                        setCommand(e.target.value);
+                    }}
+                    onKeyDown={(e) => {
+                        if (e.key === 'Enter') handleCommandInput();
+                    }}
                 />
                 <Button
                     className="rounded-l-none hover:cursor-pointer"
@@ -348,7 +384,9 @@ const Map: FC = () => {
                                 floor={canvasFloor}
                                 getPath={setDirections}
                                 setDisplayedPath={setDisplayedPath}
-                                totalFinalNode={selectedDepartment == null ? undefined : selectedDepartment}
+                                totalFinalNode={
+                                    selectedDepartment == null ? undefined : selectedDepartment
+                                }
                             ></Canvas>
                         </div>
                         <Directions steps={displayedPath} />
