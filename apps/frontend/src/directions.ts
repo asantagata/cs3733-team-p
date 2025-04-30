@@ -57,7 +57,16 @@ export const setDirections = (path: Node[], setDisplayedPath: (s: Step[]) => voi
 
 
     const distanceHelper: {direction:string, distance:number, name:string }[] = [];
-    const feetPerPx = buildingFromAbbr(newPath[0].building).feetPerPx;
+    let multiplier = 0;
+    if(true) { //implement logic to detect if FEET is selected
+        multiplier = buildingFromAbbr(newPath[0].building).feetPerPx;
+    }
+    else { //if FEET is not selected, default to METERS
+        multiplier = buildingFromAbbr(newPath[0].building).metersPerPx;
+    }
+
+    //const feetPerPx = buildingFromAbbr(newPath[0].building).feetPerPx;
+    //const metersPerPx:number = buildingFromAbbr(newPath[0].building).metersPerPx;
 
     for (let i = 1; i < newPath.length; i++) {
 
@@ -65,7 +74,7 @@ export const setDirections = (path: Node[], setDisplayedPath: (s: Step[]) => voi
             direction: (i == 1 ? '' : turnDirection(newPath[i-2], newPath[i-1], newPath[i])),
             distance: Math.floor(Math.sqrt(
                 Math.pow(newPath[i-1].xCoord - newPath[i].xCoord, 2) +
-                Math.pow(newPath[i-1].yCoord - newPath[i].yCoord, 2)) * feetPerPx),
+                Math.pow(newPath[i-1].yCoord - newPath[i].yCoord, 2)) * multiplier),
             name: newPath[i].name!})
 
     }

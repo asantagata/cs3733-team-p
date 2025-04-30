@@ -13,6 +13,7 @@ export interface Building {
     latLng: google.maps.LatLngLiteral;
     firstFloor: BuildingFloorAbbr;
     feetPerPx: number;
+    metersPerPx: number;
 }
 
 export interface BuildingFloor {
@@ -30,28 +31,32 @@ export const buildings: Building[] = [
         buildingLong: 'Patriot Place',
         latLng: { lat: 42.0922265, lng: -71.2665491 },
         firstFloor: 'PP-1',
-        feetPerPx: 0.7658862876254181
+        feetPerPx: 0.7658862876254181,
+        metersPerPx: 0.23344214046
     },
     {
         buildingAbbr: 'CH',
         buildingLong: 'Chestnut Hill',
         latLng: { lat: 42.32642698120494, lng: -71.14987068240728 },
         firstFloor: 'CH-1',
-        feetPerPx: 0.4659340659340659
+        feetPerPx: 0.4659340659340659,
+        metersPerPx: 0.14201670329
     },
     {
         buildingAbbr: 'FK',
         buildingLong: 'Faulkner Hospital',
         latLng: { lat: 42.30105778072755, lng: -71.12759847830593 },
         firstFloor: 'FK-1',
-        feetPerPx: 1.334065934065934
+        feetPerPx: 1.334065934065934,
+        metersPerPx: 0.4066232967
     },
     {
         buildingAbbr: 'BW',
         buildingLong: 'Brigham & Women\'s Hospital',
         latLng: { lat: 42.335331, lng: -71.106007 },
         firstFloor: 'BW-1',
-        feetPerPx: 1.1538461538461537
+        feetPerPx: 1.1538461538461537,
+        metersPerPx: 0.35169230769
     },
 ];
 
