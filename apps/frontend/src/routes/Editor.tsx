@@ -25,13 +25,25 @@ const Editor: FC = () => {
                     <Canvas floor={locationOption.value} isEditor={true} />
                 </div>
             </div>
-            <div className='bg-white p-2 fixed m-4 rounded-2xl shadow-sm z-20 left-0 bottom-0 flex flex-col gap-2'>
-                <H variant={6} text='Key' className='text-center' />
-                {nodeTypes.map((x) =>
-                    <div className='flex gap-2 items-center'>
-                        <div className='rounded-full w-4 h-4' style={{background: x.color}}></div>
-                        <p>{x.label}</p>
-                    </div>)}
+            <div className='max-w-[calc((100vw-591px-6em)/2)] bg-white p-2 fixed m-4 rounded-2xl shadow-sm z-10 left-0 bottom-0 flex flex-col gap-2'>
+                <H variant={6} text='Instructions' className='text-center' />
+                <div>
+                    <ul className='list-disc ml-4'>
+                        <li><b>Click</b> on any node to select it</li>
+                        <li><b>Drag</b> a selected node to update its location</li>
+                        <li><b>Edit</b> any field, such as name, type, or edges</li>
+                        <li>Check <b>Add to directory</b> to make a node appear in the directory</li>
+                        <li><b>Submit your changes</b> once you are done!</li>
+                    </ul>
+                    <H variant={6} text='Key' className='text-center' />
+                    <div className='grid grid-cols-2 gap-2'>
+                        {nodeTypes.map((x) =>
+                            <div className='flex gap-2 items-center'>
+                                <div className='rounded-full w-4 h-4' style={{background: x.color}}></div>
+                                <p>{x.label}</p>
+                            </div>)}
+                    </div>
+                </div>
             </div>
         </main>
     )

@@ -9,9 +9,11 @@ interface Props {
     caption?: string;
     className?: string;
     placeholder?: string;
+    customIDCol?: number;
+    alignments?: boolean[];
 }
 
-const Table: FC<Props> = ({ elements, headers, caption, onDelete, className, placeholder }) => {
+const Table: FC<Props> = ({ elements, headers, caption, onDelete, className, placeholder, customIDCol, alignments }) => {
 
     function unnullifyElements(e: string[][]) {
         return [...e.map((r) => r.map((c) => (c == null) ? '' : c))];
@@ -25,17 +27,17 @@ const Table: FC<Props> = ({ elements, headers, caption, onDelete, className, pla
         if (sortingCol != idx) {
             setSortingCol(idx);
             setAscending(true);
-            if (isNaN(+elements[0][idx]))
-                setMyElements([...myElements.sort((a, b) => +a[idx].localeCompare(b[idx]))]);
+            if (elements[0][idx] == '' || isNaN(+elements[0][idx]))
+                myElements.sort((a, b) => +a[idx].localeCompare(b[idx]));
             else
-                setMyElements([...myElements.sort((a, b) => +(+a[idx] - +b[idx]))])
+                myElements.sort((a, b) => +(+a[idx] - +b[idx]));
         } else {
             if (ascending) {
                 setAscending(false);
-                if (isNaN(+elements[0][idx]))
-                    setMyElements([...myElements.sort((a, b) => -a[idx].localeCompare(b[idx]))]);
+                if (elements[0][idx] == '' || isNaN(+elements[0][idx]))
+                    myElements.sort((a, b) => -a[idx].localeCompare(b[idx]));
                 else
-                    setMyElements([...myElements.sort((a, b) => -(+a[idx] - +b[idx]))])
+                    myElements.sort((a, b) => -(+a[idx] - +b[idx]));
             } else {
                 setSortingCol(-1);
                 setAscending(true);
@@ -68,7 +70,8 @@ const Table: FC<Props> = ({ elements, headers, caption, onDelete, className, pla
             {myElements.map((row, rowIndex) => (
                 <tr key={`row-${row[0]}-${rowIndex}`} className="odd:bg-gray-50 [&>td]:p-3">
                     {row.map((cell, cellIndex) => (
-                        <td key={`cell-${rowIndex}-${cellIndex}`}>{cell}</td>
+                        <td key={`cell-${rowIndex}-${cellIndex}`}
+                            className={alignments == undefined ? '' : alignments[cellIndex] ? 'text-left' : 'text-center'}>{cell.toString()}</td>
                     ))}
                     <td>
                         {onDelete && (
@@ -76,7 +79,7 @@ const Table: FC<Props> = ({ elements, headers, caption, onDelete, className, pla
                                 className="m-auto"
                                 variant={'destructive'}
                                 icon={<X/>}
-                                onClick={() => onDelete(row[0])}
+                                onClick={() => onDelete(row[customIDCol ?? 0])}
                             />
                         )}
                     </td>

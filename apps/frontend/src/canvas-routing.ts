@@ -1,38 +1,39 @@
-import {Node} from "common/src/nodes.ts";
-import {API_ROUTES} from "common/src/constants.ts";
+import { Node } from 'common/src/nodes.ts';
+import { API_ROUTES } from 'common/src/constants.ts';
 import axios from 'axios';
-import {ZoomState} from './components/Canvas.tsx';
+import { ZoomState } from './components/Canvas.tsx';
+import { getStoredColor, getStoredPalette } from './colorUtils.ts';
 
 import { BuildingFloorAbbr } from './buildings.ts';
 
 export const nodeTypes = [
-    {value: 'HALL', label: 'Hallway', unique: false, color: '#2b7fff', tailwindColor: 'accent-400'},
-    {value: 'DEST', label: 'Destination', unique: false, color: '#05df72', tailwindColor: 'green-400'},
-    {value: 'ELEV', label: 'Elevator', unique: true, color: '#90a1b9', tailwindColor: 'slate-400'},
-    {value: 'PKLT', label: 'Parking Lot', unique: false, color: '#2b7fff', tailwindColor: 'accent-400'},
-    {value: 'INIT', label: 'Dropoff Point', unique: true, color: '#00d5be', tailwindColor: 'cyan-400'},
-    {value: 'EXIT', label: 'Entrance', unique: false, color: '#ff6467', tailwindColor: 'red-400'},
-]
+    { value: 'HALL', label: 'Hallway', unique: false, color: '#2b7fff' },
+    { value: 'DEST', label: 'Destination', unique: false, color: '#05df72' },
+    { value: 'ELEV', label: 'Elevator', unique: true, color: '#90a1b9' },
+    { value: 'PKLT', label: 'Parking Lot', unique: false, color: '#f3dd5b' },
+    { value: 'INIT', label: 'Dropoff Point', unique: true, color: '#00d5be' },
+    { value: 'EXIT', label: 'Entrance', unique: false, color: '#ff6467' },
+];
 
 export const drawingSettings = {
-    nodeColor: '#2b7fff',
-    edgeColor: '#72a4ed',
-    destinationColor: '#2b7fff',
-    animatedNodeColor: '#ffffff',
+    nodeColor: getStoredPalette() ? getStoredPalette()['200'] : '#2b7fff',
+    edgeColor: getStoredColor() || '#72a4ed',
+    destinationColor: getStoredPalette() ? getStoredPalette()['200'] : '#2b7fff',
+    animatedNodeColor: getStoredPalette() ? getStoredPalette()['100'] : '#ffffff',
     nodeRadius: 2,
     edgeWidth: 3,
-    gradOffset: 0.00,
-}
+    gradOffset: 0.0,
+};
 
-let animationFrame : number | null = null;
+let animationFrame: number | null = null;
 function drawPath(myRoute: Node[], ctx: CanvasRenderingContext2D, zoomState: ZoomState) {
     drawingSettings.gradOffset += 0.01;
 
+    if (drawingSettings.gradOffset > 0.9) {
+        drawingSettings.gradOffset = 0.0;
+    }
 
-    if (drawingSettings.gradOffset > 0.9) {drawingSettings.gradOffset = 0.00}
-
-
-    function drawNode(n: {xCoord: number, yCoord: number}) {
+    function drawNode(n: { xCoord: number; yCoord: number }) {
         ctx.beginPath();
         ctx.arc(
             n.xCoord * zoomState.imageScaling,
@@ -49,18 +50,21 @@ function drawPath(myRoute: Node[], ctx: CanvasRenderingContext2D, zoomState: Zoo
         ctx.lineWidth = drawingSettings.edgeWidth * zoomState.nodeScaling;
         ctx.strokeStyle = drawingSettings.edgeColor;
         ctx.beginPath();
-        ctx.moveTo(myRoute[0].xCoord * zoomState.imageScaling, myRoute[0].yCoord * zoomState.imageScaling);
+        ctx.moveTo(
+            myRoute[0].xCoord * zoomState.imageScaling,
+            myRoute[0].yCoord * zoomState.imageScaling
+        );
         for (let i = 1; i < myRoute.length; i++) {
             // draw edges
-            const x1 = myRoute[i-1].xCoord * zoomState.imageScaling
-            const y1 = myRoute[i-1].yCoord * zoomState.imageScaling
-            const x2 = myRoute[i].xCoord * zoomState.imageScaling
-            const y2 = myRoute[i].yCoord * zoomState.imageScaling
+            const x1 = myRoute[i - 1].xCoord * zoomState.imageScaling;
+            const y1 = myRoute[i - 1].yCoord * zoomState.imageScaling;
+            const x2 = myRoute[i].xCoord * zoomState.imageScaling;
+            const y2 = myRoute[i].yCoord * zoomState.imageScaling;
 
-            const grad=ctx.createLinearGradient(x1,y1,x2,y2);
+            const grad = ctx.createLinearGradient(x1, y1, x2, y2);
             grad.addColorStop(drawingSettings.gradOffset, drawingSettings.edgeColor);
-            grad.addColorStop( drawingSettings.gradOffset+0.05, "white");
-            grad.addColorStop(drawingSettings.gradOffset+0.1, drawingSettings.edgeColor);
+            grad.addColorStop(drawingSettings.gradOffset + 0.05, drawingSettings.animatedNodeColor);
+            grad.addColorStop(drawingSettings.gradOffset + 0.1, drawingSettings.edgeColor);
 
             ctx.beginPath();
             ctx.moveTo(x1, y1);
@@ -75,7 +79,7 @@ function drawPath(myRoute: Node[], ctx: CanvasRenderingContext2D, zoomState: Zoo
 
         for (let i = 0; i < myRoute.length; i++) {
             // draw nodes
-            drawNode(myRoute[i])
+            drawNode(myRoute[i]);
         }
         ctx.strokeStyle = drawingSettings.destinationColor;
         const lastNode = myRoute[myRoute.length - 1];
@@ -86,13 +90,17 @@ function drawPath(myRoute: Node[], ctx: CanvasRenderingContext2D, zoomState: Zoo
             (drawingSettings.nodeRadius + drawingSettings.edgeWidth + 2) * zoomState.nodeScaling,
             0,
             2 * Math.PI
-        )
+        );
         ctx.stroke();
     }
 }
 
-export function drawPathOnCanvas(canvas: HTMLCanvasElement, displayedRoute: Node[], floorPlan: string, zoomState: ZoomState) {
-
+export function drawPathOnCanvas(
+    canvas: HTMLCanvasElement,
+    displayedRoute: Node[],
+    floorPlan: string,
+    zoomState: ZoomState
+) {
     const ctx = canvas.getContext('2d');
     if (ctx) {
         const image = new Image();
@@ -100,7 +108,13 @@ export function drawPathOnCanvas(canvas: HTMLCanvasElement, displayedRoute: Node
         image.onload = () => {
             const animate = () => {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
-                ctx.drawImage(image, 0, 0, 640 * zoomState.imageScaling, 640 * zoomState.imageScaling);
+                ctx.drawImage(
+                    image,
+                    0,
+                    0,
+                    640 * zoomState.imageScaling,
+                    640 * zoomState.imageScaling
+                );
                 animationFrame = requestAnimationFrame(animate);
                 return drawPath(displayedRoute, ctx, zoomState);
             };
@@ -112,10 +126,14 @@ export function drawPathOnCanvas(canvas: HTMLCanvasElement, displayedRoute: Node
             animationFrame = requestAnimationFrame(animate);
         };
     }
-    return []
+    return [];
 }
 
-export function drawFloorPlanOnly(canvas: HTMLCanvasElement, floorPlan: string, zoomState: ZoomState) {
+export function drawFloorPlanOnly(
+    canvas: HTMLCanvasElement,
+    floorPlan: string,
+    zoomState: ZoomState
+) {
     const ctx = canvas.getContext('2d');
     if (ctx) {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -127,10 +145,11 @@ export function drawFloorPlanOnly(canvas: HTMLCanvasElement, floorPlan: string, 
     }
 }
 
-export const setPath = async (floor: BuildingFloorAbbr,
-                              destinationNodeID: number,
-                              setDisplayedRoute: ((n: Node[]) => void)) => {
-
+export const setPath = async (
+    floor: BuildingFloorAbbr,
+    destinationNodeID: number,
+    setDisplayedRoute: (n: Node[]) => void
+) => {
     const algoType = await axios.get(`${API_ROUTES.ALGORITHM}`).then((r) => r.data);
     console.log(algoType[0].name);
     await axios

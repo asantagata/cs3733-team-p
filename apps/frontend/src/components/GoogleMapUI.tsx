@@ -4,7 +4,8 @@ import Button from './Button';
 import Select, { SelectOption } from './Select';
 import { TravelMode } from '../google-maps';
 import { LocateFixed, Circle, EllipsisVertical, MapPin, SendHorizonal } from 'lucide-react';
-import { BuildingAbbr } from '../routes/Map.tsx';
+import { BuildingAbbr } from '../buildings.ts';
+import HelpButton from './HelpButton.tsx';
 
 interface Props {
     userAddress: string;
@@ -50,12 +51,18 @@ const GoogleMapUI: FC<Props> = ({
                         }}
                     />
                     <Button
-                        className="rounded-l-none mr-2"
+                        className="rounded-l-none mr-2 hover:cursor-pointer"
                         variant="suggested"
                         icon={<SendHorizonal />}
-                        onClick={handleAddressSubmit}
+                        onClick={() => handleAddressSubmit()}
                     />
-                    <Button variant="flat" icon={<LocateFixed />} onClick={getCurrentLocation} />
+                    <Button
+                        variant="flat"
+                        icon={<LocateFixed />}
+                        onClick={getCurrentLocation}
+                        className="hover:cursor-pointer"
+                        title="Use Your Location"
+                    />
                 </div>
                 <Select
                     selected={selectedBuilding}
