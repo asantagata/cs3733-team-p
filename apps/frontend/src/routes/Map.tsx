@@ -1,4 +1,4 @@
-import { FC, useState, useEffect } from 'react';
+import {FC, useState, useEffect, useRef} from 'react';
 import Directory from '../components/Directory';
 import GoogleMap from '../components/GoogleMap.tsx';
 import Directions from '../components/Directions.tsx';
@@ -223,30 +223,37 @@ const Map: FC = () => {
         transcript,
         listening,
         resetTranscript,
+        interimTranscript,
+        finalTranscript,
         browserSupportsSpeechRecognition
     } = useSpeechRecognition();
 
-    useEffect(() => {
-        setCommand(transcript);
-        if (!listening) {
-            handleCommandInput();
-        }
-    }, [transcript, listening]);
+    const [isStart, setIsStart] = useState(false);
 
-
-
-    function startListening() {
-        if (listening) {
-            SpeechRecognition.abortListening();
-        }
-        else {
-            SpeechRecognition.startListening();
-        }
+    if (browserSupportsSpeechRecognition) {
+        SpeechRecognition.startListening({ continuous: true });
     }
 
-    function stopListening() {
-        SpeechRecognition.abortListening();
+    useEffect(() => {
+        if (!isStart && transcript.includes("listen")) {
+            console.log("STARTED");
+            resetTranscript();
+            setIsStart(true);
+        }
+        if (isStart) {
+            setCommand(transcript);
+            if (transcript.includes("stop") || transcript.includes("enter") || (interimTranscript === '' && transcript != '')) {
+                submitCommand();
+            }
+        }
+    }, [transcript]);
+
+    function submitCommand() {
+        console.log("STOPPED");
+        setIsStart(false);
         handleCommandInput();
+        setCommand('');
+        resetTranscript();
     }
 
     const googleMapHelp: JSX.Element = (
@@ -272,8 +279,8 @@ const Map: FC = () => {
                 <Button
                     className="rounded-r-none"
                     variant="regular"
-                    icon={<Mic className={listening ? 'stroke-red-500' : ''} />}
-                    onClick={() => startListening()}
+                    icon={<Mic className={isStart ? 'stroke-red-500' : ''} />}
+                    onClick={() => setIsStart(!isStart)}
                 />
                 <Input value={command}
                        className='rounded-none -outline-offset-2'
@@ -287,7 +294,7 @@ const Map: FC = () => {
                     className="rounded-l-none hover:cursor-pointer"
                     variant="suggested"
                     icon={<ChevronRight />}
-                    onClick={() => stopListening()}
+                    onClick={() => submitCommand()}
                 />
             </div>
             {tabState ? (
