@@ -18,7 +18,7 @@ import HelpButton from '../components/HelpButton.tsx';
 import axios from 'axios';
 import { Node } from 'common/src/nodes.ts';
 import {useNavigate} from "react-router-dom";
-import Chart from '../components/Chart.tsx'
+import PieChartComponent from '../components/PieChartComponent.tsx'
 
 interface ServiceRequestData {
     id: string;
@@ -653,11 +653,11 @@ const Requests: FC = () => {
             {showingChart && (
                 <Card className="flex p-2 gap-2 items-center">
                     <label>Service Request Types</label>
-                    <Chart data={data} />
+                    <PieChartComponent data={data} />
                     <label>Service Request Priorities</label>
-                    <Chart data={data}/>
+                    <PieChartComponent data={data}/>
                     <label> Service Request Status </label>
-                    <Chart data={data}/>
+                    <PieChartComponent data={data}/>
                 </Card>
             )}
 
