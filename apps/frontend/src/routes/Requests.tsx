@@ -182,6 +182,13 @@ const Requests: FC = () => {
         displayEmployeeOptions[0]
     );
 
+    const data = [
+        { name: 'Group A', value: 400 },
+        { name: 'Group B', value: 300 },
+        { name: 'Group C', value: 300 },
+        { name: 'Group D', value: 200 },
+    ];
+
     function displayNotification(successful: boolean, message: string) {
         setDisplayNotif(true);
         setNotifVariant(successful ? 'success' : 'failure');
@@ -646,11 +653,11 @@ const Requests: FC = () => {
             {showingChart && (
                 <Card className="flex p-2 gap-2 items-center">
                     <label>Service Request Types</label>
-                    <Chart />
+                    <Chart data={data} />
                     <label>Service Request Priorities</label>
-                    <Chart/>
+                    <Chart data={data}/>
                     <label> Service Request Status </label>
-                    <Chart/>
+                    <Chart data={data}/>
                 </Card>
             )}
 
