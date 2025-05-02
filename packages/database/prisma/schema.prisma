@@ -118,3 +118,10 @@ model Algorithm {
     alg_id Int @id @default(autoincrement())
     name String
 }
+
+model ForumPost {
+    post_id   Int @id @default(autoincrement())
+    title     String
+    content   String
+    createdAt DateTime @default(now())
+}
