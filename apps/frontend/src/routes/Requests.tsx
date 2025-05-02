@@ -720,8 +720,8 @@ const Requests: FC = () => {
                 />
                 <Button
                     type="button"
-                    variant={'suggested'}
-                    text={'Show Charts'}
+                    variant={'regular'}
+                    text={showingChart ? 'Hide Charts' : 'Show Charts'}
                     onClick={() => {
                         if(showingChart == false) {setShowingChart(true);}
                         else {setShowingChart(false);}
