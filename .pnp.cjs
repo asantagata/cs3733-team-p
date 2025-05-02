@@ -455,6 +455,13 @@ const RAW_RUNTIME_STATE =
           ["regenerator-runtime", "npm:0.14.1"]\
         ],\
         "linkType": "HARD"\
+      }],\
+      ["npm:7.27.1", {\
+        "packageLocation": "./.yarn/cache/@babel-runtime-npm-7.27.1-c9b375440e-530a7332f8.zip/node_modules/@babel/runtime/",\
+        "packageDependencies": [\
+          ["@babel/runtime", "npm:7.27.1"]\
+        ],\
+        "linkType": "HARD"\
       }]\
     ]],\
     ["@babel/template", [\
@@ -4588,7 +4595,7 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "./.yarn/cache/dom-helpers-npm-5.2.1-b38bb4470b-f735074d66.zip/node_modules/dom-helpers/",\
         "packageDependencies": [\
           ["dom-helpers", "npm:5.2.1"],\
-          ["@babel/runtime", "npm:7.27.0"],\
+          ["@babel/runtime", "npm:7.27.1"],\
           ["csstype", "npm:3.1.3"]\
         ],\
         "linkType": "HARD"\
@@ -8153,7 +8160,7 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "./.yarn/__virtual__/react-transition-group-virtual-40f6f857db/0/cache/react-transition-group-npm-4.4.5-98ea4ef96e-2ba754ba74.zip/node_modules/react-transition-group/",\
         "packageDependencies": [\
           ["react-transition-group", "virtual:80ee0788319b2071b8c9a96db24b599fceb708fc3d16f73da7d4d847b4ef578d268959d41a116b3c870cf9690b5c99011c3a7634750dca504c2e08a39f2e3af9#npm:4.4.5"],\
-          ["@babel/runtime", "npm:7.27.0"],\
+          ["@babel/runtime", "npm:7.27.1"],\
           ["@types/react", "npm:18.3.20"],\
           ["@types/react-dom", "virtual:d3996bc66f5a97675d735c6457b44af0f25df32a5e5981f61ff7f22e93004839ccc5d56298eff651f971a908820429de35800a3f2669be95e1c0f6bb82e8a700#npm:18.3.5"],\
           ["dom-helpers", "npm:5.2.1"],\
@@ -8174,7 +8181,7 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "./.yarn/__virtual__/react-transition-group-virtual-a8b4f26725/0/cache/react-transition-group-npm-4.4.5-98ea4ef96e-2ba754ba74.zip/node_modules/react-transition-group/",\
         "packageDependencies": [\
           ["react-transition-group", "virtual:bd4779525d49af79d0042960b1e7b73a5960cfb5f368bcb38ab09631b2d6d881afdd086f3a0e0f5394b664ba825cf0272c1f73d3fa12f2d74d6d4ec3c4aa9964#npm:4.4.5"],\
-          ["@babel/runtime", "npm:7.27.0"],\
+          ["@babel/runtime", "npm:7.27.1"],\
           ["@types/react", null],\
           ["@types/react-dom", null],\
           ["dom-helpers", "npm:5.2.1"],\
