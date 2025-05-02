@@ -1,6 +1,7 @@
 import {Node} from "common/src/nodes.ts";
 import {buildingFromAbbr} from "./buildings.ts";
 import { RouteStep } from './google-maps';
+import {useState} from "react";
 
 export type IconType = 'source' | 'straight' | 'left' | 'right' | 'destination' | 'elevator';
 
@@ -27,7 +28,7 @@ export function standardizeGoogleDirections(route: RouteStep[], destinationName:
     }), {icon: 'destination', text: `Arrive at ${destinationName}.`}]
 }
 
-export const setDirections = (path: Node[], setDisplayedPath: (s: Step[]) => void, totalFinalNode: Node) => {
+export const setDirections = (path: Node[], setDisplayedPath: (s: Step[]) => void, totalFinalNode: Node, useMeters:boolean) => {
     function edgeDirection(n1: Node, n2: Node) {
         const xDiff = n1.xCoord - n2.xCoord;
         const yDiff = n1.yCoord - n2.yCoord;
@@ -57,7 +58,11 @@ export const setDirections = (path: Node[], setDisplayedPath: (s: Step[]) => voi
 
 
     const distanceHelper: {direction:string, distance:number, name:string }[] = [];
-    const feetPerPx = buildingFromAbbr(newPath[0].building).feetPerPx;
+
+    let pxMultiplier = buildingFromAbbr(newPath[0].building).feetPerPx;
+    if(useMeters) {
+        pxMultiplier *= 0.3048;
+    }
 
     for (let i = 1; i < newPath.length; i++) {
 
@@ -65,7 +70,7 @@ export const setDirections = (path: Node[], setDisplayedPath: (s: Step[]) => voi
             direction: (i == 1 ? '' : turnDirection(newPath[i-2], newPath[i-1], newPath[i])),
             distance: Math.floor(Math.sqrt(
                 Math.pow(newPath[i-1].xCoord - newPath[i].xCoord, 2) +
-                Math.pow(newPath[i-1].yCoord - newPath[i].yCoord, 2)) * feetPerPx),
+                Math.pow(newPath[i-1].yCoord - newPath[i].yCoord, 2)) * pxMultiplier),
             name: newPath[i].name!})
 
     }
@@ -78,7 +83,7 @@ export const setDirections = (path: Node[], setDisplayedPath: (s: Step[]) => voi
                 ? 'Turn left and proceed'
                 : distanceHelper[i].direction == 'R'
                 ? 'Turn right and proceed'
-                :'Proceed'} ${distanceHelper[i].distance} feet${distanceHelper[i].name.length > 0? ` to ${distanceHelper[i].name}` : ''}.`});
+                :'Proceed'} ${distanceHelper[i].distance}${useMeters?' meters' :' feet'}${distanceHelper[i].name.length > 0? ` to ${distanceHelper[i].name}` : ''}.`});
     }
 
 

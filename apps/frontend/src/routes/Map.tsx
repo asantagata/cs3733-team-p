@@ -35,6 +35,7 @@ const Map: FC = () => {
     const [selectedDepartment, setSelectedDepartment] = useState<Node | null>(null);
     const [displayedPath, setDisplayedPath] = useState<Step[]>([]);
     const [reloadFloorButton, setReloadFloorButton] = useState<boolean>(false);
+    const [useMeters, setUseMeters] = useState<boolean>(false);
 
     const [tabState, setTabState] = useState(true);
 
@@ -343,10 +344,12 @@ const Map: FC = () => {
                         userLocation={userLocation}
                         destinationLocation={hospitalLocation}
                         routesOptions={{
-                            units: 'IMPERIAL',
+                            units: useMeters ? 'METRIC' : 'IMPERIAL',
                             travelMode: travelMode.value,
                         }}
                         destinationName={buildingFromAbbr(selectedBuilding.value).buildingLong}
+                        useMeters={useMeters}
+                        setUseMeters={setUseMeters}
                     />
                     <div className="absolute top-0 left-0 w-80 flex flex-col m-4 gap-4">
                         <GoogleMapUI
@@ -396,9 +399,10 @@ const Map: FC = () => {
                                 totalFinalNode={
                                     selectedDepartment == null ? undefined : selectedDepartment
                                 }
+                                useMeters={useMeters}
                             ></Canvas>
                         </div>
-                        <Directions steps={displayedPath} />
+                        <Directions steps={displayedPath} useMeters={useMeters} setUseMeters={setUseMeters} />
                     </div>
                     <div className="absolute top-0 left-0 w-80 flex flex-col m-4 gap-4">
                         <Directory

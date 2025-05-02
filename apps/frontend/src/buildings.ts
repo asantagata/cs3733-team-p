@@ -30,28 +30,28 @@ export const buildings: Building[] = [
         buildingLong: 'Patriot Place',
         latLng: { lat: 42.0922265, lng: -71.2665491 },
         firstFloor: 'PP-1',
-        feetPerPx: 0.7658862876254181
+        feetPerPx: 0.7658862876254181,
     },
     {
         buildingAbbr: 'CH',
         buildingLong: 'Chestnut Hill',
         latLng: { lat: 42.32642698120494, lng: -71.14987068240728 },
         firstFloor: 'CH-1',
-        feetPerPx: 0.4659340659340659
+        feetPerPx: 0.4659340659340659,
     },
     {
         buildingAbbr: 'FK',
         buildingLong: 'Faulkner Hospital',
         latLng: { lat: 42.30105778072755, lng: -71.12759847830593 },
         firstFloor: 'FK-1',
-        feetPerPx: 1.334065934065934
+        feetPerPx: 1.334065934065934,
     },
     {
         buildingAbbr: 'BW',
         buildingLong: 'Brigham & Women\'s Hospital',
         latLng: { lat: 42.335331, lng: -71.106007 },
         firstFloor: 'BW-1',
-        feetPerPx: 1.1538461538461537
+        feetPerPx: 1.1538461538461537,
     },
 ];
 

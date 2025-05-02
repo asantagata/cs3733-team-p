@@ -6,10 +6,13 @@ import HelpButton from './HelpButton.tsx';
 import { Step, IconType } from '../directions.ts';
 import { CornerUpLeft as TurnLeft, CornerUpRight as TurnRight,
     ArrowUp as Straight, ChevronUpSquare as Elevator,
-    CircleSmall as Source, MapPin as Destination } from 'lucide-react';
+    CircleSmall as Source, MapPin as Destination, Ruler } from 'lucide-react';
+
 
 interface Props {
     steps: Step[];
+    useMeters: boolean;
+    setUseMeters: (b: boolean) => void;
 }
 
 const icons: Map<IconType, React.JSX.Element> = new Map([
@@ -55,12 +58,12 @@ export const playAllButton = (steps: Step[]) => {
     );
 };
 
-const Directions: FC<Props> = ({ steps }) => {
+const Directions: FC<Props> = ({ steps, useMeters, setUseMeters }) => {
     const getDirections = () => {
         return steps.map((step: Step, index: number) => {
             return (
                 <div key={index} className="flex gap-2 items-center">
-                    <div className='p-1'>
+                    <div className='p-2'>
                         {icons.get(step.icon)}
                     </div>
                     <span>{step.text}</span>
@@ -72,19 +75,30 @@ const Directions: FC<Props> = ({ steps }) => {
     return (
         steps.length > 0 && (
             <div className="max-h-[calc(100vh-257px)] absolute right-0 bottom-0 m-4 w-80 overflow-y-auto flex flex-col p-4 gap-2 bg-white shadow-sm rounded-2xl">
-                <div className="flex gap-2 justify-center items-center">
-                    {playAllButton(steps)}
-                    <H variant={5} className="text-center" text="Directions" />
-                    <HelpButton
-                        popupHeader="Audio Directions"
-                        buttonVariant="flat"
-                        rounded={true}
-                    >
-                        <>
-                            <p>Press the audio button at the top of the Directions section to play all audio directions sequentially.</p><br/>
-                            <p>Each individual audio direction may be played using the audio button next to that direction.</p>
-                        </>
-                    </HelpButton>
+                <div className="flex gap-2 justify-between items-center">
+                    <div className='flex items-center gap-2'>
+                        <HelpButton
+                            popupHeader="Audio Directions"
+                            buttonVariant="flat"
+                            rounded={true}
+                        >
+                            <>
+                                <p>Press the audio button at the top of the Directions section to play all audio directions sequentially.</p><br/>
+                                <p>Each individual audio direction may be played using the audio button next to that direction.</p>
+                            </>
+                        </HelpButton>
+                        <H variant={5} className="text-center" text="Directions" />
+                    </div>
+                    <div className='flex items-center gap-2'>
+                        {playAllButton(steps)}
+                        <Button
+                            icon={<Ruler />}
+                            variant='regular'
+                            onClick={() => {
+                                setUseMeters(!useMeters);
+                            }}
+                        />
+                    </div>
                 </div>
                 {getDirections()}
             </div>
