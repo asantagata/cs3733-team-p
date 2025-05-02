@@ -2,7 +2,7 @@ import { FC } from 'react';
 import { Link } from 'react-router-dom';
 //import { useAuth } from './AuthContext';
 import Logo from '../assets/logo.svg?react';
-import { Home, Map, SquareMenu, CircleUser } from 'lucide-react';
+import { Home, Map, SquareMenu, CircleUser, MessageSquareText } from 'lucide-react';
 // import { useLoginForm } from './LoginForm';
 import { useAuth0 } from '@auth0/auth0-react';
 
@@ -26,7 +26,7 @@ const Nav: FC = () => {
 
     return (
         <nav
-            className={`grid ${isAuthenticated ? 'grid-cols-[3fr_1fr]' : 'grid-cols-[2fr_1fr]'} p-1 gap-1 sticky top-0 z-10 font-bold text-white bg-accent-500 sm:grid-cols-[1fr_3fr_1fr] sm:p-2 sm:gap-2`}
+            className={`grid ${isAuthenticated ? 'grid-cols-[4fr_1fr]' : 'grid-cols-[2fr_1fr]'} p-1 gap-1 sticky top-0 z-10 font-bold text-white bg-accent-500 sm:grid-cols-[1fr_4fr_1fr] sm:p-2 sm:gap-2`}
         >
             <Link to="/" className="hidden justify-self-start sm:block">
                 <Logo width={40} height={40} className="fill-white" />
@@ -41,10 +41,16 @@ const Nav: FC = () => {
                     <span>Map</span>
                 </Link>
                 {isAuthenticated && (
-                    <Link to="/requestdata" className={centerA}>
-                        <SquareMenu />
-                        <span>Requests</span>
-                    </Link>
+                    <>
+                        <Link to="/requestdata" className={centerA}>
+                            <SquareMenu />
+                            <span>Requests</span>
+                        </Link>
+                        <Link to="/forum" className={centerA}>
+                            <MessageSquareText />
+                            <span>Forum</span>
+                        </Link>
+                    </>
                 )}
             </div>
             {isAuthenticated && !isLoading ? (
