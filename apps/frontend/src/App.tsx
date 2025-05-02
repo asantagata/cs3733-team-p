@@ -17,6 +17,7 @@ import Assigned from './routes/Assigned.tsx';
 import Requests from './routes/Requests.tsx';
 import DirectoryCSV from './routes/DirectoryCSV.tsx';
 import Editor from './routes/Editor.tsx';
+import Forum from './routes/Forum.tsx';
 import { initializeTheme } from './colorUtils.ts';
 import ProtectedPage from './components/ProtectedPage.tsx';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
@@ -125,6 +126,11 @@ function App() {
                     errorElement: <NotFound />,
                     element: <Editor />,
                 },
+                {
+                    path: '/forum',
+                    errorElement: <NotFound />,
+                    element: <ProtectedPage Page={Forum} />
+                }
             ],
         },
     ]);
