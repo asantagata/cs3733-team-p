@@ -24,7 +24,7 @@ const renderCustomizedLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, per
     );
 };
 
-const Chart: FC<renderProps> = ({
+const PieChartComponent: FC<renderProps> = ({
     data,
 }) => {
 
@@ -49,4 +49,4 @@ const Chart: FC<renderProps> = ({
 
 }
 
-export default Chart;
+export default PieChartComponent;
