@@ -2,13 +2,23 @@ import { FC } from 'react';
 import Splash from '../assets/splash2.jpg';
 import H from '../components/H';
 import Button from '../components/Button.tsx';
-import { useAuth } from '../components/AuthContext.tsx';
-import { useLoginForm } from '../components/LoginForm.tsx';
+// import { useAuth } from '../components/AuthContext.tsx';
+// import { useLoginForm } from '../components/LoginForm.tsx';
 import Logo from '../assets/logo.svg?react';
+import { useAuth0 } from '@auth0/auth0-react';
 
 const Index: FC = () => {
-    const { isAuthenticated, user } = useAuth();
-    const { setLoginFormVisible } = useLoginForm();
+    const { isAuthenticated, loginWithRedirect, getAccessTokenSilently, user } = useAuth0();
+    // const { setLoginFormVisible } = useLoginForm();
+
+    const handleLogin = async () => {
+        try {
+            await loginWithRedirect();
+            const token = await getAccessTokenSilently();
+        } catch (error) {
+            console.log(error);
+        }
+    };
 
     return (
         <main className="text-center relative overflow-hidden h-[calc(100vh-56px)]">
@@ -34,7 +44,7 @@ const Index: FC = () => {
                 <H
                     className="text-accent-100 opacity-0 animate-[slide-up-fade-in_0.8s_ease-out_0.2s_forwards]"
                     variant={1}
-                    text={`Welcome${isAuthenticated ? ', ' + user?.firstName : ''}!`}
+                    text={`Welcome${isAuthenticated ? ', ' + user?.nickname : ''}!`}
                 ></H>
                 <H
                     className="text-accent-50 mt-6 opacity-0 animate-[slide-up-fade-in_0.8s_ease-out_0.4s_forwards]"
@@ -48,10 +58,24 @@ const Index: FC = () => {
                         variant="suggested"
                         rounded={true}
                         text="Log In to My Account"
-                        onClick={() => setLoginFormVisible(true)}
+                        onClick={() => handleLogin()}
                     />
                 )}
             </div>
+
+            <footer className="absolute inset-x-0 bottom-0  rounded-lg shadow-sm m-4">
+                <div className="w-full mx-auto max-w-screen-xl p-4 md:flex md:items-center md:justify-between">
+                    <span className="text-sm text-white sm:text-center">The Brigham & Women’s Hospital maps and data used in this application are copyrighted and provided for the sole use of educational purposes.</span>
+                    <ul className="flex flex-wrap items-center mt-3 text-sm font-medium text-gray-100 sm:mt-0">
+                        <li>
+                            <a href="/about" className="hover:underline me-4 md:me-6">About</a>
+                        </li>
+                        <li>
+                            <a href="/credits" className="hover:underline me-4 md:me-6">Credits</a>
+                        </li>
+                    </ul>
+                </div>
+            </footer>
         </main>
     );
 };

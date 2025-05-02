@@ -32,9 +32,11 @@
     "vitest": "^3.0.9"
   },
   "dependencies": {
+    "@auth0/auth0-react": "^2.3.0",
     "common": "workspace:*",
     "dotenv": "^16.4.7",
     "dotenv-cli": "^7.4.4",
+    "react-router-dom": "^7.5.2",
     "react-speech-recognition": "^4.0.1",
     "recharts": "^2.15.3",
     "speech-into-text": "^4.0.2"

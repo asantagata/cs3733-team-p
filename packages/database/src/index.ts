@@ -122,6 +122,30 @@ async function main() {
             { node_id: 106, xCoord: 401.9100943, yCoord: 207.6566524, floor: '1', building: 'CH', name: 'North Entrance', type: 'EXIT', isDirectory: false },
             { node_id: 53, xCoord: 403.7916262, yCoord: 247.8464912, floor: '1', building: 'CH', name: 'Lobby', type: 'HALL', isDirectory: false },
             { node_id: 62, xCoord: 246.2905831, yCoord: 387.2757545, floor: '1', building: 'CH', name: 'Exam Area', type: 'HALL', isDirectory: false },
+            { node_id: 111, xCoord: 169.458187, yCoord: 470.1077198, floor: '1', building: 'BW', name: '', type: 'HALL', isDirectory: false },
+            { node_id: 110, xCoord: 170.023032, yCoord: 364.2074626, floor: '1', building: 'BW', name: '', type: 'HALL', isDirectory: false },
+            { node_id: 109, xCoord: 136.6971807, yCoord: 364.4898632, floor: '1', building: 'BW', name: 'Cardio', type: 'DEST', isDirectory: true },
+            { node_id: 112, xCoord: 161.8096147, yCoord: 497.0110569, floor: '1', building: 'BW', name: 'Transformitive Medicine', type: 'DEST', isDirectory: true },
+            { node_id: 113, xCoord: 162.1271848, yCoord: 479.7079872, floor: '1', building: 'BW', name: '', type: 'HALL', isDirectory: false },
+            { node_id: 114, xCoord: 469.2079656, yCoord: 198.6374554, floor: '1', building: 'BW', name: 'International Patient Center', type: 'DEST', isDirectory: true },
+            { node_id: 116, xCoord: 529.8340459, yCoord: 235.7276518, floor: '1', building: 'BW', name: 'Pedestrian', type: 'EXIT', isDirectory: false },
+            { node_id: 121, xCoord: 280.1935376, yCoord: 258.1890855, floor: '1', building: 'BW', name: 'Mammography', type: 'DEST', isDirectory: true },
+            { node_id: 122, xCoord: 383.615874, yCoord: 231.1912349, floor: '1', building: 'BW', name: '', type: 'DEST', isDirectory: false },
+            { node_id: 125, xCoord: 232.7332582, yCoord: 259.4151056, floor: '1', building: 'BW', name: 'Infertility and Reproductive Surgery', type: 'DEST', isDirectory: true },
+            { node_id: 124, xCoord: 242.9615788, yCoord: 259.122966, floor: '1', building: 'BW', name: '', type: 'HALL', isDirectory: false },
+            { node_id: 117, xCoord: 522.9873183, yCoord: 208.4952763, floor: '1', building: 'BW', name: '', type: 'HALL', isDirectory: false },
+            { node_id: 115, xCoord: 474.8359297, yCoord: 220.7525511, floor: '1', building: 'BW', name: '', type: 'HALL', isDirectory: false },
+            { node_id: 128, xCoord: 220.9375977, yCoord: 296.7342102, floor: '1', building: 'BW', name: '', type: 'HALL', isDirectory: false },
+            { node_id: 120, xCoord: 169.4846985, yCoord: 297.1665258, floor: '1', building: 'BW', name: '', type: 'HALL', isDirectory: false },
+            { node_id: 119, xCoord: 221.369975, yCoord: 250.9087584, floor: '1', building: 'BW', name: '', type: 'HALL', isDirectory: false },
+            { node_id: 126, xCoord: 242.9215225, yCoord: 250.7285757, floor: '1', building: 'BW', name: '', type: 'HALL', isDirectory: false },
+            { node_id: 127, xCoord: 280.2305951, yCoord: 250.7285757, floor: '1', building: 'BW', name: '', type: 'HALL', isDirectory: false },
+            { node_id: 123, xCoord: 386.4137594, yCoord: 240.8177243, floor: '1', building: 'BW', name: '', type: 'HALL', isDirectory: false },
+            { node_id: 130, xCoord: 352.3178411, yCoord: 276.6763713, floor: '1', building: 'BW', name: 'Main entrance', type: 'EXIT', isDirectory: false },
+            { node_id: 129, xCoord: 379.8202157, yCoord: 290.4243616, floor: '1', building: 'BW', name: 'Brigham & Women\'s Hospital Dropoff', type: 'INIT', isDirectory: false },
+            { node_id: 132, xCoord: 338.3364657, yCoord: 251.175181, floor: '1', building: 'BW', name: '', type: 'HALL', isDirectory: false },
+            { node_id: 118, xCoord: 346.6128117, yCoord: 251.0062443, floor: '1', building: 'BW', name: '', type: 'HALL', isDirectory: false },
+            { node_id: 131, xCoord: 338.3364657, yCoord: 269.0824774, floor: '1', building: 'BW', name: '', type: 'HALL', isDirectory: false },
         ]
     });
 
@@ -224,6 +248,29 @@ async function main() {
             { edge_id: 109, startNodeID: 106, endNodeID: 53, floor: '1', building: 'CH' },
             { edge_id: 110, startNodeID: 53, endNodeID: 30, floor: '1', building: 'CH' },
             { edge_id: 114, startNodeID: 63, endNodeID: 49, floor: '1', building: 'CH' },
+            { edge_id: 115, startNodeID: 111, endNodeID: 110, floor: '1', building: 'BW' },
+            { edge_id: 116, startNodeID: 110, endNodeID: 109, floor: '1', building: 'BW' },
+            { edge_id: 118, startNodeID: 113, endNodeID: 111, floor: '1', building: 'BW' },
+            { edge_id: 119, startNodeID: 113, endNodeID: 112, floor: '1', building: 'BW' },
+            { edge_id: 120, startNodeID: 115, endNodeID: 114, floor: '1', building: 'BW' },
+            { edge_id: 121, startNodeID: 117, endNodeID: 116, floor: '1', building: 'BW' },
+            { edge_id: 122, startNodeID: 117, endNodeID: 115, floor: '1', building: 'BW' },
+            { edge_id: 123, startNodeID: 120, endNodeID: 110, floor: '1', building: 'BW' },
+            { edge_id: 125, startNodeID: 120, endNodeID: 128, floor: '1', building: 'BW' },
+            { edge_id: 126, startNodeID: 128, endNodeID: 119, floor: '1', building: 'BW' },
+            { edge_id: 127, startNodeID: 119, endNodeID: 126, floor: '1', building: 'BW' },
+            { edge_id: 128, startNodeID: 126, endNodeID: 124, floor: '1', building: 'BW' },
+            { edge_id: 129, startNodeID: 124, endNodeID: 125, floor: '1', building: 'BW' },
+            { edge_id: 130, startNodeID: 126, endNodeID: 127, floor: '1', building: 'BW' },
+            { edge_id: 131, startNodeID: 127, endNodeID: 121, floor: '1', building: 'BW' },
+            { edge_id: 133, startNodeID: 118, endNodeID: 123, floor: '1', building: 'BW' },
+            { edge_id: 134, startNodeID: 123, endNodeID: 122, floor: '1', building: 'BW' },
+            { edge_id: 135, startNodeID: 123, endNodeID: 115, floor: '1', building: 'BW' },
+            { edge_id: 136, startNodeID: 129, endNodeID: 130, floor: '1', building: 'BW' },
+            { edge_id: 137, startNodeID: 118, endNodeID: 132, floor: '1', building: 'BW' },
+            { edge_id: 138, startNodeID: 132, endNodeID: 127, floor: '1', building: 'BW' },
+            { edge_id: 139, startNodeID: 132, endNodeID: 131, floor: '1', building: 'BW' },
+            { edge_id: 140, startNodeID: 131, endNodeID: 130, floor: '1', building: 'BW' },
         ]
     });
 
@@ -246,7 +293,7 @@ async function main() {
         data: [
             {
                 //id: 1,
-                locationName: 'Audiology',
+                locationName: 'Admitting',
                 priority: 'Low',
                 expectedTime: new Date(),
                 status: 'Assigned',
@@ -257,7 +304,7 @@ async function main() {
             },
             {
                 //id: 2,
-                locationName: 'Allergy',
+                locationName: '20 Patriot Place West Check in',
                 priority: 'Medium',
                 expectedTime: new Date(),
                 status: 'Assigned',
@@ -268,7 +315,7 @@ async function main() {
             },
             {
                 //id: 3,
-                locationName: 'Janitor Closet',
+                locationName: '20 Patriot Place West Check in',
                 priority: 'Low',
                 expectedTime: new Date(),
                 status: 'Unassigned',
@@ -279,44 +326,44 @@ async function main() {
             },
             {
                 //id: 4,
-                locationName: 'Audiology',
+                locationName: 'Phlebotomy',
                 priority: 'Emergency',
                 expectedTime: new Date(),
                 status: 'Done',
-                description: 'Previous request for Audiology completed.',
+                description: 'Previous request for Phlebotomy completed.',
                 createdTime: new Date(),
                 createdUsername: 'Wilson',
                 assignedUsername: 'jjburke',
             },
             {
                 //id: 5,
-                locationName: 'East Annex',
+                locationName: '20 Patriot Place East Check-in',
                 priority: 'Emergency',
                 expectedTime: new Date(),
                 status: 'Unassigned',
-                description: 'East Annex area needs inspection setup.',
+                description: '20 Patriot Place East Check-in area needs inspection setup.',
                 createdTime: new Date(),
                 createdUsername: 'Wilson',
                 assignedUsername: null,
             },
             {
                 //id: 6,
-                locationName: 'Podiatry',
+                locationName: 'Radiology',
                 priority: 'High',
                 expectedTime: new Date(),
                 status: 'Working',
-                description: 'Podiatry equipment in transit.',
+                description: 'Radiology equipment in transit.',
                 createdTime: new Date(),
                 createdUsername: 'Wilson',
                 assignedUsername: 'jrperveiler',
             },
             {
                 //id: 7,
-                locationName: 'Plastic Surgery',
+                locationName: 'MRI/CT',
                 priority: 'High',
                 expectedTime: new Date(),
                 status: 'Unassigned',
-                description: 'Plastic surgery area requires tool setup.',
+                description: 'MRI/CT area requires tool setup.',
                 createdTime: new Date(),
                 createdUsername: 'Wilson',
                 assignedUsername: null,
@@ -334,11 +381,11 @@ async function main() {
             },
             {
                 //id: 9,
-                locationName: 'Pharmacy',
+                locationName: 'Endoscopy',
                 priority: 'Medium',
                 expectedTime: new Date(),
                 status: 'Unassigned',
-                description: 'Urgent restock of Pharmacy materials required.',
+                description: 'Urgent restock of Endoscopy materials required.',
                 createdTime: new Date(),
                 createdUsername: 'Wilson',
                 assignedUsername: null,
@@ -367,11 +414,11 @@ async function main() {
             },
             {
                 //id: 12,
-                locationName: 'Pharmacy',
+                locationName: 'Endoscopy',
                 priority: 'Medium',
                 expectedTime: new Date(),
                 status: 'Unassigned',
-                description: 'Urgent restock of Pharmacy materials required.',
+                description: 'Urgent restock of Endoscopy materials required.',
                 createdTime: new Date(),
                 createdUsername: 'Wilson',
                 assignedUsername: null,
@@ -462,7 +509,7 @@ async function main() {
         data: [
             {
                 request_id: 11,
-                avequipment: 'Xbox'
+                avequipment: 'Xbox',
             },
         ],
     });
@@ -482,16 +529,14 @@ async function main() {
             {
                 request_id: 13,
                 otherlocation: 'Faulkner',
-                transittype: 'Helicopter'
+                transittype: 'Helicopter',
             },
         ],
     });
 
     await prisma.algorithm.createMany({
-        data: [
-            { name: 'breadthfirst'}
-        ]
-    })
+        data: [{ name: 'breadthfirst' }],
+    });
 }
 
 // main()

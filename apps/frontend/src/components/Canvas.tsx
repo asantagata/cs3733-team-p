@@ -12,15 +12,17 @@ import { API_ROUTES } from 'common/src/constants.ts';
 
 import { BuildingFloorAbbr, buildingFloors } from '../buildings.ts';
 import Notification from "./Notification.tsx";
+import { Step } from '../directions.ts';
 
 interface Props {
     isEditor: boolean;
     destinationNodeID?: number;
     floor: BuildingFloorAbbr;
     children?: React.ReactNode;
-    getPath?: (path: Node[], setPath: (path: string[]) => void, finalNode: Node) => void;
-    setDisplayedPath?: (path: string[]) => void;
+    getPath?: (path: Node[], setPath: (path: Step[]) => void, finalNode: Node, useMeters:boolean) => void;
+    setDisplayedPath?: (path: Step[]) => void;
     totalFinalNode?: Node;
+    useMeters?: boolean;
 }
 
 export interface ZoomState {
@@ -34,7 +36,7 @@ interface PanState {
     y: number;
 }
 
-const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children, getPath, setDisplayedPath, totalFinalNode }) => {
+const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children, getPath, setDisplayedPath, totalFinalNode, useMeters }) => {
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
     const canvasCtxRef = React.useRef<CanvasRenderingContext2D | null>(null);
     const [displayedRoute, setDisplayedRoute] = useState<Node[]>([]);
@@ -132,12 +134,17 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children,
         if (isEditor || !getPath) {
             return;
         }
-        getPath(displayedRoute, setDisplayedPath!, totalFinalNode!);
+        getPath(displayedRoute, setDisplayedPath!, totalFinalNode!, useMeters!);
         const canvas = canvasRef.current;
         if (canvas) {
             drawPathOnCanvas(canvas, displayedRoute, buildingFloors.find((x) => x.abbr == floor)!.svg, zoomState);
         }
     }, [displayedRoute, zoomState]);
+
+    useEffect(() => {
+        if (destinationNodeID != -1)
+        setPath(floor, destinationNodeID!, setDisplayedRoute);
+    }, [useMeters]);
 
     const handleSubmitChanges = async () => {
         console.log(nodes, edges);

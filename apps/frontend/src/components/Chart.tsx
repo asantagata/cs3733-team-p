@@ -88,7 +88,7 @@ export default class Example extends PureComponent {
                     <Pie
                         activeIndex={this.state.activeIndex}
                         activeShape={renderActiveShape as ActiveShape<PieSectorDataItem>}
-                        data={payload}
+                        data={}
                         cx="50%"
                         cy="50%"
                         innerRadius={80}
