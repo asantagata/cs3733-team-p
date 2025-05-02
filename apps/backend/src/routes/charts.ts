@@ -5,13 +5,13 @@ import prismaClient from '../bin/prisma-client';
 
 const router: Router = express.Router();
 const data = [
-    { name: 'Medical Equipment Requests', value: 0 },
-    { name: 'Security Requests', value: 0 },
-    { name: 'Sanitation Requests', value: 0 },
-    { name: 'Language interpreter Requests', value: 0 },
-    { name: 'Audio/Visual Requests', value: 0 },
-    { name: 'Facilities Requests', value: 0 },
-    { name: 'External Patient Transport Requests', value: 0 },
+    { name: 'Medical', value: 0 },
+    { name: 'Security', value: 0 },
+    { name: 'Sanitation', value: 0 },
+    { name: 'Interpreter', value: 0 },
+    { name: 'Audio/Visual', value: 0 },
+    { name: 'Facilities', value: 0 },
+    { name: 'Transport', value: 0 },
 ];
 
 const data2 = [
@@ -66,7 +66,8 @@ router.get('/', async (req: Request, res: Response) => {
             if (sr.status == 'Working') data3[2].value++;
             if (sr.status == 'Done') data3[3].value++;
         });
-        res.json({ data, data2, data3 });
+        console.log({ data1: data, data2: data2, data3: data3 });
+        res.json({ data1: data, data2: data2, data3: data3 });
     } catch (error) {
         console.log(error);
         res.status(500).send(error);
