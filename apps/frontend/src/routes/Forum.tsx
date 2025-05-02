@@ -10,6 +10,7 @@ import Wrath from '../assets/emoji/wrath.png';
 import Pukwudgie from '../assets/emoji/pukwudgie.png';
 import Crying from '../assets/emoji/crying.png';
 import Grin from '../assets/emoji/grin.png';
+import Pyramid from '../assets/emoji/pyramid.gif';
 
 interface Post {
     ID: number
@@ -36,7 +37,8 @@ const Forum: FC = () => {
         {name: 'pleasant', url: Pleasant},
         {name: 'wrath', url: Wrath},
         {name: 'crying', url: Crying},
-        {name: 'grin', url: Grin}
+        {name: 'grin', url: Grin},
+        {name: 'pyramid', url: Pyramid}
     ]
 
     useEffect(() => {
