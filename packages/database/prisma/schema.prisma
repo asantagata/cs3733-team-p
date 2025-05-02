@@ -120,8 +120,12 @@ model Algorithm {
 }
 
 model ForumPost {
-    post_id   Int @id @default(autoincrement())
-    title     String
-    content   String
+    id   Int @id @default(autoincrement())
+    post_id  Int?
+    author    String
+    subjectLine     String
+    body   String
     createdAt DateTime @default(now())
+    Forum     ForumPost? @relation("ForumChain", fields: [post_id], references: [id], onDelete: Cascade)
+    comments  ForumPost[] @relation("ForumChain")
 }

@@ -4,6 +4,7 @@ import Button from '../components/Button.tsx';
 import Input from '../components/Input.tsx';
 import H from '../components/H.tsx';
 import { Plus, Minus, CornerDownRight } from 'lucide-react';
+import axios from 'axios';
 
 import Pleasant from '../assets/emoji/pleasant.png';
 import Wrath from '../assets/emoji/wrath.png';
@@ -11,9 +12,10 @@ import Pukwudgie from '../assets/emoji/pukwudgie.png';
 import Crying from '../assets/emoji/crying.png';
 import Grin from '../assets/emoji/grin.png';
 import Pyramid from '../assets/emoji/pyramid.gif';
+import {API_ROUTES} from "common/src/constants.ts";
 
 interface Post {
-    ID: number
+    id: number
     author: string
     subjectLine: string
     body: string
@@ -41,13 +43,21 @@ const Forum: FC = () => {
         {name: 'pyramid', url: Pyramid}
     ]
 
+    const getPosts = async () => {
+        axios.get(API_ROUTES.FORUM, {
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        }).then((response) => setPosts(response.data));
+    }
+
     useEffect(() => {
 
         const originalPosts: Post[] = [
-            {ID: 1, author: 'Kevin', subjectLine: 'I need medicine!', body: 'Hey all, needing medicine badly.\n\nDoes anyone have any?\n\nThx.', originID: -1, time: '2025-05-02T16:30:39.587Z'},
-            {ID: 2, author: 'Curly Sue', subjectLine: 'I have some', body: 'Hey Kev, what kind do you need?', originID: 1, time: '2025-05-02T16:35:39.587Z'},
-            {ID: 3, author: 'LittleJoe1', subjectLine: 'Engrossed with folly', body: 'Hi, I\'m young so this is typical, but I wanted to note I\'m engrossed with folly (video games etc.)', originID: -1, time: '2025-05-02T16:40:39.587Z'},
-            {ID: 4, author: 'Kevin', subjectLine: 'Advil', body: 'Curly, so glad to see you replied. I need advil.\n\nThx.', originID: 1, time: '2025-05-02T16:42:39.587Z'},
+            {id: 1, author: 'Kevin', subjectLine: 'I need medicine!', body: 'Hey all, needing medicine badly.\n\nDoes anyone have any?\n\nThx.', originID: -1, time: '2025-05-02T16:30:39.587Z'},
+            {id: 2, author: 'Curly Sue', subjectLine: 'I have some', body: 'Hey Kev, what kind do you need?', originID: 1, time: '2025-05-02T16:35:39.587Z'},
+            {id: 3, author: 'LittleJoe1', subjectLine: 'Engrossed with folly', body: 'Hi, I\'m young so this is typical, but I wanted to note I\'m engrossed with folly (video games etc.)', originID: -1, time: '2025-05-02T16:40:39.587Z'},
+            {id: 4, author: 'Kevin', subjectLine: 'Advil', body: 'Curly, so glad to see you replied. I need advil.\n\nThx.', originID: 1, time: '2025-05-02T16:42:39.587Z'},
         ]
 
         setPosts(originalPosts);
@@ -59,7 +69,7 @@ const Forum: FC = () => {
         const [showing, setShowing] = useState(replyToID == -1);
         const [preview, setPreview] = useState(false);
         const [postInProgress, setPostInProgress] = useState<Post>({
-            ID: nPosts,
+            id: nPosts,
             author: '',
             subjectLine: '',
             body: '',
@@ -67,7 +77,7 @@ const Forum: FC = () => {
             time: 'Preview'
         })
 
-        function submitPost() {
+        async function submitPost() {
             const now = new Date();
             now.setHours(now.getHours() - 4); // EST adjustment (we live in massachusetts)
             const nowString = now.toISOString()
@@ -76,10 +86,17 @@ const Forum: FC = () => {
 
             // POST request here
             setPosts([...posts, newPost]);
+            try {
+                const res = await axios.put(API_ROUTES.FORUM, JSON.stringify(newPost))
+                console.log(res);
+            } catch (e) {
+                console.log(e)
+            }
+
 
             setNPosts(nPosts + 1);
             setPostInProgress({
-                ID: nPosts,
+                id: nPosts,
                 author: '',
                 subjectLine: '',
                 body: '',
@@ -91,7 +108,7 @@ const Forum: FC = () => {
             setPreview(false);
         }
 
-        const originalPost = posts.find((x) => x.ID == replyToID);
+        const originalPost = posts.find((x) => x.id == replyToID);
 
         return (showing ? <div className={`${replyToID != -1 && 'odd:bg-gray-50'} rounded-b-2xl`}>
             {replyToID == -1 && <H variant={5} text='New post' className='px-4 pt-4 pb-2' />}
@@ -227,7 +244,7 @@ const Forum: FC = () => {
     }
 
     const PostCollection: FC<PostCollectionProps> = ({first, replies}) => {
-        const [showingReplies, setShowingReplies] = useState(first.ID == mostRecentlyModifiedThreadID);
+        const [showingReplies, setShowingReplies] = useState(first.id == mostRecentlyModifiedThreadID);
         const nReplies = replies.length;
 
         return <div>
@@ -235,7 +252,7 @@ const Forum: FC = () => {
                 <Post content={first} op={true} />
                 {nReplies > 0 && <ToggleBar bool={showingReplies} setBool={setShowingReplies} name='replies' />}
                 {showingReplies && replies.map((r) => <Post content={r} op={false} />)}
-                <NewPostForm replyToID={first.ID} />
+                <NewPostForm replyToID={first.id} />
             </Card>
         </div>
     }
@@ -255,7 +272,7 @@ const Forum: FC = () => {
         </Card>
         {reverse(posts).filter((p) => p.originID == -1)
             .map((p) => <PostCollection first={p}
-                                        replies={posts.filter((r) => r.originID == p.ID)} />)}
+                                        replies={posts.filter((r) => r.originID == p.id)} />)}
         </div>
     </main>)
 
