@@ -1,4 +1,4 @@
-import React, { FC, PureComponent } from 'react';
+import React, {FC, PureComponent, useState} from 'react';
 import { PieChart, Pie, Sector, ResponsiveContainer } from 'recharts';
 // import {getStoredColor} from 'apps/frontend/src/colorUtils.ts'
 import {ActiveShape} from "recharts/types/util/types";
@@ -11,6 +11,8 @@ interface renderProps {
     payload: {name : string, value: number}[];
     percent: number;
 }
+
+const [dataPayload, setDataPayload] = useState<renderProps['payload']>([]);
 
 const renderActiveShape = (
     {
@@ -29,6 +31,7 @@ const renderActiveShape = (
     const ex = mx + (cos >= 0 ? 1 : -1) * 22;
     const ey = my;
     const textAnchor = cos >= 0 ? 'start' : 'end';
+    setDataPayload(payload);
 
     return (
         <g>
@@ -88,7 +91,7 @@ export default class Example extends PureComponent {
                     <Pie
                         activeIndex={this.state.activeIndex}
                         activeShape={renderActiveShape as ActiveShape<PieSectorDataItem>}
-                        data={payload}
+                        data={dataPayload}
                         cx="50%"
                         cy="50%"
                         innerRadius={80}
