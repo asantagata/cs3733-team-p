@@ -31,17 +31,26 @@ function drawPath(myRoute: Node[], ctx: CanvasRenderingContext2D, zoomState: Zoo
         drawingSettings.gradOffset = 0.0;
     }
 
-    function drawNode(n: { xCoord: number; yCoord: number }) {
+    function drawNode(n: { xCoord: number; yCoord: number }, big: boolean) {
+        if (big) {
+            ctx.strokeStyle = drawingSettings.nodeColor;
+            ctx.fillStyle = drawingSettings.nodeColor;
+        }
         ctx.beginPath();
         ctx.arc(
             n.xCoord * zoomState.imageScaling,
             n.yCoord * zoomState.imageScaling,
-            drawingSettings.nodeRadius * zoomState.nodeScaling,
+            big ? drawingSettings.nodeRadius * zoomState.nodeScaling
+                : drawingSettings.edgeWidth * zoomState.nodeScaling / 8,
             0,
             2 * Math.PI
         );
         ctx.fill();
         ctx.stroke();
+        if (big) {
+            ctx.strokeStyle = drawingSettings.edgeColor;
+            ctx.fillStyle = drawingSettings.edgeColor;
+        }
     }
 
     if (myRoute.length > 0) {
@@ -72,12 +81,12 @@ function drawPath(myRoute: Node[], ctx: CanvasRenderingContext2D, zoomState: Zoo
             ctx.stroke();
             ctx.moveTo(x2, y2);
         }
-        ctx.strokeStyle = drawingSettings.nodeColor;
-        ctx.fillStyle = drawingSettings.nodeColor;
+        ctx.strokeStyle = drawingSettings.edgeColor;
+        ctx.fillStyle = drawingSettings.edgeColor;
 
         for (let i = 0; i < myRoute.length; i++) {
             // draw nodes
-            drawNode(myRoute[i]);
+            drawNode(myRoute[i], (i == 0 || i == myRoute.length - 1));
         }
         ctx.strokeStyle = drawingSettings.destinationColor;
         const lastNode = myRoute[myRoute.length - 1];
