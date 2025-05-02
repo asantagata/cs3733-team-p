@@ -11,6 +11,9 @@ import Pukwudgie from '../assets/emoji/pukwudgie.png';
 import Crying from '../assets/emoji/crying.png';
 import Grin from '../assets/emoji/grin.png';
 import Pyramid from '../assets/emoji/pyramid.gif';
+import Clown from '../assets/emoji/clown.png';
+import Singer from '../assets/emoji/singer.gif';
+import Metal from '../assets/emoji/metal.png';
 
 interface Post {
     ID: number
@@ -32,13 +35,18 @@ const Forum: FC = () => {
     const [mostRecentlyModifiedThreadID, setMostRecentlyModifiedThreadID] = useState(-1);
 
     const emojiStyling = 'inline h-[2em] w-[2em] rounded-[25%]';
+    const bigEmojiStyling = 'inline h-[10em] w-[10em] rounded-[25%]';
+
     const emojis = [
         {name: 'pukwudgie', url: Pukwudgie},
         {name: 'pleasant', url: Pleasant},
         {name: 'wrath', url: Wrath},
         {name: 'crying', url: Crying},
         {name: 'grin', url: Grin},
-        {name: 'pyramid', url: Pyramid}
+        {name: 'pyramid', url: Pyramid},
+        {name: 'clown', url: Clown},
+        {name: 'singer', url: Singer},
+        {name: 'metal', url: Metal}
     ]
 
     useEffect(() => {
@@ -183,10 +191,19 @@ const Forum: FC = () => {
                 {line.replace(new RegExp(`:(${emojis.map((x) => x.name).join('|')}):`, 'g'),
                 (match, emojiType: string) => `${split}${emojiType}${split}`).split(split)
                     .map((x,i) => (i%2 == 0) ? <span>{x}</span> :
-                        <img className={emojiStyling} src={emojis.find((y) => y.name == x)!.url}
-                             title={`${emojis.find((y) => y.name == x)!.name} emoji`}
-                             alt={`${emojis.find((y) => y.name == x)!.name} emoji`}/>)}
+                            <Emoji url={emojis.find((y) => y.name == x)!.url}
+                                name={emojis.find((y) => y.name == x)!.name}/>
+                        )}
         </p>)
+    }
+
+    const Emoji: FC<{name: string, url: string}> = ({name, url}) => {
+        const [big, setBig] = useState(false);
+
+        return <img className={big ? bigEmojiStyling : emojiStyling} src={url}
+             title={`${name} emoji`}
+             alt={`${name} emoji`}
+             onClick={() => {setBig(!big)}}/>
     }
 
     const Post: FC<{content: Post, op: boolean, preview?: boolean}> = ({content, op, preview}) => {
