@@ -176,7 +176,7 @@ const Forum: FC = () => {
 
         const originalPost = posts.find((x) => x.id == replyToID);
 
-        return (showing ? <div className={`${replyToID != -1 && 'odd:bg-gray-50 pt-2'} rounded-b-2xl`}>
+        return (showing ? <div className={`${replyToID != -1 && 'odd:bg-background-100 odd:dark:bg-background-800 pt-2'} rounded-b-2xl`}>
             {replyToID == -1 && <H variant={5} text='New post' className='px-4 pt-4 pb-2' />}
             <div className='px-4 pb-4 flex gap-2 flex-col'>
                 <div className='grid gap-2 grid-cols-2 max-w-100%'>
@@ -286,13 +286,13 @@ const Forum: FC = () => {
     }
 
     const Post: FC<{content: Post, op: boolean, preview?: boolean}> = ({content, op, preview}) => {
-        const dateClass = 'text-sm text-gray-500'
+        const dateClass = 'text-sm text-background-400 dark:text-background-500'
 
-        return <div className={`grid grid-cols-[20%_80%] min-h-[5em] gap-2 mb-2 ${!preview && 'p-4'} ${content.isComment && !preview && 'odd:bg-gray-50'}`}>
+        return <div className={`grid grid-cols-[20%_80%] min-h-[5em] gap-2 mb-2 ${!preview && 'p-4'} ${content.isComment && !preview && 'odd:bg-background-100 odd:dark:bg-background-800'}`}>
             <div className='overflow-x-auto'>
                 {content.author.length > 0 ?
                     <H variant={op ? 5 : 6} text={content.author} />
-                    : <H variant={op ? 5 : 6} text='No author' className='text-gray-500' />}
+                    : <H variant={op ? 5 : 6} text='No author' className='text-background-400 dark:text-background-500' />}
                 {preview ?
                     <p className={dateClass}>Preview</p> :
                     <div>
@@ -306,7 +306,7 @@ const Forum: FC = () => {
             <div>
                 {content.subjectLine.length > 0 ?
                     <H variant={op ? 5 : 6} text={content.subjectLine} className='break-all' />
-                    : <H variant={op ? 5 : 6} text='No subject' className='text-gray-500' />}
+                    : <H variant={op ? 5 : 6} text='No subject' className='text-background-400 dark:text-background-500' />}
                 <div className='overflow-x-auto'>
                     {processBody(content.body)}
                 </div>
@@ -315,10 +315,10 @@ const Forum: FC = () => {
     }
 
     const ToggleBar: FC<{bool: boolean, setBool: (b: boolean) => void, name: string}> = ({bool, setBool, name}) => {
-        return <div className='flex gap-2 text-sm bg-accent-50/25 items-center px-2 py-1 hover:bg-accent-50/50 cursor-default select-none'
+        return <div className='text-accent-500 dark:text-accent-300 flex gap-2 text-sm items-center px-2 py-1 cursor-default select-none bg-accent-50 dark:bg-accent-900 hover:bg-accent-100/50 dark:hover:bg-accent-800 transition-colors'
                     onClick={() => setBool(!bool)}>
-            {bool ? <Minus className='stroke-accent-500' /> : <Plus className='stroke-accent-500' />}
-            <p className='text-accent-500'>{bool ? `Hide ${name}` : `Show ${name}`}</p>
+            {bool ? <Minus /> : <Plus />}
+            <p>{bool ? `Hide ${name}` : `Show ${name}`}</p>
         </div>
     }
 
