@@ -15,7 +15,7 @@ import Pyramid from '../assets/emoji/pyramid.gif';
 import {API_ROUTES} from "common/src/constants.ts";
 
 interface Post {
-    id: number
+    id: number;
     post_id?: number
     author: string
     subjectLine: string
@@ -25,6 +25,7 @@ interface Post {
     comments?: Post[]
 }
 
+
 interface PostCollectionProps {
     first: Post
     replies: Post[]
@@ -32,7 +33,6 @@ interface PostCollectionProps {
 
 const Forum: FC = () => {
     const [posts, setPosts] = useState<Post[]>([]);
-    const [nPosts, setNPosts] = useState(-1);
     const [mostRecentlyModifiedThreadID, setMostRecentlyModifiedThreadID] = useState(-1);
 
     const emojiStyling = 'inline h-[2em] w-[2em] rounded-[25%]';
@@ -72,11 +72,10 @@ const Forum: FC = () => {
         const [showing, setShowing] = useState(replyToID == -1);
         const [preview, setPreview] = useState(false);
         const [postInProgress, setPostInProgress] = useState<Post>({
-            id: nPosts,
+            id: -1,
             author: '',
             subjectLine: '',
             body: '',
-            post_id: replyToID,
             createdAt: 'Preview',
             isComment: false,
         })
@@ -95,7 +94,8 @@ const Forum: FC = () => {
                 author: newPost.author,
                 subjectLine: newPost.subjectLine,
                 body: newPost.body,
-                isComment: newPost.isComment,
+                createdAt: nowString,
+                isComment: false,
             });
             try {
                 const res = await axios.post(API_ROUTES.FORUM, data, {
@@ -111,11 +111,55 @@ const Forum: FC = () => {
 
             //setNPosts(nPosts + 1);
             setPostInProgress({
-                id: nPosts,
+                id: -1,
                 author: '',
                 subjectLine: '',
                 body: '',
-                post_id: replyToID,
+                createdAt: 'Preview',
+                isComment: false,
+            })
+            setShowing(replyToID == -1);
+            setMostRecentlyModifiedThreadID(replyToID == -1 ? -1 : replyToID);
+            setPreview(false);
+            getPosts();
+        }
+
+        async function submitComment(id: number) {
+            const now = new Date();
+            now.setHours(now.getHours() - 4); // EST adjustment (we live in massachusetts)
+            const nowString = now.toISOString()
+
+            const newPost: Post = {...postInProgress, createdAt: nowString}
+
+            // POST request here
+            setPosts([...posts, newPost]);
+
+            const data = JSON.stringify({
+                author: newPost.author,
+                subjectLine: newPost.subjectLine,
+                body: newPost.body,
+                isComment: true,
+                post_id: id,
+                createdAt: nowString,
+            });
+            try {
+                const res = await axios.post(API_ROUTES.FORUM, data, {
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                })
+                console.log(res);
+            } catch (e) {
+                console.log(e)
+            }
+
+
+            //setNPosts(nPosts + 1);
+            setPostInProgress({
+                id: -1,
+                author: '',
+                subjectLine: '',
+                body: '',
                 createdAt: 'Preview',
                 isComment: false,
             })
@@ -193,7 +237,7 @@ const Forum: FC = () => {
                     text='Reply'
                     icon={<CornerDownRight />}
                     onClick={() => {
-                        submitPost();
+                        submitComment(replyToID);
                     }}
                 />
             </div>}
@@ -287,7 +331,6 @@ const Forum: FC = () => {
         <Card>
             <NewPostForm replyToID={-1} />
         </Card>
-            <p>{JSON.stringify(posts)}</p>
         {reverse(posts).filter((p) => !p.isComment)
             .map((p) => <PostCollection first={p}
                                         replies={posts.filter((r) => r.post_id == p.id)} />)}
