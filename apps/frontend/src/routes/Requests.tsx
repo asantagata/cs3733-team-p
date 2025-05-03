@@ -351,6 +351,25 @@ const Requests: FC = () => {
         displayTypeOptions[0]
     );
 
+    const [type,setType] = useState<string>('all');
+
+    const sendTypeToBackend=async ()=>{
+        try{
+            const response = await fetch(API_ROUTES.CHARTS,{
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ selectedType: type }),
+            });
+
+            const data = await response.json();
+            console.log(data);
+        }catch(error){
+            console.error('Error when sending data from backend:', error);
+        }
+    };
+
     useEffect(() => {
         getServiceRequests(API_ROUTES.MEDICALEQUIPMENTREQUEST, setEquipmentRequests);
         getServiceRequests(API_ROUTES.SANITATIONREQUEST, setSanitationRequests);
@@ -360,6 +379,8 @@ const Requests: FC = () => {
         getServiceRequests(API_ROUTES.FACILITIESREQUEST, setFacilitiesRequests);
         getServiceRequests(API_ROUTES.TRANSPORTREQUEST, setTransportRequests);
         getChartData();
+
+
 
     }, []);
 
@@ -678,6 +699,8 @@ const Requests: FC = () => {
                     className="grow"
                     selected={displayedTypeOption}
                     setSelected={(option) => {
+                        setType(option.value);
+                        sendTypeToBackend();
                         setDisplayedTypeOption(option);
                     }}
                     options={displayTypeOptions}
