@@ -38,8 +38,8 @@ const Forum: FC = () => {
     const [nPosts, setNPosts] = useState(-1);
     const [mostRecentlyModifiedThreadID, setMostRecentlyModifiedThreadID] = useState(-1);
 
-    const emojiStyling = 'inline h-[3em] w-[3em] rounded-[25%]';
-    const bigEmojiStyling = 'inline h-[10em] w-[10em] rounded-[25%]';
+    const emojiStyling = 'transition-all inline h-[3em] w-[3em] rounded-[25%]';
+    const bigEmojiStyling = 'transition-all inline h-[10em] w-[10em] rounded-[25%]';
 
     const emojis = [
         {name: 'pukwudgie', url: Pukwudgie},
@@ -139,9 +139,13 @@ const Forum: FC = () => {
                              className={`${emojiStyling} cursor-pointer`}
                              title={`${x.name} emoji`}
                              alt={`${x.name} emoji`}
-                            onClick={() => {
+                            onClick={(e) => {
                                 setPostInProgress({...postInProgress, body: `${postInProgress.body}:${x.name}:`});
                                 setPreview(true);
+                                const target = e.target
+                                if (target instanceof HTMLElement && target.parentElement && target.parentElement.previousSibling instanceof HTMLElement) {
+                                    target.parentElement.previousSibling.focus();
+                                }
                             }} />)}
                 </div>
             </div>
