@@ -6,6 +6,7 @@ import { TravelMode } from '../google-maps';
 import { LocateFixed, Circle, EllipsisVertical, MapPin, SendHorizonal } from 'lucide-react';
 import { BuildingAbbr } from '../buildings.ts';
 import HelpButton from './HelpButton.tsx';
+import Card from './Card.tsx';
 
 interface Props {
     userAddress: string;
@@ -32,7 +33,7 @@ const GoogleMapUI: FC<Props> = ({
     setTravelMode,
     travelModeOptions,
 }) => (
-    <div className="p-2 gap-2 flex flex-col bg-white shadow-sm rounded-2xl">
+    <Card className="p-2 gap-2 flex flex-col">
         <div className="flex gap-2">
             <div className="flex flex-col items-center justify-evenly mt-1.5">
                 <Circle width={14} height={14} strokeWidth={3} />
@@ -72,7 +73,7 @@ const GoogleMapUI: FC<Props> = ({
             </div>
         </div>
         <Select selected={travelMode} setSelected={setTravelMode} options={travelModeOptions} />
-    </div>
+    </Card>
 );
 
 export default GoogleMapUI;

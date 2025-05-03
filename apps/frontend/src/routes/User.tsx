@@ -9,20 +9,13 @@ import { useState } from 'react';
 import axios from 'axios';
 import { API_ROUTES } from 'common/src/constants.ts';
 import { CircleUser, ChevronRight, RotateCcw } from 'lucide-react';
-import {
-    getStoredColor,
-    storeColor,
-    generatePalette,
-    applyPalette,
-    storePalette,
-    resetToDefaultTheme,
-} from '../colorUtils';
+import { getBaseColor, updateTheme, resetTheme } from '../colorUtils';
 import { useAuth0 } from '@auth0/auth0-react';
 
 const User: FC = () => {
     const { user, logout } = useAuth0();
     const handleLogout = () => {
-        logout({logoutParams: {returnTo: window.location.origin}});
+        logout({ logoutParams: { returnTo: window.location.origin } });
     };
 
     const displayTypeOptions: SelectOption<string>[] = [
@@ -47,27 +40,22 @@ const User: FC = () => {
         }
     };
 
-    const [currentColor, setCurrentColor] = useState(getStoredColor() || '');
+    const [currentColor, setCurrentColor] = useState(getBaseColor() || '');
 
     const handleColorChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const newColor = e.target.value;
         setCurrentColor(newColor);
-
-        const newPalette = generatePalette(newColor);
-        applyPalette(newPalette);
-
-        storeColor(newColor);
-        storePalette(newPalette);
+        updateTheme(newColor);
     };
 
     const handleResetTheme = () => {
-        resetToDefaultTheme();
-        const color = getStoredColor();
+        resetTheme();
+        const color = getBaseColor();
         if (color) setCurrentColor(color);
     };
 
     useEffect(() => {
-        const color = getStoredColor();
+        const color = getBaseColor();
         if (color) setCurrentColor(color);
     }, []);
 
@@ -81,13 +69,13 @@ const User: FC = () => {
                 <H className="ml-4" variant={5} text="Admin" />
                 <div className="flex flex-col gap-1">
                     <Link to="/csv">
-                        <Card className="flex justify-between p-4 gap-2 hover:bg-gray-100 transition-colors duration-300 rounded-b-md">
+                        <Card className="flex justify-between p-4 gap-2 hover:bg-background-100 dark:hover:bg-background-800 transition-colors duration-300 rounded-b-md">
                             <span>View and Edit CSV</span>
                             <ChevronRight />
                         </Card>
                     </Link>
                     <Link to="/editor">
-                        <Card className="flex justify-between p-4 gap-2 hover:bg-gray-100 transition-colors duration-300 rounded-md">
+                        <Card className="flex justify-between p-4 gap-2 hover:bg-background-100 dark:hover:bg-background-800 transition-colors duration-300 rounded-md">
                             <span>View and Edit Nodes</span>
                             <ChevronRight />
                         </Card>
