@@ -109,7 +109,7 @@ const Forum: FC = () => {
 
         const originalPost = posts.find((x) => x.ID == replyToID);
 
-        return (showing ? <div className={`${replyToID != -1 && 'odd:bg-gray-50'} rounded-b-2xl`}>
+        return (showing ? <div className={`${replyToID != -1 && 'odd:bg-gray-50 pt-2'} rounded-b-2xl`}>
             {replyToID == -1 && <H variant={5} text='New post' className='px-4 pt-4 pb-2' />}
             <div className='px-4 pb-4 flex gap-2 flex-col'>
             <div className='grid gap-2 grid-cols-2 max-w-100%'>
@@ -258,7 +258,7 @@ const Forum: FC = () => {
         return <div>
             <Card>
                 <Post content={first} op={true} />
-                {nReplies > 0 && <ToggleBar bool={showingReplies} setBool={setShowingReplies} name='replies' />}
+                {nReplies > 0 && <ToggleBar bool={showingReplies} setBool={setShowingReplies} name={`${replies.length} ${replies.length == 1 ? 'reply' : 'replies'}`} />}
                 {showingReplies && replies.map((r) => <Post content={r} op={false} />)}
                 <NewPostForm replyToID={first.ID} />
             </Card>
