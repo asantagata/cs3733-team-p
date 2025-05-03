@@ -28,13 +28,22 @@ const data3 = [
     { name: 'Done', value: 0 },
 ];
 
-router.get('/', async (req: Request, res: Response) => {
-    const { selectedType } = req.body;
+router.get('/:type', async (req: Request, res: Response) => {
+    try {
+        res.json({ data1: data, data2: data2, data3: data3 });
+    } catch (error) {
+        console.log(error);
+        res.status(500).send(error);
+    }
+});
+
+router.post('/', async (req, res) => {
+    const selectedType = req.body.data;
 
     console.log('Selected type is:', selectedType);
 
     try {
-        if (selectedType == 'all') {
+        if (selectedType === 'all') {
             const serviceRequest = await prismaClient.serviceRequest.findMany({
                 include: {
                     EquipmentRequest: true,
@@ -77,35 +86,37 @@ router.get('/', async (req: Request, res: Response) => {
             let includeOption = {};
             if (selectedType == 'equipment') {
                 includeOption = {
-                    EquipmentRequest: true,
+                    EquipmentRequest: null,
                 };
             } else if (selectedType == 'security') {
                 includeOption = {
-                    SecurityRequest: true,
+                    SecurityRequest: null,
                 };
             } else if (selectedType == 'sanitation') {
                 includeOption = {
-                    SanitationRequest: true,
+                    SanitationRequest: null,
                 };
             } else if (selectedType == 'interpreter') {
                 includeOption = {
-                    InterpreterRequest: true,
+                    InterpreterRequest: null,
                 };
             } else if (selectedType == 'audiovisual') {
                 includeOption = {
-                    AudioVisualRequest: true,
+                    AudioVisualRequest: null,
                 };
             } else if (selectedType === 'facilities') {
                 includeOption = {
-                    FacilitiesRequest: true,
+                    FacilitiesRequest: null,
                 };
             } else if (selectedType == 'transport') {
                 includeOption = {
-                    TransportRequest: true,
+                    TransportRequest: null,
                 };
             }
             const serviceRequest = await PrismaClient.serviceRequest.findMany({
-                include: includeOption,
+                where: {
+                    NOT: includeOption,
+                },
             });
 
             data2.forEach((item) => (item.value = 0));
@@ -123,7 +134,7 @@ router.get('/', async (req: Request, res: Response) => {
                 if (sr.status == 'Working') data3[2].value++;
                 if (sr.status == 'Done') data3[3].value++;
             });
-            console.log({ data1: data, data2: data2, data3: data3 });
+            //console.log('POST: ', { data1: data, data2: data2, data3: data3 });
             res.json({ data1: data, data2: data2, data3: data3 });
         }
     } catch (error) {
