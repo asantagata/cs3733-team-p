@@ -17,6 +17,7 @@ import Assigned from './routes/Assigned.tsx';
 import RequestData from './routes/RequestData.tsx';
 import DirectoryCSV from './routes/DirectoryCSV.tsx';
 import Editor from './routes/Editor.tsx';
+import TowerDefense from './routes/TowerDefense.tsx';
 import { initializeTheme } from './colorUtils.ts';
 import ProtectedPage from './components/ProtectedPage.tsx';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
@@ -125,6 +126,11 @@ function App() {
                     errorElement: <NotFound />,
                     element: <Editor />,
                 },
+                {
+                    path: '/game',
+                    errorElement: <NotFound />,
+                    element: <TowerDefense />,
+                }
             ],
         },
     ]);
