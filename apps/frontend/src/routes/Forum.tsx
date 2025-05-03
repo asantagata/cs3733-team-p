@@ -11,6 +11,13 @@ import Pukwudgie from '../assets/emoji/pukwudgie.png';
 import Crying from '../assets/emoji/crying.png';
 import Grin from '../assets/emoji/grin.png';
 import Pyramid from '../assets/emoji/pyramid.gif';
+import Clown from '../assets/emoji/clown.png';
+import Singer from '../assets/emoji/singer.gif';
+import Metal from '../assets/emoji/metal.png';
+import Angel from '../assets/emoji/angel.png';
+import Imp from '../assets/emoji/imp.png';
+import Robowong from '../assets/emoji/robowong.png';
+import Omniman from '../assets/emoji/omniman.png';
 
 interface Post {
     ID: number
@@ -31,14 +38,23 @@ const Forum: FC = () => {
     const [nPosts, setNPosts] = useState(-1);
     const [mostRecentlyModifiedThreadID, setMostRecentlyModifiedThreadID] = useState(-1);
 
-    const emojiStyling = 'inline h-[2em] w-[2em] rounded-[25%]';
+    const emojiStyling = 'transition-all inline h-[3em] w-[3em] rounded-[25%]';
+    const bigEmojiStyling = 'transition-all inline h-[10em] w-[10em] rounded-[25%]';
+
     const emojis = [
         {name: 'pukwudgie', url: Pukwudgie},
         {name: 'pleasant', url: Pleasant},
         {name: 'wrath', url: Wrath},
         {name: 'crying', url: Crying},
         {name: 'grin', url: Grin},
-        {name: 'pyramid', url: Pyramid}
+        {name: 'pyramid', url: Pyramid},
+        {name: 'clown', url: Clown},
+        {name: 'singer', url: Singer},
+        {name: 'metal', url: Metal},
+        {name: 'angel', url: Angel},
+        {name: 'imp', url: Imp},
+        {name: 'robowong', url: Robowong},
+        {name: 'omniman', url: Omniman}
     ]
 
     useEffect(() => {
@@ -93,7 +109,7 @@ const Forum: FC = () => {
 
         const originalPost = posts.find((x) => x.ID == replyToID);
 
-        return (showing ? <div className={`${replyToID != -1 && 'odd:bg-gray-50'} rounded-b-2xl`}>
+        return (showing ? <div className={`${replyToID != -1 && 'odd:bg-gray-50 pt-2'} rounded-b-2xl`}>
             {replyToID == -1 && <H variant={5} text='New post' className='px-4 pt-4 pb-2' />}
             <div className='px-4 pb-4 flex gap-2 flex-col'>
             <div className='grid gap-2 grid-cols-2 max-w-100%'>
@@ -117,15 +133,19 @@ const Forum: FC = () => {
                    placeholder={replyToID == -1 ? "What's happening?" : originalPost ? `Reply to ${originalPost.author}...` : 'Reply...'}
                    onChange={(e) =>
                        setPostInProgress({...postInProgress, body: e.target.value})} />
-                <div className='flex gap-1 items-center '>
+                <div className='flex gap-1 items-center overflow-x-auto'>
                     {emojis.map((x) =>
                         <img src={x.url}
                              className={`${emojiStyling} cursor-pointer`}
                              title={`${x.name} emoji`}
                              alt={`${x.name} emoji`}
-                            onClick={() => {
+                            onClick={(e) => {
                                 setPostInProgress({...postInProgress, body: `${postInProgress.body}:${x.name}:`});
                                 setPreview(true);
+                                const target = e.target
+                                if (target instanceof HTMLElement && target.parentElement && target.parentElement.previousSibling instanceof HTMLElement) {
+                                    target.parentElement.previousSibling.focus();
+                                }
                             }} />)}
                 </div>
             </div>
@@ -183,17 +203,26 @@ const Forum: FC = () => {
                 {line.replace(new RegExp(`:(${emojis.map((x) => x.name).join('|')}):`, 'g'),
                 (match, emojiType: string) => `${split}${emojiType}${split}`).split(split)
                     .map((x,i) => (i%2 == 0) ? <span>{x}</span> :
-                        <img className={emojiStyling} src={emojis.find((y) => y.name == x)!.url}
-                             title={`${emojis.find((y) => y.name == x)!.name} emoji`}
-                             alt={`${emojis.find((y) => y.name == x)!.name} emoji`}/>)}
+                            <Emoji url={emojis.find((y) => y.name == x)!.url}
+                                name={emojis.find((y) => y.name == x)!.name}/>
+                        )}
         </p>)
+    }
+
+    const Emoji: FC<{name: string, url: string}> = ({name, url}) => {
+        const [big, setBig] = useState(false);
+
+        return <img className={big ? bigEmojiStyling : emojiStyling} src={url}
+             title={`${name} emoji`}
+             alt={`${name} emoji`}
+             onClick={() => {setBig(!big)}}/>
     }
 
     const Post: FC<{content: Post, op: boolean, preview?: boolean}> = ({content, op, preview}) => {
         const dateClass = 'text-sm text-gray-500'
 
-        return <div className={`grid grid-cols-[20%_80%] min-h-[5em] mb-2 ${!preview && 'p-4'} ${content.originID != -1 && !preview && 'odd:bg-gray-50'}`}>
-            <div>
+        return <div className={`grid grid-cols-[20%_80%] min-h-[5em] gap-2 mb-2 ${!preview && 'p-4'} ${content.originID != -1 && !preview && 'odd:bg-gray-50'}`}>
+            <div className='overflow-x-auto'>
                 {content.author.length > 0 ?
                     <H variant={op ? 5 : 6} text={content.author} />
                     : <H variant={op ? 5 : 6} text='No author' className='text-gray-500' />}
@@ -211,7 +240,7 @@ const Forum: FC = () => {
                 {content.subjectLine.length > 0 ?
                     <H variant={op ? 5 : 6} text={content.subjectLine} className='break-all' />
                     : <H variant={op ? 5 : 6} text='No subject' className='text-gray-500' />}
-                <div>
+                <div className='overflow-x-auto'>
                     {processBody(content.body)}
                 </div>
             </div>
@@ -233,7 +262,7 @@ const Forum: FC = () => {
         return <div>
             <Card>
                 <Post content={first} op={true} />
-                {nReplies > 0 && <ToggleBar bool={showingReplies} setBool={setShowingReplies} name='replies' />}
+                {nReplies > 0 && <ToggleBar bool={showingReplies} setBool={setShowingReplies} name={`${replies.length} ${replies.length == 1 ? 'reply' : 'replies'}`} />}
                 {showingReplies && replies.map((r) => <Post content={r} op={false} />)}
                 <NewPostForm replyToID={first.ID} />
             </Card>

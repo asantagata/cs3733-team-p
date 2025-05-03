@@ -233,24 +233,26 @@ const Map: FC = () => {
         }
     }
 
-    const {
-        transcript,
-        listening,
-        resetTranscript,
-        interimTranscript,
-        finalTranscript,
-        browserSupportsSpeechRecognition
-    } = useSpeechRecognition();
+    const { transcript, resetTranscript, interimTranscript, browserSupportsSpeechRecognition } =
+        useSpeechRecognition();
 
     const [isStart, setIsStart] = useState(false);
+    const [thisPage, setThisPage] = useState(location.href);
+    let currentPage = location.href;
 
-    if (browserSupportsSpeechRecognition) {
-        SpeechRecognition.startListening({ continuous: true });
-    }
+    setInterval(function() {
+        if (browserSupportsSpeechRecognition && (thisPage === currentPage)) {
+            SpeechRecognition.startListening({ continuous: true });
+        }
+
+        if (currentPage != location.href) {
+            currentPage = location.href;
+            SpeechRecognition.stopListening();
+        }
+    }, 500)
 
     useEffect(() => {
-        if (!isStart && (transcript.includes("wilson")) || (transcript.includes("listen"))) {
-            console.log("STARTED");
+        if (!isStart && (transcript.includes("listen"))) {
             resetTranscript();
             setIsStart(true);
         }
@@ -263,7 +265,6 @@ const Map: FC = () => {
     }, [transcript]);
 
     function submitCommand() {
-        console.log("STOPPED");
         setIsStart(false);
         handleCommandInput();
         setCommand('');
@@ -322,7 +323,7 @@ const Map: FC = () => {
                     className="rounded-r-none"
                     variant="regular"
                     icon={<Mic className={isStart ? 'stroke-red-500' : ''} />}
-                    onClick={() => setIsStart(!isStart)}
+                    onClick={() => browserSupportsSpeechRecognition ? setIsStart(!isStart) : setIsStart(false)}
                 />
                 <Input
                     value={command}
