@@ -493,17 +493,20 @@ const Requests: FC = () => {
                         />
                         {showingChart && (
                         <Card className=" justify-center flex p-4 gap-2 items-center flex-row">
-
-                            {/*<div className="flex flex-col">*/}
+                            <div className="flex flex-col text-center p-2">
                                 <label>Service Request Types</label>
                                 <BarChartComponent data={chartData!.data1}/>
-                            <label>Service Request Priorities</label>
-                            <PieChartComponent data={chartData!.data2}/>
-                            <label> Service Request Status </label>
-                            <PieChartComponent data={chartData!.data3}/>
-
-
-                            {/*</div>*/}
+                            </div>
+                            <div className='flex flex-col'>
+                                <div className="flex flex-col text-center p-2">
+                                    <label>Service Request Priorities</label>
+                                    <PieChartComponent data={chartData!.data2}/>
+                                </div>
+                                <div className="flex flex-col text-center p-2">
+                                    <label> Service Request Status </label>
+                                    <PieChartComponent data={chartData!.data3}/>
+                                </div>
+                            </div>
                         </Card>
                     )}
                     </div>
@@ -528,12 +531,18 @@ const Requests: FC = () => {
                             key={(reloadTable ? 0 : 1) + equipmentRequests.length}
                             alignments={[false, true, false, false, false, true, false]}
                         />
+                        {showingChart && (
                         <Card className=" justify-center flex p-4 gap-2 items-center flex-row">
-                            <label>Service Request Priorities</label>
-                            <PieChartComponent data={chartData!.data2}/>
-                            <label> Service Request Status </label>
-                            <PieChartComponent data={chartData!.data3}/>
+                            <div className="flex flex-col text-center p-2">
+                                <label>Service Request Priorities</label>
+                                <PieChartComponent data={chartData!.data2}/>
+                            </div>
+                            <div className="flex flex-col text-center p-2">
+                                <label> Service Request Status </label>
+                                <PieChartComponent data={chartData!.data3}/>
+                            </div>
                         </Card>
+                        )}
                     </div>
                 );
             case 'security':
@@ -552,12 +561,18 @@ const Requests: FC = () => {
                             key={(reloadTable ? 0 : 1) + securityRequests.length}
                             alignments={[false, true, false, false, false, true, false]}
                         />
-                        <Card className=" justify-center flex p-4 gap-2 items-center flex-row">
-                            <label>Service Request Priorities</label>
-                            <PieChartComponent data={chartData!.data2}/>
-                            <label> Service Request Status </label>
-                            <PieChartComponent data={chartData!.data3}/>
-                        </Card>
+                        {showingChart && (
+                            <Card className=" justify-center flex p-4 gap-2 items-center flex-row">
+                                <div className="flex flex-col text-center p-2">
+                                    <label>Service Request Priorities</label>
+                                    <PieChartComponent data={chartData!.data2}/>
+                                </div>
+                                <div className="flex flex-col text-center p-2">
+                                    <label> Service Request Status </label>
+                                    <PieChartComponent data={chartData!.data3}/>
+                                </div>
+                            </Card>
+                        )}
                     </div>
                 );
             case 'sanitation':
@@ -576,12 +591,18 @@ const Requests: FC = () => {
                         key={(reloadTable ? 0 : 1) + sanitationRequests.length}
                         alignments={[false, true, false, false, false, true, false]}
                     />
+                    {showingChart && (
                     <Card className=" justify-center flex p-4 gap-2 items-center flex-row">
-                        <label>Service Request Priorities</label>
-                        <PieChartComponent data={chartData!.data2}/>
-                        <label> Service Request Status </label>
-                        <PieChartComponent data={chartData!.data3}/>
+                        <div className="flex flex-col text-center p-2">
+                            <label>Service Request Priorities</label>
+                            <PieChartComponent data={chartData!.data2}/>
+                        </div>
+                        <div className="flex flex-col text-center p-2">
+                            <label> Service Request Status </label>
+                            <PieChartComponent data={chartData!.data3}/>
+                        </div>
                     </Card>
+                    )}
                 </div>
                 );
             case 'interpreter':
@@ -599,12 +620,18 @@ const Requests: FC = () => {
                         key={(reloadTable ? 0 : 1) + interpreterRequests.length}
                         alignments={[false, true, false, false, false, true, false]}
                     />
-                    <Card className=" justify-center flex p-4 gap-2 items-center flex-row">
-                        <label>Service Request Priorities</label>
-                        <PieChartComponent data={chartData!.data2}/>
-                        <label> Service Request Status </label>
-                        <PieChartComponent data={chartData!.data3}/>
-                    </Card>
+                    {showingChart && (
+                        <Card className=" justify-center flex p-4 gap-2 items-center flex-row">
+                            <div className="flex flex-col text-center p-2">
+                                <label>Service Request Priorities</label>
+                                <PieChartComponent data={chartData!.data2}/>
+                            </div>
+                            <div className="flex flex-col text-center p-2">
+                                <label> Service Request Status </label>
+                                <PieChartComponent data={chartData!.data3}/>
+                            </div>
+                        </Card>
+                    )}
                 </div>
                 );
             case 'audiovisual':
@@ -622,12 +649,18 @@ const Requests: FC = () => {
                         key={(reloadTable ? 0 : 1) + audioVisualRequests.length}
                         alignments={[false, true, false, false, false, true, false]}
                     />
-                    <Card className=" justify-center flex p-4 gap-2 items-center flex-row">
-                        <label>Service Request Priorities</label>
-                        <PieChartComponent data={chartData!.data2}/>
-                        <label> Service Request Status </label>
-                        <PieChartComponent data={chartData!.data3}/>
-                    </Card>
+                    {showingChart && (
+                        <Card className=" justify-center flex p-4 gap-2 items-center flex-row">
+                            <div className="flex flex-col text-center p-2">
+                                <label>Service Request Priorities</label>
+                                <PieChartComponent data={chartData!.data2}/>
+                            </div>
+                            <div className="flex flex-col text-center p-2">
+                                <label> Service Request Status </label>
+                                <PieChartComponent data={chartData!.data3}/>
+                            </div>
+                        </Card>
+                    )}
                 </div>
                 );
             case 'facilities':
@@ -646,12 +679,18 @@ const Requests: FC = () => {
                         key={(reloadTable ? 0 : 1) + facilitiesRequests.length}
                         alignments={[false, true, false, false, false, true, false]}
                     />
-                    <Card className=" justify-center flex p-4 gap-2 items-center flex-row">
-                        <label>Service Request Priorities</label>
-                        <PieChartComponent data={chartData!.data2}/>
-                        <label> Service Request Status </label>
-                        <PieChartComponent data={chartData!.data3}/>
-                    </Card>
+                    {showingChart && (
+                        <Card className=" justify-center flex p-4 gap-2 items-center flex-row">
+                            <div className="flex flex-col text-center p-2">
+                                <label>Service Request Priorities</label>
+                                <PieChartComponent data={chartData!.data2}/>
+                            </div>
+                            <div className="flex flex-col text-center p-2">
+                                <label> Service Request Status </label>
+                                <PieChartComponent data={chartData!.data3}/>
+                            </div>
+                        </Card>
+                    )}
                 </div>
                 );
             case 'transport':
@@ -670,13 +709,18 @@ const Requests: FC = () => {
                         key={(reloadTable ? 0 : 1) + transportRequests.length}
                         alignments={[false, true, false, false, false, true, false]}
                     />
-                    <Card className=" justify-center flex p-4 gap-2 items-center flex-row">
-
-                        <label>Service Request Priorities</label>
-                        <PieChartComponent data={chartData!.data2}/>
-                        <label> Service Request Status </label>
-                        <PieChartComponent data={chartData!.data3}/>
-                    </Card>
+                    {showingChart && (
+                        <Card className=" justify-center flex p-4 gap-2 items-center flex-row">
+                            <div className="flex flex-col text-center p-2">
+                                <label>Service Request Priorities</label>
+                                <PieChartComponent data={chartData!.data2}/>
+                            </div>
+                            <div className="flex flex-col text-center p-2">
+                                <label> Service Request Status </label>
+                                <PieChartComponent data={chartData!.data3}/>
+                            </div>
+                        </Card>
+                    )}
                 </div>
                 );
             default:
