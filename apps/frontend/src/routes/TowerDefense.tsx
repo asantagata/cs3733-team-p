@@ -1,6 +1,10 @@
 import { FC, useState, useRef, useEffect } from 'react';
 import TD from '../assets/game/TD.png';
+import Doc from '../assets/game/Doc.png';
+import Virus from '../assets/game/virus.png';
 import { waypoints, placement } from '../TD.ts';
+import Button from '../components/Button.tsx';
+import { Heart } from 'lucide-react';
 
 const TowerDefense: FC = () => {
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -8,13 +12,17 @@ const TowerDefense: FC = () => {
     const points = waypoints.map((point) => {return {x: point.x - 15, y: point.y - 15};});
 
     const [gameOver, setGameOver] = useState<boolean>(false);
+    const [gameStart, setGameStart] = useState<boolean>(false);
     const [wave, setWave] = useState<number>(1);
+    const [lives, setLives] = useState<number>(10);
+    const [doctorAmt, setDoctorAmt] = useState<number>(5);
+    const [doctors, setDoctors] = useState<Doctor[]>([]);
 
     const w: number = 900;
     const h: number = 800;
     const finalIndex = 17;
     const tileSize = 20;
-    let lives = 10;
+    const wavesDone: number[] = [];
 
     const placement2D: number[][] = [];
 
@@ -39,17 +47,15 @@ const TowerDefense: FC = () => {
 
         draw() {
             const ctx = contextRef.current;
-            ctx!.fillStyle = this.color;
-            ctx!.fillRect(this.position.x, this.position.y, this.width, this.height);
+
+                ctx!.strokeStyle = 'black';
+                ctx!.strokeRect(this.position.x, this.position.y, this.width, this.height);
+                ctx!.fillStyle = this.color;
+                ctx!.fillRect(this.position.x, this.position.y, this.width, this.height);
         }
 
         update(mouse: {x: number, y: number}) {
-            if (mouse.x > this.position.x && mouse.x < this.position.x + this.width && mouse.y > this.position.y && mouse.y < this.position.y + this.height) {
-                this.color = 'rgba(100, 100, 100, 0.2)';
-            }
-            else {
-                this.color = 'rgba(0,0,0,0.2)';
-            }
+            this.color = 'rgba(0, 0, 0, 0.2)';
             this.draw();
         }
     }
@@ -69,7 +75,6 @@ const TowerDefense: FC = () => {
     image.src = TD;
 
     useEffect(() => {
-
         if (canvasRef.current) {
             contextRef.current = canvasRef.current.getContext('2d');
             canvasRef.current.width = w;
@@ -83,15 +88,24 @@ const TowerDefense: FC = () => {
         }
     }, []);
 
+    const docsRef = useRef<Doctor[]>([]);
+
+    useEffect(() => {
+        docsRef.current = doctors;
+    }, [doctors]);
+
     useEffect(() => {
         const canvas = canvasRef.current;
         if (!canvas) return;
 
         const handleClick = (event: MouseEvent) => {
-            if (activeTile && !activeTile.occupied) {
-                buildings.push(new Building({
+            if (activeTile && !activeTile.occupied && doctorAmt > 0) {
+                const newDoc = new Doctor({
                     position: {x: activeTile.position.x, y: activeTile.position.y},
-                }))
+                });
+                setDoctors(prev => [...prev, newDoc])
+                docsRef.current.push(newDoc);
+                setDoctorAmt(prev => prev - 1);
                 activeTile.occupied = true;
             }
 
@@ -119,13 +133,14 @@ const TowerDefense: FC = () => {
             canvas.removeEventListener('click', handleClick);
             canvas.removeEventListener('mousemove', handleMouseMove);
         };
-    }, []);
+    }, [doctorAmt]);
 
     class Enemy {
         position: { x: number; y: number };
         radius: number;
         waypointIndex: number;
         health: number;
+        image: HTMLImageElement;
 
 
         constructor({position = {x: 0, y: 0}}) {
@@ -133,16 +148,14 @@ const TowerDefense: FC = () => {
             this.radius = 15;
             this.waypointIndex = 1;
             this.health = 3;
+            this.image = new Image();
+            this.image.src = Virus;
         }
 
         draw() {
             const ctx = contextRef.current;
             if (ctx) {
-                ctx.fillStyle = 'red';
-                ctx.beginPath();
-                ctx.arc(this.position.x + 15, this.position.y + 15, this.radius, 0, 2 * Math.PI);
-                ctx.fill();
-                ctx.closePath();
+                ctx.drawImage(this.image, this.position.x, this.position.y);
 
                 ctx.fillStyle = 'red';
                 ctx.fillRect(this.position.x, this.position.y - 20, this.radius * 2, 10);
@@ -172,7 +185,7 @@ const TowerDefense: FC = () => {
         }
     }
 
-    class Building {
+    class Doctor {
         position: { x: number; y: number };
         size: number;
         center: { x: number; y: number };
@@ -180,6 +193,7 @@ const TowerDefense: FC = () => {
         radius: number;
         target: Enemy | null;
         frames: number;
+        image: HTMLImageElement;
 
         constructor({position = {x: 0, y: 0}}) {
             this.position = position;
@@ -189,18 +203,19 @@ const TowerDefense: FC = () => {
             this.radius = 200;
             this.target = null;
             this.frames = 0;
+            this.image = new Image();
+            this.image.src = Doc;
         }
 
         draw() {
             const ctx = contextRef.current;
-            ctx!.fillStyle = 'blue';
-            ctx!.fillRect(this.position.x, this.position.y, this.size, this.size);
-
             ctx!.beginPath();
             ctx!.arc(this.center.x, this.center.y, this.radius, 0, Math.PI * 2)
             ctx!.fillStyle = 'rgba(0, 0, 0, 0.2)'
             ctx!.fill();
             ctx!.closePath();
+
+            ctx!.drawImage(this.image, this.position.x, this.position.y);
         }
 
         update() {
@@ -254,23 +269,27 @@ const TowerDefense: FC = () => {
 
     const enemies: Enemy[] = [];
     function startWave(wave: number) {
-        function fib(n: number): number {
-            if (n <= 1) {
-                return n;
+        if (wavesDone.indexOf(wave) === -1)
+        {
+            function fib(n: number): number {
+                if (n <= 1) {
+                    return n;
+                }
+                return fib(n-1) + fib(n-2);
             }
-            return fib(n-1) + fib(n-2);
-        }
-        for (let i = 0; i < fib(wave); i++) {
-            const offset = i * 80;
-            enemies.push(new Enemy({position: {x: points[1].x + offset, y: points[1].y}}));
+            for (let i = 0; i < fib(wave); i++) {
+                const offset = i * 80;
+                enemies.push(new Enemy({position: {x: points[1].x + offset, y: points[1].y}}));
+            }
         }
     }
 
     useEffect(() => {
         startWave(wave);
+        wavesDone.push(wave);
     }, []);
 
-    const buildings: Building[] = [];
+
 
     function animate() {
         const animationID = requestAnimationFrame(animate);
@@ -279,22 +298,25 @@ const TowerDefense: FC = () => {
             ctx.drawImage(image, 0, 0, w, h);
             for (let i = enemies.length - 1; i >= 0; i--) {
                 const enemy = enemies[i];
-                enemy.update();
+
+
 
                 if (enemy.position.y + enemy.radius < 0) {
-                    lives--;
+                    setLives(prev => prev - 1);
                     enemies.splice(i, 1);
 
-                    if (lives === 0) {
+                    if (lives - 1 <= 0) {
                         setGameOver(true);
                         cancelAnimationFrame(animationID);
                     }
                 }
+                enemy.update();
             }
             if (enemies.length === 0 && !gameOver) {
                 setWave(prev => {
                     const next = prev + 1;
                     startWave(next);
+                    wavesDone.push(next);
                     return next;
                 })
             }
@@ -303,20 +325,20 @@ const TowerDefense: FC = () => {
                 tile.update(mouse);
             })
 
-            buildings.forEach(building => {
-                building.update();
-                building.target = null;
+            docsRef.current.forEach(doctor => {
+                doctor.update();
+                doctor.target = null;
                 const validEnemies = enemies.filter(enemy => {
-                    const xDist = (enemy.position.x + 15) - building.center.x;
-                    const yDist = (enemy.position.y + 15) - building.center.y;
+                    const xDist = (enemy.position.x + 15) - doctor.center.x;
+                    const yDist = (enemy.position.y + 15) - doctor.center.y;
                     const distance = Math.hypot(xDist, yDist);
-                    return distance < enemy.radius + building.radius;
+                    return distance < enemy.radius + doctor.radius;
                 })
-                building.target = validEnemies[0];
+                doctor.target = validEnemies[0];
 
-                for (let i = building.projectiles.length - 1; i >= 0; i--)
+                for (let i = doctor.projectiles.length - 1; i >= 0; i--)
                 {
-                    const projectile = building.projectiles[i];
+                    const projectile = doctor.projectiles[i];
                     projectile.update();
 
                     const xDist = (projectile.enemy.position.x + 15) - projectile.position.x;
@@ -324,7 +346,7 @@ const TowerDefense: FC = () => {
                     const distance = Math.hypot(xDist, yDist);
                     if (distance < projectile.enemy.radius + projectile.radius) {
                         projectile.enemy.health -= 1;
-                        if (projectile.enemy.health <= 0) {
+                        if (projectile.enemy.health === 0) {
                             const enemyIndex = enemies.findIndex((enemy) => {
                                 return projectile.enemy === enemy;
                             });
@@ -334,7 +356,7 @@ const TowerDefense: FC = () => {
                         }
 
 
-                        building.projectiles.splice(i, 1);
+                        doctor.projectiles.splice(i, 1);
                     }
                 }
             })
@@ -348,24 +370,41 @@ const TowerDefense: FC = () => {
     }
 
 
+    function handleRefresh() {
+        window.location.reload(false);
+    }
 
+    function startGame() {
+        setGameStart(true);
+    }
 
     return (
-        <div className="relative w-screen h-screen flex justify-center items-center">
-            <div className="relative">
-                <canvas ref={canvasRef} ></canvas>
-            </div>
-            {gameOver && (
-                <div className="absolute inset-0 flex justify-center items-center bg-black/60">
-                    <div className="bg-red-800 p-8 rounded-lg shadow-xl text-center ">
-                        <b className="font-sans text-7xl">
-                            Game Over!
-                        </b>
-                        <p className="font-sans text-3xl pt-5">You let the viruses make it out of the hospital in {wave} waves!</p>
+        <>
+                <div className="relative w-screen h-screen flex justify-center items-center">
+                    <div className="relative">
+                        <canvas ref={canvasRef} ></canvas>
+                        <div className="absolute top-0 right-0 m-3 mr-5 p-4 text-black font-sans text-3xl bg-accent-50 border text-center">
+                            <span>Wave: {wave}</span>
+                            <br/>
+                            <span>Doctors: {doctorAmt}</span>
+                            <span className="flex items-center gap-1 justify-center">
+                                <Heart/> {lives}
+                            </span>
+                        </div>
                     </div>
+                    {gameOver && (
+                        <div className="absolute inset-0 flex justify-center items-center bg-black/60">
+                            <div className="bg-red-800 p-8 rounded-lg shadow-xl text-center ">
+                                <b className="font-sans text-7xl">
+                                    Game Over!
+                                </b>
+                                <p className="font-sans text-3xl pt-5">You let the viruses make it out of the hospital in {wave} waves!</p>
+                                <Button className="mt-5" variant="destructive" text="Click here to retry!" onClick={handleRefresh}></Button>
+                            </div>
+                        </div>
+                    )}
                 </div>
-            )}
-        </div>
+        </>
     )
 };
 
