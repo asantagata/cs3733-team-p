@@ -69,7 +69,7 @@ export const waypoints = [
     },
     {
         "x":100,
-        "y":0
+        "y":-30
     }
 ]
 

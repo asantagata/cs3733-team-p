@@ -2,16 +2,19 @@ import { FC, useState, useRef, useEffect } from 'react';
 import TD from '../assets/game/TD.png';
 import { waypoints, placement } from '../TD.ts';
 
-
 const TowerDefense: FC = () => {
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
     const contextRef = useRef<CanvasRenderingContext2D | null>(null);
     const points = waypoints.map((point) => {return {x: point.x - 15, y: point.y - 15};});
 
+    const [gameOver, setGameOver] = useState<boolean>(false);
+    const [wave, setWave] = useState<number>(1);
+
     const w: number = 900;
     const h: number = 800;
     const finalIndex = 17;
     const tileSize = 20;
+    let lives = 10;
 
     const placement2D: number[][] = [];
 
@@ -54,7 +57,7 @@ const TowerDefense: FC = () => {
     const placementTiles: PlacementTile[] = [];
     let activeTile: PlacementTile | null = null;
 
-        placement2D.forEach((row, y) => {
+    placement2D.forEach((row, y) => {
         row.forEach((symbol, x) => {
             if (symbol === 1) {
                 placementTiles.push(new PlacementTile({position: {x: x * tileSize, y: y * tileSize }}));
@@ -72,7 +75,6 @@ const TowerDefense: FC = () => {
             canvasRef.current.width = w;
             canvasRef.current.height = h;
             if (contextRef.current) {
-                const ctx = contextRef.current;
                 image.onload = () => {
                     animate();
                 };
@@ -123,12 +125,14 @@ const TowerDefense: FC = () => {
         position: { x: number; y: number };
         radius: number;
         waypointIndex: number;
+        health: number;
 
 
         constructor({position = {x: 0, y: 0}}) {
             this.position = {x: position.x, y: position.y};
             this.radius = 15;
             this.waypointIndex = 1;
+            this.health = 3;
         }
 
         draw() {
@@ -139,6 +143,12 @@ const TowerDefense: FC = () => {
                 ctx.arc(this.position.x + 15, this.position.y + 15, this.radius, 0, 2 * Math.PI);
                 ctx.fill();
                 ctx.closePath();
+
+                ctx.fillStyle = 'red';
+                ctx.fillRect(this.position.x, this.position.y - 20, this.radius * 2, 10);
+
+                ctx.fillStyle = 'green';
+                ctx.fillRect(this.position.x, this.position.y - 20, (this.radius * 2) * (this.health / 3), 10);
             }
         }
 
@@ -175,16 +185,8 @@ const TowerDefense: FC = () => {
             this.position = position;
             this.size = 80;
             this.center = { x: this.position.x + (this.size / 2), y: this.position.y + (this.size / 2) };
-            this.projectiles = [
-                new Projectile({
-                    position: {
-                        x: this.center.x,
-                        y: this.center.y
-                    }},
-                    enemies[0]
-                )
-            ];
-            this.radius = 250;
+            this.projectiles = [];
+            this.radius = 200;
             this.target = null;
             this.frames = 0;
         }
@@ -203,8 +205,14 @@ const TowerDefense: FC = () => {
 
         update() {
             this.draw();
-            if (this.frames % 500 === 0) {
-
+            if (this.frames % 80 === 0 && this.target) {
+                this.projectiles.push(new Projectile({
+                        position: {
+                            x: this.center.x,
+                            y: this.center.y
+                        }},
+                    this.target
+                ))
             }
             this.frames++;
         }
@@ -235,7 +243,7 @@ const TowerDefense: FC = () => {
         update() {
             this.draw();
 
-            const angle = Math.atan2((enemies[0].position.y + 15) - this.position.y, (enemies[0].position.x + 15) - this.position.x);
+            const angle = Math.atan2((this.enemy.position.y + 15) - this.position.y, (this.enemy.position.x + 15) - this.position.x);
             this.velocity.x = Math.cos(angle) * 3;
             this.velocity.y = Math.sin(angle) * 3;
 
@@ -245,28 +253,58 @@ const TowerDefense: FC = () => {
     }
 
     const enemies: Enemy[] = [];
-    for (let i = 0; i < 10; i++) {
-        const offset = i * 80;
-        enemies.push(new Enemy({position: {x: points[1].x + offset, y: points[1].y}}));
+    function startWave(wave: number) {
+        function fib(n: number): number {
+            if (n <= 1) {
+                return n;
+            }
+            return fib(n-1) + fib(n-2);
+        }
+        for (let i = 0; i < fib(wave); i++) {
+            const offset = i * 80;
+            enemies.push(new Enemy({position: {x: points[1].x + offset, y: points[1].y}}));
+        }
     }
+
+    useEffect(() => {
+        startWave(wave);
+    }, []);
 
     const buildings: Building[] = [];
 
     function animate() {
-        requestAnimationFrame(animate);
+        const animationID = requestAnimationFrame(animate);
         const ctx = contextRef.current;
         if (ctx) {
             ctx.drawImage(image, 0, 0, w, h);
-            enemies.forEach((enemy) => {
+            for (let i = enemies.length - 1; i >= 0; i--) {
+                const enemy = enemies[i];
                 enemy.update();
-            })
-            ctx.fillStyle = 'green';
+
+                if (enemy.position.y + enemy.radius < 0) {
+                    lives--;
+                    enemies.splice(i, 1);
+
+                    if (lives === 0) {
+                        setGameOver(true);
+                        cancelAnimationFrame(animationID);
+                    }
+                }
+            }
+            if (enemies.length === 0 && !gameOver) {
+                setWave(prev => {
+                    const next = prev + 1;
+                    startWave(next);
+                    return next;
+                })
+            }
+
             placementTiles.forEach(tile => {
                 tile.update(mouse);
             })
 
             buildings.forEach(building => {
-                building.draw();
+                building.update();
                 building.target = null;
                 const validEnemies = enemies.filter(enemy => {
                     const xDist = (enemy.position.x + 15) - building.center.x;
@@ -285,6 +323,17 @@ const TowerDefense: FC = () => {
                     const yDist = (projectile.enemy.position.y + 15) - projectile.position.y;
                     const distance = Math.hypot(xDist, yDist);
                     if (distance < projectile.enemy.radius + projectile.radius) {
+                        projectile.enemy.health -= 1;
+                        if (projectile.enemy.health <= 0) {
+                            const enemyIndex = enemies.findIndex((enemy) => {
+                                return projectile.enemy === enemy;
+                            });
+                            if (enemyIndex > -1) {
+                                enemies.splice(enemyIndex, 1);
+                            }
+                        }
+
+
                         building.projectiles.splice(i, 1);
                     }
                 }
@@ -302,10 +351,20 @@ const TowerDefense: FC = () => {
 
 
     return (
-        <div className="flex flex-col items-center">
-            <div className="flex items-center h-[950px]">
+        <div className="relative w-screen h-screen flex justify-center items-center">
+            <div className="relative">
                 <canvas ref={canvasRef} ></canvas>
             </div>
+            {gameOver && (
+                <div className="absolute inset-0 flex justify-center items-center bg-black/60">
+                    <div className="bg-red-800 p-8 rounded-lg shadow-xl text-center ">
+                        <b className="font-sans text-7xl">
+                            Game Over!
+                        </b>
+                        <p className="font-sans text-3xl pt-5">You let the viruses make it out of the hospital in {wave} waves!</p>
+                    </div>
+                </div>
+            )}
         </div>
     )
 };
