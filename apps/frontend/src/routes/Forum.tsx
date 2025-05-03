@@ -38,8 +38,8 @@ const Forum: FC = () => {
     const [nPosts, setNPosts] = useState(-1);
     const [mostRecentlyModifiedThreadID, setMostRecentlyModifiedThreadID] = useState(-1);
 
-    const emojiStyling = 'inline h-[3em] w-[3em] rounded-[25%]';
-    const bigEmojiStyling = 'inline h-[10em] w-[10em] rounded-[25%]';
+    const emojiStyling = 'transition-all inline h-[3em] w-[3em] rounded-[25%]';
+    const bigEmojiStyling = 'transition-all inline h-[10em] w-[10em] rounded-[25%]';
 
     const emojis = [
         {name: 'pukwudgie', url: Pukwudgie},
@@ -109,7 +109,7 @@ const Forum: FC = () => {
 
         const originalPost = posts.find((x) => x.ID == replyToID);
 
-        return (showing ? <div className={`${replyToID != -1 && 'odd:bg-gray-50'} rounded-b-2xl`}>
+        return (showing ? <div className={`${replyToID != -1 && 'odd:bg-gray-50 pt-2'} rounded-b-2xl`}>
             {replyToID == -1 && <H variant={5} text='New post' className='px-4 pt-4 pb-2' />}
             <div className='px-4 pb-4 flex gap-2 flex-col'>
             <div className='grid gap-2 grid-cols-2 max-w-100%'>
@@ -139,9 +139,13 @@ const Forum: FC = () => {
                              className={`${emojiStyling} cursor-pointer`}
                              title={`${x.name} emoji`}
                              alt={`${x.name} emoji`}
-                            onClick={() => {
+                            onClick={(e) => {
                                 setPostInProgress({...postInProgress, body: `${postInProgress.body}:${x.name}:`});
                                 setPreview(true);
+                                const target = e.target
+                                if (target instanceof HTMLElement && target.parentElement && target.parentElement.previousSibling instanceof HTMLElement) {
+                                    target.parentElement.previousSibling.focus();
+                                }
                             }} />)}
                 </div>
             </div>
@@ -217,8 +221,8 @@ const Forum: FC = () => {
     const Post: FC<{content: Post, op: boolean, preview?: boolean}> = ({content, op, preview}) => {
         const dateClass = 'text-sm text-gray-500'
 
-        return <div className={`grid grid-cols-[20%_80%] min-h-[5em] mb-2 ${!preview && 'p-4'} ${content.originID != -1 && !preview && 'odd:bg-gray-50'}`}>
-            <div>
+        return <div className={`grid grid-cols-[20%_80%] min-h-[5em] gap-2 mb-2 ${!preview && 'p-4'} ${content.originID != -1 && !preview && 'odd:bg-gray-50'}`}>
+            <div className='overflow-x-auto'>
                 {content.author.length > 0 ?
                     <H variant={op ? 5 : 6} text={content.author} />
                     : <H variant={op ? 5 : 6} text='No author' className='text-gray-500' />}
@@ -236,7 +240,7 @@ const Forum: FC = () => {
                 {content.subjectLine.length > 0 ?
                     <H variant={op ? 5 : 6} text={content.subjectLine} className='break-all' />
                     : <H variant={op ? 5 : 6} text='No subject' className='text-gray-500' />}
-                <div>
+                <div className='overflow-x-auto'>
                     {processBody(content.body)}
                 </div>
             </div>
@@ -258,7 +262,7 @@ const Forum: FC = () => {
         return <div>
             <Card>
                 <Post content={first} op={true} />
-                {nReplies > 0 && <ToggleBar bool={showingReplies} setBool={setShowingReplies} name='replies' />}
+                {nReplies > 0 && <ToggleBar bool={showingReplies} setBool={setShowingReplies} name={`${replies.length} ${replies.length == 1 ? 'reply' : 'replies'}`} />}
                 {showingReplies && replies.map((r) => <Post content={r} op={false} />)}
                 <NewPostForm replyToID={first.ID} />
             </Card>
