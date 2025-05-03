@@ -6,7 +6,7 @@ const router: Router = express.Router();
 
 router.post('/', async function (req: Request, res: Response) {
     const forumPostAttempt: Prisma.ForumPostCreateInput = req.body;
-
+    console.log(forumPostAttempt);
     try {
         const serviceRequest = await PrismaClient.forumPost.create({
             data: forumPostAttempt,
@@ -23,6 +23,7 @@ router.post('/', async function (req: Request, res: Response) {
 router.get('/', async function (req: Request, res: Response) {
     try {
         const data = await PrismaClient.forumPost.findMany();
+        console.log(data);
         res.status(200).send(data);
     } catch (error) {
         console.error(error);

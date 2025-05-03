@@ -16,11 +16,13 @@ import {API_ROUTES} from "common/src/constants.ts";
 
 interface Post {
     id: number
+    post_id?: number
     author: string
     subjectLine: string
     body: string
-    originID: number // -1 if an origin post
-    time: string
+    createdAt: string
+    isComment: boolean
+    comments?: Post[]
 }
 
 interface PostCollectionProps {
@@ -52,16 +54,17 @@ const Forum: FC = () => {
     }
 
     useEffect(() => {
-
+        /*
         const originalPosts: Post[] = [
             {id: 1, author: 'Kevin', subjectLine: 'I need medicine!', body: 'Hey all, needing medicine badly.\n\nDoes anyone have any?\n\nThx.', originID: -1, time: '2025-05-02T16:30:39.587Z'},
             {id: 2, author: 'Curly Sue', subjectLine: 'I have some', body: 'Hey Kev, what kind do you need?', originID: 1, time: '2025-05-02T16:35:39.587Z'},
             {id: 3, author: 'LittleJoe1', subjectLine: 'Engrossed with folly', body: 'Hi, I\'m young so this is typical, but I wanted to note I\'m engrossed with folly (video games etc.)', originID: -1, time: '2025-05-02T16:40:39.587Z'},
             {id: 4, author: 'Kevin', subjectLine: 'Advil', body: 'Curly, so glad to see you replied. I need advil.\n\nThx.', originID: 1, time: '2025-05-02T16:42:39.587Z'},
         ]
-
-        setPosts(originalPosts);
-        setNPosts(originalPosts.length + 1);
+        */
+        getPosts();
+        //setPosts(originalPosts);
+        //setNPosts(originalPosts.length + 1);
 
     }, [])
 
@@ -73,8 +76,9 @@ const Forum: FC = () => {
             author: '',
             subjectLine: '',
             body: '',
-            originID: replyToID,
-            time: 'Preview'
+            post_id: replyToID,
+            createdAt: 'Preview',
+            isComment: false,
         })
 
         async function submitPost() {
@@ -82,30 +86,43 @@ const Forum: FC = () => {
             now.setHours(now.getHours() - 4); // EST adjustment (we live in massachusetts)
             const nowString = now.toISOString()
 
-            const newPost: Post = {...postInProgress, time: nowString}
+            const newPost: Post = {...postInProgress, createdAt: nowString}
 
             // POST request here
             setPosts([...posts, newPost]);
+
+            const data = JSON.stringify({
+                author: newPost.author,
+                subjectLine: newPost.subjectLine,
+                body: newPost.body,
+                isComment: newPost.isComment,
+            });
             try {
-                const res = await axios.put(API_ROUTES.FORUM, JSON.stringify(newPost))
+                const res = await axios.post(API_ROUTES.FORUM, data, {
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                })
                 console.log(res);
             } catch (e) {
                 console.log(e)
             }
 
 
-            setNPosts(nPosts + 1);
+            //setNPosts(nPosts + 1);
             setPostInProgress({
                 id: nPosts,
                 author: '',
                 subjectLine: '',
                 body: '',
-                originID: replyToID,
-                time: 'Preview'
+                post_id: replyToID,
+                createdAt: 'Preview',
+                isComment: false,
             })
             setShowing(replyToID == -1);
             setMostRecentlyModifiedThreadID(replyToID == -1 ? -1 : replyToID);
             setPreview(false);
+            getPosts();
         }
 
         const originalPost = posts.find((x) => x.id == replyToID);
@@ -209,7 +226,7 @@ const Forum: FC = () => {
     const Post: FC<{content: Post, op: boolean, preview?: boolean}> = ({content, op, preview}) => {
         const dateClass = 'text-sm text-gray-500'
 
-        return <div className={`grid grid-cols-[20%_80%] min-h-[5em] mb-2 ${!preview && 'p-4'} ${content.originID != -1 && !preview && 'odd:bg-gray-50'}`}>
+        return <div className={`grid grid-cols-[20%_80%] min-h-[5em] mb-2 ${!preview && 'p-4'} ${content.post_id != -1 && !preview && 'odd:bg-gray-50'}`}>
             <div>
                 {content.author.length > 0 ?
                     <H variant={op ? 5 : 6} text={content.author} />
@@ -217,10 +234,10 @@ const Forum: FC = () => {
                 {preview ?
                     <p className={dateClass}>Preview</p> :
                     <div>
-                <p className={dateClass}>{content.time.replace(/(\d+)-0?(\d+)-0?(\d+)T0?(\d+):(\d+):[.\d]+Z/g,
+                <p className={dateClass}>{content.createdAt.replace(/(\d+)-0?(\d+)-0?(\d+)T0?(\d+):(\d+):[.\d]+Z/g,
                     (match, year, month, date, hour, minute) =>
                         `${month}/${date}/${year}`)}</p>
-                <p className={dateClass}>{content.time.replace(/(\d+)-0?(\d+)-0?(\d+)T0?(\d+):(\d+):[.\d]+Z/g,
+                <p className={dateClass}>{content.createdAt.replace(/(\d+)-0?(\d+)-0?(\d+)T0?(\d+):(\d+):[.\d]+Z/g,
                     (match, year, month, date, hour, minute) =>
                     `${Number(hour) > 12 ? Number(hour) - 12 : hour}:${minute} ${Number(hour) > 12 ? 'PM' : 'AM'}`)}</p></div>}
             </div>
@@ -270,9 +287,10 @@ const Forum: FC = () => {
         <Card>
             <NewPostForm replyToID={-1} />
         </Card>
-        {reverse(posts).filter((p) => p.originID == -1)
+            <p>{JSON.stringify(posts)}</p>
+        {reverse(posts).filter((p) => !p.isComment)
             .map((p) => <PostCollection first={p}
-                                        replies={posts.filter((r) => r.originID == p.id)} />)}
+                                        replies={posts.filter((r) => r.post_id == p.id)} />)}
         </div>
     </main>)
 

@@ -122,6 +122,7 @@ model Algorithm {
 model ForumPost {
     id   Int @id @default(autoincrement())
     post_id  Int?
+    isComment Boolean
     author    String
     subjectLine     String
     body   String
