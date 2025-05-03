@@ -69,7 +69,7 @@ interface TransportRequestData {
     request: ServiceRequestData;
 }
 
-const RequestData: FC = () => {
+const Requests: FC = () => {
     const [equipmentRequests, setEquipmentRequests] = useState<EquipmentRequestData[]>([]);
     const [sanitationRequests, setSanitationRequests] = useState<SanitationRequestData[]>([]);
     const [interpreterRequests, setInterpreterRequests] = useState<InterpreterRequestData[]>([]);
@@ -106,7 +106,7 @@ const RequestData: FC = () => {
     const [showFilterOptions, setShowFilterOptions] = useState(false);
 
     const [displayLocationOptions, setDisplayLocationOptions] = useState<SelectOption<string>[]>([
-        { value: 'All', label: 'All Locations' },
+        { value: 'All', label: 'Any Location' },
     ]);
 
     useEffect(() => {
@@ -118,7 +118,7 @@ const RequestData: FC = () => {
             })
             .then((response) => {
                 setDisplayLocationOptions([
-                    { value: 'All', label: 'All Locations' },
+                    { value: 'All', label: 'Any Location' },
                     ...response.data
                         .sort((a: Node, b: Node) => (a.name! > b.name! ? 1 : -1))
                         .map((l: Node) => {
@@ -136,7 +136,7 @@ const RequestData: FC = () => {
     );
 
     const displayPriorityOptions: SelectOption<string>[] = [
-        { label: 'All Priorities', value: 'All' },
+        { label: 'Any Priority', value: 'All' },
         { label: 'Low', value: 'Low' },
         { label: 'Medium', value: 'Medium' },
         { label: 'High', value: 'High' },
@@ -144,7 +144,7 @@ const RequestData: FC = () => {
     ];
 
     const displayEmployeeOptions: SelectOption<string>[] = [
-        { label: 'All Employees', value: 'All' },
+        { label: 'Any Employee', value: 'All' },
         { label: 'Jack Burke', value: 'jjburke' },
         { label: 'Caleb Corpuz', value: 'ccorpuz1' },
         { label: 'Matt Dunn', value: 'madunn' },
@@ -156,9 +156,6 @@ const RequestData: FC = () => {
         { label: 'Ethan Shanbaum', value: 'esshanbaum' },
         { label: 'Zhongyi Tong', value: 'ztong' },
     ];
-    const [desiredStatus, setDesiredStatus] = useState<SelectOption<string>>(
-        displayPriorityOptions[0]
-    );
 
     const displayStatusOptions: SelectOption<string>[] = [
         { label: 'Any Status', value: 'All' },
@@ -167,6 +164,10 @@ const RequestData: FC = () => {
         { label: 'Working', value: 'Working' },
         { label: 'Done', value: 'Done' },
     ];
+
+    const [desiredStatus, setDesiredStatus] = useState<SelectOption<string>>(
+        displayStatusOptions[0]
+    );
 
     const [reloadTable, setReloadTable] = useState(false);
 
@@ -310,14 +311,14 @@ const RequestData: FC = () => {
     };
 
     const displayTypeOptions: SelectOption<string>[] = [
-        { label: 'All Service Requests', value: 'all' },
+        { label: 'Any Service Request', value: 'all' },
         { label: 'Medical Equipment Requests', value: 'equipment' },
         { label: 'Security Requests', value: 'security' },
         { label: 'Sanitation Requests', value: 'sanitation' },
         { label: 'Language Interpreter Requests', value: 'interpreter' },
-        { label: 'Audio/Visual', value: 'audiovisual' },
-        { label: 'Facilities', value: 'facilities' },
-        { label: 'External Patient Transport', value: 'transport' },
+        { label: 'Audio/Visual Requests', value: 'audiovisual' },
+        { label: 'Facilities Requests', value: 'facilities' },
+        { label: 'External Patient Transport Requests', value: 'transport' },
     ];
     const [displayedTypeOption, setDisplayedTypeOption] = useState<SelectOption<string>>(
         displayTypeOptions[0]
@@ -644,4 +645,4 @@ const RequestData: FC = () => {
     );
 };
 
-export default RequestData;
+export default Requests;

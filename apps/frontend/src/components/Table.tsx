@@ -16,7 +16,7 @@ interface Props {
 const Table: FC<Props> = ({ elements, headers, caption, onDelete, className, placeholder, customIDCol, alignments }) => {
 
     function unnullifyElements(e: string[][]) {
-        return [...e.map((r) => r.map((c) => (c == null) ? '' : c))];
+        return [...e.map((r) => r.map((c) => (c == null) ? '' : c.toString()))];
     }
 
     const [myElements, setMyElements] = useState(unnullifyElements(elements));

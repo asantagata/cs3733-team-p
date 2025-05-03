@@ -35,6 +35,7 @@ const Map: FC = () => {
     const [selectedDepartment, setSelectedDepartment] = useState<Node | null>(null);
     const [displayedPath, setDisplayedPath] = useState<Step[]>([]);
     const [reloadFloorButton, setReloadFloorButton] = useState<boolean>(false);
+    const [useMeters, setUseMeters] = useState<boolean>(false);
 
     const [tabState, setTabState] = useState(true);
 
@@ -155,7 +156,7 @@ const Map: FC = () => {
             default:
                 return (
                     <div className="absolute right-0 top-[4em] z-10 flex m-4 px-4 py-3 gap-1 rounded-xl bg-white shadow-sm">
-                        <b>Floor 1</b>
+                        <b>Floor {selectedBuilding.value == 'BW' ? '2' : '1'}</b>
                     </div>
                 );
         }
@@ -232,28 +233,42 @@ const Map: FC = () => {
         }
     }
 
-    const { transcript, listening, resetTranscript, browserSupportsSpeechRecognition } =
+    const { transcript, resetTranscript, interimTranscript, browserSupportsSpeechRecognition } =
         useSpeechRecognition();
 
-    useEffect(() => {
-        setCommand(transcript);
-        if (!listening) {
-            handleCommandInput();
-        }
-    }, [transcript, listening]);
+    const [isStart, setIsStart] = useState(false);
+    const [thisPage, setThisPage] = useState(location.href);
+    let currentPage = location.href;
 
-    function startListening() {
-        resetTranscript();
-        if (!listening) {
-            SpeechRecognition.startListening();
+    setInterval(function() {
+        if (browserSupportsSpeechRecognition && (thisPage === currentPage)) {
+            SpeechRecognition.startListening({ continuous: true });
         }
-    }
 
-    function stopListening() {
-        if (listening) {
+        if (currentPage != location.href) {
+            currentPage = location.href;
             SpeechRecognition.stopListening();
         }
+    }, 500)
+
+    useEffect(() => {
+        if (!isStart && (transcript.includes("listen"))) {
+            resetTranscript();
+            setIsStart(true);
+        }
+        if (isStart) {
+            setCommand(transcript);
+            if (transcript.includes("stop") || transcript.includes("enter") || (interimTranscript === '' && transcript != '')) {
+                submitCommand();
+            }
+        }
+    }, [transcript]);
+
+    function submitCommand() {
+        setIsStart(false);
         handleCommandInput();
+        setCommand('');
+        resetTranscript();
     }
 
     const googleMapHelp: JSX.Element = (
@@ -307,8 +322,8 @@ const Map: FC = () => {
                 <Button
                     className="rounded-r-none"
                     variant="regular"
-                    icon={<Mic className={listening ? 'stroke-red-500' : ''} />}
-                    onClick={() => startListening()}
+                    icon={<Mic className={isStart ? 'stroke-red-500' : ''} />}
+                    onClick={() => browserSupportsSpeechRecognition ? setIsStart(!isStart) : setIsStart(false)}
                 />
                 <Input
                     value={command}
@@ -325,7 +340,7 @@ const Map: FC = () => {
                     className="rounded-l-none hover:cursor-pointer"
                     variant="suggested"
                     icon={<ChevronRight />}
-                    onClick={() => stopListening()}
+                    onClick={() => submitCommand()}
                 />
             </div>
             {tabState ? (
@@ -334,10 +349,12 @@ const Map: FC = () => {
                         userLocation={userLocation}
                         destinationLocation={hospitalLocation}
                         routesOptions={{
-                            units: 'IMPERIAL',
+                            units: useMeters ? 'METRIC' : 'IMPERIAL',
                             travelMode: travelMode.value,
                         }}
                         destinationName={buildingFromAbbr(selectedBuilding.value).buildingLong}
+                        useMeters={useMeters}
+                        setUseMeters={setUseMeters}
                     />
                     <div className="absolute top-0 left-0 w-80 flex flex-col m-4 gap-4">
                         <GoogleMapUI
@@ -387,9 +404,10 @@ const Map: FC = () => {
                                 totalFinalNode={
                                     selectedDepartment == null ? undefined : selectedDepartment
                                 }
+                                useMeters={useMeters}
                             ></Canvas>
                         </div>
-                        <Directions steps={displayedPath} />
+                        <Directions steps={displayedPath} useMeters={useMeters} setUseMeters={setUseMeters} />
                     </div>
                     <div className="absolute top-0 left-0 w-80 flex flex-col m-4 gap-4">
                         <Directory
