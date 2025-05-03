@@ -554,7 +554,7 @@ const RequestForm: FC<RequestFormProps> = ({
                             </div>
                         )}
                     </div>
-                    <div className="grid grid-cols-2 p-8 gap-4 bg-background-100 dark:bg-background-900 sticky bottom-0">
+                    <div className="grid grid-cols-2 p-8 gap-4 bg-background-50 dark:bg-background-900 sticky bottom-0">
                         <Button
                             type="button"
                             text="Cancel"

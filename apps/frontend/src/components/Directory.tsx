@@ -77,7 +77,7 @@ const Directory: FC<Props> = ({
                 `p-2 ${isGoogleMap && 'pl-[24px]'} rounded-lg select-none transition-colors duration-100 ` +
                 (selectedDepartment != null && selectedDepartment == thisDepartment
                     ? 'font-bold bg-accent-400 text-white selected-directory-entry'
-                    : 'hover:bg-background-200 active:bg-background-300 dark:hover:bg-background-800 dark:active:bg-background-700')
+                    : 'hover:bg-background-100 active:bg-background-200 dark:hover:bg-background-800 dark:active:bg-background-700')
             }
         >
             {text}
@@ -112,7 +112,7 @@ const Directory: FC<Props> = ({
                                 />
                             ))
                     ) : (
-                        <div className="text-background-400 text-center p-2">
+                        <div className="text-background-400 dark:text-background-500 text-center p-2">
                             No locations found
                         </div>
                     )
@@ -120,7 +120,7 @@ const Directory: FC<Props> = ({
                     buildings.map((building, idx) => (
                         <div>
                             <div
-                                className="flex py-1 select-none sticky top-0 bg-background-100 dark:bg-background-900 hover:cursor-pointer"
+                                className="flex py-1 select-none sticky top-0 bg-background-50 dark:bg-background-900 hover:cursor-pointer"
                                 onClick={() => {
                                     setDirectoryOpen!([
                                         ...directoryOpen!.map((x, i) => (i == idx ? !x : x)),
@@ -147,7 +147,7 @@ const Directory: FC<Props> = ({
                                             />
                                         ))
                                 ) : (
-                                    <div className="text-background-400 text-center p-2">
+                                    <div className="text-background-400 dark:text-background-500 text-center p-2">
                                         No locations found
                                     </div>
                                 ))}

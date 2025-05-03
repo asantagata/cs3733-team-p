@@ -56,7 +56,7 @@ const Table: FC<Props> = ({
         <div>
             <table className={`w-full text-center border-collapse ${className}`}>
                 <caption>{caption}</caption>
-                <thead className="text-accent-800 bg-background-100 dark:text-accent-200 dark:bg-background-900">
+                <thead className="text-accent-800 bg-background-50 dark:text-accent-200 dark:bg-background-900">
                     <tr className="[&>th]:text-sm [&>th]:p-3">
                         {headers.map((header, index) => (
                             <th key={`header-${index}`} onClick={() => setSorting(index)}>
@@ -85,7 +85,7 @@ const Table: FC<Props> = ({
                     {myElements.map((row, rowIndex) => (
                         <tr
                             key={`row-${row[0]}-${rowIndex}`}
-                            className="odd:bg-background-200 odd:dark:bg-background-800 [&>td]:p-3"
+                            className="odd:bg-background-100 odd:dark:bg-background-800 [&>td]:p-3"
                         >
                             {row.map((cell, cellIndex) => (
                                 <td

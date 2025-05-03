@@ -6,7 +6,7 @@ interface Props {
 }
 
 const Card: FC<Props> = ({ children, className }) => (
-    <div className={`rounded-2xl bg-background-100 dark:bg-background-900 shadow-sm ${className}`}>
+    <div className={`rounded-2xl bg-background-50 dark:bg-background-900 shadow-sm ${className}`}>
         {children}
     </div>
 );

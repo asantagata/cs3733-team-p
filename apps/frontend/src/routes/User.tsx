@@ -69,13 +69,13 @@ const User: FC = () => {
                 <H className="ml-4" variant={5} text="Admin" />
                 <div className="flex flex-col gap-1">
                     <Link to="/csv">
-                        <Card className="flex justify-between p-4 gap-2 hover:bg-background-200 dark:hover:bg-background-800 transition-colors duration-300 rounded-b-md">
+                        <Card className="flex justify-between p-4 gap-2 hover:bg-background-100 dark:hover:bg-background-800 transition-colors duration-300 rounded-b-md">
                             <span>View and Edit CSV</span>
                             <ChevronRight />
                         </Card>
                     </Link>
                     <Link to="/editor">
-                        <Card className="flex justify-between p-4 gap-2 hover:bg-background-200 dark:hover:bg-background-800 transition-colors duration-300 rounded-md">
+                        <Card className="flex justify-between p-4 gap-2 hover:bg-background-100 dark:hover:bg-background-800 transition-colors duration-300 rounded-md">
                             <span>View and Edit Nodes</span>
                             <ChevronRight />
                         </Card>

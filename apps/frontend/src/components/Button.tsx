@@ -25,8 +25,8 @@ const Button: FC<Props> = ({
 }) => {
     const variantStyles = {
         regular:
-            'bg-background-200 hover:bg-background-300 active:bg-background-400 dark:bg-background-800 dark:hover:bg-background-700 dark:active:bg-background-600',
-        flat: 'hover:bg-background-200 active:bg-background-300 dark:hover:bg-background-800 dark:active:bg-background-700',
+            'bg-background-100 hover:bg-background-200 active:bg-background-300 dark:bg-background-800 dark:hover:bg-background-700 dark:active:bg-background-600',
+        flat: 'hover:bg-background-100 active:bg-background-200 dark:hover:bg-background-800 dark:active:bg-background-700',
         suggested: 'text-white bg-accent-500 hover:bg-accent-400 active:bg-accent-600',
         destructive: 'text-red-400 bg-red-400/20 hover:bg-red-400/30 active:bg-red-400/40',
     };

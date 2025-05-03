@@ -46,12 +46,16 @@ const Select = <T,>({
             <div className={`relative ${className}`}>
                 <ListboxButton
                     ref={buttonRef}
-                    className="flex p-2 gap-2 w-full justify-between rounded-lg bg-background-200 hover:bg-background-300 dark:bg-background-800 dark:hover:bg-background-700 cursor-pointer transition-colors duration-200"
+                    className="flex p-2 gap-2 w-full justify-between rounded-lg bg-background-100 hover:bg-background-200 dark:bg-background-800 dark:hover:bg-background-700 cursor-pointer transition-colors duration-200"
                 >
-                    <span className={selected.value ? '' : 'text-background-400'}>
+                    <span
+                        className={
+                            selected.value ? '' : 'text-background-400 dark:text-background-500'
+                        }
+                    >
                         {selected.label}
                     </span>
-                    <ChevronsUpDown className="stroke-background-400" />
+                    <ChevronsUpDown className="stroke-background-400 dark:stroke-background-500" />
                 </ListboxButton>
                 <ListboxOptions
                     transition

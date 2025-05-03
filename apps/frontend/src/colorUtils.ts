@@ -86,24 +86,28 @@ function generateBackgroundPalette(baseColor: string): Record<string, string> {
     const baseRgb = hexToRgb(baseColor);
     const backgroundPalette: Record<string, string> = {};
 
-    // Create 11 neutral shades from white to black with slight color hints
-    const intensity = 0.1;
-    for (let i = 0; i <= 10; i++) {
-        // Calculate grayscale value (255 to 0)
-        const grayValue = 255 - i * 25.5;
+    // Create neutral shades from white to black with varying color hints
+    const shadeValues = {
+        '50': { grayValue: 255, intensity: 0.05 },
+        '100': { grayValue: 245, intensity: 0.1 },
+        '200': { grayValue: 235, intensity: 0.1 },
+        '300': { grayValue: 225, intensity: 0.1 },
+        '400': { grayValue: 185, intensity: 0.1 },
+        '500': { grayValue: 125, intensity: 0.11 },
+        '600': { grayValue: 100, intensity: 0.12 },
+        '700': { grayValue: 75, intensity: 0.13 },
+        '800': { grayValue: 50, intensity: 0.14 },
+        '900': { grayValue: 25, intensity: 0.15 },
+        '950': { grayValue: 0, intensity: 0.16 },
+    };
 
+    for (const [shade, { grayValue, intensity }] of Object.entries(shadeValues)) {
         // Add a hint of the base color
         const r = grayValue + (baseRgb[0] - grayValue) * intensity;
         const g = grayValue + (baseRgb[1] - grayValue) * intensity;
         const b = grayValue + (baseRgb[2] - grayValue) * intensity;
 
-        // Map to appropriate key names (50-950)
-        let key: string;
-        if (i === 0) key = '50';
-        else if (i === 10) key = '950';
-        else key = `${i}00`;
-
-        backgroundPalette[key] = rgbToHex(r, g, b);
+        backgroundPalette[shade] = rgbToHex(r, g, b);
     }
 
     return backgroundPalette;

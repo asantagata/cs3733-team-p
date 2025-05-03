@@ -122,10 +122,12 @@ const EditorSidebar: FC<Props> = ({
             </div>
             {selectedNode != null && (
                 <>
-                    <p className="text-background-400">
+                    <p className="text-background-400 dark:text-background-500">
                         Building: {buildingFromAbbr(selectedNode.building).buildingLong}
                     </p>
-                    <p className="text-background-400">Floor: {selectedNode.floor}</p>
+                    <p className="text-background-400 dark:text-background-500">
+                        Floor: {selectedNode.floor}
+                    </p>
                     <div className="flex items-center my-1">
                         <label>Name:&nbsp;</label>
                         <Input

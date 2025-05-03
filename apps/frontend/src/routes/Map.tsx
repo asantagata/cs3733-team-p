@@ -446,7 +446,7 @@ const Map: FC = () => {
                 <HelpButton
                     popupHeader="Navigation Page"
                     buttonVariant="flat"
-                    className="mr-4 bg-background-100 dark:bg-background-900"
+                    className="mr-4 bg-background-50 dark:bg-background-900"
                     rounded={true}
                 >
                     {tabState ? googleMapHelp : hospitalMapHelp}

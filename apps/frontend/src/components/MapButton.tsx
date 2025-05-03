@@ -35,20 +35,10 @@ const MapButton: FC<MapButtonProps> = ({
 
     return (
         <div
-            className={`z-10 flex m-4 p-1 gap-1 rounded-xl bg-background-100 dark:bg-background-900 shadow-sm ${className}`}
+            className={`z-10 flex m-4 p-1 gap-1 rounded-xl bg-background-50 dark:bg-background-900 shadow-sm ${className}`}
         >
-            <Button
-                variant={variant1}
-                text={text1}
-                onClick={handleClick1}
-                className="hover:cursor-pointer"
-            />
-            <Button
-                variant={variant2}
-                text={text2}
-                onClick={handleClick2}
-                className="hover:cursor-pointer"
-            />
+            <Button variant={variant1} text={text1} onClick={handleClick1} />
+            <Button variant={variant2} text={text2} onClick={handleClick2} />
         </div>
     );
 };
