@@ -4,6 +4,7 @@ import Button from '../components/Button.tsx';
 import Input from '../components/Input.tsx';
 import H from '../components/H.tsx';
 import { Plus, Minus, CornerDownRight } from 'lucide-react';
+import axios from 'axios';
 
 import Pleasant from '../assets/emoji/pleasant.png';
 import Wrath from '../assets/emoji/wrath.png';
@@ -18,15 +19,19 @@ import Angel from '../assets/emoji/angel.png';
 import Imp from '../assets/emoji/imp.png';
 import Robowong from '../assets/emoji/robowong.png';
 import Omniman from '../assets/emoji/omniman.png';
+import {API_ROUTES} from "common/src/constants.ts";
 
 interface Post {
-    ID: number
+    id: number;
+    post_id?: number
     author: string
     subjectLine: string
     body: string
-    originID: number // -1 if an origin post
-    time: string
+    createdAt: string
+    isComment: boolean
+    comments?: Post[]
 }
+
 
 interface PostCollectionProps {
     first: Post
@@ -35,7 +40,6 @@ interface PostCollectionProps {
 
 const Forum: FC = () => {
     const [posts, setPosts] = useState<Post[]>([]);
-    const [nPosts, setNPosts] = useState(-1);
     const [mostRecentlyModifiedThreadID, setMostRecentlyModifiedThreadID] = useState(-1);
 
     const emojiStyling = 'transition-all inline h-[3em] w-[3em] rounded-[25%]';
@@ -57,96 +61,159 @@ const Forum: FC = () => {
         {name: 'omniman', url: Omniman}
     ]
 
+    const getPosts = async () => {
+        axios.get(API_ROUTES.FORUM, {
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        }).then((response) => setPosts(response.data));
+    }
+
     useEffect(() => {
-
-        const originalPosts: Post[] = [
-            {ID: 1, author: 'Kevin', subjectLine: 'I need medicine!', body: 'Hey all, needing medicine badly.\n\nDoes anyone have any?\n\nThx.', originID: -1, time: '2025-05-02T16:30:39.587Z'},
-            {ID: 2, author: 'Curly Sue', subjectLine: 'I have some', body: 'Hey Kev, what kind do you need?', originID: 1, time: '2025-05-02T16:35:39.587Z'},
-            {ID: 3, author: 'LittleJoe1', subjectLine: 'Engrossed with folly', body: 'Hi, I\'m young so this is typical, but I wanted to note I\'m engrossed with folly (video games etc.)', originID: -1, time: '2025-05-02T16:40:39.587Z'},
-            {ID: 4, author: 'Kevin', subjectLine: 'Advil', body: 'Curly, so glad to see you replied. I need advil.\n\nThx.', originID: 1, time: '2025-05-02T16:42:39.587Z'},
-        ]
-
-        setPosts(originalPosts);
-        setNPosts(originalPosts.length + 1);
-
+        getPosts();
     }, [])
 
-    const NewPostForm: FC<{replyToID: number}> = ({replyToID}) => {
-        const [showing, setShowing] = useState(replyToID == -1);
+    const NewPostForm: FC<{replyToID: number, isTop: boolean}> = ({replyToID, isTop}) => {
+        const [showing, setShowing] = useState(isTop);
         const [preview, setPreview] = useState(false);
         const [postInProgress, setPostInProgress] = useState<Post>({
-            ID: nPosts,
+            id: -1,
+            post_id: replyToID,
             author: '',
             subjectLine: '',
             body: '',
-            originID: replyToID,
-            time: 'Preview'
+            createdAt: 'Preview',
+            isComment: (replyToID != -1),
         })
 
-        function submitPost() {
+        async function submitPost() {
             const now = new Date();
             now.setHours(now.getHours() - 4); // EST adjustment (we live in massachusetts)
             const nowString = now.toISOString()
 
-            const newPost: Post = {...postInProgress, time: nowString}
+            const newPost: Post = {...postInProgress, createdAt: nowString}
 
             // POST request here
             setPosts([...posts, newPost]);
 
-            setNPosts(nPosts + 1);
+            const data = JSON.stringify({
+                author: newPost.author,
+                subjectLine: newPost.subjectLine,
+                body: newPost.body,
+                createdAt: nowString,
+                isComment: false,
+            });
+
+            //setNPosts(nPosts + 1);
             setPostInProgress({
-                ID: nPosts,
+                id: -1,
                 author: '',
                 subjectLine: '',
                 body: '',
-                originID: replyToID,
-                time: 'Preview'
+                createdAt: 'Preview',
+                isComment: false,
             })
             setShowing(replyToID == -1);
-            setMostRecentlyModifiedThreadID(replyToID == -1 ? -1 : replyToID);
+            setMostRecentlyModifiedThreadID(replyToID);
             setPreview(false);
+
+            try {
+                const res = await axios.post(API_ROUTES.FORUM, data, {
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                })
+                console.log(res);
+            } catch (e) {
+                console.log(e)
+            }
+
+            getPosts();
         }
 
-        const originalPost = posts.find((x) => x.ID == replyToID);
+        async function submitComment() {
+            const now = new Date();
+            now.setHours(now.getHours() - 4); // EST adjustment (we live in massachusetts)
+            const nowString = now.toISOString()
+
+            const newPost: Post = {...postInProgress, createdAt: nowString}
+
+            // POST request here
+            setPosts([...posts, newPost]);
+
+            const data = JSON.stringify({
+                author: newPost.author,
+                subjectLine: newPost.subjectLine,
+                body: newPost.body,
+                isComment: true,
+                post_id: replyToID,
+                createdAt: nowString,
+            });
+            setPostInProgress({
+                id: -1,
+                author: '',
+                subjectLine: '',
+                body: '',
+                createdAt: 'Preview',
+                isComment: false,
+            })
+            setShowing(replyToID == -1);
+            setMostRecentlyModifiedThreadID(replyToID);
+            setPreview(false);
+
+            try {
+                const res = await axios.post(API_ROUTES.FORUM, data, {
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                })
+                console.log(res);
+            } catch (e) {
+                console.log(e)
+            }
+            getPosts();
+        }
+
+        const originalPost = posts.find((x) => x.id == replyToID);
 
         return (showing ? <div className={`${replyToID != -1 && 'odd:bg-gray-50 pt-2'} rounded-b-2xl`}>
             {replyToID == -1 && <H variant={5} text='New post' className='px-4 pt-4 pb-2' />}
             <div className='px-4 pb-4 flex gap-2 flex-col'>
-            <div className='grid gap-2 grid-cols-2 max-w-100%'>
-                <div className="flex items-center gap-2">
-                    <Input type='text' value={postInProgress.author}
-                           className='w-full'
-                           placeholder='Author'
-                           onChange={(e) =>
-                               setPostInProgress({...postInProgress, author: e.target.value})}
-                    />
+                <div className='grid gap-2 grid-cols-2 max-w-100%'>
+                    <div className="flex items-center gap-2">
+                        <Input type='text' value={postInProgress.author}
+                               className='w-full'
+                               placeholder='Author'
+                               onChange={(e) =>
+                                   setPostInProgress({...postInProgress, author: e.target.value})}
+                        />
+                    </div>
+                    <div className="flex items-center gap-2">
+                        <Input type='text' value={postInProgress.subjectLine}
+                               className='w-full'
+                               placeholder='Subject'
+                               onChange={(e) =>
+                                   setPostInProgress({...postInProgress, subjectLine: e.target.value})} />
+                    </div>
                 </div>
-                <div className="flex items-center gap-2">
-                    <Input type='text' value={postInProgress.subjectLine}
-                           className='w-full'
-                           placeholder='Subject'
-                           onChange={(e) =>
-                               setPostInProgress({...postInProgress, subjectLine: e.target.value})} />
-            </div>
-            </div>
-            <Input type='long' value={postInProgress.body}
-                   placeholder={replyToID == -1 ? "What's happening?" : originalPost ? `Reply to ${originalPost.author}...` : 'Reply...'}
-                   onChange={(e) =>
-                       setPostInProgress({...postInProgress, body: e.target.value})} />
+                <Input type='long' value={postInProgress.body}
+                       placeholder={replyToID == -1 ? "What's happening?" : originalPost ? `Reply to ${originalPost.author}...` : 'Reply...'}
+                       onChange={(e) =>
+                           setPostInProgress({...postInProgress, body: e.target.value})} />
                 <div className='flex gap-1 items-center overflow-x-auto'>
                     {emojis.map((x) =>
                         <img src={x.url}
                              className={`${emojiStyling} cursor-pointer`}
                              title={`${x.name} emoji`}
                              alt={`${x.name} emoji`}
-                            onClick={(e) => {
-                                setPostInProgress({...postInProgress, body: `${postInProgress.body}:${x.name}:`});
-                                setPreview(true);
-                                const target = e.target
-                                if (target instanceof HTMLElement && target.parentElement && target.parentElement.previousSibling instanceof HTMLElement) {
-                                    target.parentElement.previousSibling.focus();
-                                }
-                            }} />)}
+                             onClick={(e) => {
+                                 setPostInProgress({...postInProgress, body: `${postInProgress.body}:${x.name}:`});
+                                 setPreview(true);
+                                 const target = e.target
+                                 if (target instanceof HTMLElement && target.parentElement && target.parentElement.previousSibling instanceof HTMLElement) {
+                                     target.parentElement.previousSibling.focus();
+                                 }
+                             }} />)}
                 </div>
             </div>
             <ToggleBar bool={preview} setBool={setPreview} name='preview' />
@@ -179,7 +246,7 @@ const Forum: FC = () => {
                     text='Reply'
                     icon={<CornerDownRight />}
                     onClick={() => {
-                        submitPost();
+                        submitComment();
                     }}
                 />
             </div>}
@@ -201,27 +268,27 @@ const Forum: FC = () => {
         return body.replace(new RegExp(split, 'g'), '').split('\n').map((line) => line.length == 0 ? <br/>
             : <p>
                 {line.replace(new RegExp(`:(${emojis.map((x) => x.name).join('|')}):`, 'g'),
-                (match, emojiType: string) => `${split}${emojiType}${split}`).split(split)
+                    (match, emojiType: string) => `${split}${emojiType}${split}`).split(split)
                     .map((x,i) => (i%2 == 0) ? <span>{x}</span> :
-                            <Emoji url={emojis.find((y) => y.name == x)!.url}
-                                name={emojis.find((y) => y.name == x)!.name}/>
-                        )}
-        </p>)
+                        <Emoji url={emojis.find((y) => y.name == x)!.url}
+                               name={emojis.find((y) => y.name == x)!.name}/>
+                    )}
+            </p>)
     }
 
     const Emoji: FC<{name: string, url: string}> = ({name, url}) => {
         const [big, setBig] = useState(false);
 
         return <img className={big ? bigEmojiStyling : emojiStyling} src={url}
-             title={`${name} emoji`}
-             alt={`${name} emoji`}
-             onClick={() => {setBig(!big)}}/>
+                    title={`${name} emoji`}
+                    alt={`${name} emoji`}
+                    onClick={() => {setBig(!big)}}/>
     }
 
     const Post: FC<{content: Post, op: boolean, preview?: boolean}> = ({content, op, preview}) => {
         const dateClass = 'text-sm text-gray-500'
 
-        return <div className={`grid grid-cols-[20%_80%] min-h-[5em] gap-2 mb-2 ${!preview && 'p-4'} ${content.originID != -1 && !preview && 'odd:bg-gray-50'}`}>
+        return <div className={`grid grid-cols-[20%_80%] min-h-[5em] gap-2 mb-2 ${!preview && 'p-4'} ${content.isComment && !preview && 'odd:bg-gray-50'}`}>
             <div className='overflow-x-auto'>
                 {content.author.length > 0 ?
                     <H variant={op ? 5 : 6} text={content.author} />
@@ -229,12 +296,12 @@ const Forum: FC = () => {
                 {preview ?
                     <p className={dateClass}>Preview</p> :
                     <div>
-                <p className={dateClass}>{content.time.replace(/(\d+)-0?(\d+)-0?(\d+)T0?(\d+):(\d+):[.\d]+Z/g,
-                    (match, year, month, date, hour, minute) =>
-                        `${month}/${date}/${year}`)}</p>
-                <p className={dateClass}>{content.time.replace(/(\d+)-0?(\d+)-0?(\d+)T0?(\d+):(\d+):[.\d]+Z/g,
-                    (match, year, month, date, hour, minute) =>
-                    `${Number(hour) > 12 ? Number(hour) - 12 : hour}:${minute} ${Number(hour) > 12 ? 'PM' : 'AM'}`)}</p></div>}
+                        <p className={dateClass}>{content.createdAt.replace(/(\d+)-0?(\d+)-0?(\d+)T0?(\d+):(\d+):[.\d]+Z/g,
+                            (match, year, month, date, hour, minute) =>
+                                `${month}/${date}/${year}`)}</p>
+                        <p className={dateClass}>{content.createdAt.replace(/(\d+)-0?(\d+)-0?(\d+)T0?(\d+):(\d+):[.\d]+Z/g,
+                            (match, year, month, date, hour, minute) =>
+                                `${Number(hour) > 12 ? Number(hour) - 12 : hour}:${minute} ${Number(hour) > 12 ? 'PM' : 'AM'}`)}</p></div>}
             </div>
             <div>
                 {content.subjectLine.length > 0 ?
@@ -249,14 +316,14 @@ const Forum: FC = () => {
 
     const ToggleBar: FC<{bool: boolean, setBool: (b: boolean) => void, name: string}> = ({bool, setBool, name}) => {
         return <div className='flex gap-2 text-sm bg-accent-50/25 items-center px-2 py-1 hover:bg-accent-50/50 cursor-default select-none'
-             onClick={() => setBool(!bool)}>
+                    onClick={() => setBool(!bool)}>
             {bool ? <Minus className='stroke-accent-500' /> : <Plus className='stroke-accent-500' />}
             <p className='text-accent-500'>{bool ? `Hide ${name}` : `Show ${name}`}</p>
         </div>
     }
 
     const PostCollection: FC<PostCollectionProps> = ({first, replies}) => {
-        const [showingReplies, setShowingReplies] = useState(first.ID == mostRecentlyModifiedThreadID);
+        const [showingReplies, setShowingReplies] = useState(first.id == mostRecentlyModifiedThreadID);
         const nReplies = replies.length;
 
         return <div>
@@ -264,7 +331,7 @@ const Forum: FC = () => {
                 <Post content={first} op={true} />
                 {nReplies > 0 && <ToggleBar bool={showingReplies} setBool={setShowingReplies} name={`${replies.length} ${replies.length == 1 ? 'reply' : 'replies'}`} />}
                 {showingReplies && replies.map((r) => <Post content={r} op={false} />)}
-                <NewPostForm replyToID={first.ID} />
+                <NewPostForm replyToID={first.id} isTop={false} />
             </Card>
         </div>
     }
@@ -279,12 +346,12 @@ const Forum: FC = () => {
 
     return (<main className='py-10 w-150 mx-auto'>
         <div className='flex flex-col gap-4 '>
-        <Card>
-            <NewPostForm replyToID={-1} />
-        </Card>
-        {reverse(posts).filter((p) => p.originID == -1)
-            .map((p) => <PostCollection first={p}
-                                        replies={posts.filter((r) => r.originID == p.ID)} />)}
+            <Card>
+                <NewPostForm replyToID={-1} isTop={true} />
+            </Card>
+            {reverse(posts).filter((p) => !p.isComment)
+                .map((p) => <PostCollection first={p}
+                                            replies={posts.filter((r) => r.isComment && r.post_id == p.id)} />)}
         </div>
     </main>)
 

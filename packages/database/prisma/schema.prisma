@@ -118,3 +118,15 @@ model Algorithm {
     alg_id Int @id @default(autoincrement())
     name String
 }
+
+model ForumPost {
+    id   Int @id @default(autoincrement())
+    post_id  Int?
+    isComment Boolean
+    author    String
+    subjectLine     String
+    body   String
+    createdAt DateTime @default(now())
+    Forum     ForumPost? @relation("ForumChain", fields: [post_id], references: [id], onDelete: Cascade)
+    comments  ForumPost[] @relation("ForumChain")
+}
