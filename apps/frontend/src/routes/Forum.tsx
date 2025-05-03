@@ -14,6 +14,10 @@ import Pyramid from '../assets/emoji/pyramid.gif';
 import Clown from '../assets/emoji/clown.png';
 import Singer from '../assets/emoji/singer.gif';
 import Metal from '../assets/emoji/metal.png';
+import Angel from '../assets/emoji/angel.png';
+import Imp from '../assets/emoji/imp.png';
+import Robowong from '../assets/emoji/robowong.png';
+import Omniman from '../assets/emoji/omniman.png';
 
 interface Post {
     ID: number
@@ -34,7 +38,7 @@ const Forum: FC = () => {
     const [nPosts, setNPosts] = useState(-1);
     const [mostRecentlyModifiedThreadID, setMostRecentlyModifiedThreadID] = useState(-1);
 
-    const emojiStyling = 'inline h-[2em] w-[2em] rounded-[25%]';
+    const emojiStyling = 'inline h-[3em] w-[3em] rounded-[25%]';
     const bigEmojiStyling = 'inline h-[10em] w-[10em] rounded-[25%]';
 
     const emojis = [
@@ -46,7 +50,11 @@ const Forum: FC = () => {
         {name: 'pyramid', url: Pyramid},
         {name: 'clown', url: Clown},
         {name: 'singer', url: Singer},
-        {name: 'metal', url: Metal}
+        {name: 'metal', url: Metal},
+        {name: 'angel', url: Angel},
+        {name: 'imp', url: Imp},
+        {name: 'robowong', url: Robowong},
+        {name: 'omniman', url: Omniman}
     ]
 
     useEffect(() => {
@@ -125,7 +133,7 @@ const Forum: FC = () => {
                    placeholder={replyToID == -1 ? "What's happening?" : originalPost ? `Reply to ${originalPost.author}...` : 'Reply...'}
                    onChange={(e) =>
                        setPostInProgress({...postInProgress, body: e.target.value})} />
-                <div className='flex gap-1 items-center '>
+                <div className='flex gap-1 items-center overflow-x-auto'>
                     {emojis.map((x) =>
                         <img src={x.url}
                              className={`${emojiStyling} cursor-pointer`}
