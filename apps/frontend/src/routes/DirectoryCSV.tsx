@@ -278,7 +278,7 @@ const ImportDisplay: React.FC = () => {
                                     setActiveTab('edgeState');
                                     edgeState();
                                 }}
-                                className='static w-fit ml-0'/>
+                                className='static w-fit ml-0 mr-2'/>
                     <HelpButton
                         popupHeader="CSV Import/Export"
                         buttonVariant="suggested"
