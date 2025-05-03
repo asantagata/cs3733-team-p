@@ -292,15 +292,16 @@ const Requests: FC = () => {
 
     const [chartData, setChartData] = useState<ChartData>()
 
-    async function getChartData() {
+    async function getChartData(type: string) {
         try {
-            const res = await axios.get(API_ROUTES.CHARTS, {
+            const res = await axios.get(API_ROUTES.CHARTS+"/"+type, {
                 headers: {
                     'Content-Type': 'application/json',
                 },
             });
+            console.log("GET: ", res.data);
             setChartData(res.data);
-            console.log(res.data);
+
         } catch (error) {
             console.error('Error fetching requests:', error);
             return { success: false, error };
@@ -351,6 +352,27 @@ const Requests: FC = () => {
         displayTypeOptions[0]
     );
 
+    const [type,setType] = useState<string>('all');
+
+    const sendTypeToBackend= async (type: string)=>{
+        try{
+            const response = await fetch(API_ROUTES.CHARTS,{
+                method:'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({data: type}),
+            });
+            const data = await response.json();
+            getChartData(type);
+            console.log(data);
+        }catch(error){
+            console.error('Error when sending data from backend:', error);
+            console.log("TRY: ", type)
+
+        }
+    };
+
     useEffect(() => {
         getServiceRequests(API_ROUTES.MEDICALEQUIPMENTREQUEST, setEquipmentRequests);
         getServiceRequests(API_ROUTES.SANITATIONREQUEST, setSanitationRequests);
@@ -359,7 +381,9 @@ const Requests: FC = () => {
         getServiceRequests(API_ROUTES.AUDIOVISUALREQUEST, setAudioVisualRequests);
         getServiceRequests(API_ROUTES.FACILITIESREQUEST, setFacilitiesRequests);
         getServiceRequests(API_ROUTES.TRANSPORTREQUEST, setTransportRequests);
-        getChartData();
+        getChartData("all");
+
+
 
     }, []);
 
@@ -469,14 +493,17 @@ const Requests: FC = () => {
                         />
                         {showingChart && (
                         <Card className=" justify-center flex p-4 gap-2 items-center flex-row">
-                            {/*<label>Service Request Types</label>*/}
-                            <BarChartComponent data={chartData!.data1}/>
-                            <div className="flex flex-col">
-                                {/*<label>Service Request Priorities</label>*/}
-                                <PieChartComponent data={chartData!.data2}/>
-                                {/*<label> Service Request Status </label>*/}
-                                <PieChartComponent data={chartData!.data3}/>
-                            </div>
+
+                            {/*<div className="flex flex-col">*/}
+                                <label>Service Request Types</label>
+                                <BarChartComponent data={chartData!.data1}/>
+                            <label>Service Request Priorities</label>
+                            <PieChartComponent data={chartData!.data2}/>
+                            <label> Service Request Status </label>
+                            <PieChartComponent data={chartData!.data3}/>
+
+
+                            {/*</div>*/}
                         </Card>
                     )}
                     </div>
@@ -502,9 +529,9 @@ const Requests: FC = () => {
                             alignments={[false, true, false, false, false, true, false]}
                         />
                         <Card className=" justify-center flex p-4 gap-2 items-center flex-row">
-                            {/*<label>Service Request Priorities</label>*/}
+                            <label>Service Request Priorities</label>
                             <PieChartComponent data={chartData!.data2}/>
-                            {/*<label> Service Request Status </label>*/}
+                            <label> Service Request Status </label>
                             <PieChartComponent data={chartData!.data3}/>
                         </Card>
                     </div>
@@ -526,9 +553,9 @@ const Requests: FC = () => {
                             alignments={[false, true, false, false, false, true, false]}
                         />
                         <Card className=" justify-center flex p-4 gap-2 items-center flex-row">
-                            {/*<label>Service Request Priorities</label>*/}
+                            <label>Service Request Priorities</label>
                             <PieChartComponent data={chartData!.data2}/>
-                            {/*<label> Service Request Status </label>*/}
+                            <label> Service Request Status </label>
                             <PieChartComponent data={chartData!.data3}/>
                         </Card>
                     </div>
@@ -550,9 +577,9 @@ const Requests: FC = () => {
                         alignments={[false, true, false, false, false, true, false]}
                     />
                     <Card className=" justify-center flex p-4 gap-2 items-center flex-row">
-                        {/*<label>Service Request Priorities</label>*/}
+                        <label>Service Request Priorities</label>
                         <PieChartComponent data={chartData!.data2}/>
-                        {/*<label> Service Request Status </label>*/}
+                        <label> Service Request Status </label>
                         <PieChartComponent data={chartData!.data3}/>
                     </Card>
                 </div>
@@ -573,9 +600,9 @@ const Requests: FC = () => {
                         alignments={[false, true, false, false, false, true, false]}
                     />
                     <Card className=" justify-center flex p-4 gap-2 items-center flex-row">
-                        {/*<label>Service Request Priorities</label>*/}
+                        <label>Service Request Priorities</label>
                         <PieChartComponent data={chartData!.data2}/>
-                        {/*<label> Service Request Status </label>*/}
+                        <label> Service Request Status </label>
                         <PieChartComponent data={chartData!.data3}/>
                     </Card>
                 </div>
@@ -596,9 +623,9 @@ const Requests: FC = () => {
                         alignments={[false, true, false, false, false, true, false]}
                     />
                     <Card className=" justify-center flex p-4 gap-2 items-center flex-row">
-                        {/*<label>Service Request Priorities</label>*/}
+                        <label>Service Request Priorities</label>
                         <PieChartComponent data={chartData!.data2}/>
-                        {/*<label> Service Request Status </label>*/}
+                        <label> Service Request Status </label>
                         <PieChartComponent data={chartData!.data3}/>
                     </Card>
                 </div>
@@ -620,9 +647,9 @@ const Requests: FC = () => {
                         alignments={[false, true, false, false, false, true, false]}
                     />
                     <Card className=" justify-center flex p-4 gap-2 items-center flex-row">
-                        {/*<label>Service Request Priorities</label>*/}
+                        <label>Service Request Priorities</label>
                         <PieChartComponent data={chartData!.data2}/>
-                        {/*<label> Service Request Status </label>*/}
+                        <label> Service Request Status </label>
                         <PieChartComponent data={chartData!.data3}/>
                     </Card>
                 </div>
@@ -644,9 +671,10 @@ const Requests: FC = () => {
                         alignments={[false, true, false, false, false, true, false]}
                     />
                     <Card className=" justify-center flex p-4 gap-2 items-center flex-row">
-                        {/*<label>Service Request Priorities</label>*/}
+
+                        <label>Service Request Priorities</label>
                         <PieChartComponent data={chartData!.data2}/>
-                        {/*<label> Service Request Status </label>*/}
+                        <label> Service Request Status </label>
                         <PieChartComponent data={chartData!.data3}/>
                     </Card>
                 </div>
@@ -678,6 +706,8 @@ const Requests: FC = () => {
                     className="grow"
                     selected={displayedTypeOption}
                     setSelected={(option) => {
+                        setType(option.value);
+                        sendTypeToBackend(option.value);
                         setDisplayedTypeOption(option);
                     }}
                     options={displayTypeOptions}
