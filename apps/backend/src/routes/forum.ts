@@ -14,6 +14,7 @@ router.post('/', async function (req: Request, res: Response) {
 
         //await Prisma.Client.serviceRequest.create({})
         console.log(forumPostAttempt);
+        res.status(200).send({ message: 'Thank you for this forum post' });
     } catch (error) {
         console.error(error);
         res.sendStatus(400);

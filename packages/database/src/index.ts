@@ -537,6 +537,16 @@ async function main() {
     await prisma.algorithm.createMany({
         data: [{ name: 'breadthfirst' }],
     });
+
+    await prisma.forumPost.createMany({
+        data: [
+            {isComment: false, author: 'Kevin', subjectLine: 'Needing medicine', body: 'Hey all, needing medicine badly.\n\nDoes anyone have any?\n\nThx.', createdAt: '2025-05-02T16:30:39.587Z'},
+            {isComment: true, author: 'Curly Sue', subjectLine: 'I have some', body: 'Hey Kev, what kind did you need?', post_id: 1, createdAt: '2025-05-02T16:32:39.587Z'},
+            {isComment: false, author: 'LittleJoe1', subjectLine: 'Engrossed with folly', body: 'Hi, I\'m young so this is typical, but I wanted to note I\'m engrossed with folly (video games etc.)', createdAt: '2025-05-02T16:35:39.587Z'},
+            {isComment: true, author: 'Kevin', subjectLine: 'Advil', body: 'Curly, so glad you replied. I need advil.\n\nThx.', post_id: 1, createdAt: '2025-05-02T16:44:39.587Z'},
+
+        ]
+    })
 }
 
 // main()

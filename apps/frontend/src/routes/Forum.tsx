@@ -70,30 +70,20 @@ const Forum: FC = () => {
     }
 
     useEffect(() => {
-        /*
-        const originalPosts: Post[] = [
-            {id: 1, author: 'Kevin', subjectLine: 'I need medicine!', body: 'Hey all, needing medicine badly.\n\nDoes anyone have any?\n\nThx.', originID: -1, time: '2025-05-02T16:30:39.587Z'},
-            {id: 2, author: 'Curly Sue', subjectLine: 'I have some', body: 'Hey Kev, what kind do you need?', originID: 1, time: '2025-05-02T16:35:39.587Z'},
-            {id: 3, author: 'LittleJoe1', subjectLine: 'Engrossed with folly', body: 'Hi, I\'m young so this is typical, but I wanted to note I\'m engrossed with folly (video games etc.)', originID: -1, time: '2025-05-02T16:40:39.587Z'},
-            {id: 4, author: 'Kevin', subjectLine: 'Advil', body: 'Curly, so glad to see you replied. I need advil.\n\nThx.', originID: 1, time: '2025-05-02T16:42:39.587Z'},
-        ]
-        */
         getPosts();
-        //setPosts(originalPosts);
-        //setNPosts(originalPosts.length + 1);
-
     }, [])
 
-    const NewPostForm: FC<{replyToID: number}> = ({replyToID}) => {
-        const [showing, setShowing] = useState(replyToID == -1);
+    const NewPostForm: FC<{replyToID: number, isTop: boolean}> = ({replyToID, isTop}) => {
+        const [showing, setShowing] = useState(isTop);
         const [preview, setPreview] = useState(false);
         const [postInProgress, setPostInProgress] = useState<Post>({
             id: -1,
+            post_id: replyToID,
             author: '',
             subjectLine: '',
             body: '',
             createdAt: 'Preview',
-            isComment: false,
+            isComment: (replyToID != -1),
         })
 
         async function submitPost() {
@@ -113,17 +103,6 @@ const Forum: FC = () => {
                 createdAt: nowString,
                 isComment: false,
             });
-            try {
-                const res = await axios.post(API_ROUTES.FORUM, data, {
-                    headers: {
-                        'Content-Type': 'application/json',
-                    }
-                })
-                console.log(res);
-            } catch (e) {
-                console.log(e)
-            }
-
 
             //setNPosts(nPosts + 1);
             setPostInProgress({
@@ -135,12 +114,24 @@ const Forum: FC = () => {
                 isComment: false,
             })
             setShowing(replyToID == -1);
-            setMostRecentlyModifiedThreadID(replyToID == -1 ? -1 : replyToID);
+            setMostRecentlyModifiedThreadID(replyToID);
             setPreview(false);
+
+            try {
+                const res = await axios.post(API_ROUTES.FORUM, data, {
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                })
+                console.log(res);
+            } catch (e) {
+                console.log(e)
+            }
+
             getPosts();
         }
 
-        async function submitComment(id: number) {
+        async function submitComment() {
             const now = new Date();
             now.setHours(now.getHours() - 4); // EST adjustment (we live in massachusetts)
             const nowString = now.toISOString()
@@ -155,9 +146,21 @@ const Forum: FC = () => {
                 subjectLine: newPost.subjectLine,
                 body: newPost.body,
                 isComment: true,
-                post_id: id,
+                post_id: replyToID,
                 createdAt: nowString,
             });
+            setPostInProgress({
+                id: -1,
+                author: '',
+                subjectLine: '',
+                body: '',
+                createdAt: 'Preview',
+                isComment: false,
+            })
+            setShowing(replyToID == -1);
+            setMostRecentlyModifiedThreadID(replyToID);
+            setPreview(false);
+
             try {
                 const res = await axios.post(API_ROUTES.FORUM, data, {
                     headers: {
@@ -168,20 +171,6 @@ const Forum: FC = () => {
             } catch (e) {
                 console.log(e)
             }
-
-
-            //setNPosts(nPosts + 1);
-            setPostInProgress({
-                id: -1,
-                author: '',
-                subjectLine: '',
-                body: '',
-                createdAt: 'Preview',
-                isComment: false,
-            })
-            setShowing(replyToID == -1);
-            setMostRecentlyModifiedThreadID(replyToID == -1 ? -1 : replyToID);
-            setPreview(false);
             getPosts();
         }
 
@@ -257,7 +246,7 @@ const Forum: FC = () => {
                     text='Reply'
                     icon={<CornerDownRight />}
                     onClick={() => {
-                        submitComment(replyToID);
+                        submitComment();
                     }}
                 />
             </div>}
@@ -342,7 +331,7 @@ const Forum: FC = () => {
                 <Post content={first} op={true} />
                 {nReplies > 0 && <ToggleBar bool={showingReplies} setBool={setShowingReplies} name={`${replies.length} ${replies.length == 1 ? 'reply' : 'replies'}`} />}
                 {showingReplies && replies.map((r) => <Post content={r} op={false} />)}
-                <NewPostForm replyToID={first.id} />
+                <NewPostForm replyToID={first.id} isTop={false} />
             </Card>
         </div>
     }
@@ -358,11 +347,11 @@ const Forum: FC = () => {
     return (<main className='py-10 w-150 mx-auto'>
         <div className='flex flex-col gap-4 '>
             <Card>
-                <NewPostForm replyToID={-1} />
+                <NewPostForm replyToID={-1} isTop={true} />
             </Card>
             {reverse(posts).filter((p) => !p.isComment)
                 .map((p) => <PostCollection first={p}
-                                            replies={posts.filter((r) => r.post_id == p.id)} />)}
+                                            replies={posts.filter((r) => r.isComment && r.post_id == p.id)} />)}
         </div>
     </main>)
 
