@@ -217,8 +217,8 @@ const Forum: FC = () => {
     const Post: FC<{content: Post, op: boolean, preview?: boolean}> = ({content, op, preview}) => {
         const dateClass = 'text-sm text-gray-500'
 
-        return <div className={`grid grid-cols-[20%_80%] min-h-[5em] mb-2 ${!preview && 'p-4'} ${content.originID != -1 && !preview && 'odd:bg-gray-50'}`}>
-            <div>
+        return <div className={`grid grid-cols-[20%_80%] min-h-[5em] gap-2 mb-2 ${!preview && 'p-4'} ${content.originID != -1 && !preview && 'odd:bg-gray-50'}`}>
+            <div className='overflow-x-auto'>
                 {content.author.length > 0 ?
                     <H variant={op ? 5 : 6} text={content.author} />
                     : <H variant={op ? 5 : 6} text='No author' className='text-gray-500' />}
@@ -236,7 +236,7 @@ const Forum: FC = () => {
                 {content.subjectLine.length > 0 ?
                     <H variant={op ? 5 : 6} text={content.subjectLine} className='break-all' />
                     : <H variant={op ? 5 : 6} text='No subject' className='text-gray-500' />}
-                <div>
+                <div className='overflow-x-auto'>
                     {processBody(content.body)}
                 </div>
             </div>
