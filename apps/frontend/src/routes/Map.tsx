@@ -25,6 +25,7 @@ import {
 } from '../buildings.ts';
 import { setDirections, Step } from '../directions.ts';
 import HelpButton from '../components/HelpButton.tsx';
+import Card from '../components/Card.tsx';
 
 const Map: FC = () => {
     const [destinationNodeID, setDestinationNodeID] = useState<number>(-1);
@@ -155,9 +156,9 @@ const Map: FC = () => {
                 );
             default:
                 return (
-                    <div className="absolute right-0 top-[4em] z-10 flex m-4 px-4 py-3 gap-1 rounded-xl bg-white shadow-sm">
+                    <Card className="absolute right-0 top-[4em] z-10 flex m-4 px-4 py-3 gap-1">
                         <b>Floor {selectedBuilding.value == 'BW' ? '2' : '1'}</b>
-                    </div>
+                    </Card>
                 );
         }
     }
@@ -240,8 +241,8 @@ const Map: FC = () => {
     const [thisPage, setThisPage] = useState(location.href);
     let currentPage = location.href;
 
-    setInterval(function() {
-        if (browserSupportsSpeechRecognition && (thisPage === currentPage)) {
+    setInterval(function () {
+        if (browserSupportsSpeechRecognition && thisPage === currentPage) {
             SpeechRecognition.startListening({ continuous: true });
         }
 
@@ -249,16 +250,20 @@ const Map: FC = () => {
             currentPage = location.href;
             SpeechRecognition.stopListening();
         }
-    }, 500)
+    }, 500);
 
     useEffect(() => {
-        if (!isStart && (transcript.includes("listen"))) {
+        if (!isStart && transcript.includes('listen')) {
             resetTranscript();
             setIsStart(true);
         }
         if (isStart) {
             setCommand(transcript);
-            if (transcript.includes("stop") || transcript.includes("enter") || (interimTranscript === '' && transcript != '')) {
+            if (
+                transcript.includes('stop') ||
+                transcript.includes('enter') ||
+                (interimTranscript === '' && transcript != '')
+            ) {
                 submitCommand();
             }
         }
@@ -318,12 +323,14 @@ const Map: FC = () => {
 
     return (
         <main className="flex relative">
-            <div className="absolute flex top-0 z-10 bg-white p-2 rounded-2xl shadow-sm m-4 left-[50vw] translate-x-[-50%]">
+            <Card className="absolute flex top-0 z-10 p-2 m-4 left-[50vw] translate-x-[-50%]">
                 <Button
                     className="rounded-r-none"
                     variant="regular"
                     icon={<Mic className={isStart ? 'stroke-red-500' : ''} />}
-                    onClick={() => browserSupportsSpeechRecognition ? setIsStart(!isStart) : setIsStart(false)}
+                    onClick={() =>
+                        browserSupportsSpeechRecognition ? setIsStart(!isStart) : setIsStart(false)
+                    }
                 />
                 <Input
                     value={command}
@@ -342,7 +349,7 @@ const Map: FC = () => {
                     icon={<ChevronRight />}
                     onClick={() => submitCommand()}
                 />
-            </div>
+            </Card>
             {tabState ? (
                 <>
                     <GoogleMap
@@ -407,7 +414,11 @@ const Map: FC = () => {
                                 useMeters={useMeters}
                             ></Canvas>
                         </div>
-                        <Directions steps={displayedPath} useMeters={useMeters} setUseMeters={setUseMeters} />
+                        <Directions
+                            steps={displayedPath}
+                            useMeters={useMeters}
+                            setUseMeters={setUseMeters}
+                        />
                     </div>
                     <div className="absolute top-0 left-0 w-80 flex flex-col m-4 gap-4">
                         <Directory
@@ -435,7 +446,7 @@ const Map: FC = () => {
                 <HelpButton
                     popupHeader="Navigation Page"
                     buttonVariant="flat"
-                    className="mr-4 bg-white"
+                    className="mr-4 bg-background-100 dark:bg-background-900"
                     rounded={true}
                 >
                     {tabState ? googleMapHelp : hospitalMapHelp}

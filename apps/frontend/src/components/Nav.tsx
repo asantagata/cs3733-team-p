@@ -12,7 +12,7 @@ const Nav: FC = () => {
     // const { setLoginFormVisible } = useLoginForm();
 
     const a: string =
-        'flex flex-col p-1 gap-0 rounded-lg items-center text-xs hover:bg-accent-600 active:bg-accent-700 transition-colors duration-200 sm:flex-row sm:p-2 sm:gap-1 sm:text-base';
+        'flex flex-col p-1 gap-0 rounded-lg items-center text-xs hover:bg-accent-500 active:bg-accent-600 dark:hover:bg-accent-700 dark:active:bg-accent-800 transition-colors duration-200 sm:flex-row sm:p-2 sm:gap-1 sm:text-base';
     const centerA: string = a + ' grow basis-1/3 sm:grow-0';
 
     const handleLogin = async () => {
@@ -26,7 +26,7 @@ const Nav: FC = () => {
 
     return (
         <nav
-            className={`grid ${isAuthenticated ? 'grid-cols-[4fr_1fr]' : 'grid-cols-[2fr_1fr]'} p-1 gap-1 sticky top-0 z-10 font-bold text-white bg-accent-500 sm:grid-cols-[1fr_4fr_1fr] sm:p-2 sm:gap-2`}
+            className={`grid ${isAuthenticated ? 'grid-cols-[4fr_1fr]' : 'grid-cols-[2fr_1fr]'} p-1 gap-1 sticky top-0 z-10 font-bold text-white bg-accent-400 dark:bg-accent-600 sm:grid-cols-[1fr_4fr_1fr] sm:p-2 sm:gap-2`}
         >
             <Link to="/" className="hidden justify-self-start sm:block">
                 <Logo width={40} height={40} className="fill-white" />

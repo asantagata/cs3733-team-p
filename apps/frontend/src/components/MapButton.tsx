@@ -10,7 +10,14 @@ interface MapButtonProps {
     activeDefault?: boolean;
 }
 
-const MapButton: FC<MapButtonProps> = ({ text1, text2, onClick1, onClick2, className, activeDefault }) => {
+const MapButton: FC<MapButtonProps> = ({
+    text1,
+    text2,
+    onClick1,
+    onClick2,
+    className,
+    activeDefault,
+}) => {
     const [active, setActive] = useState(activeDefault ?? true);
 
     const variant1 = active ? 'regular' : 'flat';
@@ -27,9 +34,21 @@ const MapButton: FC<MapButtonProps> = ({ text1, text2, onClick1, onClick2, class
     };
 
     return (
-        <div className={`z-10 flex m-4 p-1 gap-1 rounded-xl bg-white shadow-sm ${className}`}>
-            <Button variant={variant1} text={text1} onClick={handleClick1} className="hover:cursor-pointer" />
-            <Button variant={variant2} text={text2} onClick={handleClick2} className="hover:cursor-pointer" />
+        <div
+            className={`z-10 flex m-4 p-1 gap-1 rounded-xl bg-background-100 dark:bg-background-900 shadow-sm ${className}`}
+        >
+            <Button
+                variant={variant1}
+                text={text1}
+                onClick={handleClick1}
+                className="hover:cursor-pointer"
+            />
+            <Button
+                variant={variant2}
+                text={text2}
+                onClick={handleClick2}
+                className="hover:cursor-pointer"
+            />
         </div>
     );
 };

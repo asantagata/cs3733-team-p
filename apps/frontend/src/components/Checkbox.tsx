@@ -22,7 +22,7 @@ const Checkbox: FC<Props> = ({ label, checked, onChange, disabled, className }) 
                 />
                 <div
                     className={`w-5 h-5 rounded-sm flex items-center justify-center transition-colors duration-200
-                        ${checked ? 'bg-accent-500 hover:bg-accent-400' : 'bg-gray-200 hover:bg-gray-300'}`}
+                        ${checked ? 'bg-accent-500 hover:bg-accent-400' : 'bg-background-200 hover:bg-background-300 dark:bg-background-800 dark:hover:bg-background-700'}`}
                 >
                     {checked && <Check className="w-4 h-4 stroke-3 text-white" />}
                 </div>

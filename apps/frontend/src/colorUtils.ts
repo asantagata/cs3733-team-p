@@ -1,43 +1,46 @@
-export function getDefaultColor(): string {
+interface Theme {
+    accent: Record<string, string>;
+    background: Record<string, string>;
+}
+
+function getDefaultBaseColor(): string {
     const cssDefault = getComputedStyle(document.documentElement)
-        .getPropertyValue('--default-accent-base')
+        .getPropertyValue('--default-base-color')
         .trim();
 
     return cssDefault;
 }
 
-export function storeColor(baseColor: string) {
-    localStorage.setItem('user-accent-base', baseColor);
+export function storeBaseColor(baseColor: string) {
+    localStorage.setItem('user-base-color', baseColor);
 }
 
-export function getStoredColor(): string | null {
-    return localStorage.getItem('user-accent-base');
+export function getBaseColor(): string | null {
+    return localStorage.getItem('user-base-color');
 }
 
-export function generatePalette(baseColor: string): Record<string, string> {
-    // Convert hex to RGB for manipulation
-    const hexToRgb = (hex: string): [number, number, number] => {
-        // Handle CSS variables that might return rgb() format
-        if (hex.startsWith('rgb')) {
-            const rgbValues = hex.match(/\d+/g);
-            if (rgbValues && rgbValues.length >= 3) {
-                return [parseInt(rgbValues[0]), parseInt(rgbValues[1]), parseInt(rgbValues[2])];
-            }
+const hexToRgb = (hex: string): [number, number, number] => {
+    // Handle CSS variables that might return rgb() format
+    if (hex.startsWith('rgb')) {
+        const rgbValues = hex.match(/\d+/g);
+        if (rgbValues && rgbValues.length >= 3) {
+            return [parseInt(rgbValues[0]), parseInt(rgbValues[1]), parseInt(rgbValues[2])];
         }
+    }
 
-        // Handle hex format
-        const cleanHex = hex.startsWith('#') ? hex.slice(1) : hex;
-        const r = parseInt(cleanHex.slice(0, 2), 16);
-        const g = parseInt(cleanHex.slice(2, 4), 16);
-        const b = parseInt(cleanHex.slice(4, 6), 16);
-        return [r, g, b];
-    };
+    // Handle hex format
+    const cleanHex = hex.startsWith('#') ? hex.slice(1) : hex;
+    const r = parseInt(cleanHex.slice(0, 2), 16);
+    const g = parseInt(cleanHex.slice(2, 4), 16);
+    const b = parseInt(cleanHex.slice(4, 6), 16);
+    return [r, g, b];
+};
 
-    // Convert RGB back to hex
-    const rgbToHex = (r: number, g: number, b: number): string => {
-        return `#${Math.round(r).toString(16).padStart(2, '0')}${Math.round(g).toString(16).padStart(2, '0')}${Math.round(b).toString(16).padStart(2, '0')}`;
-    };
+const rgbToHex = (r: number, g: number, b: number): string => {
+    return `#${Math.round(r).toString(16).padStart(2, '0')}${Math.round(g).toString(16).padStart(2, '0')}${Math.round(b).toString(16).padStart(2, '0')}`;
+};
 
+function generateAccentPalette(baseColor: string): Record<string, string> {
     // Lighten or darken a color by a factor
     const adjustColor = (rgb: [number, number, number], factor: number): string => {
         const [r, g, b] = rgb;
@@ -79,53 +82,97 @@ export function generatePalette(baseColor: string): Record<string, string> {
     return palette;
 }
 
-export function applyPalette(palette: Record<string, string>) {
-    for (const [shade, color] of Object.entries(palette)) {
+function generateBackgroundPalette(baseColor: string): Record<string, string> {
+    const baseRgb = hexToRgb(baseColor);
+    const backgroundPalette: Record<string, string> = {};
+
+    // Create 11 neutral shades from white to black with slight color hints
+    const intensity = 0.1;
+    for (let i = 0; i <= 10; i++) {
+        // Calculate grayscale value (255 to 0)
+        const grayValue = 255 - i * 25.5;
+
+        // Add a hint of the base color
+        const r = grayValue + (baseRgb[0] - grayValue) * intensity;
+        const g = grayValue + (baseRgb[1] - grayValue) * intensity;
+        const b = grayValue + (baseRgb[2] - grayValue) * intensity;
+
+        // Map to appropriate key names (50-950)
+        let key: string;
+        if (i === 0) key = '50';
+        else if (i === 10) key = '950';
+        else key = `${i}00`;
+
+        backgroundPalette[key] = rgbToHex(r, g, b);
+    }
+
+    return backgroundPalette;
+}
+
+export function generateTheme(baseColor: string): Theme {
+    return {
+        accent: generateAccentPalette(baseColor),
+        background: generateBackgroundPalette(baseColor),
+    };
+}
+
+export function applyTheme(theme: Theme) {
+    // Apply accent palette
+    for (const [shade, color] of Object.entries(theme.accent)) {
         document.documentElement.style.setProperty(`--color-accent-${shade}`, color);
+    }
+
+    // Apply background palette
+    for (const [shade, color] of Object.entries(theme.background)) {
+        document.documentElement.style.setProperty(`--color-background-${shade}`, color);
     }
 }
 
-export function storePalette(palette: Record<string, string>) {
-    localStorage.setItem('user-accent-palette', JSON.stringify(palette));
+// Store the complete theme
+export function storeTheme(theme: Theme) {
+    localStorage.setItem('user-theme', JSON.stringify(theme));
 }
 
-export function getStoredPalette(): Record<string, string> {
-    const paletteJson = localStorage.getItem('user-accent-palette');
+// Get the stored theme or generate a new one
+export function getTheme(): Theme {
+    const themeJson = localStorage.getItem('user-theme');
 
-    if (paletteJson) {
+    if (themeJson) {
         try {
-            return JSON.parse(paletteJson);
+            return JSON.parse(themeJson);
         } catch (e) {
-            console.error('Failed to parse saved color palette', e);
+            console.error('Failed to parse saved theme', e);
         }
     }
 
-    // If no palette exists, try to generate from saved base color
-    const baseColor = getStoredColor();
-    if (baseColor) {
-        const newPalette = generatePalette(baseColor);
-        storePalette(newPalette);
-        return newPalette;
-    }
-
-    // If all else fails, use the default from CSS and store it
-    const defaultColor = getDefaultColor();
-    const defaultPalette = generatePalette(defaultColor);
-    // Store the default palette to avoid recalculating it next time
-    storeColor(defaultColor);
-    storePalette(defaultPalette);
-    return defaultPalette;
+    // If no theme exists, generate from stored base color or default
+    const baseColor = getBaseColor() || getDefaultBaseColor();
+    const newTheme = generateTheme(baseColor);
+    storeBaseColor(baseColor);
+    storeTheme(newTheme);
+    return newTheme;
 }
 
 export function initializeTheme() {
-    const palette = getStoredPalette();
-    applyPalette(palette);
+    const theme = getTheme();
+    applyTheme(theme);
 }
 
-export function resetToDefaultTheme() {
-    const defaultColor = getDefaultColor();
-    const defaultPalette = generatePalette(defaultColor);
-    applyPalette(defaultPalette);
-    storeColor(defaultColor);
-    storePalette(defaultPalette);
+export function updateTheme(baseColor: string) {
+    const newTheme = generateTheme(baseColor);
+
+    // Apply and store only the base color and theme
+    applyTheme(newTheme);
+    storeBaseColor(baseColor);
+    storeTheme(newTheme);
+}
+
+export function resetTheme() {
+    const defaultColor = getDefaultBaseColor();
+    const defaultTheme = generateTheme(defaultColor);
+
+    // Apply and store only the base color and theme
+    applyTheme(defaultTheme);
+    storeBaseColor(defaultColor);
+    storeTheme(defaultTheme);
 }

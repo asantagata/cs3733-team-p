@@ -46,20 +46,22 @@ const Select = <T,>({
             <div className={`relative ${className}`}>
                 <ListboxButton
                     ref={buttonRef}
-                    className="flex p-2 gap-2 w-full justify-between rounded-lg bg-gray-200 hover:bg-gray-300 cursor-pointer transition-colors duration-200"
+                    className="flex p-2 gap-2 w-full justify-between rounded-lg bg-background-200 hover:bg-background-300 dark:bg-background-800 dark:hover:bg-background-700 cursor-pointer transition-colors duration-200"
                 >
-                    <span className={selected.value ? '' : 'text-gray-400'}>{selected.label}</span>
-                    <ChevronsUpDown className="stroke-gray-400" />
+                    <span className={selected.value ? '' : 'text-background-400'}>
+                        {selected.label}
+                    </span>
+                    <ChevronsUpDown className="stroke-background-400" />
                 </ListboxButton>
                 <ListboxOptions
                     transition
                     className={`absolute z-10 w-full flex flex-col p-1 ${
                         positionAbove ? 'bottom-full mb-1' : 'top-full mt-1'
-                    } rounded-xl bg-white shadow hover:cursor-pointer focus:outline-hidden duration-200 ease-out data-[closed]:transform-[scale(95%)] data-[closed]:opacity-0 max-h-80 overflow-auto`}
+                    } rounded-xl bg-background-50 dark:bg-background-900 shadow hover:cursor-pointer focus:outline-hidden duration-200 ease-out data-[closed]:transform-[scale(95%)] data-[closed]:opacity-0 max-h-80 overflow-auto`}
                 >
                     {options.map((option, idx) => (
                         <ListboxOption
-                            className="px-2 py-1.5 rounded-lg hover:bg-gray-100 transition-colors duration-100"
+                            className="px-2 py-1.5 rounded-lg hover:bg-background-100 dark:hover:bg-background-800 transition-colors duration-100"
                             key={idx}
                             value={option}
                         >
