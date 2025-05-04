@@ -328,9 +328,14 @@ const Map: FC = () => {
                     className="rounded-r-none"
                     variant="regular"
                     icon={<Mic className={isStart ? 'stroke-red-500' : ''} />}
-                    onClick={() =>
-                        browserSupportsSpeechRecognition ? setIsStart(!isStart) : setIsStart(false)
-                    }
+                    onClick={() => {
+                        if (browserSupportsSpeechRecognition) {
+                            setIsStart(!isStart);
+                            resetTranscript();
+                        }
+                        else {
+                            setIsStart(false);
+                    }}}
                 />
                 <Input
                     value={command}
