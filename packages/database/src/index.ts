@@ -550,7 +550,11 @@ async function main() {
     })
 
     await prisma.leaderboard.createMany({
-        data: [],
+        data: [
+            {initials: 'BWH', wave: 50},
+            {initials: 'MAT', wave: 5},
+            {initials: 'TD', wave: 10},
+        ],
     });
 
 }
