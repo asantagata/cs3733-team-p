@@ -135,3 +135,9 @@ model ForumPost {
     Forum     ForumPost? @relation("ForumChain", fields: [post_id], references: [id], onDelete: Cascade)
     comments  ForumPost[] @relation("ForumChain")
 }
+
+model Leaderboard {
+    leaderboard_id Int @id @default(autoincrement())
+    initials String
+    wave Int
+}

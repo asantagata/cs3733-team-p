@@ -15,6 +15,7 @@ export const API_ROUTES = {
     DIRECTORYCSV: '/api/directorycsv',
     NODEHANDLER: '/api/nodehandler',
     ALGORITHM: '/api/algorithm',
-    CHARTS:'/api/charts',
-    FORUM: '/api/forum'
+    FORUM: '/api/forum',
+    LEADERBOARD: '/api/leaderboard',
+    CHARTS:'/api/charts'
 };

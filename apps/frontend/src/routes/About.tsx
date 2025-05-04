@@ -1,6 +1,8 @@
 import { FC, useState } from 'react';
 import Card from '../components/Card.tsx';
 import H from '../components/H.tsx';
+import Virus from '../assets/game/virus.png';
+import { Link } from 'react-router-dom'
 
 import Fuller from '../assets/other-about-pics/Fuller Labs-locations-500x300 (1).jpg'
 import CS from '../assets/other-about-pics/Screenshot from 2025-04-28 15-11-35.png'
@@ -12,7 +14,7 @@ import Dunn from '../assets/developer-pics/Dunn-Matt.png';
 import Griffin from '../assets/developer-pics/Griffin-Ryan.png';
 import MaiDo from '../assets/developer-pics/Do-Mai.png';
 import Nicolas from '../assets/developer-pics/Nicolas-Michael.png';
-import Pervelier from '../assets/developer-pics/Perveiler-Jack.png';
+import Perveiler from '../assets/developer-pics/Perveiler-Jack.png';
 import Santagata from '../assets/developer-pics/Santagata-Alex.png';
 import Shanbaum from '../assets/developer-pics/Shanbaum-Ethan.png';
 import Tong from '../assets/developer-pics/Tong-Chris.png';
@@ -24,7 +26,7 @@ const About: FC = () => {
     const [griffinQuote, setGriffinQuote] = useState(false);
     const [maiDoQuote, setMaiDoQuote] = useState(false);
     const [nicolasQuote, setNicolasQuote] = useState(false);
-    const [pervelierQuote, setPervelierQuote] = useState(false);
+    const [perveilerQuote, setPerveilerQuote] = useState(false);
     const [santagataQuote, setSantagataQuote] = useState(false);
     const [shanbaumQuote, setShanbaumQuote] = useState(false);
     const [tongQuote, setTongQuote] = useState(false);
@@ -111,7 +113,19 @@ const About: FC = () => {
                 </div>
 
                 <div>
-                    {!dunnQuote ? (<div id="Dunn-quote"></div>) : (<div id="Dunn-quote"><b><q>I've seen things you people wouldn't believe. Attack ships on fire off the shoulder of Orion. I watched C-beams glitter in the dark near the Tannhäuser Gate. All those moments will be lost in time, like tears in rain.</q> - Roy Batty, Blade Runner</b></div>)}
+                    {!dunnQuote ? (<div id="Dunn-quote"></div>) : (
+                        <div id="Dunn-quote" >
+                            <b>
+                                <q>I've seen things you people wouldn't believe. Attack ships on fire off the shoulder of Orion. I watched C-beams glitter in the dark near the Tannhäuser Gate. All those moments will be lost in time, like tears in rain.</q>
+                                - Roy Batty, Blade Runner</b> <br/>
+                           <div className="flex justify-center">
+                               <Link to="/game" className="">
+                                <span>
+                                    <img src={Virus}/>
+                                </span>
+                               </Link>
+                           </div>
+                        </div>)}
                     <Card className="p-5">
                         <button>
                             <img src={Dunn} className="rounded" alt={'Dunn'} onClick={() => {
@@ -179,17 +193,17 @@ const About: FC = () => {
                 </div>
 
                 <div>
-                    {!pervelierQuote ? (<div id="Pervelier-quote"></div>) : (<div id="Pervelier-quote"><b><q>My name is Ozymandias, King of Kings;
+                    {!perveilerQuote ? (<div id="Perveiler-quote"></div>) : (<div id="Perveiler-quote"><b><q>My name is Ozymandias, King of Kings;
                         Look on my Works, ye Mighty, and despair!</q></b></div>)}
                     <Card className="p-5">
                         <button>
-                            <img src={Pervelier} className="rounded" alt={'Pervelier'} onClick={() => {
-                                if (!pervelierQuote) {setPervelierQuote(true);}
-                                else {setPervelierQuote(false);}
+                            <img src={Perveiler} className="rounded" alt={'Perveiler'} onClick={() => {
+                                if (!perveilerQuote) {setPerveilerQuote(true);}
+                                else {setPerveilerQuote(false);}
                             }}
                             />
                         </button>
-                        <H className="mt-4" variant={5} text="John Pervelier" />
+                        <H className="mt-4" variant={5} text="John Perveiler" />
                         <p className="mb-3 font-normal text-gray-700 dark:text-gray-400">
                             Algorithms and Documentation Analyst
                         </p>

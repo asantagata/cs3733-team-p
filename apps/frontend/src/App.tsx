@@ -17,6 +17,8 @@ import Assigned from './routes/Assigned.tsx';
 import Requests from './routes/Requests.tsx';
 import DirectoryCSV from './routes/DirectoryCSV.tsx';
 import Editor from './routes/Editor.tsx';
+import TowerDefense from './routes/TowerDefense.tsx';
+import TDLandingPage from './routes/TDLandingPage.tsx';
 import Forum from './routes/Forum.tsx';
 import { initializeTheme } from './colorUtils.ts';
 import Chart from './components/Chart.tsx';
@@ -132,6 +134,16 @@ function App() {
                     path: '/forum',
                     errorElement: <NotFound />,
                     element: <ProtectedPage Page={Forum} allowedNicknames={[]}/>
+                },
+                {
+                    path: '/game',
+                    errorElement: <NotFound />,
+                    element: <TDLandingPage />
+                },
+                {
+                    path: '/td',
+                    errorElement: <NotFound />,
+                    element: <TowerDefense />,
                 }
             ],
         },
