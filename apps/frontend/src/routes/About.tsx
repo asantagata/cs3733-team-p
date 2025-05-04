@@ -1,6 +1,8 @@
 import { FC, useState } from 'react';
 import Card from '../components/Card.tsx';
 import H from '../components/H.tsx';
+import Virus from '../assets/game/virus.png';
+import { Link } from 'react-router-dom'
 
 import Fuller from '../assets/other-about-pics/Fuller Labs-locations-500x300 (1).jpg'
 import CS from '../assets/other-about-pics/Screenshot from 2025-04-28 15-11-35.png'
@@ -111,7 +113,19 @@ const About: FC = () => {
                 </div>
 
                 <div>
-                    {!dunnQuote ? (<div id="Dunn-quote"></div>) : (<div id="Dunn-quote"><b><q>I've seen things you people wouldn't believe. Attack ships on fire off the shoulder of Orion. I watched C-beams glitter in the dark near the Tannhäuser Gate. All those moments will be lost in time, like tears in rain.</q> - Roy Batty, Blade Runner</b></div>)}
+                    {!dunnQuote ? (<div id="Dunn-quote"></div>) : (
+                        <div id="Dunn-quote" >
+                            <b>
+                                <q>I've seen things you people wouldn't believe. Attack ships on fire off the shoulder of Orion. I watched C-beams glitter in the dark near the Tannhäuser Gate. All those moments will be lost in time, like tears in rain.</q>
+                                - Roy Batty, Blade Runner</b> <br/>
+                           <div className="flex justify-center">
+                               <Link to="/game" className="">
+                                <span>
+                                    <img src={Virus}/>
+                                </span>
+                               </Link>
+                           </div>
+                        </div>)}
                     <Card className="p-5">
                         <button>
                             <img src={Dunn} className="rounded" alt={'Dunn'} onClick={() => {
