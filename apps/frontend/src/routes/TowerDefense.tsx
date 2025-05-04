@@ -1,5 +1,5 @@
 import { FC, useState, useRef, useEffect } from 'react';
-import TD from '../assets/game/TD.png';
+import TD from '../assets/game/td.png';
 import Doc from '../assets/game/Doc.png';
 import Virus from '../assets/game/virus.png';
 import { waypoints, placement } from '../TD.ts';
@@ -148,7 +148,7 @@ const TowerDefense: FC = () => {
             this.position = {x: position.x, y: position.y};
             this.radius = 15;
             this.waypointIndex = 1;
-            this.maxHealth = 3 + Math.floor(wave / 5);
+            this.maxHealth = 5 + Math.floor(wave / 2);
             this.health = this.maxHealth;
             this.image = new Image();
             this.image.src = Virus;
