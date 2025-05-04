@@ -11,6 +11,8 @@ const Nav: FC = () => {
         useAuth0();
     // const { setLoginFormVisible } = useLoginForm();
 
+    const isStaff = user?.nickname === 'softengd25p' || user?.nickname === 'admind25p' || user?.nickname === 'staffd25p';
+
     const a: string =
         'flex flex-col p-1 gap-0 rounded-lg items-center text-xs hover:bg-accent-500 active:bg-accent-600 dark:hover:bg-accent-700 dark:active:bg-accent-800 transition-colors duration-200 sm:flex-row sm:p-2 sm:gap-1 sm:text-base';
     const centerA: string = a + ' grow basis-1/3 sm:grow-0';
@@ -42,10 +44,12 @@ const Nav: FC = () => {
                 </Link>
                 {isAuthenticated && (
                     <>
+                    {isStaff && (
                         <Link to="/requestdata" className={centerA}>
                             <SquareMenu />
                             <span>Requests</span>
                         </Link>
+                    )}
                         <Link to="/forum" className={centerA}>
                             <MessageSquareText />
                             <span>Forum</span>

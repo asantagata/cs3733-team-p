@@ -21,6 +21,7 @@ import TowerDefense from './routes/TowerDefense.tsx';
 import TDLandingPage from './routes/TDLandingPage.tsx';
 import Forum from './routes/Forum.tsx';
 import { initializeTheme } from './colorUtils.ts';
+import Chart from './components/Chart.tsx';
 import ProtectedPage from './components/ProtectedPage.tsx';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { Auth0Provider } from '@auth0/auth0-react';
@@ -97,41 +98,42 @@ function App() {
                 {
                     path: '/user',
                     errorElement: <NotFound />,
-                    element: <ProtectedPage Page={User} />,
+                    element: <ProtectedPage Page={User} allowedNicknames={[]}/>,
                 },
                 {
                     path: '/employee',
                     errorElement: <NotFound />,
-                    element: <ProtectedPage Page={Employee} />,
+                    element: <ProtectedPage Page={Employee} allowedNicknames={['softengd25p', 'admind25p', 'staffd25p']}/>,
                 },
                 {
                     path: '/servicereqs',
                     errorElement: <NotFound />,
-                    element: <ProtectedPage Page={Servicereqs} />,
+                    element: <ProtectedPage Page={Servicereqs} allowedNicknames={['softengd25p', 'admind25p', 'staffd25p']}/>,
                 },
                 {
                     path: '/assigned',
                     errorElement: <NotFound />,
-                    element: <ProtectedPage Page={Assigned} />,
+                    element: <ProtectedPage Page={Assigned} allowedNicknames={['softengd25p', 'admind25p', 'staffd25p']}/>,
                 },
                 {
                     path: '/requestdata',
                     errorElement: <NotFound />,
-                    element: <ProtectedPage Page={Requests} />,
+                    element: <ProtectedPage Page={Requests} allowedNicknames={['softengd25p', 'admind25p', 'staffd25p']}/>,
                 },
                 {
                     path: '/csv',
-                    element: <ProtectedPage Page={DirectoryCSV} />,
+                    errorElement: <NotFound />,
+                    element: <ProtectedPage Page={DirectoryCSV} allowedNicknames={['softengd25p', 'admind25p']}/>,
                 },
                 {
                     path: '/editor',
                     errorElement: <NotFound />,
-                    element: <Editor />,
+                    element: <ProtectedPage Page={Editor} allowedNicknames={['softengd25p', 'admind25p']}/>,
                 },
                 {
                     path: '/forum',
                     errorElement: <NotFound />,
-                    element: <ProtectedPage Page={Forum} />
+                    element: <ProtectedPage Page={Forum} allowedNicknames={[]}/>
                 },
                 {
                     path: '/game',

@@ -17,4 +17,5 @@ export const API_ROUTES = {
     ALGORITHM: '/api/algorithm',
     FORUM: '/api/forum',
     LEADERBOARD: '/api/leaderboard',
+    CHARTS:'/api/charts'
 };
