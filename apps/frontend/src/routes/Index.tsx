@@ -6,6 +6,7 @@ import Button from '../components/Button.tsx';
 // import { useLoginForm } from '../components/LoginForm.tsx';
 import Logo from '../assets/logo.svg?react';
 import { useAuth0 } from '@auth0/auth0-react';
+import { Link } from 'react-router-dom';
 
 const Index: FC = () => {
     const { isAuthenticated, loginWithRedirect, getAccessTokenSilently, user } = useAuth0();
@@ -65,13 +66,20 @@ const Index: FC = () => {
 
             <footer className="absolute inset-x-0 bottom-0  rounded-lg shadow-sm m-4">
                 <div className="w-full mx-auto max-w-screen-xl p-4 md:flex md:items-center md:justify-between">
-                    <span className="text-sm text-white sm:text-center">The Brigham & Women’s Hospital maps and data used in this application are copyrighted and provided for the sole use of educational purposes.</span>
-                    <ul className="flex flex-wrap items-center mt-3 text-sm font-medium text-gray-100 sm:mt-0">
+                    <span className="text-sm text-accent-50 sm:text-center">
+                        The Brigham & Women’s Hospital maps and data used in this application are
+                        copyrighted and provided for the sole use of educational purposes.
+                    </span>
+                    <ul className="flex flex-wrap items-center mt-3 text-sm font-medium text-accent-50 sm:mt-0">
                         <li>
-                            <a href="/about" className="hover:underline me-4 md:me-6">About</a>
+                            <Link to="/about" className="hover:underline me-4 md:me-6">
+                                About
+                            </Link>
                         </li>
                         <li>
-                            <a href="/credits" className="hover:underline me-4 md:me-6">Credits</a>
+                            <Link to="/credits" className="hover:underline me-4 md:me-6">
+                                Credits
+                            </Link>
                         </li>
                     </ul>
                 </div>
