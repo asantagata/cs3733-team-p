@@ -40,7 +40,7 @@ const Credits: FC = () => {
                     <div className="grid grid-cols-2 gap-10">
                         <Card className="flex flex-col items-center pt-5">
                             <img src={Webstorm} className="rounded h-24" alt={"Webstorm logo"}/>
-                            <H className="mt-4 p-4" variant={5} text="Webstorm 2024.3.5" />
+                            <H className="mt-4 p-4" variant={5} text="Webstorm" />
                         </Card>
                         <Card className="flex flex-col items-center pt-5">
                             <img src={Docker} className="rounded h-24" alt={"Docker logo"}/>
@@ -48,7 +48,7 @@ const Credits: FC = () => {
                         </Card>
                         <Card className="flex flex-col items-center pt-5">
                             <img src={Bruno} className="rounded h-24" alt={"Bruno logo"}/>
-                            <H className="mt-4 p-4" variant={5} text="Bruno 1.39.1 and 1.40.0" />
+                            <H className="mt-4 p-4" variant={5} text="Bruno" />
                         </Card>
                         <Card className="flex flex-col items-center pt-5">
                             <img src={Ibis} className="rounded h-24" alt={"Ibis Paint logo"}/>
@@ -74,7 +74,7 @@ const Credits: FC = () => {
                     <div className="grid grid-cols-2 gap-10">
                         <Card className="flex flex-col items-center pt-5">
                             <img src={Git} className="rounded h-24" alt={"Git logo"}/>
-                            <H className="mt-4 p-4" variant={5} text="Git 2.34.1 and 2.49.0" />
+                            <H className="mt-4 p-4" variant={5} text="Git" />
                         </Card>
                         <Card className="flex flex-col items-center pt-5">
                             <img src={Node} className="rounded h-24" alt={"Node logo"}/>
@@ -98,7 +98,7 @@ const Credits: FC = () => {
                         </Card>
                         <Card className="flex flex-col items-center pt-5">
                             <img src={Postgres} className="rounded h-24" alt={"Postgresql logo"}/>
-                            <H className="mt-4 p-4" variant={5} text="PostgreSQL 17.4 and 17.4.1" />
+                            <H className="mt-4 p-4" variant={5} text="PostgreSQL" />
                         </Card>
                         <Card className="flex flex-col items-center pt-5">
                             <img src={Prisma} className="rounded h-24" alt={"Discord logo"}/>
