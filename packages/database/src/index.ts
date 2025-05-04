@@ -550,11 +550,15 @@ async function main() {
     })
 
     await prisma.leaderboard.createMany({
-        data: [{initials: 'BWH', wave: 50}],
+        data: [
+            {initials: 'BWH', wave: 50},
+            {initials: 'MAT', wave: 5},
+            {initials: 'TD', wave: 10},
+        ],
     });
 
 }
-//
+
 // main()
 //     .then(() => console.log('✅ Seeded'))
 //     .catch((e) => console.error(e))
