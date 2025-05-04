@@ -22,7 +22,7 @@ const Input = ({
     className,
     name,
 }: Props) => {
-    const style = `rounded-lg p-2 placeholder-gray-400 bg-gray-200 focus:outline-2 -outline-offset-1 outline-accent-500 transition-colors duration-200 ${className}`;
+    const style = `rounded-lg p-2 placeholder-background-400 bg-background-100 dark:bg-background-800 dark:placeholder-background-500 focus:outline-2 -outline-offset-1 outline-accent-500 transition-colors duration-200 ${className}`;
 
     return type === 'long' ? (
         <HeadlessTextarea

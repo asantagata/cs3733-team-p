@@ -46,7 +46,7 @@ const ImportDisplay: React.FC = () => {
                 const result_edge = await response_edge.json();
                 setInitNodes(result);
                 setInitEdges(result_edge);
-                setHeaders(Object.keys(result[0]))
+                setHeaders(Object.keys(result[0]));
                 setData(result);
             } catch (error) {
                 console.error('Error fetching node data:', error);
@@ -136,8 +136,7 @@ const ImportDisplay: React.FC = () => {
                 //console.log(parsedJsonData); // show parsed in console
                 if (activeTab == 'nodeState')
                     setData(newData); // update state to trigger re-display of table
-                else
-                    setData(newData);
+                else setData(newData);
                 setJustImported(!justImported);
             });
         }
@@ -180,12 +179,10 @@ const ImportDisplay: React.FC = () => {
                     setInitEdges(data);
                 }
 
-                await fetch(
-                    (API_ROUTES.NODEHANDLER + '/graph'),
-                    {
-                        method: 'GET',
-                        headers: {'Content-Type': 'application/json',},
-                    });
+                await fetch(API_ROUTES.NODEHANDLER + '/graph', {
+                    method: 'GET',
+                    headers: { 'Content-Type': 'application/json' },
+                });
             }
 
             // Auto-clear message after 5 seconds
@@ -268,25 +265,36 @@ const ImportDisplay: React.FC = () => {
             <div>
                 <h1 className="text-2xl font-bold mb-4">Import and Export CSV</h1>
                 <div className="flex items-center">
-                    <MapButton text1='Nodes CSV'
-                               text2='Edges CSV'
-                               onClick1={() => {
-                                    setActiveTab('nodeState');
-                                    nodeState();
-                                }}
-                                onClick2={() => {
-                                    setActiveTab('edgeState');
-                                    edgeState();
-                                }}
-                                className='static w-fit ml-0 mr-2'/>
-                    <HelpButton
-                        popupHeader="CSV Import/Export"
-                        buttonVariant="suggested"
-                    >
+                    <MapButton
+                        text1="Nodes CSV"
+                        text2="Edges CSV"
+                        onClick1={() => {
+                            setActiveTab('nodeState');
+                            nodeState();
+                        }}
+                        onClick2={() => {
+                            setActiveTab('edgeState');
+                            edgeState();
+                        }}
+                        className="static w-fit ml-0 mr-2"
+                    />
+                    <HelpButton popupHeader="CSV Import/Export" buttonVariant="suggested">
                         <>
-                            <p>Use the buttons to the left to switch between displaying the table of Nodes and the table of Edges from the database.</p><br/>
-                            <p>Use the Import button to import a Node or Edge CSV file into the table below.</p><br/>
-                            <p>Use the Export button to export the current Node or Edge table to a CSV file.</p><br/>
+                            <p>
+                                Use the buttons to the left to switch between displaying the table
+                                of Nodes and the table of Edges from the database.
+                            </p>
+                            <br />
+                            <p>
+                                Use the Import button to import a Node or Edge CSV file into the
+                                table below.
+                            </p>
+                            <br />
+                            <p>
+                                Use the Export button to export the current Node or Edge table to a
+                                CSV file.
+                            </p>
+                            <br />
                             <p>Use the Submit Data button to send imported data to the backend.</p>
                         </>
                     </HelpButton>
@@ -296,9 +304,8 @@ const ImportDisplay: React.FC = () => {
                     <Button
                         onClick={handleImportClick}
                         text="Import CSV"
-                        variant="flat"
+                        variant="regular"
                         type="button"
-                        className="bg-gray-50 hover:cursor-pointer"
                     />
                     <input
                         type="file"
@@ -311,9 +318,8 @@ const ImportDisplay: React.FC = () => {
                     <Button
                         onClick={handleExport}
                         text="Export CSV"
-                        variant="flat"
+                        variant="regular"
                         type="button"
-                        className="bg-gray-50 hover:cursor-pointer"
                     />
 
                     {data.length > 0 && (
@@ -340,7 +346,7 @@ const ImportDisplay: React.FC = () => {
                                 x.replace(/^\w| \w/g, (match) => match.toUpperCase())
                             )}
                             elements={data.map((row) => headers.map((header) => row[header]))}
-                            className='m-auto'
+                            className="m-auto"
                             key={headers.length + (justImported ? 20 : 30)}
                         />
                     </Card>

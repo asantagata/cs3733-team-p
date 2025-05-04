@@ -812,7 +812,6 @@ const Requests: FC = () => {
                 />
             </Card>
             <Card className="overflow-x-scroll" children={createTable(displayedTypeOption.value)}/>
-
             <RequestForm
                 request={request}
                 setRequest={setRequest}
