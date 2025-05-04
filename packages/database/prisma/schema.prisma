@@ -118,3 +118,9 @@ model Algorithm {
     alg_id Int @id @default(autoincrement())
     name String
 }
+
+model Leaderboard {
+    leaderboard_id Int @id @default(autoincrement())
+    initials String
+    wave Int
+}

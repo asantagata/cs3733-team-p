@@ -17,6 +17,7 @@ async function main() {
     await prisma.serviceRequest.deleteMany({});
     await prisma.node.deleteMany({});
     await prisma.edge.deleteMany({});
+    await prisma.leaderboard.deleteMany({});
 
     await prisma.node.createMany({
         data: [
@@ -537,6 +538,11 @@ async function main() {
     await prisma.algorithm.createMany({
         data: [{ name: 'breadthfirst' }],
     });
+
+    await prisma.leaderboard.createMany({
+        data: [],
+    });
+
 }
 
 // main()

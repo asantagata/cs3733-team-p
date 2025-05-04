@@ -3,8 +3,12 @@ import TD from '../assets/game/TD.png';
 import Doc from '../assets/game/Doc.png';
 import Virus from '../assets/game/virus.png';
 import { waypoints, placement } from '../TD.ts';
-import Button from '../components/Button.tsx';
+import {Link} from 'react-router-dom';
 import { Heart } from 'lucide-react';
+import Input from '../components/Input.tsx';
+import Button from "../components/Button.tsx";
+import { ChevronRight } from 'lucide-react';
+import { API_ROUTES } from 'common/src/constants.ts';
 
 const TowerDefense: FC = () => {
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -12,11 +16,11 @@ const TowerDefense: FC = () => {
     const points = waypoints.map((point) => {return {x: point.x - 15, y: point.y - 15};});
 
     const [gameOver, setGameOver] = useState<boolean>(false);
-    const [gameStart, setGameStart] = useState<boolean>(false);
     const [wave, setWave] = useState<number>(1);
-    const [lives, setLives] = useState<number>(10);
+    const [lives, setLives] = useState<number>(2);
     const [doctorAmt, setDoctorAmt] = useState<number>(5);
     const [doctors, setDoctors] = useState<Doctor[]>([]);
+    const [initials, setInitials] = useState<string>('');
 
     const w: number = 900;
     const h: number = 800;
@@ -34,14 +38,12 @@ const TowerDefense: FC = () => {
         position: { x: number, y: number };
         width: number;
         height: number
-        color: string;
         occupied: boolean;
 
         constructor({ position = { x: 0, y: 0 } } = { position: { x: 0, y: 0 } }) {
             this.position = position;
             this.width = 80;
             this.height = 80;
-            this.color = 'rgba(0, 0, 0, 0.2)';
             this.occupied = false;
         }
 
@@ -50,12 +52,9 @@ const TowerDefense: FC = () => {
 
                 ctx!.strokeStyle = 'black';
                 ctx!.strokeRect(this.position.x, this.position.y, this.width, this.height);
-                ctx!.fillStyle = this.color;
-                ctx!.fillRect(this.position.x, this.position.y, this.width, this.height);
         }
 
         update(mouse: {x: number, y: number}) {
-            this.color = 'rgba(0, 0, 0, 0.2)';
             this.draw();
         }
     }
@@ -211,7 +210,7 @@ const TowerDefense: FC = () => {
             const ctx = contextRef.current;
             ctx!.beginPath();
             ctx!.arc(this.center.x, this.center.y, this.radius, 0, Math.PI * 2)
-            ctx!.fillStyle = 'rgba(0, 0, 0, 0.2)'
+            ctx!.fillStyle = 'rgba(0, 0, 0, 0.05)'
             ctx!.fill();
             ctx!.closePath();
 
@@ -302,17 +301,18 @@ const TowerDefense: FC = () => {
 
 
                 if (enemy.position.y + enemy.radius < 0) {
-                    setLives(prev => prev - 1);
+                    setLives((prev) => {
+                        if (prev - 1 <= 0) {
+                            setGameOver(true);
+                            cancelAnimationFrame(animationID);
+                        }
+                        return prev - 1;
+                    });
                     enemies.splice(i, 1);
-
-                    if (lives - 1 <= 0) {
-                        setGameOver(true);
-                        cancelAnimationFrame(animationID);
-                    }
                 }
                 enemy.update();
             }
-            if (enemies.length === 0 && !gameOver) {
+            if (enemies.length === 0 && !gameOver){
                 setWave(prev => {
                     const next = prev + 1;
                     startWave(next);
@@ -371,12 +371,21 @@ const TowerDefense: FC = () => {
 
 
     function handleRefresh() {
+        // @ts-expect-error passing false works as intended (and it doesn't work with 0 arguments)
         window.location.reload(false);
     }
 
-    function startGame() {
-        setGameStart(true);
-    }
+    const handleSubmit = async () => {
+        try {
+            const response = await fetch(`${API_ROUTES.LEADERBOARD}/${initials.toUpperCase()}/${wave}`,
+                { method: 'POST'}
+            );
+            if (!response.ok) throw new Error('Submission failed');
+        }
+        catch (error) {
+            console.error('Submission error', error);
+        }
+    };
 
     return (
         <>
@@ -394,12 +403,38 @@ const TowerDefense: FC = () => {
                     </div>
                     {gameOver && (
                         <div className="absolute inset-0 flex justify-center items-center bg-black/60">
-                            <div className="bg-red-800 p-8 rounded-lg shadow-xl text-center ">
+                            <div className="bg-red-800 p-8 rounded-lg shadow-xl text-center">
                                 <b className="font-sans text-7xl">
                                     Game Over!
                                 </b>
-                                <p className="font-sans text-3xl pt-5">You let the viruses make it out of the hospital in {wave} waves!</p>
-                                <Button className="mt-5" variant="destructive" text="Click here to retry!" onClick={handleRefresh}></Button>
+                                <p className="font-sans text-3xl pt-5">You let the viruses breach containment in {wave} waves!</p><br/>
+                                <p>Enter your initials and submit to save your score: </p>
+                                <div className="flex flex-col gap-2">
+                                    <div className="flex items-center justify-center">
+                                        <div className="flex bg-red-900 w-75 p-2 rounded-2xl shadow-sm m-4 justify-center">
+                                            <Input
+                                                value={initials}
+                                                className="rounded-none -outline-offset-2"
+                                                placeholder="Enter Three-Letter Initials"
+                                                onChange={(e) => {
+                                                    setInitials(e.target.value.substring(0,3).toUpperCase());
+                                                }}
+                                                onKeyDown={(e) => {
+                                                    if (e.key === 'Enter') handleSubmit();
+                                                }}
+                                            />
+                                            <Button
+                                                className="rounded-l-none hover:cursor-pointer"
+                                                variant="regular"
+                                                icon={<ChevronRight />}
+                                                onClick={() => handleSubmit()}
+                                            />
+                                        </div>
+                                    </div>
+                                    <Link to="/game">
+                                        <span className="bg-red-900 text-white font-sans font-bold p-3 rounded-full">Return to Landing Page</span>
+                                    </Link>
+                                </div>
                             </div>
                         </div>
                     )}
