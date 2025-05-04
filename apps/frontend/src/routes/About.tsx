@@ -14,7 +14,7 @@ import Dunn from '../assets/developer-pics/Dunn-Matt.png';
 import Griffin from '../assets/developer-pics/Griffin-Ryan.png';
 import MaiDo from '../assets/developer-pics/Do-Mai.png';
 import Nicolas from '../assets/developer-pics/Nicolas-Michael.png';
-import Pervelier from '../assets/developer-pics/Perveiler-Jack.png';
+import Perveiler from '../assets/developer-pics/Perveiler-Jack.png';
 import Santagata from '../assets/developer-pics/Santagata-Alex.png';
 import Shanbaum from '../assets/developer-pics/Shanbaum-Ethan.png';
 import Tong from '../assets/developer-pics/Tong-Chris.png';
@@ -26,7 +26,7 @@ const About: FC = () => {
     const [griffinQuote, setGriffinQuote] = useState(false);
     const [maiDoQuote, setMaiDoQuote] = useState(false);
     const [nicolasQuote, setNicolasQuote] = useState(false);
-    const [pervelierQuote, setPervelierQuote] = useState(false);
+    const [perveilerQuote, setPerveilerQuote] = useState(false);
     const [santagataQuote, setSantagataQuote] = useState(false);
     const [shanbaumQuote, setShanbaumQuote] = useState(false);
     const [tongQuote, setTongQuote] = useState(false);
@@ -193,17 +193,17 @@ const About: FC = () => {
                 </div>
 
                 <div>
-                    {!pervelierQuote ? (<div id="Pervelier-quote"></div>) : (<div id="Pervelier-quote"><b><q>My name is Ozymandias, King of Kings;
+                    {!perveilerQuote ? (<div id="Perveiler-quote"></div>) : (<div id="Perveiler-quote"><b><q>My name is Ozymandias, King of Kings;
                         Look on my Works, ye Mighty, and despair!</q></b></div>)}
                     <Card className="p-5">
                         <button>
-                            <img src={Pervelier} className="rounded" alt={'Pervelier'} onClick={() => {
-                                if (!pervelierQuote) {setPervelierQuote(true);}
-                                else {setPervelierQuote(false);}
+                            <img src={Perveiler} className="rounded" alt={'Perveiler'} onClick={() => {
+                                if (!perveilerQuote) {setPerveilerQuote(true);}
+                                else {setPerveilerQuote(false);}
                             }}
                             />
                         </button>
-                        <H className="mt-4" variant={5} text="John Pervelier" />
+                        <H className="mt-4" variant={5} text="John Perveiler" />
                         <p className="mb-3 font-normal text-gray-700 dark:text-gray-400">
                             Algorithms and Documentation Analyst
                         </p>
