@@ -18,6 +18,8 @@ const User: FC = () => {
         logout({ logoutParams: { returnTo: window.location.origin } });
     };
 
+    const isAdmin = user?.nickname === 'softengd25p' || user?.nickname === 'admind25p';
+
     const displayTypeOptions: SelectOption<string>[] = [
         { label: 'Breadth-First Search', value: 'breadthfirst' },
         { label: 'Depth-First Search', value: 'depthfirst' },
@@ -28,6 +30,9 @@ const User: FC = () => {
     );
 
     const updateAlgorithm = async (option: SelectOption<string>) => {
+        if (!isAdmin) {
+            return;  // Prevent non-admin users from updating the algorithm
+        }
         try {
             const res = await axios.put(API_ROUTES.ALGORITHM + '/' + option.value, {
                 headers: {
@@ -65,6 +70,8 @@ const User: FC = () => {
                 <CircleUser className="w-20 h-20" />
                 <H variant={3} text={`Hi, ${user?.nickname}.`} />
             </div>
+
+            {isAdmin && (
             <div className="flex flex-col gap-2 w-150 mx-auto">
                 <H className="ml-4" variant={5} text="Admin" />
                 <div className="flex flex-col gap-1">
@@ -94,6 +101,7 @@ const User: FC = () => {
                     </Card>
                 </div>
             </div>
+                )}
             <div className="flex flex-col gap-2 w-150 mx-auto">
                 <H className="ml-4" variant={5} text="Theme" />
                 <Card className="flex justify-between p-2 gap-2">
