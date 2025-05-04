@@ -17,6 +17,9 @@ import Select, { SelectOption } from '../components/Select.tsx';
 import HelpButton from '../components/HelpButton.tsx';
 import axios from 'axios';
 import { Node } from 'common/src/nodes.ts';
+import {useNavigate} from "react-router-dom";
+import PieChartComponent, {renderProps} from '../components/PieChartComponent.tsx'
+import BarChartComponent from "../components/BarChartComponent.tsx";
 
 interface ServiceRequestData {
     id: string;
@@ -69,6 +72,12 @@ interface TransportRequestData {
     request: ServiceRequestData;
 }
 
+interface ChartData {
+    data1: {name : string, value: number}[];
+    data2: {name : string, value: number}[];
+    data3: {name : string, value: number}[];
+}
+
 const Requests: FC = () => {
     const [equipmentRequests, setEquipmentRequests] = useState<EquipmentRequestData[]>([]);
     const [sanitationRequests, setSanitationRequests] = useState<SanitationRequestData[]>([]);
@@ -97,6 +106,7 @@ const Requests: FC = () => {
 
     const [request, setRequest] = useState<ServiceRequest>(defaultRequest);
 
+    const [showingChart, setShowingChart] = useState(false);
     const [showingForm, setShowingForm] = useState(false);
     const [justSubmittedSuccessfully, setJustSubmittedSuccessfully] = useState(false);
 
@@ -108,7 +118,7 @@ const Requests: FC = () => {
     const [displayLocationOptions, setDisplayLocationOptions] = useState<SelectOption<string>[]>([
         { value: 'All', label: 'Any Location' },
     ]);
-
+    const navigate = useNavigate();
     useEffect(() => {
         axios
             .get(API_ROUTES.NODEHANDLER + '/directory', {
@@ -280,6 +290,24 @@ const Requests: FC = () => {
         }
     }
 
+    const [chartData, setChartData] = useState<ChartData>()
+
+    async function getChartData(type: string) {
+        try {
+            const res = await axios.get(API_ROUTES.CHARTS+"/"+type, {
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+            console.log("GET: ", res.data);
+            setChartData(res.data);
+
+        } catch (error) {
+            console.error('Error fetching requests:', error);
+            return { success: false, error };
+        }
+    }
+
     async function getServiceRequests(
         apiRoute: string,
         setter:
@@ -324,6 +352,27 @@ const Requests: FC = () => {
         displayTypeOptions[0]
     );
 
+    const [type,setType] = useState<string>('all');
+
+    const sendTypeToBackend= async (type: string)=>{
+        try{
+            const response = await fetch(API_ROUTES.CHARTS,{
+                method:'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({data: type}),
+            });
+            const data = await response.json();
+            getChartData(type);
+            console.log(data);
+        }catch(error){
+            console.error('Error when sending data from backend:', error);
+            console.log("TRY: ", type)
+
+        }
+    };
+
     useEffect(() => {
         getServiceRequests(API_ROUTES.MEDICALEQUIPMENTREQUEST, setEquipmentRequests);
         getServiceRequests(API_ROUTES.SANITATIONREQUEST, setSanitationRequests);
@@ -332,6 +381,10 @@ const Requests: FC = () => {
         getServiceRequests(API_ROUTES.AUDIOVISUALREQUEST, setAudioVisualRequests);
         getServiceRequests(API_ROUTES.FACILITIESREQUEST, setFacilitiesRequests);
         getServiceRequests(API_ROUTES.TRANSPORTREQUEST, setTransportRequests);
+        getChartData("all");
+
+
+
     }, []);
 
     const genericHeader = [
@@ -377,105 +430,154 @@ const Requests: FC = () => {
         switch (type) {
             case 'all':
                 return (
-                    <Table
-                        headers={['Type', ...genericHeader]}
-                        onDelete={deleteServiceRequest}
-                        customIDCol={1} // needed because id is in SECOND col
-                        elements={[
-                            ...equipmentRequests
-                                .map((r: EquipmentRequestData) => [
-                                    'Equipment',
-                                    ...genericStringify(r.request),
-                                ])
-                                .filter((x) => x.length > 1),
-                            ...securityRequests
-                                .map((r: SecurityRequestData) => [
-                                    'Security',
-                                    ...genericStringify(r.request),
-                                ])
-                                .filter((x) => x.length > 1),
-                            ...sanitationRequests
-                                .map((r: SanitationRequestData) => [
-                                    'Sanitation',
-                                    ...genericStringify(r.request),
-                                ])
-                                .filter((x) => x.length > 1),
-                            ...interpreterRequests
-                                .map((r: InterpreterRequestData) => [
-                                    'Interpreter',
-                                    ...genericStringify(r.request),
-                                ])
-                                .filter((x) => x.length > 1),
-                            ...audioVisualRequests
-                                .map((r: AudioVisualRequestData) => [
-                                    'Audio/Visual',
-                                    ...genericStringify(r.request),
-                                ])
-                                .filter((x) => x.length > 1),
-                            ...facilitiesRequests
-                                .map((r: FacilitiesRequestData) => [
-                                    'Facilities',
-                                    ...genericStringify(r.request),
-                                ])
-                                .filter((x) => x.length > 1),
-                            ...transportRequests
-                                .map((r: TransportRequestData) => [
-                                    'Transport',
-                                    ...genericStringify(r.request),
-                                ])
-                                .filter((x) => x.length > 1),
-                        ]}
-                        key={
-                            (reloadTable ? 0 : 1) +
-                            equipmentRequests.length +
-                            securityRequests.length +
-                            sanitationRequests.length +
-                            interpreterRequests.length +
-                            audioVisualRequests.length +
-                            facilitiesRequests.length +
-                            transportRequests.length
-                        }
-                        alignments={[true, false, true, false, false, false, true, false]}
-                    />
+                    <div>
+                        <Table
+                            headers={['Type', ...genericHeader]}
+                            onDelete={deleteServiceRequest}
+                            customIDCol={1} // needed because id is in SECOND col
+                            elements={[
+                                ...equipmentRequests
+                                    .map((r: EquipmentRequestData) => [
+                                        'Equipment',
+                                        ...genericStringify(r.request),
+                                    ])
+                                    .filter((x) => x.length > 1),
+                                ...securityRequests
+                                    .map((r: SecurityRequestData) => [
+                                        'Security',
+                                        ...genericStringify(r.request),
+                                    ])
+                                    .filter((x) => x.length > 1),
+                                ...sanitationRequests
+                                    .map((r: SanitationRequestData) => [
+                                        'Sanitation',
+                                        ...genericStringify(r.request),
+                                    ])
+                                    .filter((x) => x.length > 1),
+                                ...interpreterRequests
+                                    .map((r: InterpreterRequestData) => [
+                                        'Interpreter',
+                                        ...genericStringify(r.request),
+                                    ])
+                                    .filter((x) => x.length > 1),
+                                ...audioVisualRequests
+                                    .map((r: AudioVisualRequestData) => [
+                                        'Audio/Visual',
+                                        ...genericStringify(r.request),
+                                    ])
+                                    .filter((x) => x.length > 1),
+                                ...facilitiesRequests
+                                    .map((r: FacilitiesRequestData) => [
+                                        'Facilities',
+                                        ...genericStringify(r.request),
+                                    ])
+                                    .filter((x) => x.length > 1),
+                                ...transportRequests
+                                    .map((r: TransportRequestData) => [
+                                        'Transport',
+                                        ...genericStringify(r.request),
+                                    ])
+                                    .filter((x) => x.length > 1),
+                            ]}
+                            key={
+                                (reloadTable ? 0 : 1) +
+                                equipmentRequests.length +
+                                securityRequests.length +
+                                sanitationRequests.length +
+                                interpreterRequests.length +
+                                audioVisualRequests.length +
+                                facilitiesRequests.length +
+                                transportRequests.length
+                            }
+                            alignments={[true, false, true, false, false, false, true, false]}
+                        />
+                        {showingChart && (
+                        <Card className=" justify-center flex p-4 gap-2 items-center flex-row">
+                            <div className="flex flex-col text-center p-2">
+                                <label>Service Request Types</label>
+                                <BarChartComponent data={chartData!.data1}/>
+                            </div>
+                            <div className='flex flex-col'>
+                                <div className="flex flex-col text-center p-2">
+                                    <label>Service Request Priorities</label>
+                                    <PieChartComponent data={chartData!.data2}/>
+                                </div>
+                                <div className="flex flex-col text-center p-2">
+                                    <label> Service Request Status </label>
+                                    <PieChartComponent data={chartData!.data3}/>
+                                </div>
+                            </div>
+                        </Card>
+                    )}
+                    </div>
                 );
             case 'equipment':
                 return (
-                    <Table
-                        headers={headers.equipment}
-                        onDelete={deleteServiceRequest}
-                        elements={equipmentRequests
-                            .filter((x) => checkFilter(x.request))
-                            .map((r: EquipmentRequestData) => [
-                                ...genericStringify(r.request),
-                                r.equipment,
-                                r.reservationDuration > 60 && r.reservationDuration % 60 != 0
-                                    ? `${Math.floor(r.reservationDuration / 60)}h${r.reservationDuration % 60}m`
-                                    : r.reservationDuration > 60
-                                      ? `${Math.floor(r.reservationDuration / 60)}h`
-                                      : `${r.reservationDuration}m`,
-                            ])}
-                        key={(reloadTable ? 0 : 1) + equipmentRequests.length}
-                        alignments={[false, true, false, false, false, true, false]}
-                    />
+                    <div>
+                        <Table
+                            headers={headers.equipment}
+                            onDelete={deleteServiceRequest}
+                            elements={equipmentRequests
+                                .filter((x) => checkFilter(x.request))
+                                .map((r: EquipmentRequestData) => [
+                                    ...genericStringify(r.request),
+                                    r.equipment,
+                                    r.reservationDuration > 60 && r.reservationDuration % 60 != 0
+                                        ? `${Math.floor(r.reservationDuration / 60)}h${r.reservationDuration % 60}m`
+                                        : r.reservationDuration > 60
+                                            ? `${Math.floor(r.reservationDuration / 60)}h`
+                                            : `${r.reservationDuration}m`,
+                                ])}
+                            key={(reloadTable ? 0 : 1) + equipmentRequests.length}
+                            alignments={[false, true, false, false, false, true, false]}
+                        />
+                        {showingChart && (
+                        <Card className=" justify-center flex p-4 gap-2 items-center flex-row">
+                            <div className="flex flex-col text-center p-2">
+                                <label>Service Request Priorities</label>
+                                <PieChartComponent data={chartData!.data2}/>
+                            </div>
+                            <div className="flex flex-col text-center p-2">
+                                <label> Service Request Status </label>
+                                <PieChartComponent data={chartData!.data3}/>
+                            </div>
+                        </Card>
+                        )}
+                    </div>
                 );
             case 'security':
                 return (
-                    <Table
-                        headers={headers.security}
-                        onDelete={deleteServiceRequest}
-                        elements={securityRequests
-                            .filter((x) => checkFilter(x.request))
-                            .map((r: SecurityRequestData) => [
-                                ...genericStringify(r.request),
-                                r.threatLevel,
-                                r.threatType,
-                            ])}
-                        key={(reloadTable ? 0 : 1) + securityRequests.length}
-                        alignments={[false, true, false, false, false, true, false]}
-                    />
+                    <div>
+                        <Table
+                            headers={headers.security}
+                            onDelete={deleteServiceRequest}
+                            elements={securityRequests
+                                .filter((x) => checkFilter(x.request))
+                                .map((r: SecurityRequestData) => [
+                                    ...genericStringify(r.request),
+                                    r.threatLevel,
+                                    r.threatType,
+                                ])}
+                            key={(reloadTable ? 0 : 1) + securityRequests.length}
+                            alignments={[false, true, false, false, false, true, false]}
+                        />
+                        {showingChart && (
+                            <Card className=" justify-center flex p-4 gap-2 items-center flex-row">
+                                <div className="flex flex-col text-center p-2">
+                                    <label>Service Request Priorities</label>
+                                    <PieChartComponent data={chartData!.data2}/>
+                                </div>
+                                <div className="flex flex-col text-center p-2">
+                                    <label> Service Request Status </label>
+                                    <PieChartComponent data={chartData!.data3}/>
+                                </div>
+                            </Card>
+                        )}
+                    </div>
                 );
             case 'sanitation':
                 return (
+                <div>
                     <Table
                         headers={headers.sanitation}
                         onDelete={deleteServiceRequest}
@@ -489,9 +591,23 @@ const Requests: FC = () => {
                         key={(reloadTable ? 0 : 1) + sanitationRequests.length}
                         alignments={[false, true, false, false, false, true, false]}
                     />
+                    {showingChart && (
+                    <Card className=" justify-center flex p-4 gap-2 items-center flex-row">
+                        <div className="flex flex-col text-center p-2">
+                            <label>Service Request Priorities</label>
+                            <PieChartComponent data={chartData!.data2}/>
+                        </div>
+                        <div className="flex flex-col text-center p-2">
+                            <label> Service Request Status </label>
+                            <PieChartComponent data={chartData!.data3}/>
+                        </div>
+                    </Card>
+                    )}
+                </div>
                 );
             case 'interpreter':
                 return (
+                <div>
                     <Table
                         headers={headers.interpreter}
                         onDelete={deleteServiceRequest}
@@ -504,9 +620,23 @@ const Requests: FC = () => {
                         key={(reloadTable ? 0 : 1) + interpreterRequests.length}
                         alignments={[false, true, false, false, false, true, false]}
                     />
+                    {showingChart && (
+                        <Card className=" justify-center flex p-4 gap-2 items-center flex-row">
+                            <div className="flex flex-col text-center p-2">
+                                <label>Service Request Priorities</label>
+                                <PieChartComponent data={chartData!.data2}/>
+                            </div>
+                            <div className="flex flex-col text-center p-2">
+                                <label> Service Request Status </label>
+                                <PieChartComponent data={chartData!.data3}/>
+                            </div>
+                        </Card>
+                    )}
+                </div>
                 );
             case 'audiovisual':
                 return (
+                <div>
                     <Table
                         headers={headers.audiovisual}
                         onDelete={deleteServiceRequest}
@@ -519,9 +649,23 @@ const Requests: FC = () => {
                         key={(reloadTable ? 0 : 1) + audioVisualRequests.length}
                         alignments={[false, true, false, false, false, true, false]}
                     />
+                    {showingChart && (
+                        <Card className=" justify-center flex p-4 gap-2 items-center flex-row">
+                            <div className="flex flex-col text-center p-2">
+                                <label>Service Request Priorities</label>
+                                <PieChartComponent data={chartData!.data2}/>
+                            </div>
+                            <div className="flex flex-col text-center p-2">
+                                <label> Service Request Status </label>
+                                <PieChartComponent data={chartData!.data3}/>
+                            </div>
+                        </Card>
+                    )}
+                </div>
                 );
             case 'facilities':
                 return (
+                <div>
                     <Table
                         headers={headers.facilities}
                         onDelete={deleteServiceRequest}
@@ -535,9 +679,23 @@ const Requests: FC = () => {
                         key={(reloadTable ? 0 : 1) + facilitiesRequests.length}
                         alignments={[false, true, false, false, false, true, false]}
                     />
+                    {showingChart && (
+                        <Card className=" justify-center flex p-4 gap-2 items-center flex-row">
+                            <div className="flex flex-col text-center p-2">
+                                <label>Service Request Priorities</label>
+                                <PieChartComponent data={chartData!.data2}/>
+                            </div>
+                            <div className="flex flex-col text-center p-2">
+                                <label> Service Request Status </label>
+                                <PieChartComponent data={chartData!.data3}/>
+                            </div>
+                        </Card>
+                    )}
+                </div>
                 );
             case 'transport':
                 return (
+                <div>
                     <Table
                         headers={headers.transport}
                         onDelete={deleteServiceRequest}
@@ -551,6 +709,19 @@ const Requests: FC = () => {
                         key={(reloadTable ? 0 : 1) + transportRequests.length}
                         alignments={[false, true, false, false, false, true, false]}
                     />
+                    {showingChart && (
+                        <Card className=" justify-center flex p-4 gap-2 items-center flex-row">
+                            <div className="flex flex-col text-center p-2">
+                                <label>Service Request Priorities</label>
+                                <PieChartComponent data={chartData!.data2}/>
+                            </div>
+                            <div className="flex flex-col text-center p-2">
+                                <label> Service Request Status </label>
+                                <PieChartComponent data={chartData!.data3}/>
+                            </div>
+                        </Card>
+                    )}
+                </div>
                 );
             default:
                 break;
@@ -579,6 +750,8 @@ const Requests: FC = () => {
                     className="grow"
                     selected={displayedTypeOption}
                     setSelected={(option) => {
+                        setType(option.value);
+                        sendTypeToBackend(option.value);
                         setDisplayedTypeOption(option);
                     }}
                     options={displayTypeOptions}
@@ -621,6 +794,15 @@ const Requests: FC = () => {
                 />
                 <Button
                     type="button"
+                    variant={'regular'}
+                    text={showingChart ? 'Hide Charts' : 'Show Charts'}
+                    onClick={() => {
+                        if(showingChart == false) {setShowingChart(true);}
+                        else {setShowingChart(false);}
+                    }}
+                />
+                <Button
+                    type="button"
                     variant={'suggested'}
                     text={'New Request'}
                     icon={<Plus />}
@@ -629,7 +811,7 @@ const Requests: FC = () => {
                     }}
                 />
             </Card>
-            <Card className="overflow-x-auto" children={createTable(displayedTypeOption.value)} />
+            <Card className="overflow-x-scroll" children={createTable(displayedTypeOption.value)}/>
             <RequestForm
                 request={request}
                 setRequest={setRequest}

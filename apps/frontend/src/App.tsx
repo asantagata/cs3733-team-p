@@ -19,6 +19,7 @@ import DirectoryCSV from './routes/DirectoryCSV.tsx';
 import Editor from './routes/Editor.tsx';
 import Forum from './routes/Forum.tsx';
 import { initializeTheme } from './colorUtils.ts';
+import Chart from './components/Chart.tsx';
 import ProtectedPage from './components/ProtectedPage.tsx';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { Auth0Provider } from '@auth0/auth0-react';
