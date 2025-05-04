@@ -46,6 +46,26 @@ const Forum: FC = () => {
     const bigEmojiStyling = 'transition-all inline h-[10em] w-[10em] rounded-[25%]';
 
     const emojis = [
+        {name: 'smile', symbol: '😀'},
+        {name: 'lol', symbol: '😂'},
+        {name: 'frown', symbol: '☹️'},
+        {name: 'angry', symbol: '😠'},
+        {name: 'frightened', symbol: '😱'},
+        {name: 'think', symbol: '🤔'},
+        {name: 'salute', symbol: '🫡'},
+        {name: 'love', symbol: '😍'},
+        {name: 'heart', symbol: '❤️'},
+        {name: 'queasy', symbol: '🤒'},
+        {name: 'injury', symbol: '🤕'},
+        {name: 'mask', symbol: '😷'},
+        {name: 'dead', symbol: '😵'},
+        {name: 'pill', symbol: '💊'},
+        {name: 'pager', symbol: '📟'},
+        {name: 'virus', symbol: '🦠'},
+        {name: 'syringe', symbol: '💉'},
+        {name: 'hospital', symbol: '🏥'},
+        {name: 'caduceus', symbol: '⚕️'},
+        {name: 'xray', symbol: '🩻'},
         {name: 'pukwudgie', url: Pukwudgie},
         {name: 'pleasant', url: Pleasant},
         {name: 'wrath', url: Wrath},
@@ -202,6 +222,14 @@ const Forum: FC = () => {
                            setPostInProgress({...postInProgress, body: e.target.value})} />
                 <div className='flex gap-1 items-center overflow-x-auto'>
                     {emojis.map((x) =>
+                        !x.url ? <span className='cursor-pointer select-none text-3xl' onClick={(e) => {
+                                setPostInProgress({...postInProgress, body: `${postInProgress.body}:${x.name}:`});
+                                setPreview(true);
+                                const target = e.target
+                                if (target instanceof HTMLElement && target.parentElement && target.parentElement.previousSibling instanceof HTMLElement) {
+                                    target.parentElement.previousSibling.focus();
+                                }
+                            }}>{x.symbol}</span> :
                         <img src={x.url}
                              className={`${emojiStyling} cursor-pointer`}
                              title={`${x.name} emoji`}
@@ -270,7 +298,9 @@ const Forum: FC = () => {
                 {line.replace(new RegExp(`:(${emojis.map((x) => x.name).join('|')}):`, 'g'),
                     (match, emojiType: string) => `${split}${emojiType}${split}`).split(split)
                     .map((x,i) => (i%2 == 0) ? <span>{x}</span> :
-                        <Emoji url={emojis.find((y) => y.name == x)!.url}
+                        !emojis.find((y) => y.name == x)!.url ?
+                            <span className='text-3xl'>{emojis.find((y) => y.name == x)!.symbol}</span> :
+                        <Emoji url={emojis.find((y) => y.name == x)!.url!}
                                name={emojis.find((y) => y.name == x)!.name}/>
                     )}
             </p>)
