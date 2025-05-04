@@ -4,6 +4,7 @@ import Input from './Input.tsx';
 import { Node } from 'common/src/nodes.ts';
 import { buildings } from '../buildings.ts';
 import { ChevronRight } from 'lucide-react';
+import Card from './Card.tsx';
 
 interface Props {
     onSelect: (location: Node) => void;
@@ -76,7 +77,7 @@ const Directory: FC<Props> = ({
                 `p-2 ${isGoogleMap && 'pl-[24px]'} rounded-lg select-none transition-colors duration-100 ` +
                 (selectedDepartment != null && selectedDepartment == thisDepartment
                     ? 'font-bold bg-accent-400 text-white selected-directory-entry'
-                    : 'hover:bg-gray-100 active:bg-gray-200')
+                    : 'hover:bg-background-100 active:bg-background-200 dark:hover:bg-background-800 dark:active:bg-background-700')
             }
         >
             {text}
@@ -84,8 +85,8 @@ const Directory: FC<Props> = ({
     );
 
     return (
-        <div
-            className={`flex flex-col ${isGoogleMap ? 'max-h-[calc(100vh-257px)]' : 'max-h-[calc(100vh-57px-2em)]'} bg-white shadow-sm rounded-2xl ${className}`}
+        <Card
+            className={`flex flex-col ${isGoogleMap ? 'max-h-[calc(100vh-257px)]' : 'max-h-[calc(100vh-57px-2em)]'} ${className}`}
         >
             <Input
                 className="m-2"
@@ -111,13 +112,15 @@ const Directory: FC<Props> = ({
                                 />
                             ))
                     ) : (
-                        <div className="text-gray-400 text-center p-2">No locations found</div>
+                        <div className="text-background-400 dark:text-background-500 text-center p-2">
+                            No locations found
+                        </div>
                     )
                 ) : (
                     buildings.map((building, idx) => (
                         <div>
                             <div
-                                className="flex py-1 select-none sticky top-0 bg-white hover:cursor-pointer"
+                                className="flex py-1 select-none sticky top-0 bg-background-50 dark:bg-background-900 hover:cursor-pointer"
                                 onClick={() => {
                                     setDirectoryOpen!([
                                         ...directoryOpen!.map((x, i) => (i == idx ? !x : x)),
@@ -144,7 +147,7 @@ const Directory: FC<Props> = ({
                                             />
                                         ))
                                 ) : (
-                                    <div className="text-gray-400 text-center p-2">
+                                    <div className="text-background-400 dark:text-background-500 text-center p-2">
                                         No locations found
                                     </div>
                                 ))}
@@ -152,7 +155,7 @@ const Directory: FC<Props> = ({
                     ))
                 )}
             </div>
-        </div>
+        </Card>
     );
 };
 

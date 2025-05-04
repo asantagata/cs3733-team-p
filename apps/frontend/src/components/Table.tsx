@@ -13,10 +13,18 @@ interface Props {
     alignments?: boolean[];
 }
 
-const Table: FC<Props> = ({ elements, headers, caption, onDelete, className, placeholder, customIDCol, alignments }) => {
-
+const Table: FC<Props> = ({
+    elements,
+    headers,
+    caption,
+    onDelete,
+    className,
+    placeholder,
+    customIDCol,
+    alignments,
+}) => {
     function unnullifyElements(e: string[][]) {
-        return [...e.map((r) => r.map((c) => (c == null) ? '' : c.toString()))];
+        return [...e.map((r) => r.map((c) => (c == null ? '' : c.toString())))];
     }
 
     const [myElements, setMyElements] = useState(unnullifyElements(elements));
@@ -29,15 +37,13 @@ const Table: FC<Props> = ({ elements, headers, caption, onDelete, className, pla
             setAscending(true);
             if (elements[0][idx] == '' || isNaN(+elements[0][idx]))
                 myElements.sort((a, b) => +a[idx].localeCompare(b[idx]));
-            else
-                myElements.sort((a, b) => +(+a[idx] - +b[idx]));
+            else myElements.sort((a, b) => +(+a[idx] - +b[idx]));
         } else {
             if (ascending) {
                 setAscending(false);
                 if (elements[0][idx] == '' || isNaN(+elements[0][idx]))
                     myElements.sort((a, b) => -a[idx].localeCompare(b[idx]));
-                else
-                    myElements.sort((a, b) => -(+a[idx] - +b[idx]));
+                else myElements.sort((a, b) => -(+a[idx] - +b[idx]));
             } else {
                 setSortingCol(-1);
                 setAscending(true);
@@ -46,49 +52,76 @@ const Table: FC<Props> = ({ elements, headers, caption, onDelete, className, pla
         }
     }
 
-    return (<div>
-        <table className={`w-full text-center border-collapse ${className}`}>
-            <caption>{caption}</caption>
-            <thead className='bg-white'>
-            <tr className="[&>th]:text-sm [&>th]:p-3">
-                {headers.map((header, index) => (
-                    <th key={`header-${index}`} onClick={() => setSorting(index)}>
-                        <div className='flex items-center justify-center gap-1'>
-                            <span>{header}</span>
-                            {sortingCol != index
-                                ? <ChevronsUpDown strokeWidth={2.5} className='w-4 h-4 shrink-0' />
-                                : ascending
-                                ? <ChevronUp strokeWidth={2.5} className='w-4 h-4 shrink-0' />
-                                : <ChevronDown strokeWidth={2.5} className='w-4 h-4 shrink-0' />}
-                        </div>
-                    </th>
-                ))}
-                {onDelete && (<th>Actions</th>)}
-            </tr>
-            </thead>
-            <tbody>
-            {myElements.map((row, rowIndex) => (
-                <tr key={`row-${row[0]}-${rowIndex}`} className="odd:bg-gray-50 [&>td]:p-3">
-                    {row.map((cell, cellIndex) => (
-                        <td key={`cell-${rowIndex}-${cellIndex}`}
-                            className={alignments == undefined ? '' : alignments[cellIndex] ? 'text-left' : 'text-center'}>{cell.toString()}</td>
+    return (
+        <div>
+            <table className={`w-full text-center border-collapse ${className}`}>
+                <caption>{caption}</caption>
+                <thead className="text-accent-800 bg-background-50 dark:text-accent-200 dark:bg-background-900">
+                    <tr className="[&>th]:text-sm [&>th]:p-3">
+                        {headers.map((header, index) => (
+                            <th key={`header-${index}`} onClick={() => setSorting(index)}>
+                                <div className="flex items-center justify-center gap-1">
+                                    <span>{header}</span>
+                                    {sortingCol != index ? (
+                                        <ChevronsUpDown
+                                            strokeWidth={2.5}
+                                            className="w-4 h-4 shrink-0"
+                                        />
+                                    ) : ascending ? (
+                                        <ChevronUp strokeWidth={2.5} className="w-4 h-4 shrink-0" />
+                                    ) : (
+                                        <ChevronDown
+                                            strokeWidth={2.5}
+                                            className="w-4 h-4 shrink-0"
+                                        />
+                                    )}
+                                </div>
+                            </th>
+                        ))}
+                        {onDelete && <th>Actions</th>}
+                    </tr>
+                </thead>
+                <tbody>
+                    {myElements.map((row, rowIndex) => (
+                        <tr
+                            key={`row-${row[0]}-${rowIndex}`}
+                            className="odd:bg-background-100 odd:dark:bg-background-800 [&>td]:p-3"
+                        >
+                            {row.map((cell, cellIndex) => (
+                                <td
+                                    key={`cell-${rowIndex}-${cellIndex}`}
+                                    className={
+                                        alignments == undefined
+                                            ? ''
+                                            : alignments[cellIndex]
+                                              ? 'text-left'
+                                              : 'text-center'
+                                    }
+                                >
+                                    {cell.toString()}
+                                </td>
+                            ))}
+                            <td>
+                                {onDelete && (
+                                    <Button
+                                        className="m-auto"
+                                        variant={'destructive'}
+                                        icon={<X />}
+                                        onClick={() => onDelete(row[customIDCol ?? 0])}
+                                    />
+                                )}
+                            </td>
+                        </tr>
                     ))}
-                    <td>
-                        {onDelete && (
-                            <Button
-                                className="m-auto"
-                                variant={'destructive'}
-                                icon={<X/>}
-                                onClick={() => onDelete(row[customIDCol ?? 0])}
-                            />
-                        )}
-                    </td>
-                </tr>
-            ))}
-            </tbody>
-        </table>
-        {elements.length == 0 && <div className='text-gray-500 text-center p-2'>{placeholder ?? 'No items found'}</div>}
-    </div>)
+                </tbody>
+            </table>
+            {elements.length == 0 && (
+                <div className="text-background-500 text-center p-2">
+                    {placeholder ?? 'No items found'}
+                </div>
+            )}
+        </div>
+    );
 };
 
 export default Table;

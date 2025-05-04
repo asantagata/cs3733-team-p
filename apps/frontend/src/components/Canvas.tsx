@@ -2,8 +2,19 @@ import React, { useRef, useState, useEffect } from 'react';
 
 import { Node, Edge } from 'common/src/nodes.ts';
 
-import {drawPathOnCanvas, drawFloorPlanOnly, setPath, drawingSettings} from '../canvas-routing.ts';
-import { drawAllOnCanvas, setNodesAndEdges, editorClick, handleCanvasMouseDown, updateDraggingNode } from '../canvas-editor.ts';
+import {
+    drawPathOnCanvas,
+    drawFloorPlanOnly,
+    setPath,
+    drawingSettings,
+} from '../canvas-routing.ts';
+import {
+    drawAllOnCanvas,
+    setNodesAndEdges,
+    editorClick,
+    handleCanvasMouseDown,
+    updateDraggingNode,
+} from '../canvas-editor.ts';
 
 import { TransformWrapper, TransformComponent } from 'react-zoom-pan-pinch';
 import EditorSidebar from './EditorSidebar.tsx';
@@ -11,15 +22,21 @@ import Button from './Button.tsx';
 import { API_ROUTES } from 'common/src/constants.ts';
 
 import { BuildingFloorAbbr, buildingFloors } from '../buildings.ts';
-import Notification from "./Notification.tsx";
+import Notification from './Notification.tsx';
 import { Step } from '../directions.ts';
+import Card from './Card.tsx';
 
 interface Props {
     isEditor: boolean;
     destinationNodeID?: number;
     floor: BuildingFloorAbbr;
     children?: React.ReactNode;
-    getPath?: (path: Node[], setPath: (path: Step[]) => void, finalNode: Node, useMeters:boolean) => void;
+    getPath?: (
+        path: Node[],
+        setPath: (path: Step[]) => void,
+        finalNode: Node,
+        useMeters: boolean
+    ) => void;
     setDisplayedPath?: (path: Step[]) => void;
     totalFinalNode?: Node;
     useMeters?: boolean;
@@ -36,7 +53,16 @@ interface PanState {
     y: number;
 }
 
-const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children, getPath, setDisplayedPath, totalFinalNode, useMeters }) => {
+const Canvas: React.FC<Props> = ({
+    isEditor,
+    destinationNodeID,
+    floor,
+    children,
+    getPath,
+    setDisplayedPath,
+    totalFinalNode,
+    useMeters,
+}) => {
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
     const canvasCtxRef = React.useRef<CanvasRenderingContext2D | null>(null);
     const [displayedRoute, setDisplayedRoute] = useState<Node[]>([]);
@@ -74,7 +100,6 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children,
         x: 0,
         y: 0,
     });
-
 
     // editor things
     const [selectedNode, setSelectedNode] = useState<Node | null>(null);
@@ -120,7 +145,11 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children,
         if (destinationNodeID == -1) {
             const canvas = canvasRef.current;
             if (canvas) {
-                drawFloorPlanOnly(canvas, buildingFloors.find((x) => x.abbr == floor)!.svg, zoomState);
+                drawFloorPlanOnly(
+                    canvas,
+                    buildingFloors.find((x) => x.abbr == floor)!.svg,
+                    zoomState
+                );
             }
             return;
         }
@@ -130,20 +159,23 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children,
 
     // MAP PAGE: when displayedRoute is changed, update canvas
     useEffect(() => {
-
         if (isEditor || !getPath) {
             return;
         }
         getPath(displayedRoute, setDisplayedPath!, totalFinalNode!, useMeters!);
         const canvas = canvasRef.current;
         if (canvas) {
-            drawPathOnCanvas(canvas, displayedRoute, buildingFloors.find((x) => x.abbr == floor)!.svg, zoomState);
+            drawPathOnCanvas(
+                canvas,
+                displayedRoute,
+                buildingFloors.find((x) => x.abbr == floor)!.svg,
+                zoomState
+            );
         }
     }, [displayedRoute, zoomState]);
 
     useEffect(() => {
-        if (destinationNodeID != -1)
-        setPath(floor, destinationNodeID!, setDisplayedRoute);
+        if (destinationNodeID != -1) setPath(floor, destinationNodeID!, setDisplayedRoute);
     }, [useMeters]);
 
     const handleSubmitChanges = async () => {
@@ -183,9 +215,11 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children,
     const handleCanvasClick = (event: React.MouseEvent<HTMLCanvasElement>) => {
         if (!canvasRef.current || !isEditor || blockMouseEvents || !clicksAllowed) return;
         setClicksAllowed(false);
-        window.setTimeout(() => {setClicksAllowed(true)}, 500)
+        window.setTimeout(() => {
+            setClicksAllowed(true);
+        }, 500);
 
-        console.log(event)
+        console.log(event);
 
         const rect = canvasRef.current.getBoundingClientRect();
         const scaleX = 650 / rect.width;
@@ -198,7 +232,7 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children,
             // const newId = Math.max(0, ...nodes.map((n) => n.node_id)) + 1;
             const newId = totalNodes + 1;
 
-            const selectedBF = buildingFloors.find((x) => x.abbr == floor)!
+            const selectedBF = buildingFloors.find((x) => x.abbr == floor)!;
 
             const newNode: Node = {
                 node_id: newId,
@@ -218,8 +252,6 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children,
             setSelectedNode(newNode);
             setAddNode(false);
             setIsDirty(true);
-
-
         } else {
             editorClick(
                 event,
@@ -248,7 +280,7 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children,
     return (
         <>
             {isEditor && (
-                <div className="flex justify-end gap-2 items-start p-2 bg-white rounded-2xl m-4 z-10 fixed shadow-sm left-0 top-[calc(4em+56px)]">
+                <Card className="flex justify-end gap-2 items-start p-2 m-4 z-10 fixed left-0 top-[calc(4em+56px)]">
                     <Button
                         variant={addNode ? 'destructive' : 'regular'}
                         onClick={() => setAddNode(!addNode)}
@@ -260,7 +292,7 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children,
                         text="Submit Changes"
                         disabled={!isDirty}
                     />
-                </div>
+                </Card>
             )}
 
             {displayNotif && <Notification message={notifMessage} variant={notifVariant} />}
@@ -285,7 +317,7 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children,
                     setPanState({ x: e.state.positionX, y: e.state.positionY });
                     window.setTimeout(() => {
                         setBlockMouseEvents(false);
-                    }, 50)
+                    }, 50);
                 }}
                 disabled={!clicksAllowed || draggingNode}
             >
@@ -303,7 +335,13 @@ const Canvas: React.FC<Props> = ({ isEditor, destinationNodeID, floor, children,
                         }}
                         onMouseMove={(event) => {
                             if (draggingNode) {
-                                updateDraggingNode(event, nodes, setNodes, selectedNode, setSelectedNode);
+                                updateDraggingNode(
+                                    event,
+                                    nodes,
+                                    setNodes,
+                                    selectedNode,
+                                    setSelectedNode
+                                );
                             }
                         }}
                     ></canvas>

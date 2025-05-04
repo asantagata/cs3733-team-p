@@ -13,6 +13,7 @@ import facilitiesRouter from './routes/facilitiesrequest.ts';
 import transportRouter from './routes/transportrequest.ts';
 import algorithmRouter from './routes/algorithm';
 import leaderboard from './routes/leaderboard';
+import forumRouter from './routes/forum';
 
 import { API_ROUTES } from 'common/src/constants';
 import servicerequest from './routes/servicerequest.ts';
@@ -50,6 +51,7 @@ app.use(API_ROUTES.ASSIGNED, assigned);
 app.use(API_ROUTES.DIRECTORYCSV, directorycsv);
 app.use(API_ROUTES.NODEHANDLER, nodehandler);
 app.use(API_ROUTES.ALGORITHM, algorithmRouter);
+app.use(API_ROUTES.FORUM, forumRouter);
 app.use(API_ROUTES.LEADERBOARD, leaderboard);
 
 // Setup routers. ALL ROUTERS MUST use /api as a start point, or they
