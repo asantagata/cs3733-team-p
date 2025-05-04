@@ -2,7 +2,7 @@ import { FC, useState, useEffect } from 'react';
 import Button from "../components/Button.tsx";
 import { Link } from 'react-router-dom';
 import {API_ROUTES} from "common/src/constants.ts";
-import Table from '../components/Table.tsx';
+import H from "../components/H.tsx";
 import Card from "../components/Card.tsx";
 
 interface leaderboard {
@@ -45,34 +45,35 @@ const TDLandingPage: FC = () => {
     return (
         <>
             <div className="absolute inset-0 flex flex-col justify-center items-center text-center">
-                <b className="text-5xl">Oh No! Viruses have arrived at the hospital! <br/> <br/>Place Doctors to stop the virus attack before they breach containment!</b><br/>
-                <p className="text-xl mb-5">Place Doctors by clicking on a grid space. Try to last as long as you can!</p>
+                <b className="text-5xl">Oh No! A virus has arrived at the hospital! <br/> <br/>Help the Doctors slow down the virus attack before they breach containment!</b><br/>
+                <p className="text-xl mb-5">Place up to 5 Doctors by clicking on a grid space. Try to last as long as you can!</p>
                 <Link to="/td" className="mt-5">
-                    <span className="bg-accent-500 text-white font-sans font-bold p-3 rounded-full">Click here to start!</span>
+                    <span className="bg-accent-500 text-white font-sans font-bold p-5 text-4xl rounded-full">Start Game</span>
                 </Link>
                 {show && leaderboards && Array.isArray(leaderboards) ? (
-                        <Card className="m-10 p-10 w-auto">
-                            <table className="w-100 mt-4 border-collapse">
-                                <thead className="bg-background-500">
-                                <tr className="">
-                                    <th>Rank</th>
-                                    <th>Name</th>
-                                    <th>Waves</th>
+                        <Card className="m-10 p-5 w-auto">
+                            <H text="Leaderboard" variant={4} />
+                            <table className="w-100 mt-4 border-collapse table table-striped">
+                                <thead className="bg-background-700">
+                                <tr className="border border-black">
+                                    <th className="border border-black">Rank</th>
+                                    <th className="border border-black">Name</th>
+                                    <th className="border border-black">Waves</th>
                                 </tr>
                                 </thead>
                                 <tbody>
                                 {leaderboards.map((lb: leaderboard, index: number) => (
-                                    <tr key={`${lb.initials}-${lb.wave}`}>
-                                        <td>{index + 1}</td>
-                                        <td>{lb.initials}</td>
-                                        <td>{lb.wave}</td>
+                                    <tr key={`${lb.initials}-${lb.wave}`} className={`${index % 2 === 0 ? 'bg-background-400' : 'bg-background-500'}`}>
+                                        <td className="border border-black">{index + 1}</td>
+                                        <td className="border border-black">{lb.initials}</td>
+                                        <td className="border border-black">{lb.wave}</td>
                                     </tr>
                                 ))}
                                 </tbody>
                             </table>
                         </Card>
                 ) : (
-                <Button className="mt-5" variant="suggested" text="Click here to show the leaderboard" onClick={getLeaderboard}/>
+                <Button className="mt-10" variant="suggested" text="Click here to show the leaderboard" onClick={getLeaderboard}/>
                 )}
             </div>
         </>

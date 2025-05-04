@@ -17,10 +17,11 @@ const TowerDefense: FC = () => {
 
     const [gameOver, setGameOver] = useState<boolean>(false);
     const [wave, setWave] = useState<number>(1);
-    const [lives, setLives] = useState<number>(2);
+    const [lives, setLives] = useState<number>(1);
     const [doctorAmt, setDoctorAmt] = useState<number>(5);
     const [doctors, setDoctors] = useState<Doctor[]>([]);
     const [initials, setInitials] = useState<string>('');
+    const [message, setMessage] = useState('');
 
     const w: number = 900;
     const h: number = 800;
@@ -139,19 +140,23 @@ const TowerDefense: FC = () => {
         radius: number;
         waypointIndex: number;
         health: number;
+        maxHealth: number;
         image: HTMLImageElement;
 
 
-        constructor({position = {x: 0, y: 0}}) {
+        constructor({position = {x: 0, y: 0}}, wave: number) {
             this.position = {x: position.x, y: position.y};
             this.radius = 15;
             this.waypointIndex = 1;
-            this.health = 3;
+            this.maxHealth = 3 + Math.floor(wave / 5);
+            this.health = this.maxHealth;
             this.image = new Image();
             this.image.src = Virus;
         }
 
         draw() {
+
+
             const ctx = contextRef.current;
             if (ctx) {
                 ctx.drawImage(this.image, this.position.x, this.position.y);
@@ -160,8 +165,9 @@ const TowerDefense: FC = () => {
                 ctx.fillRect(this.position.x, this.position.y - 20, this.radius * 2, 10);
 
                 ctx.fillStyle = 'green';
-                ctx.fillRect(this.position.x, this.position.y - 20, (this.radius * 2) * (this.health / 3), 10);
+                ctx.fillRect(this.position.x, this.position.y - 20, (this.radius * 2) * (this.health / this.maxHealth), 10);
             }
+
         }
 
 
@@ -278,7 +284,7 @@ const TowerDefense: FC = () => {
             }
             for (let i = 0; i < fib(wave); i++) {
                 const offset = i * 80;
-                enemies.push(new Enemy({position: {x: points[1].x + offset, y: points[1].y}}));
+                enemies.push(new Enemy({position: {x: points[1].x + offset, y: points[1].y}}, wave));
             }
         }
     }
@@ -297,8 +303,6 @@ const TowerDefense: FC = () => {
             ctx.drawImage(image, 0, 0, w, h);
             for (let i = enemies.length - 1; i >= 0; i--) {
                 const enemy = enemies[i];
-
-
 
                 if (enemy.position.y + enemy.radius < 0) {
                     setLives((prev) => {
@@ -381,9 +385,11 @@ const TowerDefense: FC = () => {
                 { method: 'POST'}
             );
             if (!response.ok) throw new Error('Submission failed');
+            setMessage('Submission successful! Head back to the landing page to check out your place!');
         }
         catch (error) {
             console.error('Submission error', error);
+            setMessage('Submission failed -- please try again!');
         }
     };
 
@@ -411,29 +417,45 @@ const TowerDefense: FC = () => {
                                 <p>Enter your initials and submit to save your score: </p>
                                 <div className="flex flex-col gap-2">
                                     <div className="flex items-center justify-center">
-                                        <div className="flex bg-red-900 w-75 p-2 rounded-2xl shadow-sm m-4 justify-center">
-                                            <Input
-                                                value={initials}
-                                                className="rounded-none -outline-offset-2"
-                                                placeholder="Enter Three-Letter Initials"
-                                                onChange={(e) => {
-                                                    setInitials(e.target.value.substring(0,3).toUpperCase());
-                                                }}
-                                                onKeyDown={(e) => {
-                                                    if (e.key === 'Enter') handleSubmit();
-                                                }}
-                                            />
-                                            <Button
-                                                className="rounded-l-none hover:cursor-pointer"
-                                                variant="regular"
-                                                icon={<ChevronRight />}
-                                                onClick={() => handleSubmit()}
-                                            />
-                                        </div>
+                                       <div className="flex flex-col items-center justify-center">
+                                           <div className="flex bg-red-900 w-75 p-2 rounded-2xl shadow-sm mx-4 mt-4 justify-center">
+                                               <Input
+                                                   value={initials}
+                                                   className="rounded-none -outline-offset-2"
+                                                   placeholder="Enter Three-Letter Initials"
+                                                   onChange={(e) => {
+                                                       setInitials(e.target.value.substring(0,3).toUpperCase());
+                                                   }}
+                                                   onKeyDown={(e) => {
+                                                       if (e.key === 'Enter') handleSubmit();
+                                                   }}
+                                               />
+                                               <Button
+                                                   className="rounded-l-none hover:cursor-pointer"
+                                                   variant="regular"
+                                                   icon={<ChevronRight />}
+                                                   onClick={() => handleSubmit()}
+                                               />
+                                           </div>
+                                           {message && (
+                                               <p className={`text-md font-bold mt-2 text-black`}>
+                                                   {message}
+                                               </p>
+                                           )}
+                                       </div>
                                     </div>
-                                    <Link to="/game">
-                                        <span className="bg-red-900 text-white font-sans font-bold p-3 rounded-full">Return to Landing Page</span>
-                                    </Link>
+                                    <div className='flex gap-4 items-center justify-center'>
+                                        <Button
+                                            variant='destructive'
+                                            text="Retry"
+                                            rounded={true}
+                                            className='text-white bg-red-900'
+                                            onClick={handleRefresh}
+                                        />
+                                        <Link to="/game">
+                                            <span className="bg-red-900 text-white font-sans font-bold p-3 rounded-full">Return to Landing Page</span>
+                                        </Link>
+                                    </div>
                                 </div>
                             </div>
                         </div>
