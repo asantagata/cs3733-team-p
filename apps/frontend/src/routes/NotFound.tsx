@@ -36,7 +36,15 @@ const NotFound: FC = () => {
             switch (e.key) {
                 case 'd':
                     if(canvas && playerRef.current.x + playerRef.current.width < canvas.width){
-                        playerRef.current.velocityX = 5;
+                        playerRef.current.velocityX = 4;
+                    }else {
+                        playerRef.current.velocityX = 0;
+                    }
+
+                    break;
+                case 'ArrowRight':
+                    if(canvas && playerRef.current.x + playerRef.current.width < canvas.width){
+                        playerRef.current.velocityX = 4;
                     }else {
                         playerRef.current.velocityX = 0;
                     }
@@ -44,7 +52,14 @@ const NotFound: FC = () => {
                     break;
                 case 'a':
                     if(canvas && playerRef.current.x > 0){
-                        playerRef.current.velocityX = -5;
+                        playerRef.current.velocityX = -4;
+                    }else {
+                        playerRef.current.velocityX = 0;
+                    }
+                    break;
+                case 'ArrowLeft':
+                    if(canvas && playerRef.current.x > 0){
+                        playerRef.current.velocityX = -4;
                     }else {
                         playerRef.current.velocityX = 0;
                     }
@@ -52,7 +67,7 @@ const NotFound: FC = () => {
             }
         });
         window.addEventListener('keyup', (e) => {
-            if(e.key == 'd' || e.key == 'a'){
+            if(e.key == 'd' || e.key == 'a' || e.key == 'ArrowLeft' || e.key == 'ArrowRight'){
                 playerRef.current.velocityX = 0;
             }
         });
@@ -102,9 +117,16 @@ const NotFound: FC = () => {
                     (ballRef.current.y-5 < playerRef.current.y+playerRef.current.height) &&
                     (ballRef.current.x+5 > playerRef.current.x) &&
                     (ballRef.current.x-5 < playerRef.current.x +playerRef.current.width)){
-                    ballRef.current.velocity *= -1;
+
 
                     ballRef.current.angle = ((playerRef.current.x + (playerRef.current.width/2)) - ballRef.current.x)/10;
+
+                    if(Math.abs(ballRef.current.angle) > 5){
+                        ballRef.current.velocity *= -(1/(Math.abs(ballRef.current.angle) * 2));
+                    }else{
+                        ballRef.current.velocity *= -(1);
+                    }
+
                 }
 
                 if(ballRef.current.y-5 < 0){
@@ -113,6 +135,10 @@ const NotFound: FC = () => {
 
                 if(ballRef.current.x < 0 || ballRef.current.x> canvas.width){
                     ballRef.current.angle *= -1;
+                }
+
+                if(ballRef.current.y > canvas.height ){
+                    window.location.reload();
                 }
 
 
@@ -128,8 +154,14 @@ const NotFound: FC = () => {
                         (ballRef.current.y-5 < brickTemp.y+brickTemp.height) &&
                         (ballRef.current.x+5 > brickTemp.x) &&
                         (ballRef.current.x-5 < brickTemp.x + brickTemp.width)){
-                        ballRef.current.velocity *= -1;
                         ballRef.current.angle = ((brickTemp.x + (brickTemp.width/2)) - ballRef.current.x)/10;
+
+                        if(Math.abs(ballRef.current.angle) > 5){
+                            ballRef.current.velocity *= -(1/(Math.abs(ballRef.current.angle) * 2));
+                        }else{
+                            ballRef.current.velocity *= -(1);
+                        }
+
                         bricksRef.current.splice(i, 1);
                     }
 
