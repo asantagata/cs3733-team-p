@@ -7,16 +7,22 @@ import { getTheme } from '../colorUtils.ts';
 
 const NotFound: FC = () => {
     const [start, setStart] = useState(false);
+    const [win, setWin] = useState(false);
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
     const playerRef = useRef({ x: 225, y: 350, width: 50, height: 10, velocityX: 0});
     const ballRef = useRef({x: 250, y: 200, radius: 5, velocity: 3, angle: 0})
-    const bricksRef = useRef([{ x: 500, y: 500, width: 30, height: 10, color:"white" }]);
+    const colors = getTheme();
+    const bricksRef = useRef([{ x: 5, y: 5, width: 50, height: 10, color: colors.accent[500]},
+                                                                { x: 5, y: 20, width: 50, height: 10, color: colors.accent[400]},
+                                                                { x: 5, y: 35, width: 50, height: 10, color: colors.accent[300]},
+                                                                { x: 5, y: 50, width: 50, height: 10, color: colors.accent[200]},
+                                                                { x: 5, y: 65, width: 50, height: 10, color: colors.accent[100]}]);
 
     const navigate = useNavigate();
 
-    const colors = getTheme();
 
-    for(let i=0; i<10; i++){
+
+    for(let i=1; i<10; i++){
         bricksRef.current.push({ x: (i*55)+5, y: 5, width: 50, height: 10, color: colors.accent[500] });
         bricksRef.current.push({ x: (i*55)+5, y: 20, width: 50, height: 10, color: colors.accent[400] });
         bricksRef.current.push({ x: (i*55)+5, y: 35, width: 50, height: 10, color: colors.accent[300] });
@@ -90,6 +96,22 @@ const NotFound: FC = () => {
                 return;
             }
 
+            if(win){
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.rect(0, 0, 500, 400);
+                ctx.fillStyle = colors.accent[950];
+                ctx.fill();
+
+                ctx.font = "50px serif";
+                ctx.fillStyle = "white";
+                ctx.fillText("YOU WIN", 125, 250);
+
+                ctx.font = "25px serif";
+                ctx.fillStyle = "white";
+                ctx.fillText("Press screen to Return to Home Page", 100, 250);
+                return;
+            }
+
             const gameLoop = () => {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
                 ctx.rect(0, 0, 500, 400);
@@ -122,7 +144,7 @@ const NotFound: FC = () => {
                     ballRef.current.angle = ((playerRef.current.x + (playerRef.current.width/2)) - ballRef.current.x)/10;
 
                     if(Math.abs(ballRef.current.angle) > 5){
-                        ballRef.current.velocity *= -(1/(Math.abs(ballRef.current.angle) * 2));
+                        ballRef.current.velocity *= -(1/((Math.abs(ballRef.current.angle) * 4)));
                     }else{
                         ballRef.current.velocity *= -(1);
                     }
@@ -157,7 +179,7 @@ const NotFound: FC = () => {
                         ballRef.current.angle = ((brickTemp.x + (brickTemp.width/2)) - ballRef.current.x)/10;
 
                         if(Math.abs(ballRef.current.angle) > 5){
-                            ballRef.current.velocity *= -(1/(Math.abs(ballRef.current.angle) * 2));
+                            ballRef.current.velocity *= -(1/((Math.abs(ballRef.current.angle) * 4)));
                         }else{
                             ballRef.current.velocity *= -(1);
                         }
@@ -166,8 +188,10 @@ const NotFound: FC = () => {
                     }
 
                 }
+                console.log(bricksRef.current.length);
 
-                if(bricksRef.current.length==0){
+                if(bricksRef.current.length<=0){
+                    console.log("Win");
                     navigate('/');
                 }
 
@@ -190,7 +214,8 @@ const NotFound: FC = () => {
                 <Button variant="suggested" text="Home" className="cursor-pointer" />
             </Link>
             <canvas ref={canvasRef} width={500} height={400} onClick={() => {
-                setStart(true);
+
+                if (!start){setStart(true);}
 
             }}/>
 
