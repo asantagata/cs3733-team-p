@@ -30,7 +30,7 @@ const About: FC = () => {
     const [santagataQuote, setSantagataQuote] = useState(false);
     const [shanbaumQuote, setShanbaumQuote] = useState(false);
     const [tongQuote, setTongQuote] = useState(false);
-
+    const [wongQuote, setWongQuote] = useState(false);
 
     return (
         <main className="text-center">
@@ -39,6 +39,7 @@ const About: FC = () => {
             </div>
 
             <div className="mt-10 px-50 grid grid-cols-3 gap-20">
+                <div>
                 <Card className="p-5">
                     <img src={Fuller} className="rounded" alt="Fuller" />
                     <H className="mt-4" variant={5} text="WPI Computer Science Department" />
@@ -51,7 +52,9 @@ const About: FC = () => {
                         boundaries.
                     </p>
                 </Card>
+                </div>
 
+                <div>
                 <Card className="p-5">
                     <img src={CS} className="rounded" alt={'CS'} />
                     <H className="mt-4" variant={5} text="CS3733-D25 Software Engineering" />
@@ -63,14 +66,23 @@ const About: FC = () => {
                         and project management
                     </p>
                 </Card>
+                </div>
 
+                <div>
                 <Card className="p-5">
-                    <img src={Wong} className="rounded" alt={'Wong'} />
+                    {!wongQuote ? (<div id="Wong-quote"></div>) : (<div id="Wong-quote"><b><q>A good teacher can teach students subject matter. A great teacher teaches students how to learn.</q></b></div>)}
+                    <button>
+                        <img src={Wong} className="rounded" alt={'Wong'} onClick={() => {
+                            if (!wongQuote) {setWongQuote(true);}
+                            else {setWongQuote(false);}
+                        }}/>
+                    </button>
                     <H className="mt-4" variant={5} text="Prof. Wilson Wong" />
                     <p className="mb-3 font-normal text-gray-700 dark:text-gray-400">
                         Associate Professor of Teaching
                     </p>
                 </Card>
+                </div>
             </div>
 
             <div>
@@ -121,7 +133,7 @@ const About: FC = () => {
                            <div className="flex justify-center">
                                <Link to="/game" className="">
                                 <span>
-                                    <img src={Virus}/>
+                                    <img src={Virus} alt="Virus"/>
                                 </span>
                                </Link>
                            </div>
